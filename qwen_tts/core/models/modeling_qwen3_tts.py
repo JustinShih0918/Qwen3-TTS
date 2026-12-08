@@ -1837,8 +1837,21 @@ class Qwen3TTSForConditionalGeneration(Qwen3TTSPreTrainedModel, GenerationMixin)
         self.tokenizer_type = self.config.tokenizer_type
         self.tts_model_size = self.config.tts_model_size
         self.tts_model_type = self.config.tts_model_type
+        self.fast_generator = None
 
         self.post_init()
+
+    def enable_fast_generate(self, use_cuda_graph: bool = True, use_triton: bool = True):
+        """Switch talker decoding to the optimized path in ``fast_generate.py``
+        (static KV cache + fused kernels + CUDA graph). Call ``disable_fast_generate()`` to go back."""
+        from .fast_generate import FastTalkerGenerator
+
+        self.fast_generator = FastTalkerGenerator(self.talker, use_cuda_graph=use_cuda_graph, use_triton=use_triton)
+        return self
+
+    def disable_fast_generate(self):
+        self.fast_generator = None
+        return self
     
     def load_speech_tokenizer(self, speech_tokenizer):
         self.speech_tokenizer = speech_tokenizer
@@ -2269,16 +2282,35 @@ class Qwen3TTSForConditionalGeneration(Qwen3TTSPreTrainedModel, GenerationMixin)
         trailing_text_hiddens = padded_hiddens
 
         # forward
-        talker_result = self.talker.generate(
-            inputs_embeds=talker_input_embeds,
-            attention_mask=talker_attention_mask,
-            trailing_text_hidden=trailing_text_hiddens,
-            tts_pad_embed=tts_pad_embed,
-            **talker_kwargs,
-        )
+        if self.fast_generator is not None:
+            from .fast_generate import SamplingCfg
 
-        talker_codes = torch.stack([hid[-1] for hid in talker_result.hidden_states if hid[-1] is not None], dim=1)
-        talker_hidden_states = torch.cat([hid[0][-1][:, -1:] for hid in talker_result.hidden_states], dim=1)[:, :-1]
+            talker_codes, talker_hidden_states = self.fast_generator.generate(
+                inputs_embeds=talker_input_embeds,
+                attention_mask=talker_attention_mask,
+                trailing_text_hidden=trailing_text_hiddens,
+                tts_pad_embed=tts_pad_embed,
+                max_new_tokens=talker_kwargs["max_new_tokens"],
+                eos_token_id=talker_kwargs["eos_token_id"],
+                suppress_tokens=talker_kwargs["suppress_tokens"],
+                cfg=SamplingCfg(
+                    do_sample=do_sample, top_k=top_k, top_p=top_p, temperature=temperature,
+                    sub_do_sample=subtalker_dosample, sub_top_k=subtalker_top_k,
+                    sub_top_p=subtalker_top_p, sub_temperature=subtalker_temperature,
+                    repetition_penalty=repetition_penalty, min_new_tokens=talker_kwargs["min_new_tokens"],
+                ),
+            )
+        else:
+            talker_result = self.talker.generate(
+                inputs_embeds=talker_input_embeds,
+                attention_mask=talker_attention_mask,
+                trailing_text_hidden=trailing_text_hiddens,
+                tts_pad_embed=tts_pad_embed,
+                **talker_kwargs,
+            )
+
+            talker_codes = torch.stack([hid[-1] for hid in talker_result.hidden_states if hid[-1] is not None], dim=1)
+            talker_hidden_states = torch.cat([hid[0][-1][:, -1:] for hid in talker_result.hidden_states], dim=1)[:, :-1]
         
         first_codebook = talker_codes[:, :, 0]
         is_stop_token = (first_codebook ==  self.config.talker_config.codec_eos_token_id)

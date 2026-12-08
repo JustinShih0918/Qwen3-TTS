@@ -13,6 +13,106 @@
 
 </p>
 
+## ⚡ 推論加速專案（平行程式設計期末專案）— 交接說明
+
+> 本節是我們在這個 fork 上做的推論加速工作的交接文件；以下原版 README 內容未更動。
+
+### 成果摘要（RTX 4090、0.6B-CustomVoice、bf16）
+
+| | 原版 (HF `generate`) | 我們的 fast path |
+|---|---|---|
+| 每個音訊 frame（80 ms 音訊）的生成時間, bs=1 | 68.0 ms | **5.9 ms（11.6×）** |
+| RTF（生成時間 / 音訊長度，越低越好）, bs=1 | 0.85 | **0.077** |
+| 吞吐量 bs=16 | 210 frames/s | **~1,670 frames/s** |
+| 記憶體頻寬 roofline 效率 | 5% | **61%** |
+| 語音品質（WER / CER / 音色相似度） | 基準 | 與原版無統計顯著差異 |
+
+### 我們做了什麼
+
+1. **Profiling 找瓶頸**（`benchmarks/profile_talker.py`）
+   - 99% 時間在 talker 的自回歸迴圈；語音 decoder < 1%（bs=1）。
+   - 其中 73% 在 code predictor：每個 frame 都呼叫一次完整的 HF `generate()`（15 步 × 5 層）。
+   - 每 frame 約 7,700 次 kernel launch、140 次 host sync，GPU 實際忙碌只有 ~17% → **CPU / launch overhead bound**，不是算力或頻寬不足。
+2. **最佳化**（`qwen_tts/core/models/fast_generate.py`、`fast_kernels.py`），依序：
+   1. 自寫 decode 迴圈取代 HF `generate()`（talker 與 code predictor 都是）。
+   2. 預先配置的 static KV cache，per-sequence 不 padding 存放，用 `flash_attn_with_kvcache` 一個 kernel 完成 KV 寫入 + attention。
+   3. 權重融合：q/k/v → 1 個 GEMM、gate/up → 1 個 GEMM（原 `nn.Linear` 改指向融合權重的 view，不多佔記憶體）。
+   4. GPU 端取樣（repetition penalty → min_new_tokens → suppress → temperature → top-k → top-p，順序與 HF 相同），無 host sync。
+   5. **CUDA Graph**：整個 frame（code predictor 15 步 + talker 1 步 + 取樣）capture 成一張圖，每 frame 一次 `replay()`。
+   6. **Triton 融合 kernel**：RMSNorm、residual add + RMSNorm、q/k-norm + RoPE（in-place）、SiLU×mul、以及 top-k 取樣（radix select + Gumbel-max，取代 topk/sort/softmax/multinomial 共 6–8 個 kernel）。
+3. **驗證正確性與品質**（詳見 `benchmarks/README.md`）
+   - Teacher-forced logits 比對：誤差與「原版 FA2 vs 原版 SDPA」同量級（取樣分布 TV 距離相同）。
+   - 96 句中英文語音的 WER / CER / speaker similarity：成對差異 95% CI 皆包含 0。
+   - Triton kernel 單元測試 13 個（含取樣分布檢定）。
+
+**逐步加速（ablation, bs=1）**：68.0 → 30.4（自寫迴圈）→ 17.9（+Triton）→ 6.4（+Triton+CUDA Graph）→ 5.9 ms/frame（+融合取樣）。只開 CUDA Graph 不開 Triton 為 11.6 ms。
+
+### 檔案在哪裡
+
+| 路徑 | 內容 |
+|---|---|
+| `qwen_tts/core/models/fast_generate.py` | fast path 主體：`FastTalkerGenerator`（static KV cache、decode 迴圈、取樣、CUDA Graph capture）。檔頭 docstring 有設計說明 |
+| `qwen_tts/core/models/fast_kernels.py` | Triton kernel 與對應的 PyTorch reference（`*_ref`） |
+| `qwen_tts/core/models/modeling_qwen3_tts.py` | 新增 `enable_fast_generate()` / `disable_fast_generate()`；`generate()` 在開啟時改走 fast path（**預設仍是原版**） |
+| `benchmarks/README.md` | **所有指標的定義與執行方式**（效能 / 數值一致性 / 語音品質） |
+| `benchmarks/bench_e2e.py` | 端對端延遲與吞吐量（`--mode`、`--batch`） |
+| `benchmarks/profile_talker.py` | torch.profiler：GPU 忙碌率、kernel 數、kernel 類別時間、chrome trace |
+| `benchmarks/perf_summary.py` | 彙整表格 + 記憶體頻寬 roofline |
+| `benchmarks/check_teacher_forced.py` | 數值一致性（主要正確性檢查） |
+| `benchmarks/check_correctness.py` | greedy 比對（僅用來說明 greedy 比對不可靠） |
+| `benchmarks/eval_quality.py` | 語音品質：Whisper WER/CER、WavLM speaker similarity |
+| `benchmarks/results/` | 所有量測結果：`perf_summary.md`、`ablation_*.json`、`batch_*.json`、`profile_*.txt`、`teacher_forced.json`、`quality/quality_report.txt`、`quality/transcripts.json`、試聽音檔 `wav_hf/`、`wav_fast/` |
+| `tests/test_fast_kernels.py` | Triton kernel 單元測試 |
+| `docker/` | 開發環境（CUDA 12.8、PyTorch 2.8、flash-attn 2.8.3、Nsight） |
+
+未進 git（太大，重跑即可產生）：`benchmarks/results/trace_*.json`（chrome trace）、`benchmarks/results/quality/<impl>/`（評估音檔）。
+注意：`baseline_bs1.json` 與 `profile_baseline.txt` 是 GPU 被他人共用時量的（~90 ms/frame），正式數字請用 `ablation_*.json` / `perf_summary.md`（GPU 空閒時量測）。
+
+### 怎麼使用 / 重現
+
+```bash
+# 環境（repo 根目錄）
+docker compose -f docker/compose.yaml up -d --build
+docker compose -f docker/compose.yaml exec dev tmux new -A -s main
+pip install pytest jiwer zhconv            # 測試與品質評估需要
+
+# 在程式中開啟 fast path
+tts = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cuda:0",
+                                    dtype=torch.bfloat16, attn_implementation="flash_attention_2")
+tts.model.enable_fast_generate()           # use_cuda_graph=True, use_triton=True
+wavs, sr = tts.generate_custom_voice(text="...", language="English", speaker="Ryan")
+
+# 重現數據（GPU 是共用的：QWEN_TTS_MEM_CAP_GB 預設限制 3 GB，0 = 不限制）
+export QWEN_TTS_MEM_CAP_GB=0
+python -m pytest tests -q
+for m in hf fast-eager fast-eager-triton fast-graph fast; do
+  python benchmarks/bench_e2e.py --mode $m --iters 3 --json benchmarks/results/ablation_${m}_bs1.json; done
+python benchmarks/perf_summary.py
+python benchmarks/check_teacher_forced.py
+python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python benchmarks/eval_quality.py score --impls hf,hf-seedB,fast
+```
+
+離線環境可把 `QWEN_TTS_MODEL` 設為本機 snapshot 路徑（`~/.cache/huggingface/hub/models--Qwen--...--CustomVoice/snapshots/<hash>/`）。
+
+### 限制與已知問題
+
+- fast path 需要 CUDA + flash-attn；Triton 不可用時自動退回 PyTorch ops。
+- 只在 0.6B-CustomVoice 上驗證過；1.7B 模型（有 `small_to_mtp_projection`）程式有處理但未測試。
+- CUDA Graph 依 (batch size, 容量) 快取，換 batch size 會重新 capture（約 1 秒）。
+- KV cache 依 `max_new_tokens` 預先配置，bs=32 + 預設 2048 tokens 會 OOM。
+- `top_p < 1` 時取樣走 PyTorch 路徑（較慢，但正確）。
+- UTMOS（自然度 MOS 預測）尚未加入：需要透過 `torch.hub` 從 GitHub 執行程式碼，需人工允許。
+
+### 下一步建議
+
+1. **GEMV 佔 fast path 約 63% 時間**，已達實測頻寬 ~78%；要再明顯加速需減少讀取量 → int8 / fp8 weight-only 量化（需重跑品質評估）。
+2. **語音 decoder** 在 bs=16 時佔總時間 ~24%，是 batch 情境的下一個瓶頸。
+3. KV cache 改為依實際需求配置或動態擴充，以支援更大 batch。
+4. 真正的 streaming 輸出（邊生成邊 decode），量測首包延遲（time-to-first-audio）。
+
+---
+
+
 We release **Qwen3-TTS**, a series of powerful speech generation capabilities developed by Qwen, offering comprehensive support for voice clone, voice design, ultra-high-quality human-like speech generation, and natural language-based voice control. It provides developers and users with the most extensive set of speech generation features available.
 
 

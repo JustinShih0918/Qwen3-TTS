@@ -1,0 +1,1154 @@
+{
+ "hf/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "hf/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0
+ },
+ "hf/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385
+ },
+ "hf/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "hf/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel,",
+  "err": 0.0
+ },
+ "hf/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "hf/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "hf/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "hf/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "hf/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "hf/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "hf/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "hf/en05_aiden_s1": {
+  "hyp": " The museum opens at nine in the morning and closes at six in the evening.",
+  "err": 0.0
+ },
+ "hf/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?\"",
+  "err": 0.0
+ },
+ "hf/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0
+ },
+ "hf/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf/en09_ryan_s0": {
+  "hyp": " The meeting had been moved to Thursday, so please update your calendars.",
+  "err": 0.08333333333333333
+ },
+ "hf/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage",
+  "err": 0.0
+ },
+ "hf/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "hf/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "hf/ch00_serena_s0": {
+  "hyp": "其实我真的有发现,我是一个特别善于观察别人情绪的人。",
+  "err": 0.0
+ },
+ "hf/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "hf/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "hf/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "hf/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0
+ },
+ "hf/ch01_serena_s1": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧!",
+  "err": 0.0
+ },
+ "hf/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "hf/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "hf/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0
+ },
+ "hf/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0
+ },
+ "hf/ch03_vivian_s0": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0
+ },
+ "hf/ch03_vivian_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0
+ },
+ "hf/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0
+ },
+ "hf/ch05_serena_s0": {
+  "hyp": "她每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.05
+ },
+ "hf/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.05
+ },
+ "hf/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05
+ },
+ "hf/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05
+ },
+ "hf/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上九点,欢迎大家前来借书。",
+  "err": 0.0
+ },
+ "hf/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0
+ },
+ "hf/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "hf/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "hf/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0
+ },
+ "hf/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "hf/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0
+ },
+ "hf/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0
+ },
+ "hf/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "hf/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "hf/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法,可以更快地分析数据。",
+  "err": 0.0
+ },
+ "hf/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0
+ },
+ "hf/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0
+ },
+ "hf/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了!",
+  "err": 0.0
+ },
+ "hf/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0
+ },
+ "hf-seedB/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf-seedB/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf-seedB/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf-seedB/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "hf-seedB/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "hf-seedB/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "hf-seedB/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385
+ },
+ "hf-seedB/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385
+ },
+ "hf-seedB/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf-seedB/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf-seedB/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf-seedB/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "hf-seedB/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf-seedB/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf-seedB/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf-seedB/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "hf-seedB/en04_ryan_s0": {
+  "hyp": " I can't believe we've finally finished the project after three long months of work.",
+  "err": 0.07142857142857142
+ },
+ "hf-seedB/en04_ryan_s1": {
+  "hyp": " Um, uh, I can't believe we finally finished the project after three long months of work.",
+  "err": 0.14285714285714285
+ },
+ "hf-seedB/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "hf-seedB/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "hf-seedB/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "hf-seedB/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "hf-seedB/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening,",
+  "err": 0.13333333333333333
+ },
+ "hf-seedB/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "hf-seedB/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf-seedB/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf-seedB/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf-seedB/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "hf-seedB/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf-seedB/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf-seedB/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf-seedB/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "hf-seedB/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only 7 years old.",
+  "err": 0.06666666666666667
+ },
+ "hf-seedB/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf-seedB/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf-seedB/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "hf-seedB/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf-seedB/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf-seedB/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf-seedB/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "hf-seedB/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf-seedB/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf-seedB/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf-seedB/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "hf-seedB/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf-seedB/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf-seedB/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf-seedB/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "hf-seedB/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "hf-seedB/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "hf-seedB/ch00_serena_s0": {
+  "hyp": "其实我真的有发现,我是一个特别善于观察别人情绪的人。",
+  "err": 0.0
+ },
+ "hf-seedB/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "hf-seedB/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "hf-seedB/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "hf-seedB/ch01_serena_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "hf-seedB/ch01_serena_s1": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧!",
+  "err": 0.0
+ },
+ "hf-seedB/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "hf-seedB/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "hf-seedB/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0
+ },
+ "hf-seedB/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "hf-seedB/ch03_vivian_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf-seedB/ch03_vivian_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf-seedB/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf-seedB/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "hf-seedB/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf-seedB/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf-seedB/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式。",
+  "err": 0.0
+ },
+ "hf-seedB/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "hf-seedB/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0
+ },
+ "hf-seedB/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0
+ },
+ "hf-seedB/ch05_serena_s0": {
+  "hyp": "她每天早上六點起床,先跑步半個小時再去上班。",
+  "err": 0.05
+ },
+ "hf-seedB/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.05
+ },
+ "hf-seedB/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05
+ },
+ "hf-seedB/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0
+ },
+ "hf-seedB/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05
+ },
+ "hf-seedB/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05
+ },
+ "hf-seedB/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf-seedB/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf-seedB/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0
+ },
+ "hf-seedB/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "hf-seedB/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "hf-seedB/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "hf-seedB/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0
+ },
+ "hf-seedB/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "hf-seedB/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0
+ },
+ "hf-seedB/ch09_vivian_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "hf-seedB/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "hf-seedB/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "hf-seedB/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf-seedB/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf-seedB/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf-seedB/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "hf-seedB/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0
+ },
+ "hf-seedB/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0
+ },
+ "hf-seedB/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了!",
+  "err": 0.0
+ },
+ "hf-seedB/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0
+ },
+ "fast/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "fast/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "fast/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "fast/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0
+ },
+ "fast/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "fast/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "fast/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385
+ },
+ "fast/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385
+ },
+ "fast/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "fast/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "fast/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "fast/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0
+ },
+ "fast/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "fast/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "fast/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "fast/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0
+ },
+ "fast/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "fast/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "fast/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "fast/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0
+ },
+ "fast/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "fast/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "fast/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "fast/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333
+ },
+ "fast/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "fast/en06_ryan_s1": {
+  "hyp": " Eased up, could you tell me how to get to the nearest train station from here?",
+  "err": 0.14285714285714285
+ },
+ "fast/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "fast/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0
+ },
+ "fast/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "fast/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "fast/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0
+ },
+ "fast/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0
+ },
+ "fast/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "fast/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "fast/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "fast/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0
+ },
+ "fast/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "fast/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "fast/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "fast/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0
+ },
+ "fast/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "fast/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "fast/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "fast/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0
+ },
+ "fast/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "fast/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "fast/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "fast/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0
+ },
+ "fast/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "fast/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "fast/ch00_serena_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "fast/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0
+ },
+ "fast/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "fast/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "fast/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0
+ },
+ "fast/ch01_serena_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0
+ },
+ "fast/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "fast/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "fast/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0
+ },
+ "fast/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0
+ },
+ "fast/ch03_vivian_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "fast/ch03_vivian_s1": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0
+ },
+ "fast/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "fast/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0
+ },
+ "fast/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "fast/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "fast/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "fast/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0
+ },
+ "fast/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0
+ },
+ "fast/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0
+ },
+ "fast/ch05_serena_s0": {
+  "hyp": "她每天早上六點起床,先跑步半個小時再去上班。",
+  "err": 0.05
+ },
+ "fast/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05
+ },
+ "fast/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0
+ },
+ "fast/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0
+ },
+ "fast/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05
+ },
+ "fast/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05
+ },
+ "fast/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "fast/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0
+ },
+ "fast/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0
+ },
+ "fast/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0
+ },
+ "fast/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "fast/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "fast/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "fast/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0
+ },
+ "fast/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0
+ },
+ "fast/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0
+ },
+ "fast/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "fast/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0
+ },
+ "fast/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "fast/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "fast/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0
+ },
+ "fast/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法,可以更快地分析数据。",
+  "err": 0.0
+ },
+ "fast/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0
+ },
+ "fast/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0
+ },
+ "fast/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了!",
+  "err": 0.0
+ },
+ "fast/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0
+ }
+}

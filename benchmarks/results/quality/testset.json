@@ -1,0 +1,290 @@
+[
+ {
+  "id": "en00_ryan",
+  "text": "She said she would be here by noon.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en00_aiden",
+  "text": "She said she would be here by noon.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en01_ryan",
+  "text": "The quick brown fox jumps over the lazy dog near the river bank.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en01_aiden",
+  "text": "The quick brown fox jumps over the lazy dog near the river bank.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en02_ryan",
+  "text": "Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en02_aiden",
+  "text": "Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en03_ryan",
+  "text": "Modern graphics processors contain thousands of small cores that work in parallel.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en03_aiden",
+  "text": "Modern graphics processors contain thousands of small cores that work in parallel.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en04_ryan",
+  "text": "I can't believe we finally finished the project after three long months of work.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en04_aiden",
+  "text": "I can't believe we finally finished the project after three long months of work.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en05_ryan",
+  "text": "The museum opens at nine in the morning and closes at six in the evening.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en05_aiden",
+  "text": "The museum opens at nine in the morning and closes at six in the evening.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en06_ryan",
+  "text": "Could you tell me how to get to the nearest train station from here?",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en06_aiden",
+  "text": "Could you tell me how to get to the nearest train station from here?",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en07_ryan",
+  "text": "Scientists discovered a new species of frog in the rainforests of South America.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en07_aiden",
+  "text": "Scientists discovered a new species of frog in the rainforests of South America.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en08_ryan",
+  "text": "My grandmother taught me how to bake bread when I was only seven years old.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en08_aiden",
+  "text": "My grandmother taught me how to bake bread when I was only seven years old.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en09_ryan",
+  "text": "The meeting has been moved to Thursday, so please update your calendars.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en09_aiden",
+  "text": "The meeting has been moved to Thursday, so please update your calendars.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en10_ryan",
+  "text": "Learning a new language takes patience, practice, and a little bit of courage.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en10_aiden",
+  "text": "Learning a new language takes patience, practice, and a little bit of courage.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "en11_ryan",
+  "text": "The concert was so loud that my ears were ringing for hours afterwards.",
+  "lang": "English",
+  "spk": "Ryan"
+ },
+ {
+  "id": "en11_aiden",
+  "text": "The concert was so loud that my ears were ringing for hours afterwards.",
+  "lang": "English",
+  "spk": "Aiden"
+ },
+ {
+  "id": "ch00_vivian",
+  "text": "其实我真的有发现，我是一个特别善于观察别人情绪的人。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch00_serena",
+  "text": "其实我真的有发现，我是一个特别善于观察别人情绪的人。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch01_vivian",
+  "text": "今天的天气非常好，我们一起去公园散步吧。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch01_serena",
+  "text": "今天的天气非常好，我们一起去公园散步吧。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch02_vivian",
+  "text": "这家餐厅的牛肉面味道很好，价格也很便宜。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch02_serena",
+  "text": "这家餐厅的牛肉面味道很好，价格也很便宜。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch03_vivian",
+  "text": "请大家注意，下一站是台北车站，请准备下车。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch03_serena",
+  "text": "请大家注意，下一站是台北车站，请准备下车。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch04_vivian",
+  "text": "学习并行程序设计需要理解硬件的运作方式。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch04_serena",
+  "text": "学习并行程序设计需要理解硬件的运作方式。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch05_vivian",
+  "text": "他每天早上六点起床，先跑步半个小时再去上班。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch05_serena",
+  "text": "他每天早上六点起床，先跑步半个小时再去上班。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch06_vivian",
+  "text": "图书馆周末开放到晚上九点，欢迎大家前来借书。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch06_serena",
+  "text": "图书馆周末开放到晚上九点，欢迎大家前来借书。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch07_vivian",
+  "text": "这个问题比我们想象中复杂，需要更多时间讨论。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch07_serena",
+  "text": "这个问题比我们想象中复杂，需要更多时间讨论。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch08_vivian",
+  "text": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch08_serena",
+  "text": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch09_vivian",
+  "text": "如果明天下雨，我们的户外活动就改到室内举行。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch09_serena",
+  "text": "如果明天下雨，我们的户外活动就改到室内举行。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch10_vivian",
+  "text": "科学家发现了一种新的方法，可以更快地分析数据。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch10_serena",
+  "text": "科学家发现了一种新的方法，可以更快地分析数据。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ },
+ {
+  "id": "ch11_vivian",
+  "text": "我们终于完成了这个项目，大家都辛苦了。",
+  "lang": "Chinese",
+  "spk": "Vivian"
+ },
+ {
+  "id": "ch11_serena",
+  "text": "我们终于完成了这个项目，大家都辛苦了。",
+  "lang": "Chinese",
+  "spk": "Serena"
+ }
+]

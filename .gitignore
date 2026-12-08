@@ -22,3 +22,6 @@ wheels/
 .vscode/
 venv/
 env/
+# benchmark artifacts that are large and reproducible
+benchmarks/results/trace_*.json
+benchmarks/results/quality/*/

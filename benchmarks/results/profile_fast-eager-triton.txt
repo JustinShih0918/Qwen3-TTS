@@ -1,0 +1,76 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+The module name  (originally ) is not a valid Python identifier. Please rename the original module to avoid import issues.
+
+=== Stage breakdown (synchronized, 59 frames, wall 1084.7 ms, 18.38 ms/frame) ===
+  other (HF generate loop, sampling, glue)              1084.7 ms  (100.0%)
+
+=== torch.profiler (59 frames) ===
+  wall (with profiler overhead): 1662.8 ms
+  sum of GPU kernel time:        394.3 ms  -> GPU busy ~36.4% of un-profiled wall
+  GPU kernel time per frame:     6.68 ms (wall 18.38 ms/frame)
+  kernels executed:              74140  (1257 per frame)
+  host launch calls:             47451  (804.3 per frame)
+  GPU time by kernel family (per frame):
+    gemv/gemm                      5.272 ms  ( 78.9%)
+    topk/sort                      0.328 ms  (  4.9%)
+    elementwise/other              0.307 ms  (  4.6%)
+    triton:add_rmsnorm             0.286 ms  (  4.3%)
+    softmax/reduce                 0.233 ms  (  3.5%)
+    triton:qk_norm_rope            0.117 ms  (  1.8%)
+    triton:silu_mul                0.117 ms  (  1.8%)
+    triton:rmsnorm                 0.022 ms  (  0.3%)
+  cudaStreamSynchronize / item(): 139 calls
+
+Top ops by self CUDA time:
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                        Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                    aten::mm        26.25%     209.240ms        35.64%     284.108ms      11.201us     259.948ms        65.93%     259.994ms      10.250us         25365  
+std::enable_if<!(false), void>::type internal::gemvx::ker...         0.00%       0.000us         0.00%       0.000us       0.000us     243.925ms        61.86%     243.925ms      10.132us         24075  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_tra...         0.00%       0.000us         0.00%       0.000us       0.000us      30.499ms         7.74%      30.499ms       7.385us          4130  
+                                                  aten::topk         0.75%       5.979ms         1.33%      10.601ms      11.218us      19.337ms         4.90%      19.337ms      20.462us           945  
+                                         _add_rmsnorm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      16.896ms         4.29%      16.896ms       1.384us         12210  
+void at::native::sbtopk::gatherTopK<float, unsigned int, ...         0.00%       0.000us         0.00%       0.000us       0.000us      15.140ms         3.84%      15.140ms      16.021us           945  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s1616...         0.00%       0.000us         0.00%       0.000us       0.000us      14.390ms         3.65%      14.390ms      12.154us          1184  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_tra...         0.00%       0.000us         0.00%       0.000us       0.000us      13.952ms         3.54%      13.952ms       8.445us          1652  
+                                              aten::_softmax         0.34%       2.731ms         0.61%       4.890ms       5.175us       9.916ms         2.51%       9.916ms      10.493us           945  
+void (anonymous namespace)::softmax_warp_forward<float, f...         0.00%       0.000us         0.00%       0.000us       0.000us       9.751ms         2.47%       9.751ms      11.018us           885  
+                                        _qk_norm_rope_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       6.930ms         1.76%       6.930ms       1.135us          6105  
+                                            _silu_mul_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       6.903ms         1.75%       6.903ms       1.131us          6105  
+                                            cuLaunchKernelEx         8.64%      68.868ms         8.64%      68.868ms       2.715us       6.745ms         1.71%       6.745ms       0.266us         25365  
+                                      cudaDeviceGetAttribute         0.37%       2.946ms         0.37%       2.946ms       0.150us       4.433ms         1.12%       4.433ms       0.226us         19614  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_ke...         0.00%       0.000us         0.00%       0.000us       0.000us       4.286ms         1.09%       4.286ms       2.551us          1680  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 797.199ms
+Self CUDA time total: 394.297ms
+
+
+Top ops by self CPU time:
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                        Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                    aten::mm        26.25%     209.240ms        35.64%     284.108ms      11.201us     259.948ms        65.93%     259.994ms      10.250us         25365  
+                                            cudaLaunchKernel        15.32%     122.117ms        15.58%     124.188ms       2.691us       1.873ms         0.48%       1.890ms       0.041us         46153  
+                                            cuLaunchKernelEx         8.64%      68.868ms         8.64%      68.868ms       2.715us       6.745ms         1.71%       6.745ms       0.266us         25365  
+                                         aten::empty_strided         7.04%      56.108ms         7.04%      56.108ms       1.678us       0.000us         0.00%       0.000us       0.000us         33437  
+                                                aten::matmul         5.14%      40.971ms        43.08%     343.461ms      13.541us       0.000us         0.00%     259.994ms      10.250us         25365  
+                                               aten::reshape         3.79%      30.190ms         5.24%      41.786ms       0.556us       0.000us         0.00%       0.000us       0.000us         75146  
+                                                 aten::empty         3.61%      28.771ms         3.61%      28.771ms       1.618us       0.000us         0.00%       0.000us       0.000us         17784  
+                                                aten::linear         3.13%      24.919ms        52.15%     415.764ms      16.386us       0.000us         0.00%     260.079ms      10.250us         25373  
+                                                  aten::view         2.97%      23.639ms         2.97%      23.639ms       0.180us       0.000us         0.00%       0.000us       0.000us        131176  
+                                             aten::transpose         2.80%      22.284ms         4.30%      34.256ms       0.927us       0.000us         0.00%       0.000us       0.000us         36938  
+                                                     aten::t         2.77%      22.109ms         5.92%      47.165ms       1.859us       0.000us         0.00%       0.000us       0.000us         25374  
+                                            aten::as_strided         2.28%      18.191ms         2.28%      18.191ms       0.287us       0.000us         0.00%       0.000us       0.000us         63409  
+                                            aten::empty_like         2.23%      17.784ms         9.26%      73.840ms       2.209us       0.000us         0.00%       0.000us       0.000us         33422  
+                                                 aten::index         1.25%       9.942ms         2.31%      18.445ms       9.759us       3.764ms         0.95%       3.766ms       1.992us          1890  
+                                      aten::split_with_sizes         1.16%       9.219ms         1.57%      12.503ms       2.048us       0.000us         0.00%       0.000us       0.000us          6105  
+                                     Activity Buffer Request         0.91%       7.228ms         0.91%       7.228ms       1.033ms      48.066us         0.01%      48.066us       6.867us             7  
+                                                   aten::div         0.89%       7.114ms         1.45%      11.591ms       5.944us       2.975ms         0.75%       2.975ms       1.526us          1950  
+                                                 aten::copy_         0.82%       6.522ms         1.98%      15.801ms       7.150us       3.380ms         0.86%       3.380ms       1.529us          2210  
+                                             cudaMemcpyAsync         0.81%       6.489ms         0.81%       6.489ms       5.121us       0.000us         0.00%       0.000us       0.000us          1267  
+                                                  aten::topk         0.75%       5.979ms         1.33%      10.601ms      11.218us      19.337ms         4.90%      19.337ms      20.462us           945  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 797.199ms
+Self CUDA time total: 394.297ms
+
+chrome trace -> benchmarks/results/trace_fast-eager-triton.json

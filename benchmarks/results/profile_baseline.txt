@@ -1,0 +1,70 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3906.22it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+
+=== Stage breakdown (synchronized, 39 frames, wall 3574.0 ms, 91.64 ms/frame) ===
+  talker.model.forward (28 layers)                       864.2 ms  ( 24.2%)  calls=40  21.60 ms/call
+  code_predictor.generate (15 steps x 5 layers)         2627.9 ms  ( 73.5%)  calls=39  67.38 ms/call
+  other (HF generate loop, sampling, glue)                81.9 ms  (  2.3%)
+
+=== torch.profiler (39 frames) ===
+  wall (with profiler overhead): 4800.4 ms
+  sum of GPU kernel time:        1227.4 ms  -> GPU busy ~34.3% of un-profiled wall
+  kernel launches:               300735  (7711 per frame)
+  cudaStreamSynchronize / item(): 10894 calls
+
+Top ops by self CUDA time:
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                        Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                    aten::mm         8.22%     293.953ms        11.02%     394.081ms      13.617us     194.988ms        31.78%     195.003ms       6.738us         28940  
+std::enable_if<!(false), void>::type internal::gemvx::ker...         0.00%       0.000us         0.00%       0.000us       0.000us     149.900ms        24.43%     149.900ms       7.610us         19697  
+                                                   aten::mul         5.47%     195.516ms         9.42%     336.702ms       6.099us      80.923ms        13.19%      80.935ms       1.466us         55205  
+                                                 aten::copy_         3.65%     130.655ms         8.32%     297.279ms       5.840us      68.592ms        11.18%      68.601ms       1.348us         50905  
+void at::native::elementwise_kernel<128, 4, at::native::g...         0.00%       0.000us         0.00%       0.000us       0.000us      43.412ms         7.07%      43.412ms       1.754us         24756  
+                                                   aten::add         4.20%     150.176ms         6.93%     247.900ms       6.555us      38.884ms         6.34%      38.887ms       1.028us         37817  
+                                                   aten::cat         2.86%     102.394ms         4.49%     160.403ms       7.839us      34.770ms         5.67%      34.774ms       1.700us         20461  
+void at::native::unrolled_elementwise_kernel<at::native::...         0.00%       0.000us         0.00%       0.000us       0.000us      34.598ms         5.64%      34.598ms       1.920us         18016  
+                                                  aten::mean         2.48%      88.640ms         3.68%     131.441ms       7.822us      34.524ms         5.63%      34.526ms       2.055us         16805  
+void at::native::reduce_kernel<512, 1, at::native::Reduce...         0.00%       0.000us         0.00%       0.000us       0.000us      34.524ms         5.63%      34.524ms       2.054us         16805  
+std::enable_if<!(false), void>::type internal::gemvx::ker...         0.00%       0.000us         0.00%       0.000us       0.000us      30.149ms         4.91%      30.149ms       3.944us          7644  
+void at::native::elementwise_kernel<128, 2, at::native::g...         0.00%       0.000us         0.00%       0.000us       0.000us      23.464ms         3.82%      23.464ms       1.396us         16805  
+                             flash_attn::_flash_attn_forward         4.06%     145.210ms         6.96%     248.728ms      61.490us      18.526ms         3.02%      18.537ms       4.583us          4045  
+void at::native::vectorized_elementwise_kernel<4, at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      17.772ms         2.90%      17.772ms       0.984us         18055  
+                                                 aten::rsqrt         1.44%      51.592ms         2.66%      95.123ms       5.660us      17.761ms         2.89%      17.764ms       1.057us         16805  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.575s
+Self CUDA time total: 613.633ms
+
+
+Top ops by self CPU time:
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                        Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                            cudaLaunchKernel        22.71%     811.788ms        23.24%     830.931ms       2.777us       0.000us         0.00%      35.616us       0.000us        299184  
+                                       cudaStreamSynchronize        10.82%     386.973ms        10.82%     386.973ms      70.732us       0.000us         0.00%       0.000us       0.000us          5471  
+                                                    aten::mm         8.22%     293.953ms        11.02%     394.081ms      13.617us     194.988ms        31.78%     195.003ms       6.738us         28940  
+                                                   aten::mul         5.47%     195.516ms         9.42%     336.702ms       6.099us      80.923ms        13.19%      80.935ms       1.466us         55205  
+                                                   aten::add         4.20%     150.176ms         6.93%     247.900ms       6.555us      38.884ms         6.34%      38.887ms       1.028us         37817  
+                             flash_attn::_flash_attn_forward         4.06%     145.210ms         6.96%     248.728ms      61.490us      18.526ms         3.02%      18.537ms       4.583us          4045  
+                                                 aten::copy_         3.65%     130.655ms         8.32%     297.279ms       5.840us      68.592ms        11.18%      68.601ms       1.348us         50905  
+                                                   aten::cat         2.86%     102.394ms         4.49%     160.403ms       7.839us      34.770ms         5.67%      34.774ms       1.700us         20461  
+                                         aten::empty_strided         2.73%      97.577ms         2.73%      97.577ms       2.020us       0.000us         0.00%       0.000us       0.000us         48311  
+                                                  aten::mean         2.48%      88.640ms         3.68%     131.441ms       7.822us      34.524ms         5.63%      34.526ms       2.055us         16805  
+                                                   aten::pow         2.29%      81.835ms         3.62%     129.456ms       7.703us      16.692ms         2.72%      16.693ms       0.993us         16805  
+                                               FlashAttnFunc         2.24%      80.178ms         9.36%     334.426ms      82.677us       0.000us         0.00%      18.537ms       4.583us          4045  
+                                                aten::matmul         1.77%      63.309ms        14.66%     524.046ms      17.725us       0.000us         0.00%     195.738ms       6.621us         29565  
+                                              aten::_to_copy         1.76%      62.835ms        10.31%     368.513ms       8.945us       0.000us         0.00%      58.154ms       1.412us         41199  
+                                             cudaMemcpyAsync         1.67%      59.837ms         1.67%      59.837ms       5.644us       0.000us         0.00%       0.000us       0.000us         10602  
+                                             aten::transpose         1.52%      54.455ms         2.24%      79.920ms       1.224us       0.000us         0.00%       0.000us       0.000us         65310  
+                                                 aten::rsqrt         1.44%      51.592ms         2.66%      95.123ms       5.660us      17.761ms         2.89%      17.764ms       1.057us         16805  
+                                                 aten::empty         1.41%      50.436ms         1.41%      50.436ms       1.524us       0.000us         0.00%       0.000us       0.000us         33087  
+                                            aten::as_strided         1.24%      44.411ms         1.24%      44.411ms       0.327us       0.000us         0.00%       0.000us       0.000us        135757  
+                                                  aten::view         1.15%      41.219ms         1.15%      41.219ms       0.635us       0.000us         0.00%       0.000us       0.000us         64866  
+------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.575s
+Self CUDA time total: 613.633ms
+
+chrome trace -> benchmarks/results/trace_baseline.json

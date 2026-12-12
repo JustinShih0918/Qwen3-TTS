@@ -21,6 +21,9 @@ wheels/
 .idea/
 .vscode/
 venv/
+.venv/
+.pytest_cache/
+outputs/
 env/
 # benchmark artifacts that are large and reproducible
 benchmarks/results/trace_*.json

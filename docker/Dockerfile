@@ -1,5 +1,5 @@
 # Qwen3-TTS development image (GPU, CUDA 12.8, Python 3.12)
-FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04
+FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04 AS base
 
 ARG USERNAME=dev
 ARG UID=1000
@@ -57,6 +57,13 @@ USER ${USERNAME}
 RUN pip install -e ${REPO_DIR} --config-settings editable_mode=compat \
     && pip install "huggingface_hub[cli]" modelscope ipython py-spy
 
+FROM base AS benchmark
+RUN pip install "setuptools<81" pytest jiwer zhconv && pip check \
+    && mkdir -p /home/${USERNAME}/.cache/huggingface
+WORKDIR ${REPO_DIR}
+CMD ["python", "docker/verify_env.py", "--smoke"]
+
+FROM base AS dev
 # Claude Code (native installer -> ~/.local/bin/claude)
 RUN curl -fsSL https://claude.ai/install.sh | bash
 

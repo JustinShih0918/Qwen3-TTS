@@ -1,0 +1,26 @@
+# From the repo root: docker compose -f docker/compose.benchmark.yaml run --rm --build bench
+name: qwen3-tts-bench
+services:
+  bench:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: benchmark
+      args:
+        USERNAME: dev
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+        REPO_DIR: /home/dev/Qwen3-TTS
+    gpus: all
+    working_dir: /home/dev/Qwen3-TTS
+    environment:
+      HF_HOME: /home/dev/.cache/huggingface
+      QWEN_TTS_MEM_CAP_GB: ${QWEN_TTS_MEM_CAP_GB:-3}
+      PYTHONUTF8: "1"
+    volumes:
+      - ..:/home/dev/Qwen3-TTS
+      - hf-cache:/home/dev/.cache/huggingface
+    shm_size: 4gb
+
+volumes:
+  hf-cache:

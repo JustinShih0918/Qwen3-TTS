@@ -80,7 +80,7 @@ def main():
             check("flash-attn 2", False, repr(e))
 
     print("== Tools")
-    for tool in ["tmux", "git", "sox", "ffmpeg", "nvcc", "nsys", "ncu", "nvidia-smi", "claude", "py-spy", "htop", "nvtop"]:
+    for tool in ["tmux", "git", "sox", "ffmpeg", "nvcc", "nsys", "ncu", "nvidia-smi", "py-spy", "htop", "nvtop"]:
         path = shutil.which(tool)
         check(tool, path, path or "not found")
     if shutil.which("nvcc"):

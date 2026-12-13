@@ -1,0 +1,31 @@
+==========
+== CUDA ==
+==========
+CUDA Version 12.8.1
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.367 TTFA=29.7ms last_audio=390ms codes==ref 0/7
+[r0] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.434 TTFA=29.5ms last_audio=837ms codes==ref 0/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_item   medium frames=145 ms/frame=2.311 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_item   long   frames=306 ms/frame=2.408 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_lag    medium frames=145 ms/frame=2.309 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_lag    long   frames=306 ms/frame=2.395 TTFA=nanms last_audio=nanms codes==ref 7/7
+Traceback (most recent call last):
+  File "/home/dev/arch_lab/bench_stream_e2e.py", line 149, in <module>
+    main()
+  File "/home/dev/arch_lab/bench_stream_e2e.py", line 102, in main
+    r.install()
+  File "/home/dev/arch_lab/stream_generate.py", line 83, in install
+    self.graphs[n] = GraphedStep(self.sc, n, stream=torch.cuda.Stream())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/arch_lab/stream_c2w.py", line 304, in __init__
+    with torch.cuda.graph(self.graph, stream=s):
+  File "/opt/venv/lib/python3.12/site-packages/torch/cuda/graphs.py", line 217, in __enter__
+    self.cuda_graph.capture_begin(
+  File "/opt/venv/lib/python3.12/site-packages/torch/cuda/graphs.py", line 93, in capture_begin
+    super().capture_begin(pool=pool, capture_error_mode=capture_error_mode)
+RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.

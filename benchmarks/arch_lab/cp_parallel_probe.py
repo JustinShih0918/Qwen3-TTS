@@ -93,23 +93,40 @@ def jacobi(talker, tok0, hidden, init, noise, greedy, max_iter=16):
 
 
 def time_parallel_pass(talker, H, dev, dtype):
+    """GPU time of one M = 16 CP pass + 15 heads (BF16). HF's flash-attention wrapper syncs on the host (not
+    capturable), so the CP is switched to SDPA for the CUDA Graph; falls back to eager timing if capture fails."""
     ids = torch.zeros(1, 16, dtype=torch.long, device=dev)
     hid = torch.zeros(1, H, dtype=dtype, device=dev)
-    with torch.inference_mode():
-        s = torch.cuda.Stream(); s.wait_stream(torch.cuda.current_stream())
-        with torch.cuda.stream(s):
-            for _ in range(3):
-                talker.forward_sub_talker_finetune(ids, hid)
-        torch.cuda.current_stream().wait_stream(s)
-        g = torch.cuda.CUDAGraph()
-        with torch.cuda.graph(g):
-            talker.forward_sub_talker_finetune(ids, hid)
-    ts = []
-    for _ in range(50):
-        a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
-        a.record(); [g.replay() for _ in range(10)]; b.record(); torch.cuda.synchronize()
-        ts.append(a.elapsed_time(b) / 10)
-    return statistics.median(ts)
+    cfg = talker.code_predictor.model.config
+    old = cfg._attn_implementation
+    mode = "graph+sdpa"
+    try:
+        cfg._attn_implementation = "sdpa"
+        with torch.inference_mode():
+            s = torch.cuda.Stream(); s.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(s):
+                for _ in range(3):
+                    talker.forward_sub_talker_finetune(ids, hid)
+            torch.cuda.current_stream().wait_stream(s)
+            torch.cuda.synchronize()
+            try:
+                g = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(g):
+                    talker.forward_sub_talker_finetune(ids, hid)
+                run = g.replay
+            except Exception as e:  # pragma: no cover
+                print("graph capture failed, timing eagerly:", repr(e)[:200], flush=True)
+                torch.cuda.synchronize()
+                mode = "eager+sdpa"
+                run = lambda: talker.forward_sub_talker_finetune(ids, hid)
+            ts = []
+            for _ in range(50):
+                a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+                a.record(); [run() for _ in range(10)]; b.record(); torch.cuda.synchronize()
+                ts.append(a.elapsed_time(b) / 10)
+    finally:
+        cfg._attn_implementation = old
+    return statistics.median(ts), mode
 
 
 def main():
@@ -120,7 +137,7 @@ def main():
     ids, hid = collect(tts, n_utts, seeds)
     res = dict(frames=sum(int(x.shape[0]) for x in ids), temp=TEMP, top_k=TOPK)
     rows = {}
-    for greedy in (False, True):
+    for greedy in ((False, True) if os.environ.get("JAC_SKIP_STATS") != "1" else ()):
         for init_name in ("zeros", "prev_frame", "true_minus_last"):
             acc = dict(correct=[], fixed=[], prefix=[])
             for c, h in zip(ids, hid):
@@ -150,7 +167,7 @@ def main():
     res["jacobi"] = rows
     H = talker.config.hidden_size
     p = next(talker.parameters())
-    res["parallel_pass_ms_bf16_graph"] = time_parallel_pass(talker, H, p.device, p.dtype)
+    res["parallel_pass_ms_bf16_graph"], res["parallel_pass_timing_mode"] = time_parallel_pass(talker, H, p.device, p.dtype)
     step_us = float(os.environ.get("ARCH_CP_STEP_US", 90))
     res["cp_step_budget_us"] = step_us
     res["break_even_passes"] = 15 * step_us / 1000 / res["parallel_pass_ms_bf16_graph"]

@@ -123,7 +123,7 @@ def main():
                         print(f"[r{rnd}] {mode[:24]:24s} {v:10s} {case:6s} frames={med('frames'):.0f} "
                               f"ms/frame={med('gen_ms_per_frame'):.3f} TTFA={med('ttfa_ms') if any('ttfa_ms' in x for x in rows) else float('nan'):.1f}ms "
                               f"last_audio={med('last_audio_ms') if any(x.get('last_audio_ms') for x in rows) else float('nan'):.0f}ms "
-                              f"codes==ref {sum(e is True for e in eq)}/{len(eq)}", flush=True)
+                              + (f"codes==ref {sum(e is True for e in eq)}/{len(eq)}" if r is not None else "(reference)"), flush=True)
                 finally:
                     if r is not None:
                         r.uninstall()

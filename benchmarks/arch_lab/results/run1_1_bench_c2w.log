@@ -1,0 +1,30 @@
+==========
+== CUDA ==
+==========
+CUDA Version 12.8.1
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+decoder dtype torch.bfloat16 attn sdpa window 72 upsample 1920
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+  SNR bf16_full_vs_fp32_full (noise floor)       33.53 dB
+  SNR api_decode_vs_fp32_full                    33.53 dB
+  SNR stream[1]_vs_bf16_full                     36.40 dB
+  SNR stream[1]_vs_fp32_full                     33.40 dB
+  SNR stream[4]_vs_bf16_full                     38.48 dB
+  SNR stream[4]_vs_fp32_full                     33.53 dB
+  SNR stream[1, 4]_vs_bf16_full                  38.34 dB
+  SNR stream[1, 4]_vs_fp32_full                  33.39 dB
+  SNR stream[2, 8, 3]_vs_bf16_full               37.82 dB
+  SNR stream[2, 8, 3]_vs_fp32_full               33.93 dB
+  SNR stream[4]_compiled_snake_vs_fp32_full      34.41 dB
+N=  1 api=12.71ms(12.67gpu)  naive_ctx25=15.00ms(14.96gpu)  stream_eager=7.13ms(7.09gpu)  stream_graph_module=2.60ms(2.56gpu)  stream_graph_precompute=2.46ms(2.41gpu)  stream_graph_compile=2.27ms(2.23gpu)
+N=  2 api=12.50ms(12.47gpu)  naive_ctx25=14.50ms(14.45gpu)  stream_eager=7.73ms(7.66gpu)  stream_graph_module=3.09ms(3.04gpu)  stream_graph_precompute=2.95ms(2.90gpu)  stream_graph_compile=2.78ms(2.73gpu)
+N=  4 api=12.53ms(12.50gpu)  naive_ctx25=14.73ms(14.69gpu)  stream_eager=7.38ms(7.34gpu)  stream_graph_module=3.41ms(3.36gpu)  stream_graph_precompute=3.26ms(3.20gpu)  stream_graph_compile=3.02ms(2.97gpu)
+N=  8 api=13.43ms(13.39gpu)  naive_ctx25=15.39ms(15.34gpu)  stream_eager=7.75ms(7.71gpu)  stream_graph_module=4.02ms(3.96gpu)  stream_graph_precompute=3.84ms(3.80gpu)  stream_graph_compile=3.54ms(3.49gpu)
+N= 16 api=14.09ms(14.06gpu)  naive_ctx25=16.47ms(16.41gpu)  stream_eager=9.08ms(9.01gpu)  stream_graph_module=5.52ms(5.47gpu)  stream_graph_precompute=5.35ms(5.30gpu)  stream_graph_compile=5.31ms(5.27gpu)
+api full utterance {'wall_ms': 43.84889949999149, 'gpu_ms': 43.802127838134766}

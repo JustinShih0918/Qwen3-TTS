@@ -293,18 +293,22 @@ class GraphedStep:
     def __init__(self, sc: StreamingCode2Wav, n: int, stream: Optional[torch.cuda.Stream] = None):
         self.sc, self.n = sc, n
         self.codes = torch.zeros(sc.B, sc.cfg.num_quantizers, n, dtype=torch.long, device=sc.device)
-        saved = self._snapshot()
-        s = stream or torch.cuda.Stream()
-        s.wait_stream(torch.cuda.current_stream())
-        with torch.cuda.stream(s):
-            for _ in range(2):
-                sc.step(self.codes)
-        torch.cuda.current_stream().wait_stream(s)
-        self.graph = torch.cuda.CUDAGraph()
-        with torch.cuda.graph(self.graph, stream=s):
-            self.out = sc.step(self.codes)
-        torch.cuda.synchronize()
-        self._restore(saved)
+        # Capture inside inference mode: once any graph was captured under inference mode (e.g. the Talker/CP graph
+        # in FastTalkerGenerator.generate), the CUDA generator's graph-safe state is an inference tensor and a
+        # capture outside inference mode fails in capture_begin ("Inplace update to inference tensor ...").
+        with torch.inference_mode():
+            saved = self._snapshot()
+            s = stream or torch.cuda.Stream()
+            s.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(s):
+                for _ in range(2):
+                    sc.step(self.codes)
+            torch.cuda.current_stream().wait_stream(s)
+            self.graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(self.graph, stream=s):
+                self.out = sc.step(self.codes)
+            torch.cuda.synchronize()
+            self._restore(saved)
 
     def _snapshot(self):
         sc = self.sc
@@ -320,6 +324,7 @@ class GraphedStep:
             v.copy_(v0)
         sc.pos.copy_(s["pos"])
 
+    @torch.inference_mode()
     def __call__(self, codes: Optional[torch.Tensor] = None) -> torch.Tensor:
         if codes is not None:
             self.codes.copy_(codes)

@@ -2,16 +2,14 @@
 
 建在 `cp-opt` @ `509f9d3`（kopt_lab）之上。**不修改 repo 既有檔案**，只讀取模型權重，以 wrapper 方式掛上去。分析與結論見 [`ARCH_OPPORTUNITIES_zh-TW.md`](ARCH_OPPORTUNITIES_zh-TW.md)。
 
-## 狀態（2026-12-14）
+## 狀態（2026-12-14，第一輪本機 GPU 已回填）
 
-| 項目 | 程式 | CPU 驗證 | GPU 實測 |
+| 項目 | 程式 | CPU 驗證 | GPU 實測（RTX 5070 Ti） |
 |---|---|---|---|
-| Exact stateful streaming Code2Wav（＋ CUDA Graph、Snake 常數預算／compile） | `stream_c2w.py` | ✅ `tests/test_stream_c2w.py`（fp64，含 full-size） | ⏳ `bench_c2w.py` |
-| Streaming 生成 loop（side-stream Code2Wav、lagged EOS） | `stream_generate.py` | ✅ `tests/test_stream_generate.py`（CUDA mock；以 repo 原 `generate` 為 reference，codes 逐 bit 相同） | ⏳ `bench_stream_e2e.py` |
-| CP Jacobi／speculative go／no-go 探針 | `cp_parallel_probe.py` | —（需要真實權重） | ⏳ |
-| Code2Wav 靜態成本模型（MAC、eager op 數） | `c2w_cost_model.py` | ✅ 結果寫在報告 §1.2 | — |
-
-雲端 thread 沒有 GPU，也沒有 HF 權重（網路白名單擋住），所以 GPU 欄位全部待本機執行。
+| Exact stateful streaming Code2Wav（＋ CUDA Graph、Snake 常數預算／compile） | `stream_c2w.py` | ✅ `tests/test_stream_c2w.py`（fp64，含 full-size） | ✅ 解 4 frame 12.5 → 3.0 ms，SNR 與 bf16 完整 forward 相同（`results/bench_c2w.json`） |
+| Streaming 生成 loop（side-stream Code2Wav、lagged EOS） | `stream_generate.py` | ✅ `tests/test_stream_generate.py`（CUDA mock；以 repo 原 `generate` 為 reference，codes 逐 bit 相同） | lagged EOS：只快 0.8%（負面結果，`results/sync.json`）；streaming e2e：第一輪 capture 錯誤已修正，⏳ 待重跑 |
+| CP Jacobi／speculative go／no-go 探針 | `cp_parallel_probe.py` | — | ✅ 平均 10.06 pass → no-go；M = 16 計時 ⏳ 待重跑 |
+| Code2Wav 靜態成本模型（MAC、eager op 數） | `c2w_cost_model.py` | ✅ 報告 §1.2 | — |
 
 ## 本機執行（RTX 5070 Ti，約 35–50 分鐘）
 
@@ -24,9 +22,9 @@ cd benchmarks/arch_lab
 # 2) host 同步：reference loop vs lagged EOS（只生成，不解碼；約 10 分鐘）
 KOPT='koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1'
 ARCH_VARIANTS=ref,gen_item,gen_lag ./run.sh python bench_stream_e2e.py results/sync.json "$KOPT"
-# 3) streaming TTFA / overlap（約 15–20 分鐘）
-./run.sh python bench_stream_e2e.py results/stream.json "$KOPT"
-# 4) CP Jacobi 探針（約 5–10 分鐘）
+# 3) streaming TTFA / overlap（約 15 分鐘）
+ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x4_ov,s1x4_ser,s2x8_ov,s1x16_ov ./run.sh python bench_stream_e2e.py results/stream.json "$KOPT"
+# 4) CP Jacobi 探針（完整約 5–10 分鐘；JAC_SKIP_STATS=1 只量 M = 16 pass 的時間）
 ./run.sh python cp_parallel_probe.py results/cp_parallel_probe.json
 ```
 
@@ -62,7 +60,8 @@ sc.reset()                         # 新句子
 
 ## 已知限制／未驗證
 
-- 全部 GPU 數字待量（見上表）。overlap 可能因為搶 SM 與 L2 而拖慢生成，這正是 `_ov` 與 `_ser` 比較的目的。
+- streaming e2e 尚未量到。overlap 可能因為搶 SM 與 L2 而拖慢生成，這正是 `_ov` 與 `_ser` 比較的目的。
+- GraphedStep 一定要在 inference mode 內 capture：只要先前有 graph 在 inference mode 下 capture 過（FastTalkerGenerator 就是），CUDA generator 的 graph-safe state 就會變成 inference tensor（第一輪踩到，已修正）。
 - `StreamingRunner` 只支援 batch 1；`StreamingCode2Wav` 支援 batch，但所有串流必須同步前進。
 - RoPE 表預設 2^15 frames（約 43 分鐘音訊）；超過要調大 `max_frames`，或在句子之間 `reset()`。
 - 真實 checkpoint 的 decoder config 沒有在雲端驗證過（拿不到 `config.json`）；所有 shape 都從 config 與模組讀取，沒有寫死。

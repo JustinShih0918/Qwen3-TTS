@@ -1,7 +1,7 @@
 # 架構層級優化機會分析（Qwen3-TTS-12Hz-0.6B，`cp-opt` @ `509f9d3` 之上）
 
 > 日期：2026-12-14 · 硬體目標：RTX 5070 Ti（sm_120）· 基準：kopt_lab 全開（`koptT`，**2.350 ms/frame**，batch 1，CUDA Graph）
-> 本文件由雲端 thread 產出：**雲端沒有 GPU**，所以本文所有 GPU 數字不是引用既有的實測結果檔，就是估算。新程式只在 CPU 上驗證過正確性；GPU 實測的腳本已經寫好，見 `README.md`。
+> 本文件由雲端 thread 產出（雲端沒有 GPU）。**第一輪本機 GPU 實測（2026-12-14，RTX 5070 Ti）已回填**，原始輸出在 `results/`（`bench_c2w.json`、`sync.json`、`run1_*.log`）。streaming e2e（§3）與 M = 16 pass 計時（§5）的第一輪因 graph capture 錯誤失敗，已修正，待重跑。
 > 圖例：**↓** = 越低越好、**↑** = 越高越好；▼/▲ = 相對基準的降／升；🟢 = 變好、🔴 = 變差。
 
 ## 證據等級（全文標注）
@@ -17,17 +17,17 @@
 
 ## 0　TL;DR
 
-| # | 方向 | 結論 | 預期收益 | 狀態 |
+| # | 方向 | 結論 | 收益 | 狀態 |
 |---|---|---|---|---|
-| 1 | **Code2Wav 是首包延遲（TTFA）的最大單項** | 【實測】TTFA@4f 約 32 ms 中，Code2Wav 解 4 個 frame 就花 12–14 ms（38–41%），幾乎全是 eager 的固定開銷（約 1000 個 op） | 【估算】TTFA 28 → 16–17 ms（首包 4 frame，▼40%🟢）或 → 9–10 ms（首包 1 frame，▼65%🟢） | ✅ 原型完成：exact stateful streaming decoder + CUDA Graph（CPU 等價測試 55 項）；GPU 腳本已備妥 |
-| 2 | **每 frame 的 host 同步（`finished.all().item()`）** | 【推論】kopt profile 的 0.47 ms「host gap」是在 profiler 下量的，真實值介於 **0.13–0.47 ms/frame** | 【估算】2.35 → 1.88–2.22 ms/frame（▼5–20%🟢），只需改 decode loop | ✅ 原型完成（lagged EOS）；frames 與 codes 和原 loop 逐 bit 相同（CPU mock 測試） |
-| 3 | **Streaming 生成 + Code2Wav 放 side stream** | 【推論】repo 沒有 streaming 生成（官方 docstring 也這樣寫）；Code2Wav 和 Talker／CP 沒有資料相依，可以並行 | 【估算】streaming 時 Code2Wav 約 0.25–0.4 ms/frame，可被部分隱藏 | ✅ 原型完成；overlap 是否拖慢生成要實測 |
-| 4 | **Batch 服務的瓶頸會轉移到 Code2Wav** | 【實測，4090 BF16】Code2Wav 佔 e2e 的比例從 bs1 的 3.7% 升到 bs16 的 24.0% | 【推論】kopt 的 Tensor Core W4 GEMV 一個 mma 有 8 個 token 欄位，batch ≤ 8 幾乎免費；屆時 Code2Wav 約佔 35–40% | 📝 只有分析 |
-| 5 | **CP 的 Jacobi／speculative 平行解碼** | 【推論】kopt 的 TC GEMV 一次 M=16 pass 的成本約等於一步 M=1，損益兩平約需 ≤ 12 pass（原本 15 步） | 取決於收斂速度【假說】，RVQ 相依很強，預期偏悲觀 | 🔬 探針腳本已備妥（go／no-go） |
-| 6 | **CP 第 0 層 qkv 查表（LUT）** | 【推論】第 0 層的 q／k／v 只由（step j、code c）決定，可以預先算好 | 【估算】約 60–75 µs/frame（約 3%），多用約 252 MB 顯存，精度反而比 W4 好 | 📝 只有分析 |
+| 1 | **Code2Wav 是首包延遲（TTFA）的最大單項** | 【實測】kopt 下 TTFA proxy 29.3–29.7 ms，其中 Code2Wav 解 4 個 frame 就花 13.2 ms（45%），幾乎全是 eager 約 1000 個 op 的固定開銷 | 【實測】解 4 frame：12.5 → **3.0 ms（▼76%🟢）**；解 1 frame：12.7 → 2.2 ms（▼82%🟢）。SNR 與 bf16 完整 forward 相同（33.4–33.9 vs 33.5 dB）。【估算】TTFA 29.3 → 18.8 ms（首包 4 frame，▼36%🟢）或 → 11.1 ms（首包 1 frame，▼62%🟢） | ✅ decoder 已實測；e2e streaming 待重跑 |
+| 2 | 每 frame 的 host 同步（`finished.all().item()`） | 【實測】lagged EOS 只讓生成快 **0.8%**（2.321 → 2.302 ms/frame），真實 host gap 約 **20 µs/frame**。kopt profile 的「0.47 ms host gap」是 profiler 造成的假象 | 可忽略；codes 14/14 與原 loop 相同 | ❌ 負面結果（已修正先前的估算） |
+| 3 | Streaming 生成 + Code2Wav 放 side stream | 【推論】repo 沒有 streaming 生成；Code2Wav 與 Talker／CP 沒有資料相依 | 【實測】streaming 的 Code2Wav 成本：chunk 4 為 0.74 ms/frame，chunk 16 為 0.33 ms/frame（生成約 2.31 ms/frame，若不 overlap 會多 14–32%） | ⏳ e2e 待重跑 |
+| 4 | Batch > 1 服務的瓶頸會轉移到 Code2Wav | 【實測，4090 BF16】Code2Wav 佔 e2e 的比例從 bs1 的 3.7% 升到 bs16 的 24.0% | 【推論】kopt 的 TC W4 GEMV 一個 mma 有 8 個 token 欄位，batch ≤ 8 幾乎免費；屆時 Code2Wav 約佔 35–40% | 📝 只有分析 |
+| 5 | CP 的 Jacobi／speculative 平行解碼 | 【實測】固定 noise 的 Jacobi 平均要 **10.06 個 pass**（p90 12；greedy 11.3）才收斂，而序列解碼是 15 步；以前一個 frame 當 draft，接受前綴只有 0.05 | 【估算】即使一個 M = 16 pass 和一步一樣便宜，CP 最多也只省約 27–33%；實際約 5–25%，而且需要改寫 GEMV、attention 與 heads → **no-go（暫不投資）** | ✅ 統計已實測；pass 計時待重跑 |
+| 6 | CP 第 0 層 qkv 查表（LUT） | 【推論】第 0 層的 q／k／v 只由（step j、code c）決定，可以預先算好 | 【估算】約 60–75 µs/frame（約 3%），多用約 252 MB 顯存，精度反而比 W4 好 | 📝 只有分析 |
 | 7 | Talker／CP 跨 frame pipeline | 【推論】**不可行**：Talker 第 k+1 步的輸入是 frame k 全部 16 個 code 的 embedding 總和，再經過 RMSNorm | — | ❌ 負面 |
 
-**建議優先序**：先做 2（改動最小，收益最確定），再做 1＋3（TTFA 與 streaming 能力），然後用 5 的探針決定要不要投資 CP 平行解碼，最後依服務需求做 4。
+**更新後的優先序**：（1）用 streaming Code2Wav 做首包與串流，首包 1–2 frame，之後 chunk 8–16；（2）TTFA 剩下的大頭是 **Talker prefill 4.97 ms 與 host 準備 1.56 ms**【實測】，下一步做 prefill 的 CUDA Graph 或前綴 KV 快取；（3）若要服務多人，做 batch（MT = 8）並同時把 Code2Wav 的計算效率提上來。Host sync 與 CP Jacobi 不再投資。
 
 ---
 
@@ -85,47 +85,69 @@
 
 補充：fp32 下隨機權重 + SnakeBeta 會把 round-off 放大到 1e-2 等級。已用 fp64 確認這是數值放大，不是邏輯錯誤（同一比較在 fp64 只有約 1e-11），所以測試全部採用 fp64。真實權重在 bf16 下的 SNR 由 `bench_c2w.py` 量測。
 
-### 1.4　Streaming 每步的成本【估算】
+### 1.4　Streaming 每步的成本【實測】
 
-- 原型每步約 780 個 op。SnakeBeta 的 `exp(alpha)`、`exp(beta)` 已經預先算好（`snake="precompute"`，與原模組 bit-exact），每個 Snake 從約 10 個 kernel 降到 5 個；`snake="compile"` 會再融合成 1 個。
-- 以 GPU kernel 計約 550–650 個。用 CUDA Graph 時每個 node 約 1.5–2.5 µs，所以 **小 N 時每步約 0.9–1.5 ms**（latency 下限）；大 N 時趨近每 frame 0.2 ms 的計算量。
+`results/bench_c2w.json`（RTX 5070 Ti，bf16，decoder attention 為 SDPA，median of 30，ms ↓）：
 
-### 1.5　TTFA 預估（以 kopt 2.35 ms/frame 為基準）【估算】
+| N（frames） | api `decode()` | naive（left ctx 25） | streaming eager | graph（Snake 原模組） | graph（precompute） | **graph（compile）** | compile 每 frame |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 12.71 | 15.00 | 7.13 | 2.60 | 2.46 | **2.27** ▼82%🟢 | 2.27 |
+| 2 | 12.50 | 14.50 | 7.73 | 3.09 | 2.95 | **2.78** ▼78%🟢 | 1.39 |
+| 4 | 12.53 | 14.73 | 7.38 | 3.41 | 3.26 | **3.02** ▼76%🟢 | 0.76 |
+| 8 | 13.43 | 15.39 | 7.75 | 4.02 | 3.84 | **3.54** ▼74%🟢 | 0.44 |
+| 16 | 14.09 | 16.47 | 9.08 | 5.52 | 5.35 | **5.31** ▼62%🟢 | 0.33 |
 
-非 frame 部分（host 準備文字與 embedding、Talker prefill）：由 1.1 推得 `first_gen − 4 × ms/frame` ≈ 5.9–6.7 ms。
+（▼ 相對同一列的 api。整句 145 frames 的 api decode 為 43.8 ms。）
+
+| 正確性（真實權重、真實 codes，SNR dB ↑，對 fp32 完整 forward） | SNR |
+|---|---:|
+| bf16 完整 forward（**noise floor**） | 33.53 |
+| repo `decode()`（bf16） | 33.53 |
+| streaming，chunk `[1]`／`[4]`／`[1,4]`／`[2,8,3]` | 33.40／33.53／33.39／33.93 |
+| streaming，compile 版 Snake，chunk `[4]` | 34.41 |
+
+- streaming 的誤差就是 bf16 本身的誤差（和官方 bf16 路徑一樣），**沒有引入額外誤差**。
+- 【實測 vs 估算】小 N 時每步約 2.2–2.5 ms，比原先估的 0.9–1.5 ms 慢。等效每個 graph node 約 4 µs，所以下一步應該再減少 node 數【假說】：例如 torch.compile 整個 step、conv 前後的 pad／cat 融合、channels-last 的 cuDNN conv。
+- naive（left context 25）比 api 還慢：每次都重算 25 frame 的 context。
+
+### 1.5　TTFA 預估（kopt，組成項皆為實測）【估算】
+
+組成項【實測】：host 準備 1.56 ms、Talker prefill 4.97 ms、生成 2.31 ms/frame（`sync.json`，medium）、Code2Wav graph（compile）N = 1／2／4 為 2.27／2.78／3.02 ms。目前 proxy【實測】：29.3（medium）／29.7（long）ms，其中生成 15.9–16.4 ms、decode 13.2 ms。
 
 | 情境 | 算式 | TTFA ms ↓ |
 |---|---|---:|
-| 目前 proxy（生成 4 frame 後再整段 decode） | 6.4 + 4 × 2.35 + 12.3 | 約 28 — |
-| streaming，首包 4 frame | 6.4 + 9.4 + 1.0–1.6 | 約 16.8–17.4 ▼39%🟢 |
-| streaming，首包 2 frame | 6.4 + 4.7 + 1.0–1.4 | 約 12.1–12.5 ▼56%🟢 |
-| streaming，首包 1 frame | 6.4 + 2.35 + 0.9–1.3 | 約 9.7–10.1 ▼65%🟢 |
+| 目前 proxy（生成 4 frame 後整段 decode） | 實測 | 29.3 — |
+| streaming，首包 4 frame | 1.56 + 4.97 + 4 × 2.31 + 3.02 | 18.8 ▼36%🟢 |
+| streaming，首包 2 frame | 1.56 + 4.97 + 2 × 2.31 + 2.78 | 13.9 ▼53%🟢 |
+| streaming，首包 1 frame | 1.56 + 4.97 + 2.31 + 2.27 | 11.1 ▼62%🟢 |
 
-首包縮到 1–2 frame 後，**剩下的大頭變成約 6 ms 的 host 準備與 prefill**。下一步可以用 CUDA Graph 包 prefill（固定長度 bucket），並快取固定的 role／speaker 前綴 KV【假說，未評估】。`bench_stream_e2e.py` 會分別記錄 `host_pre_ms` 與 `prefill_ms`。
+首包縮到 1–2 frame 後，**最大項變成 Talker prefill（4.97 ms）**。它目前是 BF16、eager、逐層執行。可行的下一步【假說】：以固定長度 bucket 用 CUDA Graph 包 prefill；快取固定的 role／speaker 前綴 KV；或改用 `non_streaming_mode=False`，讓 prefill 只含第一個文字 token（bench 用 `ARCH_NONSTREAM=0`）。
 
 ---
 
-## 2　每 frame 的 host 同步
+## 2　每 frame 的 host 同步（負面結果）
 
 ### 2.1　現象
 
-`FastTalkerGenerator.generate` 每個 frame 都執行一次 `if st["finished"].all().item(): break` 再 `graph.replay()`。host 必須等 GPU 做完 frame k，下一個 graph 才能 launch，所以 GPU 每個 frame 都會有一段空窗（wake-up、Python、`cudaGraphLaunch` 約 600 個 node）。
+`FastTalkerGenerator.generate` 每個 frame 都執行 `if st["finished"].all().item(): break` 再 `graph.replay()`，host 必須等 GPU 做完 frame k，才能 launch 下一個 graph。kopt 的 `results/prof_final.json`【實測】在 profiler 下記錄到每 frame 0.470 ms 的大 gap，最大一項是「DtoH memcpy → 下一個 kernel」平均 369 µs，kopt README 也據此把 host 同步列為下一步。
 
-### 2.2　大小：kopt profile 的 0.47 ms 需要修正解讀【推論】
+### 2.2　做法（`stream_generate.py`，`sync="lag"`）
 
-kopt `results/prof_final.json`【實測】：wall 2.351 ms/frame（無 profiler）；profiler 下 span 2.698 ms/frame，其中 > 5 µs 的 gap 共 0.470 ms/frame，最大一項是「DtoH memcpy → 下一個 kernel」每 frame 平均 369 µs。
+把 `finished.all()` 以 non-blocking 方式複製到 pinned memory 並 record event，**晚 `lag` 個 frame 才讀取**，讓 host 持續保持 GPU queue 有 `lag` 個 frame。EOS 之後多算的 frame 會被裁掉，codes 與原 loop 相同。
 
-- profiler 本身讓 span 多了約 0.35 ms/frame（2.698 vs 2.351），所以 **0.47 ms 被 CUPTI 放大了**，不能直接當成可回收的時間。
-- 無 profiler 時，wall = GPU 時間 + host gap。GPU 時間 ≤ 2.698 − 0.470 = 2.228 ms，所以 **host gap ≥ 2.351 − 2.228 = 0.12 ms**；上界則是 0.47 ms。
-- 【估算】可回收 0.12–0.47 ms/frame，也就是 **2.35 → 1.88–2.23 ms/frame（▼5–20%🟢）**。
+### 2.3　實測結果
 
-### 2.3　做法（`stream_generate.py`，`sync="lag"`）
+`results/sync.json`（kopt 全開，7 trials × 2 rounds，lag 2）：
 
-把 `finished.all()` 以 non-blocking 方式複製到 pinned memory 並 record event，然後 **晚 `lag` 個 frame 才讀取**。這樣 host 一直保持 GPU queue 裡有 `lag` 個 frame。代價是 EOS 之後最多多算 `lag` 個 frame：多算的部分會被裁掉，回傳的 frame 數與 codes 和原 loop 相同；最後一個音訊包則晚 `lag × 2.35 ms` 才確認。
+| 變體 | medium ms/frame ↓ | long ms/frame ↓ | codes == ref |
+|---|---:|---:|---|
+| 原 loop 的等價版（`gen_item`） | 2.321 — | 2.413 — | 14/14 |
+| lagged EOS（`gen_lag`） | 2.302 ▼0.8% | 2.394 ▼0.8% | 14/14 |
 
-【實測，CPU mock】`tests/test_stream_generate.py` 以 repo 原本的 `FastTalkerGenerator.generate` 作為 reference，對 EOS 在第 1／7／13 frame 或不出現、lag 1／3、chunk 排程 3 種的組合（36 種）驗證：**codes 與 hiddens 逐 bit 相同**，串流出的 wav 等於整段 streaming decode（< 1e-9）。
-
-另一個做法是把多個 frame 錄成一個 graph，或用 CUDA 12.4 的 conditional（while）node 把 EOS 判斷移到 device（kopt README 的「下一步」）。lagged EOS 是其中最便宜的版本，先量它就能知道上限。
+- 真實的 host 同步成本約 **0.02 ms/frame**，不是 0.47 ms。
+- 我先前用「profiler 下的 span − gap」推出的下限（0.12 ms）也是錯的：profiler 不只製造 gap，也拉長了 kernel 本身，所以那個下限不成立。
+- **結論**：kopt profile 的 0.47 ms 大 gap 是 CUPTI 的假象。把 EOS 判斷或 Talker→CP 交界移到 device，也只能回收約 1%，**不值得投資**。之後估算 gap 時，應以「無 profiler 的 wall」對比「graph 連續 replay 的 GPU 時間」為準。
+- `gen_lag` 的 wall 沒有變短，因為 EOS 之後多算了 2 個 frame（`frames_computed` 147 vs 145）。
 
 ---
 
@@ -172,17 +194,26 @@ CP 每個 frame 跑 15 個序列步驟（M = 1）。如果把 15 個 code 的位
 
 ### 5.3　先驗判斷【假說】
 
-RVQ 的第 j 個 code 量化的是前 j − 1 個 code 留下的殘差，**條件相依很強**；在 temperature 0.9、top-k 50 的取樣下，前綴錯誤時取樣結果不變的機率不高。預期平均需要 10–14 個 pass，**偏向 no-go**。但這只需一次量測就能決定，成本很低。
+RVQ 的第 j 個 code 量化的是前 j − 1 個 code 留下的殘差，條件相依很強，預期需要 10–14 個 pass。
 
 ### 5.4　探針（`cp_parallel_probe.py`）
 
-用真實的 Talker hidden 與 codes，以 `talker.forward_sub_talker_finetune`（一次處理 16 個位置）跑 Jacobi，記錄：
+用真實的 Talker hidden 與 codes（6 句 × 2 seeds，共 1041 frames），以 `talker.forward_sub_talker_finetune`（一次處理 16 個位置）跑 Jacobi。
 
-- 收斂所需 pass 數（平均、p50、p90、直方圖），分取樣與 greedy、初始猜測為 0 或前一個 frame 的 codes；
-- speculative 觀點下，以前一個 frame 為 draft 時的「接受前綴長度」；
-- BF16 一個 M = 16 pass 的 graph 時間，以及在 `ARCH_CP_STEP_US`（預設 90 µs = 2.35 ms × 約 58% CP 佔比 ÷ 15）下的損益兩平 pass 數。
+### 5.5　實測結果（`results/run1_4_cp_parallel_probe.log`）
 
-判斷標準：取樣模式下平均 pass ≤ 7 才值得寫 kernel（kopt TC GEMV 的 MT 擴到 16、CP attention 改成 16 個 query）。
+| 取樣／初始猜測 | 收斂 pass 平均 ↓ | p50 | p90 | 含確認 pass | speculative 接受前綴 ↑ |
+|---|---:|---:|---:|---:|---:|
+| sample（T 0.9、top-k 50）／0 | **10.06** | 10 | 12 | 11.06 | 0.00 |
+| sample／前一個 frame | 9.98 | 10 | 12 | 10.98 | 0.05 |
+| greedy／0 | 11.34 | 11 | 14 | 12.34 | 0.00 |
+| greedy／前一個 frame | 11.32 | 11 | 13 | 12.32 | 0.07 |
+| sanity：以正確答案為初始值 | 1.00 | 1 | 1 | 1.00 | 15.0 |
+
+- 前一個 frame 的 codes 幾乎沒有用處（接受前綴 0.05）：相鄰 frame 的 residual code 幾乎不相關，**用前一個 frame 當 draft 的 speculative decoding 不可行**。
+- Jacobi 平均 10 個 pass（需要確認收斂時是 11 個），對比 15 步。【估算】CP 時間比 = 11 ×（1.0–1.3）÷ 15 = 0.73–0.95，**最多省約 5–27% 的 CP（約 0.07–0.37 ms/frame）**，而且要改寫 TC GEMV（MT = 16）、16 個 query 的 CP attention，以及按位置計算的 heads。
+- **判斷：no-go**（標準是平均 ≤ 7 個 pass）。要突破這個上限，需要一個學過的 draft，例如蒸餾一個只看 Talker hidden 就平行預測 15 個 code 的小 head；這需要訓練，屬於另一個研究題目。
+- M = 16 pass 的 GPU 計時第一輪失敗（HF flash-attention wrapper 在 host 端同步，無法 capture）。已改成 SDPA 再 capture，失敗時退回 eager 計時；不影響上面的結論。
 
 ---
 
@@ -209,14 +240,16 @@ CP 第 j 步輸入的新 token 是 `proj(embedding_j(c))`，position 固定為 j
 
 ---
 
-## 8　實驗計畫（本機 GPU，按順序）
+## 8　實驗紀錄與後續
 
-| 步驟 | 指令（在 `benchmarks/arch_lab/`） | 判斷標準 |
+| 步驟 | 指令（在 `benchmarks/arch_lab/`） | 狀態／結果 |
 |---|---|---|
-| 1 | `./run.sh python bench_c2w.py results/bench_c2w.json` | streaming vs bf16 完整 forward 的 SNR 應 ≥ bf16 對 fp32 的 noise floor − 3 dB；graph 版小 N 的每步時間 ≤ 1.5 ms |
-| 2 | `ARCH_VARIANTS=ref,gen_item,gen_lag ./run.sh python bench_stream_e2e.py results/sync.json 'koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1'` | `gen_item` ≈ ref（loop 等價）；`gen_lag` 的 ms/frame 下降幅度即 host gap；codes==ref 應為 7/7 |
-| 3 | `./run.sh python bench_stream_e2e.py results/stream.json '<同上 koptT>'` | TTFA（s1x4／s2x8／s4x4）vs ref proxy；`_ov` vs `_ser` 的 gen ms/frame（overlap 是否干擾） |
-| 4 | `./run.sh python cp_parallel_probe.py results/cp_parallel_probe.json` | 取樣模式平均 pass ≤ 7 → go，否則 no-go |
-| 5 | 視 1–3 結果：把 lagged EOS 併入 kopt／fast path 的 decode loop；把 Code2Wav graph 接到 demo／serving | — |
+| 0 | `./run.sh python -m pytest -q tests/` | ✅ 54 passed、1 skipped |
+| 1 | `./run.sh python bench_c2w.py results/bench_c2w.json` | ✅ §1.4 |
+| 2 | `ARCH_VARIANTS=ref,gen_item,gen_lag ./run.sh python bench_stream_e2e.py results/sync.json "$KOPT"` | ✅ §2.3（負面結果） |
+| 3 | `ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x4_ov,s1x4_ser,s2x8_ov,s1x16_ov ./run.sh python bench_stream_e2e.py results/stream.json "$KOPT"` | ⏳ 第一輪 GraphedStep capture 錯誤（inference tensor），已修正，待重跑 |
+| 4 | `JAC_SKIP_STATS=1 ./run.sh python cp_parallel_probe.py results/cp_parallel_probe_timing.json` | ✅ 統計（§5.5）；⏳ 計時待重跑 |
 
-所有 run 都經過 `run.sh` 取得同一把 GPU 鎖（`../.gpu_lock`），不會和 kopt 線互相干擾計時。
+`KOPT='koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1'`。所有 run 都經過 `run.sh` 取得同一把 GPU 鎖（`../.gpu_lock`）。
+
+步驟 3 的判斷標準：（a）TTFA 是否接近 §1.5 的估算；（b）`_ov` 與 `_ser` 的 `gen_ms_per_frame` 和 `last_audio_ms`，看 overlap 是否拖慢生成；（c）codes == ref 應為全部。

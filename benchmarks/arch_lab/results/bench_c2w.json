@@ -1,0 +1,186 @@
+{
+ "frames": 153,
+ "meta": {
+  "dtype": "torch.bfloat16",
+  "attn": "sdpa"
+ },
+ "snr_db": {
+  "bf16_full_vs_fp32_full (noise floor)": 33.52744674682617,
+  "api_decode_vs_fp32_full": 33.52744674682617,
+  "stream[1]_vs_bf16_full": 36.40494918823242,
+  "stream[1]_vs_fp32_full": 33.4047966003418,
+  "stream[4]_vs_bf16_full": 38.4844970703125,
+  "stream[4]_vs_fp32_full": 33.52515411376953,
+  "stream[1, 4]_vs_bf16_full": 38.33759307861328,
+  "stream[1, 4]_vs_fp32_full": 33.38896179199219,
+  "stream[2, 8, 3]_vs_bf16_full": 37.82420349121094,
+  "stream[2, 8, 3]_vs_fp32_full": 33.932579040527344,
+  "stream[4]_compiled_snake_vs_fp32_full": 34.41461944580078
+ },
+ "latency": {
+  "1": {
+   "api": {
+    "wall_ms": 12.705807000003233,
+    "gpu_ms": 12.674848079681396,
+    "ms_per_frame": 12.705807000003233
+   },
+   "naive_ctx25": {
+    "wall_ms": 15.004776499992545,
+    "gpu_ms": 14.961472034454346,
+    "ms_per_frame": 15.004776499992545
+   },
+   "stream_eager": {
+    "wall_ms": 7.125551000001451,
+    "gpu_ms": 7.087759971618652,
+    "ms_per_frame": 7.125551000001451
+   },
+   "stream_graph_module": {
+    "wall_ms": 2.6046204999943257,
+    "gpu_ms": 2.5603679418563843,
+    "ms_per_frame": 2.6046204999943257
+   },
+   "stream_graph_precompute": {
+    "wall_ms": 2.4552765000009913,
+    "gpu_ms": 2.40883207321167,
+    "ms_per_frame": 2.4552765000009913
+   },
+   "stream_graph_compile": {
+    "wall_ms": 2.270811500011405,
+    "gpu_ms": 2.2285759449005127,
+    "ms_per_frame": 2.270811500011405
+   }
+  },
+  "2": {
+   "api": {
+    "wall_ms": 12.496303999995462,
+    "gpu_ms": 12.465935707092285,
+    "ms_per_frame": 6.248151999997731
+   },
+   "naive_ctx25": {
+    "wall_ms": 14.502421499997808,
+    "gpu_ms": 14.448832035064697,
+    "ms_per_frame": 7.251210749998904
+   },
+   "stream_eager": {
+    "wall_ms": 7.726837000006981,
+    "gpu_ms": 7.6556479930877686,
+    "ms_per_frame": 3.8634185000034904
+   },
+   "stream_graph_module": {
+    "wall_ms": 3.090803999995728,
+    "gpu_ms": 3.042431950569153,
+    "ms_per_frame": 1.545401999997864
+   },
+   "stream_graph_precompute": {
+    "wall_ms": 2.9499550000195995,
+    "gpu_ms": 2.89956796169281,
+    "ms_per_frame": 1.4749775000097998
+   },
+   "stream_graph_compile": {
+    "wall_ms": 2.7819449999952894,
+    "gpu_ms": 2.7293440103530884,
+    "ms_per_frame": 1.3909724999976447
+   }
+  },
+  "4": {
+   "api": {
+    "wall_ms": 12.533887499984075,
+    "gpu_ms": 12.502624034881592,
+    "ms_per_frame": 3.133471874996019
+   },
+   "naive_ctx25": {
+    "wall_ms": 14.734032500001604,
+    "gpu_ms": 14.686240196228027,
+    "ms_per_frame": 3.683508125000401
+   },
+   "stream_eager": {
+    "wall_ms": 7.37665899998774,
+    "gpu_ms": 7.335439920425415,
+    "ms_per_frame": 1.844164749996935
+   },
+   "stream_graph_module": {
+    "wall_ms": 3.410897000009072,
+    "gpu_ms": 3.3554400205612183,
+    "ms_per_frame": 0.852724250002268
+   },
+   "stream_graph_precompute": {
+    "wall_ms": 3.2569879999897466,
+    "gpu_ms": 3.1986879110336304,
+    "ms_per_frame": 0.8142469999974367
+   },
+   "stream_graph_compile": {
+    "wall_ms": 3.0209660000082295,
+    "gpu_ms": 2.9733119010925293,
+    "ms_per_frame": 0.7552415000020574
+   }
+  },
+  "8": {
+   "api": {
+    "wall_ms": 13.42737399998839,
+    "gpu_ms": 13.394832134246826,
+    "ms_per_frame": 1.6784217499985488
+   },
+   "naive_ctx25": {
+    "wall_ms": 15.386863999992784,
+    "gpu_ms": 15.336400032043457,
+    "ms_per_frame": 1.923357999999098
+   },
+   "stream_eager": {
+    "wall_ms": 7.751889000005008,
+    "gpu_ms": 7.709839820861816,
+    "ms_per_frame": 0.968986125000626
+   },
+   "stream_graph_module": {
+    "wall_ms": 4.02136849999124,
+    "gpu_ms": 3.9582719802856445,
+    "ms_per_frame": 0.502671062498905
+   },
+   "stream_graph_precompute": {
+    "wall_ms": 3.843188000004716,
+    "gpu_ms": 3.797376036643982,
+    "ms_per_frame": 0.4803985000005895
+   },
+   "stream_graph_compile": {
+    "wall_ms": 3.538522500008412,
+    "gpu_ms": 3.4890079498291016,
+    "ms_per_frame": 0.4423153125010515
+   }
+  },
+  "16": {
+   "api": {
+    "wall_ms": 14.086648499997523,
+    "gpu_ms": 14.055312156677246,
+    "ms_per_frame": 0.8804155312498452
+   },
+   "naive_ctx25": {
+    "wall_ms": 16.472734499998865,
+    "gpu_ms": 16.41331195831299,
+    "ms_per_frame": 1.029545906249929
+   },
+   "stream_eager": {
+    "wall_ms": 9.075565000003394,
+    "gpu_ms": 9.014895915985107,
+    "ms_per_frame": 0.5672228125002121
+   },
+   "stream_graph_module": {
+    "wall_ms": 5.523549000017169,
+    "gpu_ms": 5.467024087905884,
+    "ms_per_frame": 0.3452218125010731
+   },
+   "stream_graph_precompute": {
+    "wall_ms": 5.347204500012026,
+    "gpu_ms": 5.304255962371826,
+    "ms_per_frame": 0.33420028125075163
+   },
+   "stream_graph_compile": {
+    "wall_ms": 5.314761999997586,
+    "gpu_ms": 5.27179217338562,
+    "ms_per_frame": 0.3321726249998491
+   }
+  }
+ },
+ "api_full_utt": {
+  "wall_ms": 43.84889949999149,
+  "gpu_ms": 43.802127838134766
+ }
+}

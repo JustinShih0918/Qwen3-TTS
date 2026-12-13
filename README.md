@@ -10,6 +10,7 @@
 - 完整優化日誌（所有表格與出處）：[`benchmarks/QUANT_OPTLOG_zh-TW.md`](benchmarks/QUANT_OPTLOG_zh-TW.md)
 - CP 瓶頸分析：[`benchmarks/quant_lab/docs/CP_BOTTLENECK_PROFILING_zh-TW.md`](benchmarks/quant_lab/docs/CP_BOTTLENECK_PROFILING_zh-TW.md) · 權重分布分析：[`benchmarks/quant_lab/docs/WEIGHT_DISTRIBUTION_zh-TW.md`](benchmarks/quant_lab/docs/WEIGHT_DISTRIBUTION_zh-TW.md)
 - CP + Talker fused decode kernels（`FUSED_*` 開關，預設關閉）：[`benchmarks/cp_reuse_lab/README.md`](benchmarks/cp_reuse_lab/README.md)
+- **Benchmark 方法審查**（已知量測問題、對既有結論的影響）：[`benchmarks/BENCHMARK_METHODOLOGY_REVIEW_zh-TW.md`](benchmarks/BENCHMARK_METHODOLOGY_REVIEW_zh-TW.md) · 統一可重現 harness（一條指令重跑全部配置）：[`benchmarks/repro/README.md`](benchmarks/repro/README.md)
 
 ---
 

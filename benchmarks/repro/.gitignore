@@ -1,0 +1,4 @@
+cache/
+results/**/*.wav
+results/**/*.pt
+__pycache__/

@@ -110,6 +110,58 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
 3. KV cache 改為依實際需求配置或動態擴充，以支援更大 batch。
 4. 真正的 streaming 輸出（邊生成邊 decode），量測首包延遲（time-to-first-audio）。
 
+### AMD（ROCm）移植：RX 9070
+
+> 把上面的 fast path 移植到 AMD Radeon RX 9070（RDNA4，gfx1201，16 GB，ROCm 7.16 / torch 2.14，WSL2），並檢查加速是否成立。分支 `amd-rocm-port`。完整數據在 `benchmarks/results/rx9070/perf_summary_rx9070.md`。
+
+**成果（0.6B-CustomVoice、bf16、bs=1、medium 文字）**
+
+| | RTX 4090（上面的數據） | RX 9070 |
+|---|---|---|
+| 原版每 frame | 68.0 ms | 111.7 ms |
+| fast path 每 frame | 5.9 ms（11.6×） | **9.7 ms（11.5×）** |
+| 實測 D2D 頻寬 → 每 frame 下限 | 921 GB/s → 3.6 ms | 559 GB/s → 5.9 ms |
+| roofline 效率 | 61% | **61%** |
+| 端對端 RTF（含語音 decoder） | 0.85 → 0.077 | 1.66 → **0.13** |
+
+結論：加速倍率和頻寬利用率都和 4090 相同。絕對時間的差距來自記憶體頻寬差距（640 vs 1008 GB/s 規格），不是實作。
+
+**AMD 上要另外處理的事**
+
+1. **沒有 flash-attn**：`flash_attn_with_kvcache` 在 gfx1201 沒有可用的 build。所以 attention 改成可以切換的 backend（`qwen_tts/core/models/attn_backends.py`，`QWEN_TTS_ATTN=flash|triton|sdpa`）：
+   - `sdpa`：用 torch SDPA 對整個 static cache 加 mask。正確，但每步都讀整個 cache。
+   - `triton`：自寫 split-K decode attention（append → partial → combine，GQA 不複製 K/V），只讀有效長度。prefill 走 sdpa。fast path 從 19.7 降到 12.5 ms/frame。
+2. **語音 decoder 很慢（MIOpen）**：原版 decoder 在 AMD 上要 1.4–15.6 s（4090 是 0.03–0.07 s）。原因是 MIOpen 每遇到新的輸入長度就做一次 7–16 s 的 kernel 搜尋，而 TTS 每個請求的長度都不同。修法有兩個：
+   - `MIOPEN_FIND_MODE=FAST`（`qwen_tts/__init__.py`）。
+   - 把 decoder 輸入補到 50 frame 的倍數（`QWEN_TTS_DECODE_BUCKET`，ROCm 預設開啟），讓調好的 kernel 可以重用。decoder 是 causal，fp32 下補齊前後 bit-exact。
+   - 結果是 decoder 降到 0.04–0.4 s。
+3. **batch=1 GEMV 頻寬太低**：PyTorch/hipBLASLt 在這些形狀只有 160–460 GB/s，cp head（2048×1024）只有 101–162 GB/s，而 GEMV 佔一個 frame 約 90%。所以自寫 Triton GEMV（`gemv_kernels.py`，per-shape autotune，結果存到磁碟），做到 440–570 GB/s，每 frame 的 GEMV 從 9.0 降到 6.3 ms。ROCm 預設使用（`QWEN_TTS_GEMV`）。
+   - 多列（bs>1）的 skinny 版本比 torch 慢，所以只用在單列。
+4. **hipGraph 可用**：CUDA Graph capture/replay 在 RX 9070 + WSL 上結果和 eager 完全相同（測試涵蓋）。實測每個 graph node 約 2.2 µs，eager launch 約 9.9 µs，每 frame 約 1,160 個 kernel。
+
+**驗證**
+- 55 個單元測試全過：Triton kernel、attention backend（含 graph replay、ragged batch）、GEMV。
+- Teacher-forced logits 比對：所有 AMD 變體都在 noise floor（HF-eager vs HF-SDPA）以內，量級和 4090 相同。
+- 語音品質（96 句）：CER 和 SIM 無差異。WER 多出來的部分來自 1 句「停不下來」的樣本。針對那一句各取樣 256 次：超過中位數 2 倍的比例是原版 2/256、fast 3–4/256，無顯著差異。也就是說原版模型本身就有約 1% 的機率發生這種情況。
+
+**重現（在 RX 9070 上）**
+
+```bash
+export ROCR_VISIBLE_DEVICES=<RX 9070 的 UUID>; unset HIP_VISIBLE_DEVICES
+export QWEN_TTS_MEM_CAP_GB=0 PYTHONPATH=$PWD
+python -m pytest tests -q
+python benchmarks/bench_e2e.py --mode hf --attn sdpa --iters 3                  # 原版
+python benchmarks/bench_e2e.py --mode fast --attn sdpa --iters 3                # ROCm 預設：triton attention + triton GEMV
+python benchmarks/bench_e2e.py --mode fast@sdpa+torch --attn sdpa --iters 3     # 指定 backend：mode@<attn>+<gemv>
+python benchmarks/check_teacher_forced.py --ref-attn sdpa --floor-attn eager --impls fast-eager-triton@triton+triton
+python benchmarks/perf_summary_amd.py
+```
+
+**限制**
+- WSL2 下 `torch.profiler` 和 `rocprofv3` 都抓不到 GPU kernel。kernel 時間分析靠 microbenchmark：graph node 成本和 GEMV 頻寬（`benchmarks/results/rx9070/*overhead*`、`*gemv*`）。
+- 只測過 0.6B-CustomVoice。bs>1 的 GEMV 仍是 torch。
+- 「停不下來」的尾巴（>1.5× 中位數）fast 略多（8 vs 3 / 256，p≈0.2），不顯著，但值得用更多句子確認。
+
 ---
 
 

@@ -24,21 +24,23 @@ def load(model=DEFAULT_MODEL, attn="flash_attention_2"):
 
 def configure(tts, mode: str):
     """mode: hf | fast-eager | fast-eager-triton | fast-graph | fast (graph + triton), optionally
-    suffixed with "@<attn>" to pick the fast path's attention backend (flash | triton | sdpa),
-    e.g. "fast@triton". Without a suffix the backend is automatic (see fast_generate.py)."""
+    suffixed with "@<attn>[+<gemv>]" to pick the fast path's attention backend (flash | triton | sdpa)
+    and GEMV backend (torch | triton), e.g. "fast@triton" or "fast@triton+triton". Unset parts are
+    automatic (see fast_generate.py)."""
     m = tts.model
-    mode, _, attn = mode.partition("@")
-    attn = attn or None
+    mode, _, backends = mode.partition("@")
+    attn, _, gemv = backends.partition("+")  # "fast@triton+triton" = triton attention + triton GEMV
+    attn, gemv = attn or None, gemv or None
     if mode == "hf":
         m.disable_fast_generate()
     elif mode == "fast-eager":
-        m.enable_fast_generate(use_cuda_graph=False, use_triton=False, attn=attn)
+        m.enable_fast_generate(use_cuda_graph=False, use_triton=False, attn=attn, gemv=gemv)
     elif mode == "fast-eager-triton":
-        m.enable_fast_generate(use_cuda_graph=False, use_triton=True, attn=attn)
+        m.enable_fast_generate(use_cuda_graph=False, use_triton=True, attn=attn, gemv=gemv)
     elif mode == "fast-graph":
-        m.enable_fast_generate(use_cuda_graph=True, use_triton=False, attn=attn)
+        m.enable_fast_generate(use_cuda_graph=True, use_triton=False, attn=attn, gemv=gemv)
     elif mode == "fast":
-        m.enable_fast_generate(use_cuda_graph=True, use_triton=True, attn=attn)
+        m.enable_fast_generate(use_cuda_graph=True, use_triton=True, attn=attn, gemv=gemv)
     else:
         raise ValueError(mode)
     return tts

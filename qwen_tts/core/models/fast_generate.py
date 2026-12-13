@@ -42,11 +42,26 @@ except Exception:  # pragma: no cover
 
 from . import attn_backends as A
 from . import fast_kernels as K
+from . import gemv_kernels as GK
 
 # Attention backend: "flash" (flash-attn, NVIDIA), "sdpa" (torch SDPA over the static cache) or
 # "triton" (our split-K decode kernel). Default: flash if installed, else triton, else sdpa.
 # Override with QWEN_TTS_ATTN=flash|sdpa|triton.
 ATTN_BACKENDS = ("flash", "triton", "sdpa")
+
+
+def _default_gemv_backend():
+    """"torch" (F.linear) or "triton" (gemv_kernels: batch-1/skinny GEMM). Override: QWEN_TTS_GEMV."""
+    import os
+
+    want = os.environ.get("QWEN_TTS_GEMV")
+    if want:
+        if want not in ("torch", "triton"):
+            raise ValueError(f"QWEN_TTS_GEMV must be torch or triton, got {want!r}")
+        return want
+    # ROCm's F.linear reaches only 160-460 GB/s on batch-1 decode shapes on an RX 9070 (Triton GEMV:
+    # 440-570 GB/s). On CUDA, cuBLAS GEMV is already near peak, so keep it there.
+    return "triton" if (getattr(torch.version, "hip", None) and GK.HAS_TRITON) else "torch"
 
 
 def _default_attn_backend():
@@ -126,9 +141,11 @@ def _rope_table(inv_freq: torch.Tensor, max_pos: int, dtype, device):
 # Transformer stack (shared by talker and code predictor)
 # ----------------------------------------------------------------------------------------------
 class _Stack:
-    def __init__(self, layers, final_norm, cfg, eps, inv_freq, max_pos, use_triton, num_splits=0, attn="flash"):
+    def __init__(self, layers, final_norm, cfg, eps, inv_freq, max_pos, use_triton, num_splits=0, attn="flash",
+                 linear=F.linear):
         self.layers = _pack_layers(layers)
         self.attn = attn
+        self.linear = linear
         # flash-attn split-KV: 0 = heuristic. For the code predictor the cache holds <= 17 tokens, so
         # splitting only adds a combine kernel; force 1 there.
         self.num_splits = num_splits
@@ -176,16 +193,16 @@ class _Stack:
         sin = self.sin[positions]
         h = self._rmsnorm(x, self.layers[0].ln1)
         for i, L in enumerate(self.layers):
-            qkv = F.linear(h, L.w_qkv)
+            qkv = self.linear(h, L.w_qkv)
             q, k, v = qkv.split([nh * hd, nkv * hd, nkv * hd], dim=-1)
             q = q.view(B, S, nh, hd)
             k = k.view(B, S, nkv, hd)
             v = v.view(B, S, nkv, hd)
             q, k = self._qk_norm_rope(q, k, L.qn, L.kn, cos, sin)
             o = self._attention(q, k_caches[i], v_caches[i], k, v, cache_seqlens)
-            o = F.linear(o.view(B, S, nh * hd), L.w_o)
+            o = self.linear(o.view(B, S, nh * hd), L.w_o)
             x, h = self._add_rmsnorm(x, o, L.ln2)
-            o = F.linear(self._silu_mul(F.linear(h, L.w_gu)), L.w_down)
+            o = self.linear(self._silu_mul(self.linear(h, L.w_gu)), L.w_down)
             nxt = self.layers[i + 1].ln1 if i + 1 < len(self.layers) else self.final_norm
             x, h = self._add_rmsnorm(x, o, nxt)
         return h  # == final_norm(x)
@@ -264,8 +281,13 @@ class SamplingCfg:
 class FastTalkerGenerator:
     """Drop-in replacement for ``talker.generate(...)`` used by ``Qwen3TTSForConditionalGeneration``."""
 
-    def __init__(self, talker, use_cuda_graph: bool = True, use_triton: bool = True, attn: Optional[str] = None):
+    def __init__(self, talker, use_cuda_graph: bool = True, use_triton: bool = True, attn: Optional[str] = None,
+                 gemv: Optional[str] = None):
         self.attn = attn or _default_attn_backend()
+        self.gemv = gemv or _default_gemv_backend()
+        if self.gemv == "triton" and not GK.HAS_TRITON:
+            raise RuntimeError("gemv='triton' requires triton")
+        self.linear = GK.linear if self.gemv == "triton" else F.linear
         if self.attn == "flash" and flash_attn_with_kvcache is None:
             raise RuntimeError("attn='flash' requires flash-attn (flash_attn_with_kvcache)")
         if self.attn == "triton" and not (K.HAS_TRITON and getattr(A, "attn_with_kvcache_triton", None)):
@@ -285,11 +307,12 @@ class FastTalkerGenerator:
         self.talker_stack = _Stack(
             talker.model.layers, talker.model.norm, tcfg, tcfg.rms_norm_eps,
             talker.model.rotary_emb.inv_freq, tcfg.max_position_embeddings, self.use_triton,
-            attn=self.attn,
+            attn=self.attn, linear=self.linear,
         )
         self.cp_stack = _Stack(
             cp.model.layers, cp.model.norm, ccfg, ccfg.rms_norm_eps,
             cp.model.rotary_emb.inv_freq, self.G + 1, self.use_triton, num_splits=1, attn=self.attn,
+            linear=self.linear,
         )
         self.codec_head = talker.codec_head.weight.data
         self.talker_embed = talker.model.codec_embedding.weight.data  # [V, H]
@@ -328,7 +351,7 @@ class FastTalkerGenerator:
                 h = st.forward(x, cp_k, cp_v, seqlens[0], self._cp_pos_prefill)
             else:
                 h = st.forward(x, cp_k, cp_v, seqlens[j + 1], self._cp_pos[j + 1])
-            logits = F.linear(h[:, -1], self.cp_heads[j])
+            logits = self.linear(h[:, -1], self.cp_heads[j])
             c = self._sample(logits, cfg.sub_do_sample, cfg.sub_temperature, cfg.sub_top_k, cfg.sub_top_p, j)
             if self.debug_force is not None:
                 self.debug_log["cp"].append(logits.float())
@@ -386,7 +409,7 @@ class FastTalkerGenerator:
         h = self.talker_stack.forward(x, st["t_k"], st["t_v"], st["seqlens"], pos)
         st["seqlens"] += 1
         st["step"] += 1
-        logits = F.linear(h[:, -1], self.codec_head).float()
+        logits = self.linear(h[:, -1], self.codec_head).float()
         tok = self._talker_sample(logits, st, cfg)
         st["tok"].copy_(tok)
         st["past_hidden"].copy_(h)
@@ -469,7 +492,7 @@ class FastTalkerGenerator:
             last_h.append(h[:, -1:])
         st["seqlens"].copy_(torch.tensor(lengths, dtype=torch.int32, device=dev))
         h = torch.cat(last_h, dim=0)  # [B,1,H]
-        logits = F.linear(h[:, -1], self.codec_head).float()
+        logits = self.linear(h[:, -1], self.codec_head).float()
         st["tok"].copy_(self._talker_sample(logits, st, cfg))
         st["past_hidden"].copy_(h)
 

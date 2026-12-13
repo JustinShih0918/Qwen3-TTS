@@ -11,10 +11,14 @@ mkdir -p results
 for PDL in 0 1; do
   M="koptT:$ALL;KOPT_PDL=$PDL"
   PYTORCH_NO_CUDA_MEMORY_CACHING=1 compute-sanitizer --tool memcheck $K --print-limit 20 python san_driver.py "$M" > results/san_memcheck_nocache_pdl$PDL.log 2>&1
-  for T in racecheck synccheck; do
-    compute-sanitizer --tool $T $K --print-limit 20 python san_driver.py "$M" > results/san_${T}_pdl$PDL.log 2>&1
-  done
-  compute-sanitizer --tool initcheck $K --print-limit 20 python san_driver.py "$M" > results/san_initcheck_pdl$PDL.log 2>&1
+  compute-sanitizer --tool synccheck $K --print-limit 20 python san_driver.py "$M" > results/san_synccheck_pdl$PDL.log 2>&1
+  # racecheck / initcheck: tiny workload (SAN_FRAMES=2). On a GPU that also drives a display (Windows/WSL, WDDM) a slow
+  # instrumented kernel trips the ~2 s watchdog ("the launch timed out and was terminated") and the run is incomplete:
+  # check that the log contains "san_driver done". initcheck ignores host-API memcpy reads (torch.cat of partly
+  # uninitialized torch.empty buffers in model input prep) so only device-kernel reads of uninitialized memory remain.
+  SAN_FRAMES=2 compute-sanitizer --tool racecheck $K --print-limit 20 python san_driver.py "$M" > results/san_racecheck_pdl$PDL.log 2>&1
+  SAN_FRAMES=2 compute-sanitizer --tool initcheck --check-api-memory-access no $K --print-limit 200 python san_driver.py "$M" > results/san_initcheck_pdl$PDL.log 2>&1
 done
 PYTORCH_NO_CUDA_MEMORY_CACHING=1 compute-sanitizer --tool memcheck $K --print-limit 20 python san_driver.py fusedT > results/san_memcheck_nocache_fusedT.log 2>&1
-grep -H "ERROR SUMMARY" results/san_*.log
+grep -H "ERROR SUMMARY\|RACECHECK SUMMARY" results/san_*.log
+echo "completed runs (must list every log):"; grep -l "san_driver done" results/san_*.log

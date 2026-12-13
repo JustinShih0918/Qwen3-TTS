@@ -44,3 +44,20 @@ def test_falls_back_above_max_rows():
     x = torch.randn(64 if G.MAX_ROWS > 1 else 2, 1024, device=dev, dtype=dt)
     w = torch.randn(512, 1024, device=dev, dtype=dt)
     assert torch.equal(G.linear(x, w), F.linear(x, w))
+
+
+@pytest.mark.parametrize("I,K", [(3072, 1024), (1000, 1000)])
+def test_gemv_silu_mul_matches_unfused(I, K):
+    from qwen_tts.core.models import fast_kernels as FK
+
+    torch.manual_seed(2)
+    x = torch.randn(1, K, device=dev, dtype=dt)
+    w = torch.randn(2 * I, K, device=dev, dtype=dt) * 0.03
+    y = G.gemv_silu_mul(x, w)
+    ref32 = x.float() @ w.float().t()
+    ref = F.silu(ref32[:, :I]) * ref32[:, I:]
+    unfused = FK.silu_mul(F.linear(x, w))
+    assert y.shape == (1, I) and y.dtype == dt
+    err = (y.float() - ref).abs().max().item()
+    err_u = (unfused.float() - ref).abs().max().item()
+    assert err <= 2 * err_u + 1e-3, (err, err_u)

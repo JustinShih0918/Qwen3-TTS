@@ -2,8 +2,8 @@
 
 - AMD GPU: AMD Radeon RX 9070, torch 2.14.0+rocm10.1.0, HIP 7.16.26385
 - weights streamed per frame: **3.31 GB** (talker 0.89 + code predictor x15 2.42)
-- measured D2D bandwidth: RX 9070 **559 GB/s**, RTX 4090 921 GB/s (recorded)
-- memory-bound lower bound at bs=1: RX 9070 **5.92 ms/frame**, RTX 4090 3.59 ms/frame
+- measured D2D bandwidth: RX 9070 **558 GB/s**, RTX 4090 921 GB/s (recorded)
+- memory-bound lower bound at bs=1: RX 9070 **5.93 ms/frame**, RTX 4090 3.59 ms/frame
 
 ## Ablation (bs=1, medium text, talker ms per audio frame)
 
@@ -17,7 +17,7 @@ AMD attention: `sdpa` = torch SDPA over the static cache, `triton` = our split-K
 | fast-eager-triton | 17.92 | 3.8x | 53.58 | 56.91 | 2.1x | 11% |
 | fast-graph | 11.63 | 5.8x | 33.78 | 26.58 | 4.2x | 22% |
 | fast | 6.37 | 10.7x | 19.68 | 12.49 | 8.9x | 47% |
-| fast + Triton GEMV (AMD only; ROCm default) | - | - | - | 9.67 | 11.5x | 61% |
+| fast + Triton GEMV + fused SiLU GEMV (AMD only; ROCm default) | - | - | - | 9.58 | 11.7x | 62% |
 | fast + fused sampler (4090 only) | 5.89 | 11.6x | - | - | - | - |
 
 ## End-to-end RTF (bs=1, medium text; generation time / audio length, lower is better)
@@ -26,7 +26,7 @@ AMD attention: `sdpa` = torch SDPA over the static cache, `triton` = our split-K
 |---|---|---|
 | original, default settings | 0.854 | 1.660 (decoder 2.77 s) |
 | original + MIOpen FAST find | - | 1.461 (decoder 0.24 s) |
-| fast path | 0.077 | 0.130 (decoder 0.09 s) |
+| fast path | 0.077 | 0.131 (decoder 0.09 s) |
 
 ## Batch scaling on RX 9070 (medium text)
 

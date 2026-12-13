@@ -119,9 +119,9 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
 | | RTX 4090（上面的數據） | RX 9070 |
 |---|---|---|
 | 原版每 frame | 68.0 ms | 111.7 ms |
-| fast path 每 frame | 5.9 ms（11.6×） | **9.7 ms（11.5×）** |
+| fast path 每 frame | 5.9 ms（11.6×） | **9.6 ms（11.6×）** |
 | 實測 D2D 頻寬 → 每 frame 下限 | 921 GB/s → 3.6 ms | 559 GB/s → 5.9 ms |
-| roofline 效率 | 61% | **61%** |
+| roofline 效率 | 61% | **62%** |
 | 端對端 RTF（含語音 decoder） | 0.85 → 0.077 | 1.66 → **0.13** |
 
 結論：加速倍率和頻寬利用率都和 4090 相同。絕對時間的差距來自記憶體頻寬差距（640 vs 1008 GB/s 規格），不是實作。
@@ -136,7 +136,9 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
    - 把 decoder 輸入補到 50 frame 的倍數（`QWEN_TTS_DECODE_BUCKET`，ROCm 預設開啟），讓調好的 kernel 可以重用。decoder 是 causal，fp32 下補齊前後 bit-exact。
    - 結果是 decoder 降到 0.04–0.4 s。
 3. **batch=1 GEMV 頻寬太低**：PyTorch/hipBLASLt 在這些形狀只有 160–460 GB/s，cp head（2048×1024）只有 101–162 GB/s，而 GEMV 佔一個 frame 約 90%。所以自寫 Triton GEMV（`gemv_kernels.py`，per-shape autotune，結果存到磁碟），做到 440–570 GB/s，每 frame 的 GEMV 從 9.0 降到 6.3 ms。ROCm 預設使用（`QWEN_TTS_GEMV`）。
-   - 多列（bs>1）的 skinny 版本比 torch 慢，所以只用在單列。
+   - gate_up 的 GEMV 另外把 SiLU×mul 融合進 epilogue，少一個 kernel，每 frame 約快 0.3 ms。
+   - 多列（bs>1）試過兩種 Triton 寫法（tl.dot、向量單元），在 2–16 列都比 hipBLASLt 慢，所以 batch 仍用 torch。
+   - KV append 融合進 attention 反而變慢（每 frame 多 1.4 ms，每個 key block 多兩次 masked load），已撤回。
 4. **hipGraph 可用**：CUDA Graph capture/replay 在 RX 9070 + WSL 上結果和 eager 完全相同（測試涵蓋）。實測每個 graph node 約 2.2 µs，eager launch 約 9.9 µs，每 frame 約 1,160 個 kernel。
 
 **驗證**

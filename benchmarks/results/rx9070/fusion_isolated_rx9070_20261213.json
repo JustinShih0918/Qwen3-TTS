@@ -1,0 +1,6 @@
+{
+ "attn_prefusion": 1712.2285842895508,
+ "attn_fused_append": 3154.750633239746,
+ "gate_up_unfused": 2770.772933959961,
+ "gate_up_fused": 2476.482582092285
+}

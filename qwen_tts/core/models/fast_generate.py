@@ -176,6 +176,12 @@ class _Stack:
             return K.qk_norm_rope(q, k, qn, kn, cos, sin, self.eps)
         return K.qk_norm_rope_ref(q, k, qn, kn, cos, sin, self.eps)
 
+    def _gate_up_act(self, h, w_gu):
+        """silu(gate) * up. Batch-1 rows with the Triton GEMV get the fused kernel (one graph node)."""
+        if self.linear is GK.linear and self.use_triton and h.numel() == h.shape[-1] and GK.MAX_ROWS >= 1:
+            return GK.gemv_silu_mul(h, w_gu).view(*h.shape[:-1], w_gu.shape[0] // 2)
+        return self._silu_mul(self.linear(h, w_gu))
+
     def _silu_mul(self, gu):
         if self.use_triton:
             return K.silu_mul(gu)
@@ -202,7 +208,7 @@ class _Stack:
             o = self._attention(q, k_caches[i], v_caches[i], k, v, cache_seqlens)
             o = self.linear(o.view(B, S, nh * hd), L.w_o)
             x, h = self._add_rmsnorm(x, o, L.ln2)
-            o = self.linear(self._silu_mul(self.linear(h, L.w_gu)), L.w_down)
+            o = self.linear(self._gate_up_act(h, L.w_gu), L.w_down)
             nxt = self.layers[i + 1].ln1 if i + 1 < len(self.layers) else self.final_norm
             x, h = self._add_rmsnorm(x, o, nxt)
         return h  # == final_norm(x)

@@ -15,7 +15,9 @@ per (N, K) shape.
 ``linear(x, w)`` dispatches rows <= QWEN_TTS_GEMV_MAX_ROWS (default 1) to these kernels, otherwise
 to F.linear. Measured on the RX 9070 (0.6B shapes, per decode frame): batch 1, F.linear 9.02 ms vs
 ``gemv`` 6.33 ms; 8 and 16 rows, F.linear 8.25 / 8.26 ms vs ``gemm_skinny`` 10.30 / 9.44 ms. So only
-the single-row case is routed here by default; ``gemm_skinny`` stays available for tuning.
+the single-row case is routed here by default; ``gemm_skinny`` stays available for tuning. A
+vector-unit multi-row variant and wider tl.dot configs were also slower than F.linear at 2-16 rows
+(results/rx9070/skinny_variants_rx9070_20261213.json), so hipBLASLt keeps the batch path.
 """
 import os
 
@@ -69,6 +71,42 @@ if HAS_TRITON:
         y = tl.sum(acc, axis=1)
         tl.store(y_ptr + n, y.to(y_ptr.dtype.element_ty), mask=n_ok)
 
+    def _gemv_act_configs():
+        # two accumulators per program, so smaller tiles than _gemv_configs to avoid register spills
+        return [
+            triton.Config({"BLOCK_N": bn, "BLOCK_K": bk}, num_warps=nw)
+            for bn in (2, 4, 8)
+            for bk in (256, 512)
+            for nw in (2, 4, 8)
+        ]
+
+    @_autotune(configs=_gemv_act_configs(), key=["I", "K"])
+    @triton.jit
+    def _gemv_silu_mul_kernel(x_ptr, w_ptr, y_ptr, I, K, stride_wn,
+                              BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
+        """y[j] = silu(W[j] . x) * (W[I + j] . x) for the fused [gate; up] weight W [2I, K].
+        g and u are rounded to the output dtype before the activation, and silu(g) again before the
+        product, the same rounding points as F.linear followed by fast_kernels.silu_mul."""
+        pid = tl.program_id(0)
+        n = pid * BLOCK_N + tl.arange(0, BLOCK_N)
+        n_ok = n < I
+        acc_g = tl.zeros([BLOCK_N, BLOCK_K], tl.float32)
+        acc_u = tl.zeros([BLOCK_N, BLOCK_K], tl.float32)
+        for k0 in range(0, K, BLOCK_K):
+            k = k0 + tl.arange(0, BLOCK_K)
+            k_ok = k < K
+            m = n_ok[:, None] & k_ok[None, :]
+            x = tl.load(x_ptr + k, mask=k_ok, other=0.0).to(tl.float32)[None, :]
+            wg = tl.load(w_ptr + n[:, None] * stride_wn + k[None, :], mask=m, other=0.0)
+            wu = tl.load(w_ptr + (n + I)[:, None] * stride_wn + k[None, :], mask=m, other=0.0)
+            acc_g += wg.to(tl.float32) * x
+            acc_u += wu.to(tl.float32) * x
+        dt = y_ptr.dtype.element_ty
+        g = tl.sum(acc_g, axis=1).to(dt).to(tl.float32)
+        u = tl.sum(acc_u, axis=1).to(dt).to(tl.float32)
+        sg = (g / (1.0 + tl.exp(-g))).to(dt).to(tl.float32)
+        tl.store(y_ptr + n, (sg * u).to(dt), mask=n_ok)
+
     def _skinny_configs():
         return [
             triton.Config({"BLOCK_N": bn, "BLOCK_K": bk}, num_warps=nw)
@@ -76,6 +114,7 @@ if HAS_TRITON:
             for bk in (64, 128, 256)
             for nw in (2, 4, 8)
         ]
+
 
     @_autotune(configs=_skinny_configs(), key=["N", "K", "M"])
     @triton.jit
@@ -105,6 +144,19 @@ def gemv(x, w):
         x2 = x2.contiguous()
     y = torch.empty(1, N, device=x.device, dtype=x.dtype)
     _gemv_kernel[lambda META: (triton.cdiv(N, META["BLOCK_N"]),)](x2, w, y, N, K, w.stride(0))
+    return y
+
+
+def gemv_silu_mul(x, w_gu):
+    """One row: silu(x @ W_gate.T) * (x @ W_up.T) with W_gu = [W_gate; W_up] ([2I, K]) -> [1, I].
+    Fuses the activation into the GEMV epilogue: one kernel (graph node) instead of two."""
+    K = x.shape[-1]
+    I = w_gu.shape[0] // 2
+    x2 = x.reshape(1, K)
+    if x2.stride(1) != 1:
+        x2 = x2.contiguous()
+    y = torch.empty(1, I, device=x.device, dtype=x.dtype)
+    _gemv_silu_mul_kernel[lambda META: (triton.cdiv(I, META["BLOCK_N"]),)](x2, w_gu, y, I, K, w_gu.stride(0))
     return y
 
 

@@ -29,6 +29,11 @@ benchmarks/repro/run_all.sh summarize --out benchmarks/repro/results/run_X # 只
 | tv | `tv_eval.py` | eager + `debug_force`，走真實 kernel；dev6（`qlab.EVAL`，曾用於選 QAD 超參數）與 test12（新的 12 句、4 位 speaker）；greedy 與 sampled 軌跡；以 prompt 為 cluster 做 bootstrap |
 | quality | `quality_gen.py` → `../quant_lab/eval_score.py` → `quality_stats.py` →（`utmos_score.py`） | 48 項 × 2 seeds × seed 組 A／B／C；BF16 參考也由 harness 產生；SIM 用 `loto` centroid；同 seed 配對、句子 cluster bootstrap、MDE80、Holm |
 
+失敗隔離與續跑：
+
+- 單一 block 失敗（crash、illegal memory access、超過 `block_timeout_s`）時，會記錄在 `blocks/r{round}_{config}.failed.json`（exit code 與最後 40 行 log），其他配置照常繼續。該配置失敗達 `quarantine_after_failures` 次（預設 1）後，之後的 round 直接跳過並標為 `skipped`。`summary.md` 會另列「失敗或隔離的 block」。基準配置失敗則整體停止，因為沒有基準就無法比較。`--fail-fast` 會在第一個失敗時停止。
+- 用同一個 `--out` 重跑時，已有結果的 block 會略過，所以修好 kernel 後可以只補跑：`run_all.sh timing --out <run> --only <config>`。
+
 指標定義：
 
 - **marginal ms/frame ↓** = (t(200) − t(50)) ÷ 150：穩態 decode 速度，扣掉 prefill 與每次呼叫的固定成本。**主要指標。**

@@ -43,14 +43,33 @@ def block_env(suite, config):
     return env
 
 
-def run(cmd, env, log):
+def run(cmd, env, log, timeout=None, tail=None):
+    """Run a child, tee its output to `log`; returns the exit code (124 on timeout). `tail` (list) receives the
+    last 40 output lines, for failure records."""
+    import collections
+    import threading
     print("$", " ".join(cmd), flush=True)
+    last = collections.deque(maxlen=40)
     with open(log, "a", encoding="utf-8") as f:
         p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        for line in p.stdout:
-            sys.stdout.write(line)
-            f.write(line)
-        return p.wait()
+
+        def pump():
+            for line in p.stdout:
+                sys.stdout.write(line)
+                f.write(line)
+                last.append(line.rstrip("\n"))
+        t = threading.Thread(target=pump, daemon=True)
+        t.start()
+        try:
+            code = p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            code = 124
+            last.append(f"[run_suite] killed after {timeout}s timeout")
+        t.join(timeout=10)
+    if tail is not None:
+        tail.extend(last)
+    return code
 
 
 # ------------------------------------------------------------------------------------------------
@@ -75,27 +94,45 @@ def cmd_timing(args, suite, cfgs):
     rounds = args.rounds or T["rounds"]
     json.dump(dict(suite=suite, configs=[c["name"] for c in cfgs], rounds=rounds, started=time.strftime("%F %T"),
                    env=H.environment()), open(out / "run_meta.json", "w"), indent=1, ensure_ascii=False)
+    failures = {}                       # config -> number of failed blocks
+    quarantine = T.get("quarantine_after_failures", 1)
     for r in range(rounds):
         order = list(cfgs)
         random.Random(T.get("order_seed", 0) * 1000 + r).shuffle(order)   # randomized, logged, reproducible
         print(f"=== round {r}: {[c['name'] for c in order]}", flush=True)
         for c in order:
-            dst = out / "blocks" / f"r{r}_{c['name'].replace('+', '_')}.json"
+            stem = f"r{r}_{c['name'].replace('+', '_')}"
+            dst = out / "blocks" / f"{stem}.json"
             if dst.exists() and not args.force:
                 print(f"skip existing {dst.name}")
+                continue
+            if c["name"] != suite["baseline"] and quarantine and failures.get(c["name"], 0) >= quarantine:
+                # a crashing config is isolated: the other configs keep their rounds
+                json.dump(dict(config=c["name"], round=r, status="skipped",
+                               reason=f"quarantined after {failures[c['name']]} failed block(s)"),
+                          open(out / "blocks" / f"{stem}.failed.json", "w"), indent=1)
+                print(f"!! skip {c['name']} round {r}: quarantined", flush=True)
                 continue
             q = index.get(c["name"], {}).get("qstore")
             if lab_quantized(c) and not q:
                 sys.exit(f"{c['name']}: no cached qstore, run `run_suite.py prepare` first")
             cmd = [sys.executable, str(HERE / "block.py"), "--suite", args.suite, "--config", c["name"],
                    "--round", str(r), "--out", str(dst)] + (["--qstore", q] if q else [])
-            code = run(cmd, block_env(suite, c), out / "timing.log")
+            tail = []
+            code = run(cmd, block_env(suite, c), out / "timing.log", timeout=T.get("block_timeout_s", 1200), tail=tail)
             if code:
+                failures[c["name"]] = failures.get(c["name"], 0) + 1
+                json.dump(dict(config=c["name"], round=r, status="failed", exit_code=code, log_tail=tail),
+                          open(out / "blocks" / f"{stem}.failed.json", "w"), indent=1, ensure_ascii=False)
                 print(f"!! block {c['name']} round {r} failed with {code}", flush=True)
-                if not args.keep_going:
-                    sys.exit(code)
+                if args.fail_fast or c["name"] == suite["baseline"]:
+                    sys.exit(f"stopping: {'baseline failed' if code and c['name'] == suite['baseline'] else 'fail-fast'}")
+            elif dst.exists():
+                (out / "blocks" / f"{stem}.failed.json").unlink(missing_ok=True)
             if T.get("cooldown_s"):
                 time.sleep(T["cooldown_s"])
+    if failures:
+        print(f"!! failed configs: {failures} (see blocks/*.failed.json)", flush=True)
 
 
 def lab_quantized(c):
@@ -170,7 +207,9 @@ def main():
     ap.add_argument("--only", default=None, help="comma-separated config names (baseline is always added)")
     ap.add_argument("--rounds", type=int, default=None)
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--keep-going", action="store_true")
+    ap.add_argument("--keep-going", action="store_true", help="tv / quality: continue after a failed config "
+                    "(timing always isolates failures unless --fail-fast)")
+    ap.add_argument("--fail-fast", action="store_true", help="timing: stop at the first failed block")
     ap.add_argument("--with-tv", action="store_true")
     ap.add_argument("--with-quality", action="store_true", help="96 clips x seed sets per config (hours)")
     args = ap.parse_args()

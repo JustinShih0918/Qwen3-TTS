@@ -60,8 +60,13 @@ def cell(m, lo, hi, lower_is_better=True, min_effect=1.0):
     return f"{arrow}{abs(m):.1f}%{verdict(m, lo, hi, lower_is_better, min_effect)}{ci}"
 
 
+def load_failures(out):
+    return [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(str(Path(out) / "blocks" / "*.failed.json")))]
+
+
 def load_blocks(out):
-    blocks = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(str(Path(out) / "blocks" / "*.json")))]
+    blocks = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(str(Path(out) / "blocks" / "*.json")))
+              if not p.endswith(".failed.json")]
     by = {}
     for b in blocks:
         by.setdefault(b["config"]["name"], {})[b["round"]] = b
@@ -205,6 +210,14 @@ def write(out, suite):
         md += ["## 2　End-to-end（自然 EOS；frames 各配置不同，RTF 已按音訊秒數正規化；TTFA 為 proxy，非串流 API）", "", e, ""]
     if tv:
         md += ["## 3　Teacher-forced TV（真實 kernel；CI 為以 prompt 為單位的 cluster bootstrap）", "", tv, ""]
+    fails = load_failures(out)
+    if fails:
+        md += ["## 失敗或隔離的 block（不計入上表）", "", "| 配置 | round | 狀態 | 原因 |", "|---|---:|---|---|"]
+        for f in fails:
+            why = f.get("reason") or next((l for l in reversed(f.get("log_tail", [])) if "Error" in l or "error" in l),
+                                          f"exit {f.get('exit_code')}")
+            md.append(f"| {f['config']} | {f['round']} | {f['status']} | {why[:160].replace('|', '/')} |")
+        md.append("")
     text = "\n".join(md)
     (out / "summary.md").write_text(text, encoding="utf-8")
     json.dump({k: v for k, v in stats.items()}, open(out / "summary.json", "w"), indent=1, default=str)

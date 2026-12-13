@@ -158,6 +158,48 @@ def test_nvrtc_compiles_kernels():
                 assert rc == 0, log
 
 
+
+def test_timing_isolates_crashing_config():
+    """A config that crashes (e.g. illegal memory access) is recorded, quarantined for the later rounds, and the
+    other configs keep running; the summary lists it separately."""
+    import argparse
+    import run_suite as R
+    suite = H.load_suite(SUITE)
+    suite["timing"].update(rounds=2, cooldown_s=0)
+    cfgs = H.enabled_configs(suite, ["cp4+h8+T8", "cp4qad+h8+T8+fused"])
+    calls = []
+
+    def fake_run(cmd, env, log, timeout=None, tail=None):
+        name, r, out = cmd[cmd.index("--config") + 1], int(cmd[cmd.index("--round") + 1]), cmd[cmd.index("--out") + 1]
+        calls.append((name, r))
+        if name.endswith("+fused"):
+            if tail is not None:
+                tail.append("torch.AcceleratorError: CUDA error: an illegal memory access was encountered")
+            return 1
+        f = {"bf16": 1.0}.get(name, 0.5)
+        json.dump(_fake_block(name, r, 6.5 * f, 6.4 * f), open(out, "w"))
+        return 0
+
+    orig = R.run
+    R.run = fake_run
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d) / "cache"
+            cache.mkdir()
+            json.dump({c["name"]: {"qstore": "x.pt"} for c in cfgs}, open(cache / "index.json", "w"))
+            suite["cache_dir"] = str(cache)
+            args = argparse.Namespace(out=d, rounds=None, force=False, fail_fast=False, suite=str(SUITE))
+            R.cmd_timing(args, suite, cfgs)
+            assert ("cp4qad+h8+T8+fused", 0) in calls and ("cp4qad+h8+T8+fused", 1) not in calls
+            assert ("cp4+h8+T8", 1) in calls and ("bf16", 1) in calls
+            failed = sorted(p.name for p in (Path(d) / "blocks").glob("*.failed.json"))
+            assert failed == ["r0_cp4qad_h8_T8_fused.failed.json", "r1_cp4qad_h8_T8_fused.failed.json"]
+            md = S.write(d, suite)
+            assert "illegal memory access" in md and "quarantined" in md
+    finally:
+        R.run = orig
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

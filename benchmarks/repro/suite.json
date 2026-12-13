@@ -22,7 +22,9 @@
     "order_seed": 1,
     "cooldown_s": 5,
     "gap_s": 0,
-    "telemetry_interval_s": 0.2
+    "telemetry_interval_s": 0.2,
+    "block_timeout_s": 1200,
+    "quarantine_after_failures": 1
   },
   "e2e": {
     "enabled": true,

@@ -139,6 +139,7 @@ def main():
         if eq:
             s["codes_equal_ref"] = f"{sum(e is True for e in eq)}/{len(eq)}"
         summary[key] = s
+    os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     json.dump(dict(modes=MODES, variants=VARIANTS, trials=TRIALS, rounds=ROUNDS, lag=LAG, summary=summary, rows=res),
               open(OUT, "w"), indent=1)
     print(json.dumps(summary, indent=1))

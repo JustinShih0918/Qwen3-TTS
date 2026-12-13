@@ -1,0 +1,35 @@
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+device NVIDIA GeForce RTX 5070 Ti sm_120 SMs=70 L2=48 MB
+floor  empty kernel x294 (grid 256)           :    177.5 us  -> 0.60 us/node
+floor  empty kernel x294 + PDL                :    125.4 us  -> 0.43 us/node
+floor  empty kernel x294 (grid 1024)          :    286.4 us  -> 0.97 us/node
+CP stack W4 bytes 39.3 MB, head W8 2.1 MB
+floor  readall per-matrix x280 (stack only)    :    406.1 us  -> 1355.4 GB/s eff
+variant                           CP chain us    us/GEMV    Talker us    us/GEMV
+base(cp_gemv_p)                         973.4       3.31        723.1       6.46   (+0.0% / +0.0%)
+v128 r1 nw4                             926.6       3.15        706.3       6.31   (-4.8% / -2.3%)
+v128 r1 nw2                            1034.4       3.52        735.9       6.57   (+6.3% / +1.8%)
+v128 r1 nw8                             929.9       3.16        719.9       6.43   (-4.5% / -0.4%)
+v128 r2 nw4                             935.2       3.18        748.5       6.68   (-3.9% / +3.5%)
+v128 r4 nw4                            1043.6       3.55        771.1       6.89   (+7.2% / +6.6%)
+v128 r2 nw8                             956.2       3.25        734.8       6.56   (-1.8% / +1.6%)
+v128 r1 splitK nw4                      917.8       3.12        741.1       6.62   (-5.7% / +2.5%)
+v128 r1 splitK nw8                      915.6       3.11        746.2       6.66   (-5.9% / +3.2%)
+PDL v128 r1 nw4 trig-end                866.9       2.95        685.6       6.12   (-10.9% / -5.2%)
+PDL v128 r1 nw4 trig-early              872.1       2.97        665.9       5.95   (-10.4% / -7.9%)
+PDL v128 r2 nw4 trig-early              817.1       2.78        662.1       5.91   (-16.1% / -8.4%)
+PDL v128 r2 nw8 trig-early              808.2       2.75        674.7       6.02   (-17.0% / -6.7%)
+PDL v128 r1 nw8 trig-early              805.6       2.74        665.8       5.94   (-17.2% / -7.9%)
+PDL v128 r1 splitK nw4 early            800.1       2.72        679.5       6.07   (-17.8% / -6.0%)
+PDL v128 r1 splitK nw8 early            783.9       2.67        686.4       6.13   (-19.5% / -5.1%)
+persistent kernel: 294 phases, max 4 blocks/SM of 256 threads
+grid  70 (1/SM): barriers only   388.7 us (1.33 us/barrier) | work no-prefetch  1874.8 us | work+prefetch  1884.9 us (6.41 us/phase, +93.6% vs base chain)
+grid 140 (2/SM): barriers only   391.8 us (1.34 us/barrier) | work no-prefetch  1448.5 us | work+prefetch  1481.5 us (5.04 us/phase, +52.2% vs base chain)
+grid 280 (4/SM): barriers only   417.0 us (1.42 us/barrier) | work no-prefetch  1437.6 us | work+prefetch  1450.6 us (4.93 us/phase, +49.0% vs base chain)
+persistent v2 (all rows in flight, reg prefetch incl. scales, red.add barriers): max 2 blocks/SM
+grid 140 (2/SM) barrier=flat : barriers only   239.7 us (0.82 us/barrier) | work  1242.4 us (4.23 us/phase, +27.6% vs base chain)
+grid 140 (2/SM) barrier=hier8: barriers only   377.7 us (1.29 us/barrier) | work  1385.7 us (4.71 us/phase, +42.4% vs base chain)
+done

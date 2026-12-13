@@ -52,14 +52,14 @@ class _Proxy:
 
 class StreamingRunner:
     def __init__(self, tts, first_chunk: int = 1, chunk: int = 4, lag: int = 2, overlap: bool = True,
-                 decode: bool = True, c2w_graph: bool = True, sync: str = "lag"):
+                 decode: bool = True, c2w_graph: bool = True, sync: str = "lag", snake: str = "precompute"):
         """sync: 'lag' (async EOS flag, read ``lag`` frames later) | 'item' (reference: blocking check per frame).
         decode=False runs only the generation loop (to isolate the sync policy)."""
         assert sync in ("lag", "item")
         self.tts = tts
         self.m = tts.model
         self.first_chunk, self.chunk, self.lag = first_chunk, chunk, max(lag, 1)
-        self.overlap, self.decode, self.c2w_graph, self.sync = overlap, decode, c2w_graph, sync
+        self.overlap, self.decode, self.c2w_graph, self.sync, self.snake = overlap, decode, c2w_graph, sync, snake
         self.g = None
         self.sc: Optional[StreamingCode2Wav] = None
         self.graphs: Dict[int, GraphedStep] = {}
@@ -76,7 +76,7 @@ class StreamingRunner:
         self.m.fast_generator = _Proxy(self, g)
         if self.decode and self.sc is None:
             dec = self.m.speech_tokenizer.model.decoder
-            self.sc = StreamingCode2Wav(dec, batch=1, max_chunk=max(self.first_chunk, self.chunk))
+            self.sc = StreamingCode2Wav(dec, batch=1, max_chunk=max(self.first_chunk, self.chunk), snake=self.snake)
             self.side = torch.cuda.Stream() if self.overlap else torch.cuda.current_stream()
             if self.c2w_graph:
                 for n in sorted({self.first_chunk, self.chunk}):

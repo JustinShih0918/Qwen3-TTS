@@ -5,7 +5,7 @@ Measures, for chunk sizes N, the GPU latency of producing N frames of audio with
   api        tokenizer.decode([{"audio_codes": codes[:N]}])  <- what e2e_lab's TTFA proxy pays
   naive      decoder(codes[t-25 : t+N]) per chunk (left context 25, i.e. streaming built on chunked_decode)
   stream     StreamingCode2Wav.step (eager, exact state)
-  graph      GraphedStep (same, CUDA Graph)
+  graph_*    GraphedStep (same, CUDA Graph), SnakeBeta as module / precomputed constants / torch.compile'd
 and the steady-state cost per frame for each. Equivalence: streaming (bf16) vs one full decoder forward (bf16)
 and vs an fp32 copy of the decoder (bf16 noise floor), as SNR in dB on real generated codes.
 
@@ -22,6 +22,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "results/bench_c2w.json"
 NS = [int(x) for x in os.environ.get("C2W_NS", "1,2,4,8,16").split(",")]
 REP = int(os.environ.get("C2W_REP", 30))
 CTX = 25
+SNAKES = os.environ.get("C2W_SNAKES", "module,precompute,compile").split(",")
 
 
 def snr(x, ref):
@@ -82,12 +83,18 @@ def main():
             out = stream_decode(sc, cbq, chunks)
         eq[f"stream{chunks}_vs_bf16_full"] = snr(out, ref)
         eq[f"stream{chunks}_vs_fp32_full"] = snr(out, ref32)
+    if "compile" in SNAKES:
+        scc = StreamingCode2Wav(dec, batch=1, max_chunk=16, snake="compile")
+        with torch.inference_mode():
+            out = stream_decode(scc, cbq, [4])
+        eq["stream[4]_compiled_snake_vs_fp32_full"] = snr(out, ref32)
+        del scc
     res["snr_db"] = eq
     for k, v in eq.items():
         print(f"  SNR {k:40s} {v:7.2f} dB", flush=True)
 
     # ---------------- latency ----------------
-    lat = {}
+    lat, scs = {}, {}
     for N in NS:
         if CTX + N > T:
             continue
@@ -103,12 +110,14 @@ def main():
                 sc.pos.fill_(CTX)
                 sc.step(c_new)
             row["stream_eager"] = gpu_ms(s_eager)
-        gs = GraphedStep(sc, N)
+        for snake in SNAKES:
+            scx = scs.setdefault(snake, StreamingCode2Wav(dec, batch=1, max_chunk=max(NS + [16]), snake=snake))
+            gs = GraphedStep(scx, N)
 
-        def s_graph():
-            sc.pos.fill_(CTX)
-            gs(c_new)
-        row["stream_graph"] = gpu_ms(s_graph)
+            def s_graph():
+                scx.pos.fill_(CTX)
+                gs(c_new)
+            row[f"stream_graph_{snake}"] = gpu_ms(s_graph)
         for k2, v in row.items():
             v["ms_per_frame"] = v["wall_ms"] / N
         lat[N] = row

@@ -44,6 +44,11 @@ def _rotate_half(x):
     return torch.cat((-x2, x1), dim=-1)
 
 
+def _snake_eager(x, a, ib):
+    # SnakeBeta: x + 1/(exp(beta)+eps) * sin(x * exp(alpha))^2, with the two per-channel constants precomputed
+    return x + ib * torch.pow(torch.sin(x * a), 2)
+
+
 class StreamingCode2Wav:
     """Stateful, exact, incremental runner for a ``Qwen3TTSTokenizerV2Decoder``.
 
@@ -53,10 +58,13 @@ class StreamingCode2Wav:
     batch: number of independent streams decoded together (all advance by the same N per step).
     max_chunk: largest N that will be passed to ``step``.
     max_frames: longest stream (frames) between ``reset()`` calls (RoPE table size).
+    snake: "module" (call SnakeBeta as is: ~10 kernels each, recomputes exp(alpha), exp(beta) every call),
+           "precompute" (same arithmetic, constants hoisted: 5 kernels), or "compile" (precompute + torch.compile of
+           the 5-op chain into one kernel; GPU only, warmed up before graph capture by GraphedStep).
     """
 
     def __init__(self, decoder: "M.Qwen3TTSTokenizerV2Decoder", batch: int = 1, max_chunk: int = 64,
-                 max_frames: int = 1 << 15):
+                 max_frames: int = 1 << 15, snake: str = "precompute"):
         self.dec = decoder
         self.cfg = decoder.config
         self.B = batch
@@ -72,6 +80,22 @@ class StreamingCode2Wav:
         self.inv_freq = tr.rotary_emb.inv_freq.float().to(self.device)
         self.rope_scale = float(tr.rotary_emb.attention_scaling)
         self._conv_state: Dict[int, torch.Tensor] = {}
+        self.snake_mode = snake
+        self._snake_c: Dict[int, tuple] = {}
+        self._snake_fn = _snake_eager
+        if snake == "compile":
+            # one static-shape kernel per (channels, length) site: ~29 sites x chunk sizes -> raise dynamo's limit
+            import torch._dynamo.config as dc
+            for k in ("recompile_limit", "cache_size_limit"):
+                if hasattr(dc, k):
+                    setattr(dc, k, max(getattr(dc, k), 256))
+            self._snake_fn = torch.compile(_snake_eager, dynamic=False, fullgraph=True)
+        if snake != "module":
+            for mod in decoder.modules():
+                if isinstance(mod, M.SnakeBeta):
+                    a = torch.exp(mod.alpha.detach()).view(1, -1, 1)
+                    ib = 1.0 / (torch.exp(mod.beta.detach()).view(1, -1, 1) + mod.no_div_by_zero)
+                    self._snake_c[id(mod)] = (a, ib)
         self._kv: List[List[torch.Tensor]] = []
         self.pos = torch.zeros((), dtype=torch.long, device=self.device)  # frames decoded so far (device)
         # softmax in fp32 like the HF eager path; fp64 only when the whole module is fp64 (CPU tests), where an fp32
@@ -145,9 +169,9 @@ class StreamingCode2Wav:
         return x + h.permute(0, 2, 1)
 
     def _resunit(self, mod, x):
-        h = mod.act1(x)
+        h = self._run(mod.act1, x)
         h = self._conv(mod.conv1, h)
-        h = mod.act2(h)
+        h = self._run(mod.act2, h)
         h = self._conv(mod.conv2, h)
         return h + x
 
@@ -165,7 +189,8 @@ class StreamingCode2Wav:
                 x = self._run(b, x)
             return x
         if isinstance(mod, M.SnakeBeta):
-            return mod(x)
+            c = self._snake_c.get(id(mod))
+            return mod(x) if c is None else self._snake_fn(x, *c)
         raise TypeError(f"unexpected module in decoder: {type(mod)}")
 
     # ------------------------------------------------------------------ transformer

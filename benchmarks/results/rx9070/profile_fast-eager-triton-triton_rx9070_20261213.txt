@@ -1,0 +1,80 @@
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2444.59it/s]
+USDT:2026-12-13 17:46:28 243237:243237 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-13 17:46:34 243237:243237 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+=== Stage breakdown (synchronized, 59 frames, wall 3468.1 ms, 58.78 ms/frame) ===
+  other (HF generate loop, sampling, glue)              3468.1 ms  (100.0%)
+
+=== torch.profiler (59 frames) ===
+  wall (with profiler overhead): 5113.7 ms
+  sum of GPU kernel time:        0.0 ms  -> GPU busy ~0.0% of un-profiled wall
+  GPU kernel time per frame:     0.00 ms (wall 58.78 ms/frame)
+  kernels executed:              0  (0 per frame)
+  host launch calls:             68505  (1161.1 per frame)
+  GPU time by kernel family (per frame):
+  cudaStreamSynchronize / item(): 65 calls
+
+Top ops by self CUDA time:
+-------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                           Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+           hipDeviceSynchronize         0.00%      92.485us         0.00%      92.485us      30.828us             3  
+                    aten::empty         2.33%      64.253ms         2.33%      64.253ms       4.454us         14425  
+                       aten::to         0.00%     125.845us         0.17%       4.626ms      18.283us           253  
+                 aten::_to_copy         0.02%     468.684us         0.16%       4.500ms      33.833us           133  
+            aten::empty_strided         1.85%      51.168ms         1.85%      51.168ms       2.006us         25502  
+                    aten::copy_         0.11%       3.087ms         0.19%       5.307ms      13.966us           380  
+    hipDevicePrimaryCtxGetState         0.00%       7.955us         0.00%       7.955us       0.612us            13  
+           hipStreamIsCapturing         0.00%       6.742us         0.00%       6.742us       0.519us            13  
+            hipMemcpyWithStream         0.37%      10.214ms         0.37%      10.214ms     136.186us            75  
+               aten::lift_fresh         0.00%       3.765us         0.00%       3.765us       0.314us            12  
+                  aten::detach_         0.00%       5.381us         0.00%      11.763us       1.307us             9  
+                        detach_         0.00%       6.382us         0.00%       6.382us       0.798us             8  
+                aten::embedding         0.05%       1.385ms         0.76%      20.941ms      21.974us           953  
+                  aten::reshape         1.34%      36.973ms         1.81%      49.856ms       0.863us         57792  
+                     aten::view         1.92%      53.098ms         1.92%      53.098ms       0.466us        113830  
+-------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.760s
+
+
+Top ops by self CPU time:
+-------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                           Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                       aten::mm        38.48%        1.062s        53.00%        1.463s      57.673us         25365  
+          hipModuleLaunchKernel        22.31%     615.807ms        22.31%     615.807ms      15.987us         38520  
+       hipExtModuleLaunchKernel        14.52%     400.827ms        14.52%     400.827ms      15.797us         25373  
+                   aten::matmul         4.55%     125.558ms        59.25%        1.636s      64.481us         25365  
+         hipPointerGetAttribute         2.40%      66.259ms         2.40%      66.259ms       0.351us        188820  
+                    aten::empty         2.33%      64.253ms         2.33%      64.253ms       4.454us         14425  
+                     aten::view         1.92%      53.098ms         1.92%      53.098ms       0.466us        113830  
+                        aten::t         1.86%      51.370ms         3.54%      97.731ms       3.852us         25374  
+            aten::empty_strided         1.85%      51.168ms         1.85%      51.168ms       2.006us         25502  
+                   aten::linear         1.60%      44.085ms        64.40%        1.778s      70.065us         25373  
+                  aten::reshape         1.34%      36.973ms         1.81%      49.856ms       0.863us         57792  
+               aten::as_strided         1.07%      29.670ms         1.07%      29.670ms       0.606us         48995  
+                aten::transpose         0.97%      26.893ms         1.68%      46.362ms       1.827us         25374  
+             aten::_unsafe_view         0.84%      23.155ms         0.84%      23.155ms       0.948us         24420  
+                    aten::index         0.64%      17.538ms         0.93%      25.789ms      13.645us          1890  
+               aten::empty_like         0.57%      15.794ms         2.42%      66.704ms       2.623us         25427  
+                hipLaunchKernel         0.55%      15.296ms         0.55%      15.296ms       3.317us          4612  
+         aten::split_with_sizes         0.51%      14.083ms         0.73%      20.167ms       3.303us          6105  
+             aten::index_select         0.39%      10.733ms         0.72%      20.011ms      19.774us          1012  
+            hipMemcpyWithStream         0.37%      10.214ms         0.37%      10.214ms     136.186us            75  
+-------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.760s
+

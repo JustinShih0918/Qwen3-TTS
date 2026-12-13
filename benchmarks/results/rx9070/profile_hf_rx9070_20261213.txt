@@ -1,0 +1,86 @@
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3311.07it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+USDT:2026-12-13 17:25:28 232524:232524 SyncActivityProfilerHandler.cpp:39] profiler_start
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+USDT:2026-12-13 17:25:37 232524:232524 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+=== Stage breakdown (synchronized, 59 frames, wall 6913.5 ms, 117.18 ms/frame) ===
+  talker.model.forward (28 layers)                      1681.3 ms  ( 24.3%)  calls=60  28.02 ms/call
+  code_predictor.generate (15 steps x 5 layers)         5038.0 ms  ( 72.9%)  calls=59  85.39 ms/call
+  other (HF generate loop, sampling, glue)               194.2 ms  (  2.8%)
+
+=== torch.profiler (59 frames) ===
+  wall (with profiler overhead): 8474.2 ms
+  sum of GPU kernel time:        0.0 ms  -> GPU busy ~0.0% of un-profiled wall
+  GPU kernel time per frame:     0.00 ms (wall 117.18 ms/frame)
+  kernels executed:              0  (0 per frame)
+  host launch calls:             408677  (6926.7 per frame)
+  GPU time by kernel family (per frame):
+  cudaStreamSynchronize / item(): 2078 calls
+
+Top ops by self CUDA time:
+---------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                         Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+---------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                         hipDeviceSynchronize         0.00%     200.018us         0.00%     200.018us      66.673us             3  
+                                  aten::empty         0.75%      47.224ms         0.75%      47.224ms       1.094us         43180  
+                                     aten::to         0.78%      49.170ms        11.20%     703.505ms       7.969us         88285  
+                               aten::_to_copy         1.73%     108.332ms        10.42%     654.335ms      11.673us         56054  
+                          aten::empty_strided         2.10%     131.657ms         2.10%     131.657ms       1.972us         66766  
+                                  aten::copy_         5.50%     345.345ms         9.19%     577.271ms       8.172us         70640  
+                  hipDevicePrimaryCtxGetState         0.01%     510.662us         0.01%     510.662us       0.261us          1960  
+                         hipStreamIsCapturing         0.00%      41.190us         0.00%      41.190us       0.588us            70  
+                          hipMemcpyWithStream         5.21%     327.069ms         5.21%     327.069ms     152.408us          2146  
+                             aten::lift_fresh         0.00%      56.067us         0.00%      56.067us       0.085us           656  
+                                aten::detach_         0.00%     252.941us         0.01%     490.283us       0.747us           656  
+                                      detach_         0.00%     237.342us         0.00%     237.342us       0.362us           656  
+                              aten::embedding         0.08%       5.224ms         0.62%      39.198ms      22.033us          1779  
+                                aten::reshape         0.48%      30.408ms         1.17%      73.745ms       1.378us         53516  
+                                   aten::view         1.12%      70.141ms         1.12%      70.141ms       0.867us         80923  
+---------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 6.279s
+
+
+Top ops by self CPU time:
+---------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                         Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+---------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                     aten::mm        21.52%        1.351s        25.21%        1.583s      36.243us         43680  
+                              hipLaunchKernel        13.01%     817.097ms        13.01%     817.097ms       2.283us        357939  
+                                    aten::mul         6.65%     417.563ms         9.03%     566.684ms       6.801us         83325  
+                                  aten::copy_         5.50%     345.345ms         9.19%     577.271ms       8.172us         70640  
+                          hipMemcpyWithStream         5.21%     327.069ms         5.21%     327.069ms     152.408us          2146  
+                                    aten::add         4.86%     305.332ms         6.47%     406.457ms       7.974us         50972  
+                     hipExtModuleLaunchKernel         3.69%     232.000ms         3.69%     232.000ms       5.310us         43688  
+                                    aten::pow         3.01%     188.999ms         4.05%     254.212ms      10.022us         25365  
+                                   aten::mean         2.82%     177.050ms         3.62%     227.520ms       8.970us         25365  
+                                    aten::cat         2.78%     174.544ms         4.11%     258.323ms       8.371us         30861  
+                                 aten::matmul         2.41%     151.247ms        31.34%        1.968s      44.100us         44625  
+                          aten::empty_strided         2.10%     131.657ms         2.10%     131.657ms       1.972us         66766  
+                               aten::_to_copy         1.73%     108.332ms        10.42%     654.335ms      11.673us         56054  
+                                  aten::rsqrt         1.71%     107.518ms         2.32%     145.431ms       5.734us         25365  
+                              aten::transpose         1.48%      92.791ms         2.11%     132.324ms       1.416us         93474  
+               aten::_flash_attention_forward         1.42%      89.066ms         2.89%     181.396ms      29.713us          6105  
+                             aten::as_strided         1.12%      70.186ms         1.12%      70.186ms       0.347us        202029  
+                                   aten::view         1.12%      70.141ms         1.12%      70.141ms       0.867us         80923  
+                        _native::bmm_triton_0         1.12%      70.095ms         1.55%      97.624ms     103.305us           945  
+                                      aten::t         1.02%      63.815ms         1.86%     116.566ms       2.668us         43689  
+---------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 6.279s
+

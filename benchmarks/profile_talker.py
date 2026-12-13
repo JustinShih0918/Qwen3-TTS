@@ -99,7 +99,11 @@ def main():
     kernels = [e for e in prof.events() if e.device_type == DeviceType.CUDA]
     cuda_total_us = sum(e.device_time for e in kernels)
     launches = sum(e.count for e in events if e.key in ("cudaLaunchKernel", "cuLaunchKernel", "cudaLaunchKernelExC",
-                                                       "cudaGraphLaunch"))
+                                                       "cudaGraphLaunch",
+                                                       # ROCm/HIP runtime names
+                                                       "hipLaunchKernel", "hipModuleLaunchKernel",
+                                                       "hipExtModuleLaunchKernel", "hipExtLaunchKernel",
+                                                       "hipGraphLaunch"))
     print(f"\n=== torch.profiler ({n} frames) ===")
     print(f"  wall (with profiler overhead): {wall_p*1000:.1f} ms")
     print(f"  sum of GPU kernel time:        {cuda_total_us/1000:.1f} ms  -> GPU busy ~{cuda_total_us/1000/(wall*1000)*100:.1f}% of un-profiled wall")
@@ -110,7 +114,8 @@ def main():
     fam = defaultdict(float)
     for e in kernels:
         k = e.name
-        key = ("gemv/gemm" if any(x in k for x in ("gemv", "gemm", "cutlass", "sm80_xmma", "sm89", "ampere")) else
+        key = ("gemv/gemm" if any(x in k for x in ("gemv", "gemm", "cutlass", "sm80_xmma", "sm89", "ampere",
+                                                    "Cijk_", "wvSplitK", "LLGemm")) else  # + ROCm Tensile/hipBLASLt
                "flash-attn" if "flash" in k else
                "triton:" + k.split("_kernel")[0].lstrip("_") if "kernel" in k and k.startswith("_") else
                "topk/sort" if ("topk" in k.lower() or "sort" in k.lower() or "radix" in k.lower()) else

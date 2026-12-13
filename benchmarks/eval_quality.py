@@ -83,7 +83,7 @@ def impl_mode_and_seeds(impl):
 def generate(args):
     from common import configure, load
 
-    tts = load()
+    tts = load(attn=args.attn)
     items = test_set()
     for impl in args.impls.split(","):
         mode, seeds = impl_mode_and_seeds(impl)
@@ -234,11 +234,15 @@ def score(args):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["generate", "score"])
     ap.add_argument("--impls", default="hf,hf-seedB,fast")
     ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--attn", default="flash_attention_2", help="HF attention for loading (AMD: sdpa)")
+    ap.add_argument("--out-dir", default=OUT, help="where wavs and reports go (default results/quality)")
     args = ap.parse_args()
+    OUT = args.out_dir
     generate(args) if args.stage == "generate" else score(args)
 
 

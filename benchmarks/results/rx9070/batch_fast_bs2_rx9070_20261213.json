@@ -1,0 +1,17 @@
+{
+  "medium": {
+    "batch": 2,
+    "frames": 296.5,
+    "audio_sec": 23.72,
+    "talker_s": 1.8943432200030657,
+    "decode_s": 0.3970367174988496,
+    "total_s": 2.2913799375019153,
+    "talker_ms_per_step": 12.339072565257535,
+    "talker_frames_per_s": 156.61558208646363,
+    "rtf": 0.09658379089090041
+  },
+  "_meta": {
+    "mode": "fast@triton",
+    "peak_mem_gib": 3.886509418487549
+  }
+}

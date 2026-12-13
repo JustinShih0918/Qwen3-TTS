@@ -15,6 +15,7 @@
 # limitations under the License.
 import base64
 import io
+import os
 import urllib.request
 from typing import List, Optional, Tuple, Union
 from urllib.parse import urlparse
@@ -39,6 +40,32 @@ AudioInput = Union[
     List[str],
     List[np.ndarray],
 ]
+
+
+def _decode_bucket() -> int:
+    """Frames to round the 12Hz decoder input up to (0 = off).
+
+    The decoder's convolution shapes depend on the number of frames. On ROCm, MIOpen picks kernels
+    per shape (a search, or an untuned fallback), so a TTS service that sees a new length on every
+    request never reuses a tuned kernel. Padding to a multiple of 50 frames (4 s of audio) bounds the
+    number of distinct shapes, so tuned kernels are reused. Padding uses -1, which the decoder treats
+    as padding and trims from the output. Default: 50 on ROCm, off elsewhere. Override with
+    QWEN_TTS_DECODE_BUCKET=<frames>.
+    """
+    env = os.environ.get("QWEN_TTS_DECODE_BUCKET")
+    if env is not None:
+        return max(0, int(env))
+    return 50 if getattr(torch.version, "hip", None) else 0
+
+
+def _pad_to_bucket(codes: torch.Tensor) -> torch.Tensor:
+    """codes: [B, T, Q] long (-1 = padding). Right-pad T to a multiple of the decode bucket."""
+    bucket = _decode_bucket()
+    T = codes.shape[1]
+    if bucket <= 0 or T % bucket == 0:
+        return codes
+    pad = bucket - T % bucket
+    return torch.cat([codes, codes.new_full((codes.shape[0], pad, codes.shape[2]), -1)], dim=1)
 
 
 class Qwen3TTSTokenizer:
@@ -355,7 +382,7 @@ class Qwen3TTSTokenizer:
                 wav_tensors = dec.audio_values
 
             elif model_type == "qwen3_tts_tokenizer_12hz":
-                dec = self.model.decode(audio_codes_padded, return_dict=True)
+                dec = self.model.decode(_pad_to_bucket(audio_codes_padded), return_dict=True)
                 wav_tensors = dec.audio_values
 
             else:

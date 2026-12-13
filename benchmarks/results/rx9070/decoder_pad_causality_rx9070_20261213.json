@@ -1,0 +1,55 @@
+{
+ "loaded_dtype": "torch.bfloat16",
+ "upsample": 1920,
+ "bucket": 50,
+ "cases": [
+  {
+   "dtype": "loaded",
+   "L": 61,
+   "max_all": 0.009342193603515625,
+   "max_tail2frames": 0.0068359375,
+   "max_before_tail": 0.009342193603515625,
+   "snr_db": 40.24250030517578
+  },
+  {
+   "dtype": "loaded",
+   "L": 137,
+   "max_all": 0.0068359375,
+   "max_tail2frames": 0.001953125,
+   "max_before_tail": 0.0068359375,
+   "snr_db": 44.71409320831299
+  },
+  {
+   "dtype": "loaded",
+   "L": 233,
+   "max_all": 0.0,
+   "max_tail2frames": 0.0,
+   "max_before_tail": 0.0,
+   "snr_db": 232.17771530151367
+  },
+  {
+   "dtype": "float32",
+   "L": 61,
+   "max_all": 0.0,
+   "max_tail2frames": 0.0,
+   "max_before_tail": 0.0,
+   "snr_db": 226.64899826049805
+  },
+  {
+   "dtype": "float32",
+   "L": 137,
+   "max_all": 0.0,
+   "max_tail2frames": 0.0,
+   "max_before_tail": 0.0,
+   "snr_db": 230.15666961669922
+  },
+  {
+   "dtype": "float32",
+   "L": 233,
+   "max_all": 0.0,
+   "max_tail2frames": 0.0,
+   "max_before_tail": 0.0,
+   "snr_db": 232.18555450439453
+  }
+ ]
+}

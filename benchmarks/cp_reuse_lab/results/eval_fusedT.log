@@ -1,0 +1,20 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+unfused CP tv_mean 0.4176 argmax 0.4257 | Talker tv_mean 0.0150
+fused CP tv_mean 0.4175 argmax 0.4256 | Talker tv_mean 0.0150
+fusedT CP tv_mean 0.4175 argmax 0.4276 | Talker tv_mean 0.0153
+unfused2 CP tv_mean 0.4176 argmax 0.4257 | Talker tv_mean 0.0150

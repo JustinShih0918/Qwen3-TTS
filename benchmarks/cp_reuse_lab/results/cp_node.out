@@ -1,0 +1,16 @@
+kernels/replay 810 total DRAM MB 716.3
+   250.7 MB   80x    10797 us  cp_gemv (1536, 1, 1)
+   227.0 MB  160x     9754 us  cp_gemv (256, 1, 1)
+   175.6 MB   80x     7185 us  cp_gemv (1024, 1, 1)
+    32.9 MB   15x     1385 us  cp_gemv (512, 1, 1)
+    11.1 MB   75x     1890 us  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits
+     7.1 MB  150x     1412 us  _add_rmsnorm_kernel
+     3.4 MB   15x      464 us  _sample_topk_kernel
+     2.4 MB   75x      558 us  _qk_norm_rope_kernel
+     2.3 MB   28x      367 us  void at::index_elementwise_kernel<128, 4, void at::gpu_index
+     2.3 MB   15x      240 us  _rmsnorm_kernel
+     0.6 MB   75x      230 us  _silu_mul_kernel
+     0.4 MB   16x      221 us  void at::<unnamed>::indexSelectSmallIndex<c10::BFloat16, lon
+     0.3 MB   23x       72 us  void at::<unnamed>::CatArrayBatchedCopy_alignedK_contig<at::
+     0.1 MB    1x       23 us  void at::reduce_kernel<128, 4, at::ReduceOp<c10::BFloat16, a
+     0.0 MB    2x       12 us  void at::vectorized_gather_kernel<16, long>(char *, char *, 

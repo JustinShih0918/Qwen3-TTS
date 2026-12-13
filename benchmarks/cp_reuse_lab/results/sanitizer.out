@@ -1,0 +1,18 @@
+== memcheck
+checked 6 (seed,step) pairs; worst cosine 0.999469 at (0, 1, 0.1); cases with cos<0.999: 0; worst KV abs diff 0.500
+========= ERROR SUMMARY: 0 errors
+== racecheck
+checked 6 (seed,step) pairs; worst cosine 0.999469 at (0, 1, 0.1); cases with cos<0.999: 0; worst KV abs diff 0.500
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+== synccheck
+checked 6 (seed,step) pairs; worst cosine 0.999469 at (0, 1, 0.1); cases with cos<0.999: 0; worst KV abs diff 0.500
+========= ERROR SUMMARY: 0 errors
+== initcheck
+=========     Uninitialized access at 0x7bb1de000 on access by cudaMemcpy source
+=========     Uninitialized access at 0x7bb1de020 on access by cudaMemcpy source
+=========     Uninitialized access at 0x7bb1de040 on access by cudaMemcpy source
+=========     Uninitialized access at 0x7bb1de060 on access by cudaMemcpy source
+=========     Uninitialized access at 0x7bb1de080 on access by cudaMemcpy source
+Traceback (most recent call last):
+torch.AcceleratorError: CUDA error: the launch timed out and was terminated
+========= ERROR SUMMARY: 160704 errors

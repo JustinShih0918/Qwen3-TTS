@@ -1,0 +1,23 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+base   median 3.246 ms/frame  min 3.242
+fused  median 2.966 ms/frame  min 2.960
+base   median 3.298 ms/frame  min 3.294
+fused  median 3.063 ms/frame  min 3.061
+base   median 3.299 ms/frame  min 3.288
+fused  median 2.975 ms/frame  min 2.969
+{'base': 3.298, 'fused': 2.975}

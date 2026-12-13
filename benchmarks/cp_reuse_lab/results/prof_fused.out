@@ -1,0 +1,30 @@
+[base] wall 3.247 ms/frame, GPU kernel sum 2.978, kernels/frame 1128
+    1.611 ms   448.0/frame  avg   3.60 us  cp_gemv
+    0.674 ms   103.2/frame  avg   6.53 us  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 
+    0.220 ms   206.4/frame  avg   1.07 us  _add_rmsnorm_kernel
+    0.111 ms    16.0/frame  avg   6.93 us  _sample_topk_kernel
+    0.083 ms   103.2/frame  avg   0.81 us  _qk_norm_rope_kernel
+    0.080 ms   103.2/frame  avg   0.78 us  _silu_mul_kernel
+    0.055 ms    28.2/frame  avg   1.95 us  void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<1
+    0.042 ms    30.0/frame  avg   1.41 us  void at::native::index_elementwise_kernel<128, 4, at::native::gpu_inde
+    0.020 ms    17.0/frame  avg   1.19 us  void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFl
+    0.018 ms    24.0/frame  avg   0.75 us  void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_c
+    0.016 ms    16.0/frame  avg   0.98 us  _rmsnorm_kernel
+    0.008 ms     0.6/frame  avg  13.83 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_3
+    0.005 ms     0.2/frame  avg  26.15 us  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_12
+    0.004 ms     1.0/frame  avg   3.73 us  void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::BFloa
+[fused] wall 2.979 ms/frame, GPU kernel sum 2.736, kernels/frame 820
+    1.124 ms   294.0/frame  avg   3.82 us  cp_gemv_p
+    0.794 ms   154.0/frame  avg   5.15 us  cp_gemv
+    0.222 ms    33.2/frame  avg   6.70 us  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 
+    0.192 ms    70.0/frame  avg   2.74 us  cp_attn
+    0.110 ms    16.0/frame  avg   6.84 us  _sample_topk_kernel
+    0.080 ms    66.4/frame  avg   1.20 us  _add_rmsnorm_kernel
+    0.056 ms    28.2/frame  avg   1.98 us  void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<1
+    0.030 ms    33.2/frame  avg   0.91 us  _qk_norm_rope_kernel
+    0.026 ms    33.2/frame  avg   0.80 us  _silu_mul_kernel
+    0.022 ms    17.0/frame  avg   1.30 us  void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFl
+    0.018 ms    24.0/frame  avg   0.74 us  void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_c
+    0.011 ms    17.0/frame  avg   0.65 us  memcpy32_post
+    0.008 ms     0.6/frame  avg  13.71 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_3
+    0.005 ms     0.2/frame  avg  26.26 us  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_12

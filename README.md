@@ -9,6 +9,7 @@
 - 量化實驗室（程式、重現、交接）：[`benchmarks/quant_lab/README.md`](benchmarks/quant_lab/README.md)
 - 完整優化日誌（所有表格與出處）：[`benchmarks/QUANT_OPTLOG_zh-TW.md`](benchmarks/QUANT_OPTLOG_zh-TW.md)
 - CP 瓶頸分析：[`benchmarks/quant_lab/docs/CP_BOTTLENECK_PROFILING_zh-TW.md`](benchmarks/quant_lab/docs/CP_BOTTLENECK_PROFILING_zh-TW.md) · 權重分布分析：[`benchmarks/quant_lab/docs/WEIGHT_DISTRIBUTION_zh-TW.md`](benchmarks/quant_lab/docs/WEIGHT_DISTRIBUTION_zh-TW.md)
+- CP + Talker fused decode kernels（`FUSED_*` 開關，預設關閉）：[`benchmarks/cp_reuse_lab/README.md`](benchmarks/cp_reuse_lab/README.md)
 
 ---
 
@@ -36,7 +37,7 @@
 3. **QAD**（以 BF16 為 teacher 的 KL 蒸餾，STE + 可學 scale）套用在 CP 與 Talker：訓練數分鐘到約 10 分鐘，輸出格式不變。
 4. **完整驗證**：batch-1 ms/frame、e2e（RTF/TTFA）、torch.profiler kernel 分佈、Nsight Compute DRAM、96 句 × 3 seed 品質、逐句異常（runaway / 亂碼）掃描。
 5. **CP 瓶頸與權重分布分析**，指出後續優化方向（見下）。
-6. **CP fused kernel 原型**（另一條 thread，程式碼尚未進本分支，見第 6 節）。
+6. **CP + Talker fused decode kernels**（`benchmarks/cp_reuse_lab/`，已進分支，`FUSED_CP` / `FUSED_TALKER` 預設關閉）：ms/frame 3.292 → 2.935（▼10.8%🟢），品質無退化，見第 6 節。
 
 ## 3. 觀察到的結果
 
@@ -44,7 +45,7 @@
 |---|---|
 | **QAD 在格式不變下降低約 40% 誤差**，速度與 clip-GPTQ 相同 | CP TV 0.265 → 0.158；ms/frame 3.245 vs 3.288 |
 | **推薦配置已不是頻寬瓶頸**：DRAM 3286 → 694 MB/frame，只用實測可達頻寬（768 GB/s）約 27% | Nsight graph 模式 |
-| **CP 的瓶頸是小 kernel 串接，不是權重重讀**：W4 stack 42 MiB 放得進 48 MiB L2，冷 vs 暖 CP graph 2.018 vs 1.995 ms（▼1%）；L2 evict hint ±2%；persisting window 讓 CP DRAM 84 → 240 MB（▲186%🔴） | `cp_reuse_lab` → CP 瓶頸分析 |
+| **CP 的瓶頸是小 kernel 串接，不是權重重讀**：W4 stack 42 MiB 放得進 48 MiB L2，冷 vs 暖 CP graph 2.018 vs 1.995 ms（▼1%）；L2 evict hint ±2%；persisting window 讓 CP DRAM 84 → 240 MB（▲186%🔴） | [`benchmarks/cp_reuse_lab/`](benchmarks/cp_reuse_lab/README.md) → CP 瓶頸分析 |
 | 每 frame 約 1128 個 kernel；packed GEMV 約 54%、attention 約 25%、norm/RoPE/SiLU 等小 kernel 約 13% | torch.profiler |
 | **BF16 本身也有罕見 runaway**（一句 38.7 s、WER 1715%）；推薦配置 576 clips 中有 2 句異常，與 BF16 同量級，無法區分發生率 | 品質報告 §9.4 |
 | **Talker W4 的中文亂碼**：非 QAD 在 seed C 有 1 句（CER 130%）；QAD 後 288 句中 0 句。樣本太少，**不能說已消除**，故列為可選 | 品質報告 |
@@ -70,11 +71,11 @@ cd benchmarks/quant_lab
 - **進度與決策**：[`benchmarks/quant_lab/STATUS.md`](benchmarks/quant_lab/STATUS.md)（簡短）、[`benchmarks/QUANT_OPTLOG_zh-TW.md`](benchmarks/QUANT_OPTLOG_zh-TW.md)（完整，含決策表與負面結果）。
 - **檔案地圖**：見 `benchmarks/quant_lab/README.md` §5。
 - **已知限制 / 未驗證**：單一 GPU（RTX 5070 Ti）；品質樣本有限（3 seed × 192 clips），未做 UTMOS 與人耳聽測；Talker W4 + QAD 未升為推薦；NF4/NVFP4 速度未量；QAD 權重未入版控；早期 e2e 的 RTF/TTFA 數字與乾淨副本重測不一致，以本表為準。
-- 分支慣例：優化以 `cp-opt` 上的 commit 版本累積（`quant:`、`docs:` 前綴），不另開獨立分支。
+- 分支慣例：優化以 `cp-opt` 上的 commit 版本累積（`quant:`、`fused:`、`docs:` 前綴），不另開獨立分支。
 
 ## 6. 接續研究方向
 
-1. **CP + Talker kernel fusion**（最大的剩餘空間）：瓶頸是每 frame 約 1128 個小 kernel。CP fused 原型已驗證 ms/frame 3.32 → 3.04（▼8.4%🟢）、kernels/frame 1128 → 820、品質無差異、memcheck/racecheck/synccheck 0 錯誤；**最新結果：CP + Talker fused 3.292 → 2.935 ms/frame（▼10.8%🟢），品質無退化**，尚未進分支，將作為 `cp-opt` 的後續 commit，並把剩餘小 kernel 改寫成 CUDA。
+1. **CP + Talker kernel fusion**（最大的剩餘空間）：瓶頸是每 frame 約 1128 個小 kernel。CP fused 原型已驗證 ms/frame 3.32 → 3.04（▼8.4%🟢）、kernels/frame 1128 → 820、品質無差異、memcheck/racecheck/synccheck 0 錯誤；**最新結果：CP + Talker fused 3.292 → 2.935 ms/frame（▼10.8%🟢），品質無退化**。**已進分支**：[`benchmarks/cp_reuse_lab/`](benchmarks/cp_reuse_lab/README.md)，以 `FUSED_CP=1 FUSED_TALKER=1` 開啟（預設關閉）。下一步是 GEMV 調校、PDL（programmatic dependent launch）與剩餘小 kernel 改寫成 CUDA。
 2. **NF4 LUT GEMV（batch 1）**：NF4 + QAD 的 TV 最低，需實測速度後決定是否取代 INT4。
 3. **Talker W4 + QAD 的更多樣本驗證**（更多 seed、UTMOS、聽測）；若持續 0 亂碼，可升為推薦並再省約 0.2 ms/frame。
 4. 其他：CP 專用 decode attention（KV ≤ 17 token）、K=1024 GEMV 的 split-K / 多 row 調校（預估收益，未實測）。

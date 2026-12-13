@@ -1,0 +1,23 @@
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP graph time: cold(after 450MB stream) 2.018 ms, warm 1.995 ms
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+profiled
+1425.4 MB hit 0.4 us 3344
+235.0 MB hit 73.0 us 2278
+1413.7 MB hit 0.4 us 3374
+235.1 MB hit 73.0 us 2287
+1420.7 MB hit 2.9 us 3276
+235.0 MB hit 73.0 us 2252
+1417.3 MB hit 0.4 us 3303
+235.5 MB hit 73.0 us 2235
+1421.8 MB hit 0.3 us 3266
+238.7 MB hit 72.7 us 2261
+1437.0 MB hit 0.4 us 3777
+235.1 MB hit 73.0 us 2240
+247.5 MB hit 72.0 us 2218
+237.3 MB hit 72.8 us 2243
+237.7 MB hit 72.8 us 2240
+237.5 MB hit 72.7 us 2266
+235.0 MB hit 73.0 us 2259
+246.3 MB hit 72.2 us 2291

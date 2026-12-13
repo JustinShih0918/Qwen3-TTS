@@ -1,0 +1,2 @@
+checked 224 (seed,step) pairs; worst cosine 0.983845 at (12, 10, 0.1); cases with cos<0.999: 27; worst KV abs diff 5.500
+noise floor (unfused vs unfused with 1-ulp input noise): worst cosine 0.987536, cases cos<0.999: 32

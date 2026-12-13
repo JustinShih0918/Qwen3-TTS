@@ -1,11 +1,11 @@
 # quant_lab — Qwen3-TTS-12Hz-0.6B 量化實驗與交接說明
 
-> 分支 `cp-opt`(Code Predictor / 推論優化的總分支;量化是其中的 `quant:` 版本)· 基準 `origin/docker-dev-env` @ `100ee98` · GPU RTX 5070 Ti(sm_120,16 GB)· 日期 2026-12-13 ~ 14
+> 分支 `cp-opt`(Code Predictor / 推論優化的總分支;量化是其中的 `quant:` 版本)· 基準 `origin/docker-dev-env` @ `100ee98` · GPU RTX 5070 Ti(16 GB)· 日期 2026-12-13 ~ 14
 >
 > 圖例:**↓** = 越低越好、**↑** = 越高越好(標在欄名);▼/▲ = 相對基準列的降/升;🟢 = 變好、🔴 = 變差。
 > 詳細報告:[`../QUANT_OPTLOG_zh-TW.md`](../QUANT_OPTLOG_zh-TW.md)(所有表格與出處)· 敏感度明細:[`RESULTS_zh-TW.md`](RESULTS_zh-TW.md) · 簡短交接:[`STATUS.md`](STATUS.md)
 
-這個目錄是**獨立的量化實驗室**:程式全在 `benchmarks/quant_lab/`,不修改 repo 既有檔案,以 `F.linear` shim 把量化權重掛進 `100ee98` 的 fast path。
+這個目錄是**獨立的量化實驗室**:程式全在 `benchmarks/quant_lab/`,不修改 repo 既有檔案,以 `F.linear` shim 把量化權重掛進 `100ee98`,所有對照都以它為基準。
 
 ---
 
@@ -13,9 +13,9 @@
 
 **推薦配置**:Code Predictor(CP)5 層 stack 用 **INT4 g64 + QAD**,CP 15 個 heads 用 W8,CP 的 2-token prefill 改走 GEMV,Talker 28 層與 codec_head 用 W8。QAD 產生的權重與一般 INT4 clip-GPTQ **格式完全相同**(nibble + fp32 group scale),所以不需要新 kernel,也不增加成本。
 
-| 配置(batch 1、CUDA Graph、medium) | ms/frame ↓ | 加速 ↑ | RTF ↓ | TTFA@4f ms ↓ | DRAM 讀取 MB/frame ↓ |
+| 配置(batch 1、medium) | ms/frame ↓ | 加速 ↑ | RTF ↓ | TTFA@4f ms ↓ | DRAM 讀取 MB/frame ↓ |
 |---|---:|---:|---:|---:|---:|
-| BF16(repo fast) | 6.516 — | 1.00× — | 0.0858 — | 44 — | 3286 — |
+| BF16 基準(`100ee98`) | 6.516 — | 1.00× — | 0.0858 — | 44 — | 3286 — |
 | INT4 clip-GPTQ + Talker W8(前版推薦) | 3.288 ▼50%🟢 | 1.98× ▲98%🟢 | 0.0448 ▼48%🟢 | 32 ▼27%🟢 | 694 ▼79%🟢 |
 | **CP QAD + Talker W8(推薦)** | **3.245 ▼50%🟢** | **2.01× ▲101%🟢** | **0.0459 ▼47%🟢** | **34 ▼23%🟢** | **694 ▼79%🟢** |
 | CP QAD + Talker W4 QAD(可選,較激進) | 3.053 ▼53%🟢 | 2.13× ▲113%🟢 | 0.0423 ▼51%🟢 | 31 ▼30%🟢 | 554 ▼83%🟢 |
@@ -32,7 +32,7 @@
 
 ### 2.1 基準更正
 
-repo 上的正式進度是 `origin/docker-dev-env`(`100ee98`,Justin 的 BF16 fast path:CUDA Graph + Triton)。先前本機工作樹上的 `perf/cp-precision-cache` 變更是 GPT Codex 的實驗半成品,**不是組員基準**。本目錄所有正式數字都在乾淨的 `100ee98` 副本重測(`REPO_HOST` 指向 `git archive origin/docker-dev-env` 的結果);Codex 的 GEMV kernel 原始碼被 vendored 進來(`cp_gemv.cu`、`cp_load.cuh`,`VENDORED.sha256` 可核對),但 lab 不依賴 Codex 對 `fast_generate.py` 的修改。
+所有數字的基準是 `origin/docker-dev-env` @ `100ee98`。先前本機工作樹上的 `perf/cp-precision-cache` 變更是 GPT Codex 的實驗半成品,**不是組員基準**;本目錄所有正式數字都在乾淨的 `100ee98` 副本重測(`REPO_HOST` 指向 `git archive origin/docker-dev-env` 的結果)。Codex 的 GEMV kernel 原始碼被 vendored 進來(`cp_gemv.cu`、`cp_load.cuh`,`VENDORED.sha256` 可核對),但 lab 不依賴 Codex 對其他檔案的修改。
 
 ### 2.2 方法時間線(研究文件的穩健主線 → 前沿主線)
 
@@ -75,7 +75,7 @@ QAD 只改變「哪些整數 code 與 scale」,不改變格式,所以 ms/frame �
 repo 的 BF16 `fast` 在取樣下偶爾失控(seed A 一句 38.7 s、WER 1715%;seed B 一句 14.5 s)。推薦配置在 576 clips 中也有 2 句異常(一句多 4 s 的停頓、一句 39.9 s runaway)。**每組 1–2 句,無法區分發生率差異**,評估量化品質時請把 BF16 當作同樣會有 runaway 的對照,不要把單一異常句直接歸咎於量化。
 
 ### 3.4 推薦配置不再是頻寬瓶頸
-Nsight:DRAM 讀取 3286 → 694 MB/frame(▼79%🟢),只用實測可達頻寬(D2D 768 GB/s)的約 27%。torch.profiler(每 frame):packed GEMV 約 54%、flash-attn 約 25%、Triton 小 kernel 約 13%、sampling 約 4%;kernels/frame 約 1128。
+Nsight:DRAM 讀取 3286 → 694 MB/frame(▼79%🟢),只用實測可達頻寬(D2D 768 GB/s)的約 27%。torch.profiler(每 frame):packed GEMV 約 54%、attention 約 25%、norm / RoPE / SiLU 等小 kernel 約 13%、sampling 約 4%;kernels/frame 約 1128。
 
 ### 3.5 CP 的瓶頸是小 kernel 串接,不是權重重讀(`docs/CP_BOTTLENECK_PROFILING_zh-TW.md`)
 | 項目 | 結果 |
@@ -93,11 +93,21 @@ Nsight:DRAM 讀取 3286 → 694 MB/frame(▼79%🟢),只用實測可達頻寬(D2
 - **massive channel**:所有 down_proj 的輸入都有極端 channel(kurtosis 3e4–1e5;CP L2 down 的 ch 2016 rms 為中位數 17 萬倍;Talker 28 層中 13 層前 10 channel 佔 ≥ 86% 誤差權重)。keep-k 實測有益但小(GPTQ 已補償大部分)。
 - **NF4 有潛力**:weight-only 誤差比 INT4 clip 低約 8–15%,TV 上 NF4 + QAD 最好(CP 0.132、Talker 0.057)——但需要 LUT GEMV。
 
+### 3.7 CP fused kernel 原型(另一條 thread;程式碼不在本版,數字引用其驗證結果)
+針對 3.5 的發現,把 norm / SiLU 併入 GEMV prologue、q/k norm + RoPE + KV append + attention 併成單 kernel:
+
+| 項目 | 未融合 | 融合 |
+|---|---:|---:|
+| kernels / frame ↓ | 1128 | 820 ▼27%🟢 |
+| ms/frame ↓(e2e,推薦配置) | 3.32 | 3.04 ▼8.4%🟢 |
+
+正確性:逐層輸出 cosine ≥ 0.9999;96 句品質與未融合無差異;`compute-sanitizer` memcheck / racecheck / synccheck 0 錯誤。早先一次「不吻合」經查是 bf16 數值敏感度,不是 bug(對未融合路徑加 1 ulp 輸入雜訊也會出現同量級的差異)。
+
 ---
 
 ## 4. 如何重現
 
-**環境**:Docker image `qwen3-tts-bench-bench`(PyTorch 2.8.0+cu128、Triton 3.4、FlashAttention 2.8.3、Nsight Compute 2025.1.1)、volume `qwen3-tts-bench_hf-cache`、checkpoint `85e237c12c027371202489a0ec509ded67b5e4b5`(Qwen3-TTS-12Hz-0.6B-CustomVoice);品質評分用 `openai/whisper-large-v3-turbo`(`41f01f3f…`)與 `microsoft/wavlm-base-plus-sv`(`feb593a6…`),需 `--offline` 並傳 snapshot 路徑、`--asr-batch-size 1`。`run.sh` 內的 `D:/Projects/...` 路徑是作者機器的 mount,換機器請改。
+**環境**:Docker image `qwen3-tts-bench-bench`(PyTorch 2.8.0+cu128、Nsight Compute 2025.1.1)、volume `qwen3-tts-bench_hf-cache`、checkpoint `85e237c12c027371202489a0ec509ded67b5e4b5`(Qwen3-TTS-12Hz-0.6B-CustomVoice);品質評分用 `openai/whisper-large-v3-turbo`(`41f01f3f…`)與 `microsoft/wavlm-base-plus-sv`(`feb593a6…`),需 `--offline` 並傳 snapshot 路徑、`--asr-batch-size 1`。`run.sh` 內的 `D:/Projects/...` 路徑是作者機器的 mount,換機器請改。
 
 ```bash
 cd benchmarks/quant_lab
@@ -150,7 +160,7 @@ python build_optlog.py                     # 由 results/ 重建優化日誌表�
 
 ## 6. 接續研究方向
 
-1. **CP / Talker kernel fusion**(最大的剩餘空間):§3.5 指出瓶頸是每 frame 約 1128 個小 kernel。另一條 thread 的 CP 融合原型(norm / SiLU 併入 GEMV prologue,q/k norm + RoPE + KV append + attention 單 kernel;kernels/frame 1128 → 820)已驗證:ms/frame 3.32 → 3.04(▼8.4%🟢)、96 句品質與未融合無差異、memcheck/racecheck/synccheck 0 錯誤。正在擴展到 Talker,並把 Triton 小 kernel 改寫成 CUDA。該程式碼會作為 `cp-opt` 上的後續 commit,不在本版。
+1. **CP / Talker kernel fusion**(最大的剩餘空間):見 3.7,CP 原型已驗證(ms/frame ▼8.4%🟢),正在擴展到 Talker,並把剩餘的小 kernel 改寫成 CUDA。程式碼會作為 `cp-opt` 上的後續 commit,不在本版。
 2. **NF4 LUT GEMV(batch 1)**:NF4 + GPTQ 已有 TV 優勢(CP 0.218 vs 0.265),NF4 + QAD 最低(CP 0.132、Talker 0.057);需要 16-entry LUT 解碼並實測速度,再決定是否取代 INT4。
 3. **Talker W4 + QAD 的更多樣本驗證**:更多 seed、UTMOS、聽測;若 0 亂碼持續成立,可升為推薦並再省約 0.2 ms/frame。
 4. 其他:CP 專用 decode attention(KV ≤ 17 token)、GEMV 對 K=1024 的 split-K / 多 row 調校(預估收益,未實測)。

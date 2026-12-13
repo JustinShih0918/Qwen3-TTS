@@ -104,15 +104,33 @@ def compare(ref, out):
     return res
 
 
+def _set_attn(tts, impl):
+    for mod in tts.model.modules():
+        if hasattr(mod, "config") and hasattr(mod.config, "_attn_implementation"):
+            mod.config._attn_implementation = impl
+
+
 def main():
-    tts = load()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ref-attn", default="flash_attention_2",
+                    help="HF attention of the reference run (AMD: sdpa, flash-attn is not available)")
+    ap.add_argument("--floor-attn", default="sdpa",
+                    help="HF attention of the noise-floor run (AMD: eager)")
+    ap.add_argument("--impls", default="fast-eager,fast-eager-triton",
+                    help="fast-path modes to compare, optionally with @attn (see benchmarks/common.py)")
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "results", "teacher_forced.json"))
+    args = ap.parse_args()
+    tts = load(attn=args.ref_attn)
     eos = tts.model.config.talker_config.codec_eos_token_id
     cases = {
         "short": ([TEXTS["short"][0]], ["English"], ["Ryan"]),
         "medium": ([TEXTS["medium"][0]], ["Chinese"], ["Vivian"]),
         "batch2": ([TEXTS["short"][0], TEXTS["medium"][0]], ["English", "Chinese"], ["Ryan", "Vivian"]),
     }
-    impls = ["hf-sdpa(noise floor)", "fast-eager", "fast-eager-triton"]
+    floor_name = f"hf-{args.floor_attn}(noise floor)"
+    impls = [floor_name] + args.impls.split(",")
     print(f"{'case':7s} {'impl':22s} | {'talker max|d|':>13s} {'argmax':>7s} {'KL':>9s} {'TV':>7s} {'TVp99':>7s} | "
           f"{'cp max|d|':>9s} {'argmax':>7s} {'KL':>9s} {'TV':>7s} {'TVp99':>7s}")
     results = {}
@@ -129,14 +147,10 @@ def main():
         force = dict(tok=tok, cp=cp)
         ref = run_hf_forced(tts, inputs, force)
         for impl in impls:
-            if impl.startswith("hf-sdpa"):
-                for mod in tts.model.modules():
-                    if hasattr(mod, "config") and hasattr(mod.config, "_attn_implementation"):
-                        mod.config._attn_implementation = "sdpa"
+            if impl == floor_name:
+                _set_attn(tts, args.floor_attn)
                 out = run_hf_forced(tts, inputs, force)
-                for mod in tts.model.modules():
-                    if hasattr(mod, "config") and hasattr(mod.config, "_attn_implementation"):
-                        mod.config._attn_implementation = "flash_attention_2"
+                _set_attn(tts, args.ref_attn)
             else:
                 configure(tts, impl)
                 out = run_fast_forced(tts, inputs, force)
@@ -148,8 +162,7 @@ def main():
                   f"{c['kl_mean']:9.2e} {c['tv_mean']:7.4f} {c['tv_p99']:7.4f}")
             results.setdefault(name, {})[impl] = r
 
-    out = os.path.join(os.path.dirname(__file__), "results", "teacher_forced.json")
-    with open(out, "w") as f:
+    with open(args.out, "w") as f:
         json.dump(results, f, indent=1)
 
 

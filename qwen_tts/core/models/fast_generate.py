@@ -40,7 +40,28 @@ try:
 except Exception:  # pragma: no cover
     flash_attn_with_kvcache = None
 
+from . import attn_backends as A
 from . import fast_kernels as K
+
+# Attention backend: "flash" (flash-attn, NVIDIA), "sdpa" (torch SDPA over the static cache) or
+# "triton" (our split-K decode kernel). Default: flash if installed, else triton, else sdpa.
+# Override with QWEN_TTS_ATTN=flash|sdpa|triton.
+ATTN_BACKENDS = ("flash", "triton", "sdpa")
+
+
+def _default_attn_backend():
+    import os
+
+    want = os.environ.get("QWEN_TTS_ATTN")
+    if want:
+        if want not in ATTN_BACKENDS:
+            raise ValueError(f"QWEN_TTS_ATTN must be one of {ATTN_BACKENDS}, got {want!r}")
+        return want
+    if flash_attn_with_kvcache is not None:
+        return "flash"
+    if K.HAS_TRITON and getattr(A, "attn_with_kvcache_triton", None) is not None:
+        return "triton"
+    return "sdpa"
 
 
 # ----------------------------------------------------------------------------------------------
@@ -105,8 +126,9 @@ def _rope_table(inv_freq: torch.Tensor, max_pos: int, dtype, device):
 # Transformer stack (shared by talker and code predictor)
 # ----------------------------------------------------------------------------------------------
 class _Stack:
-    def __init__(self, layers, final_norm, cfg, eps, inv_freq, max_pos, use_triton, num_splits=0):
+    def __init__(self, layers, final_norm, cfg, eps, inv_freq, max_pos, use_triton, num_splits=0, attn="flash"):
         self.layers = _pack_layers(layers)
+        self.attn = attn
         # flash-attn split-KV: 0 = heuristic. For the code predictor the cache holds <= 17 tokens, so
         # splitting only adds a combine kernel; force 1 there.
         self.num_splits = num_splits
@@ -160,10 +182,7 @@ class _Stack:
             k = k.view(B, S, nkv, hd)
             v = v.view(B, S, nkv, hd)
             q, k = self._qk_norm_rope(q, k, L.qn, L.kn, cos, sin)
-            o = flash_attn_with_kvcache(
-                q, k_caches[i], v_caches[i], k=k, v=v, cache_seqlens=cache_seqlens, causal=True,
-                num_splits=self.num_splits,
-            )
+            o = self._attention(q, k_caches[i], v_caches[i], k, v, cache_seqlens)
             o = F.linear(o.view(B, S, nh * hd), L.w_o)
             x, h = self._add_rmsnorm(x, o, L.ln2)
             o = F.linear(self._silu_mul(F.linear(h, L.w_gu)), L.w_down)
@@ -171,9 +190,23 @@ class _Stack:
             x, h = self._add_rmsnorm(x, o, nxt)
         return h  # == final_norm(x)
 
+    def _attention(self, q, k_cache, v_cache, k, v, cache_seqlens):
+        if self.attn == "flash":
+            return flash_attn_with_kvcache(
+                q, k_cache, v_cache, k=k, v=v, cache_seqlens=cache_seqlens, causal=True,
+                num_splits=self.num_splits,
+            )
+        if self.attn == "triton":
+            return A.attn_with_kvcache_triton(q, k_cache, v_cache, k, v, cache_seqlens)
+        return A.attn_with_kvcache_sdpa(q, k_cache, v_cache, k, v, cache_seqlens)
+
     def alloc_cache(self, B, max_len):
         dev, dt = self.final_norm.device, self.final_norm.dtype
-        shape = (B, max_len, self.nkv, self.hd)
+        # flash-attn wants [B, L, nkv, hd]; the sdpa/triton backends use head-major [B, nkv, L, hd]
+        if self.attn == "flash":
+            shape = (B, max_len, self.nkv, self.hd)
+        else:
+            shape = (B, self.nkv, max_len, self.hd)
         ks = [torch.zeros(shape, device=dev, dtype=dt) for _ in self.layers]
         vs = [torch.zeros(shape, device=dev, dtype=dt) for _ in self.layers]
         return ks, vs
@@ -231,9 +264,12 @@ class SamplingCfg:
 class FastTalkerGenerator:
     """Drop-in replacement for ``talker.generate(...)`` used by ``Qwen3TTSForConditionalGeneration``."""
 
-    def __init__(self, talker, use_cuda_graph: bool = True, use_triton: bool = True):
-        if flash_attn_with_kvcache is None:
-            raise RuntimeError("fast path requires flash-attn (flash_attn_with_kvcache)")
+    def __init__(self, talker, use_cuda_graph: bool = True, use_triton: bool = True, attn: Optional[str] = None):
+        self.attn = attn or _default_attn_backend()
+        if self.attn == "flash" and flash_attn_with_kvcache is None:
+            raise RuntimeError("attn='flash' requires flash-attn (flash_attn_with_kvcache)")
+        if self.attn == "triton" and not (K.HAS_TRITON and getattr(A, "attn_with_kvcache_triton", None)):
+            raise RuntimeError("attn='triton' requires triton")
         self.talker = talker
         tcfg = talker.config
         ccfg = tcfg.code_predictor_config
@@ -249,10 +285,11 @@ class FastTalkerGenerator:
         self.talker_stack = _Stack(
             talker.model.layers, talker.model.norm, tcfg, tcfg.rms_norm_eps,
             talker.model.rotary_emb.inv_freq, tcfg.max_position_embeddings, self.use_triton,
+            attn=self.attn,
         )
         self.cp_stack = _Stack(
             cp.model.layers, cp.model.norm, ccfg, ccfg.rms_norm_eps,
-            cp.model.rotary_emb.inv_freq, self.G + 1, self.use_triton, num_splits=1,
+            cp.model.rotary_emb.inv_freq, self.G + 1, self.use_triton, num_splits=1, attn=self.attn,
         )
         self.codec_head = talker.codec_head.weight.data
         self.talker_embed = talker.model.codec_embedding.weight.data  # [V, H]

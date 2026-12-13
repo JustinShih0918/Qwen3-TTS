@@ -1841,12 +1841,15 @@ class Qwen3TTSForConditionalGeneration(Qwen3TTSPreTrainedModel, GenerationMixin)
 
         self.post_init()
 
-    def enable_fast_generate(self, use_cuda_graph: bool = True, use_triton: bool = True):
+    def enable_fast_generate(self, use_cuda_graph: bool = True, use_triton: bool = True, attn=None):
         """Switch talker decoding to the optimized path in ``fast_generate.py``
-        (static KV cache + fused kernels + CUDA graph). Call ``disable_fast_generate()`` to go back."""
+        (static KV cache + fused kernels + CUDA graph). Call ``disable_fast_generate()`` to go back.
+        ``attn``: "flash" | "triton" | "sdpa" | None (auto: flash if installed, else triton, else sdpa)."""
         from .fast_generate import FastTalkerGenerator
 
-        self.fast_generator = FastTalkerGenerator(self.talker, use_cuda_graph=use_cuda_graph, use_triton=use_triton)
+        self.fast_generator = FastTalkerGenerator(
+            self.talker, use_cuda_graph=use_cuda_graph, use_triton=use_triton, attn=attn
+        )
         return self
 
     def disable_fast_generate(self):

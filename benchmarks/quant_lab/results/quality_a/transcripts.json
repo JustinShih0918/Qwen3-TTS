@@ -1,0 +1,3458 @@
+{
+ "hf/en00_ryan_s0": {
+  "hyp": " \"'She said she would be here by noon.'",
+  "err": 0.25,
+  "sim": 0.8774954080581665,
+  "dur_per_char": 0.11851851851851852
+ },
+ "hf/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.8911410570144653,
+  "dur_per_char": 0.10074074074074074
+ },
+ "hf/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9701730608940125,
+  "dur_per_char": 0.08592592592592592
+ },
+ "hf/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9804258942604065,
+  "dur_per_char": 0.08
+ },
+ "hf/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9689998626708984,
+  "dur_per_char": 0.09882352941176471
+ },
+ "hf/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9750441908836365,
+  "dur_per_char": 0.08784313725490196
+ },
+ "hf/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9936922192573547,
+  "dur_per_char": 0.07215686274509804
+ },
+ "hf/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9891906976699829,
+  "dur_per_char": 0.07529411764705882
+ },
+ "hf/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9907538294792175,
+  "dur_per_char": 0.09350649350649351
+ },
+ "hf/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9846256375312805,
+  "dur_per_char": 0.0748051948051948
+ },
+ "hf/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9943097829818726,
+  "dur_per_char": 0.07688311688311689
+ },
+ "hf/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9865571856498718,
+  "dur_per_char": 0.07896103896103897
+ },
+ "hf/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9547886848449707,
+  "dur_per_char": 0.08228571428571428
+ },
+ "hf/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9808721542358398,
+  "dur_per_char": 0.07771428571428572
+ },
+ "hf/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.992704451084137,
+  "dur_per_char": 0.07657142857142858
+ },
+ "hf/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.989703357219696,
+  "dur_per_char": 0.07542857142857143
+ },
+ "hf/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9569471478462219,
+  "dur_per_char": 0.0787878787878788
+ },
+ "hf/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of word.",
+  "err": 0.07142857142857142,
+  "sim": 0.9512760639190674,
+  "dur_per_char": 0.10303030303030303
+ },
+ "hf/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9722929000854492,
+  "dur_per_char": 0.06787878787878789
+ },
+ "hf/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work,",
+  "err": 0.0,
+  "sim": 0.9644399285316467,
+  "dur_per_char": 0.06424242424242424
+ },
+ "hf/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9774520993232727,
+  "dur_per_char": 0.0896551724137931
+ },
+ "hf/en05_ryan_s1": {
+  "hyp": " The museum opens at nine in the morning and closes at six in the evening.",
+  "err": 0.0,
+  "sim": 0.8811219930648804,
+  "dur_per_char": 0.10344827586206896
+ },
+ "hf/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.987500786781311,
+  "dur_per_char": 0.08137931034482758
+ },
+ "hf/en05_aiden_s1": {
+  "hyp": " The museum opens at nine in the morning and closes at six in the evening.",
+  "err": 0.0,
+  "sim": 0.990678071975708,
+  "dur_per_char": 0.0910344827586207
+ },
+ "hf/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9756714701652527,
+  "dur_per_char": 0.07555555555555556
+ },
+ "hf/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9452056288719177,
+  "dur_per_char": 0.06814814814814815
+ },
+ "hf/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9767897129058838,
+  "dur_per_char": 0.060740740740740734
+ },
+ "hf/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9741686582565308,
+  "dur_per_char": 0.05925925925925926
+ },
+ "hf/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9696612358093262,
+  "dur_per_char": 0.08835820895522388
+ },
+ "hf/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9779056906700134,
+  "dur_per_char": 0.0955223880597015
+ },
+ "hf/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0,
+  "sim": 0.987644612789154,
+  "dur_per_char": 0.07761194029850746
+ },
+ "hf/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0,
+  "sim": 0.9941611289978027,
+  "dur_per_char": 0.0764179104477612
+ },
+ "hf/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9642326831817627,
+  "dur_per_char": 0.12133333333333333
+ },
+ "hf/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9796137809753418,
+  "dur_per_char": 0.11466666666666667
+ },
+ "hf/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9906713962554932,
+  "dur_per_char": 0.07066666666666667
+ },
+ "hf/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.983601987361908,
+  "dur_per_char": 0.07466666666666667
+ },
+ "hf/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9411875009536743,
+  "dur_per_char": 0.08135593220338982
+ },
+ "hf/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.97722327709198,
+  "dur_per_char": 0.08271186440677966
+ },
+ "hf/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9886620044708252,
+  "dur_per_char": 0.07728813559322033
+ },
+ "hf/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9887776970863342,
+  "dur_per_char": 0.07593220338983052
+ },
+ "hf/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9756340384483337,
+  "dur_per_char": 0.10666666666666666
+ },
+ "hf/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9832258224487305,
+  "dur_per_char": 0.0926984126984127
+ },
+ "hf/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9839746952056885,
+  "dur_per_char": 0.08253968253968254
+ },
+ "hf/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9722796678543091,
+  "dur_per_char": 0.09142857142857143
+ },
+ "hf/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9783174991607666,
+  "dur_per_char": 0.0896551724137931
+ },
+ "hf/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.8844703435897827,
+  "dur_per_char": 0.0896551724137931
+ },
+ "hf/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9735422134399414,
+  "dur_per_char": 0.08827586206896552
+ },
+ "hf/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9727153182029724,
+  "dur_per_char": 0.09241379310344829
+ },
+ "hf/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9720752239227295,
+  "dur_per_char": 0.27
+ },
+ "hf/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9814934134483337,
+  "dur_per_char": 0.22999999999999998
+ },
+ "hf/ch00_serena_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9767978191375732,
+  "dur_per_char": 0.21
+ },
+ "hf/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9693403840065002,
+  "dur_per_char": 0.19666666666666666
+ },
+ "hf/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9629931449890137,
+  "dur_per_char": 0.28
+ },
+ "hf/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9749479293823242,
+  "dur_per_char": 0.24000000000000002
+ },
+ "hf/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧!",
+  "err": 0.0,
+  "sim": 0.9784372448921204,
+  "dur_per_char": 0.20888888888888887
+ },
+ "hf/ch01_serena_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9521239995956421,
+  "dur_per_char": 0.26666666666666666
+ },
+ "hf/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9790463447570801,
+  "dur_per_char": 0.29333333333333333
+ },
+ "hf/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9743826389312744,
+  "dur_per_char": 0.27555555555555555
+ },
+ "hf/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.96003657579422,
+  "dur_per_char": 0.21333333333333332
+ },
+ "hf/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9719730615615845,
+  "dur_per_char": 0.21777777777777776
+ },
+ "hf/ch03_vivian_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9676560759544373,
+  "dur_per_char": 0.28444444444444444
+ },
+ "hf/ch03_vivian_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9707940816879272,
+  "dur_per_char": 0.27555555555555555
+ },
+ "hf/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9488041996955872,
+  "dur_per_char": 0.23555555555555557
+ },
+ "hf/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9689031839370728,
+  "dur_per_char": 0.2888888888888889
+ },
+ "hf/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9854526519775391,
+  "dur_per_char": 0.27789473684210525
+ },
+ "hf/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9710468053817749,
+  "dur_per_char": 0.27789473684210525
+ },
+ "hf/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9626230001449585,
+  "dur_per_char": 0.22736842105263158
+ },
+ "hf/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9803453087806702,
+  "dur_per_char": 0.23578947368421055
+ },
+ "hf/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9727155566215515,
+  "dur_per_char": 0.256
+ },
+ "hf/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9695685505867004,
+  "dur_per_char": 0.284
+ },
+ "hf/ch05_serena_s0": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9839380383491516,
+  "dur_per_char": 0.24
+ },
+ "hf/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.05,
+  "sim": 0.9853824377059937,
+  "dur_per_char": 0.236
+ },
+ "hf/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放的晚上9点欢迎大家前来借书",
+  "err": 0.1,
+  "sim": 0.976552426815033,
+  "dur_per_char": 0.248
+ },
+ "hf/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放的晚上9点欢迎大家前来借书",
+  "err": 0.1,
+  "sim": 0.9737667441368103,
+  "dur_per_char": 0.256
+ },
+ "hf/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05,
+  "sim": 0.9737527966499329,
+  "dur_per_char": 0.192
+ },
+ "hf/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来解书",
+  "err": 0.05,
+  "sim": 0.9521973133087158,
+  "dur_per_char": 0.20800000000000002
+ },
+ "hf/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9822378158569336,
+  "dur_per_char": 0.272
+ },
+ "hf/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9894280433654785,
+  "dur_per_char": 0.248
+ },
+ "hf/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9783404469490051,
+  "dur_per_char": 0.20800000000000002
+ },
+ "hf/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9799762964248657,
+  "dur_per_char": 0.196
+ },
+ "hf/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9662377238273621,
+  "dur_per_char": 0.244
+ },
+ "hf/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9540309906005859,
+  "dur_per_char": 0.244
+ },
+ "hf/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.9734377861022949,
+  "dur_per_char": 0.21200000000000002
+ },
+ "hf/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.976003885269165,
+  "dur_per_char": 0.21200000000000002
+ },
+ "hf/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.972763180732727,
+  "dur_per_char": 0.248
+ },
+ "hf/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9731916189193726,
+  "dur_per_char": 0.23199999999999998
+ },
+ "hf/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9864012598991394,
+  "dur_per_char": 0.20800000000000002
+ },
+ "hf/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9765411019325256,
+  "dur_per_char": 0.21200000000000002
+ },
+ "hf/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9624658823013306,
+  "dur_per_char": 0.26285714285714284
+ },
+ "hf/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9662981629371643,
+  "dur_per_char": 0.2590476190476191
+ },
+ "hf/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9879704713821411,
+  "dur_per_char": 0.20952380952380953
+ },
+ "hf/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9752997756004333,
+  "dur_per_char": 0.20190476190476192
+ },
+ "hf/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.952258825302124,
+  "dur_per_char": 0.24941176470588236
+ },
+ "hf/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.9581319093704224,
+  "dur_per_char": 0.2635294117647059
+ },
+ "hf/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了!",
+  "err": 0.0,
+  "sim": 0.9726337790489197,
+  "dur_per_char": 0.20705882352941177
+ },
+ "hf/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.9328078031539917,
+  "dur_per_char": 0.20705882352941177
+ },
+ "fast/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9363127946853638,
+  "dur_per_char": 0.11259259259259259
+ },
+ "fast/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9386432766914368,
+  "dur_per_char": 0.1037037037037037
+ },
+ "fast/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon,",
+  "err": 0.0,
+  "sim": 0.9458822011947632,
+  "dur_per_char": 0.08592592592592592
+ },
+ "fast/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9371789693832397,
+  "dur_per_char": 0.08592592592592592
+ },
+ "fast/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9618037343025208,
+  "dur_per_char": 0.10196078431372549
+ },
+ "fast/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9813964366912842,
+  "dur_per_char": 0.12705882352941178
+ },
+ "fast/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9778891801834106,
+  "dur_per_char": 0.08
+ },
+ "fast/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9785327911376953,
+  "dur_per_char": 0.07686274509803921
+ },
+ "fast/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9681441783905029,
+  "dur_per_char": 0.1038961038961039
+ },
+ "fast/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9891749024391174,
+  "dur_per_char": 0.07584415584415584
+ },
+ "fast/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.987356424331665,
+  "dur_per_char": 0.06961038961038961
+ },
+ "fast/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.985245406627655,
+  "dur_per_char": 0.07272727272727272
+ },
+ "fast/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9622946977615356,
+  "dur_per_char": 0.08228571428571428
+ },
+ "fast/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9662448763847351,
+  "dur_per_char": 0.06971428571428571
+ },
+ "fast/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.985871434211731,
+  "dur_per_char": 0.07542857142857143
+ },
+ "fast/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel,",
+  "err": 0.0,
+  "sim": 0.9841678142547607,
+  "dur_per_char": 0.07428571428571429
+ },
+ "fast/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9718641042709351,
+  "dur_per_char": 0.08
+ },
+ "fast/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9693986177444458,
+  "dur_per_char": 0.08606060606060606
+ },
+ "fast/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9778652191162109,
+  "dur_per_char": 0.07757575757575758
+ },
+ "fast/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9547019600868225,
+  "dur_per_char": 0.06787878787878789
+ },
+ "fast/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9832055568695068,
+  "dur_per_char": 0.09241379310344829
+ },
+ "fast/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9833319783210754,
+  "dur_per_char": 0.08551724137931034
+ },
+ "fast/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening,",
+  "err": 0.13333333333333333,
+  "sim": 0.9874704480171204,
+  "dur_per_char": 0.0896551724137931
+ },
+ "fast/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.980347752571106,
+  "dur_per_char": 0.08827586206896552
+ },
+ "fast/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9664056897163391,
+  "dur_per_char": 0.07703703703703704
+ },
+ "fast/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9549638032913208,
+  "dur_per_char": 0.09333333333333334
+ },
+ "fast/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?\"",
+  "err": 0.0,
+  "sim": 0.9767023324966431,
+  "dur_per_char": 0.06222222222222222
+ },
+ "fast/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?\"",
+  "err": 0.0,
+  "sim": 0.9862375259399414,
+  "dur_per_char": 0.06814814814814815
+ },
+ "fast/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0,
+  "sim": 0.985767126083374,
+  "dur_per_char": 0.09671641791044777
+ },
+ "fast/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9750967025756836,
+  "dur_per_char": 0.10746268656716418
+ },
+ "fast/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9849905967712402,
+  "dur_per_char": 0.07761194029850746
+ },
+ "fast/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0,
+  "sim": 0.9913387298583984,
+  "dur_per_char": 0.08
+ },
+ "fast/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9699329733848572,
+  "dur_per_char": 0.08
+ },
+ "fast/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9775905609130859,
+  "dur_per_char": 0.092
+ },
+ "fast/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9751025438308716,
+  "dur_per_char": 0.08133333333333333
+ },
+ "fast/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9923580884933472,
+  "dur_per_char": 0.07200000000000001
+ },
+ "fast/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.982637882232666,
+  "dur_per_char": 0.10305084745762712
+ },
+ "fast/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9664593935012817,
+  "dur_per_char": 0.08406779661016948
+ },
+ "fast/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9757691621780396,
+  "dur_per_char": 0.07322033898305086
+ },
+ "fast/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9902898669242859,
+  "dur_per_char": 0.06372881355932203
+ },
+ "fast/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.963802695274353,
+  "dur_per_char": 0.08761904761904761
+ },
+ "fast/en10_ryan_s1": {
+  "hyp": " Ah, ah, ah, oh, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, ah, and a little bit of curl.",
+  "err": 17.153846153846153,
+  "sim": 0.7883870005607605,
+  "dur_per_char": 0.6146031746031746
+ },
+ "fast/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.988336443901062,
+  "dur_per_char": 0.08
+ },
+ "fast/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9868375658988953,
+  "dur_per_char": 0.07873015873015873
+ },
+ "fast/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9780359864234924,
+  "dur_per_char": 0.08413793103448276
+ },
+ "fast/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9633009433746338,
+  "dur_per_char": 0.09379310344827586
+ },
+ "fast/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9845795035362244,
+  "dur_per_char": 0.07724137931034483
+ },
+ "fast/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9834127426147461,
+  "dur_per_char": 0.09655172413793103
+ },
+ "fast/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9790682792663574,
+  "dur_per_char": 0.25333333333333335
+ },
+ "fast/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现火是一个特别善于观察别人情绪的人",
+  "err": 0.041666666666666664,
+  "sim": 0.9880051612854004,
+  "dur_per_char": 0.22333333333333336
+ },
+ "fast/ch00_serena_s0": {
+  "hyp": "其实我真的有发现,我是一个特别善于观察别人情绪的人。",
+  "err": 0.0,
+  "sim": 0.9740272760391235,
+  "dur_per_char": 0.18999999999999997
+ },
+ "fast/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9845759868621826,
+  "dur_per_char": 0.25666666666666665
+ },
+ "fast/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9619290828704834,
+  "dur_per_char": 0.24444444444444446
+ },
+ "fast/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9664896130561829,
+  "dur_per_char": 0.23555555555555557
+ },
+ "fast/ch01_serena_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9857184290885925,
+  "dur_per_char": 0.22666666666666668
+ },
+ "fast/ch01_serena_s1": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9883130788803101,
+  "dur_per_char": 0.21777777777777776
+ },
+ "fast/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9369383454322815,
+  "dur_per_char": 0.32
+ },
+ "fast/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9876745343208313,
+  "dur_per_char": 0.3022222222222222
+ },
+ "fast/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9726781249046326,
+  "dur_per_char": 0.24444444444444446
+ },
+ "fast/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.9776487350463867,
+  "dur_per_char": 0.21777777777777776
+ },
+ "fast/ch03_vivian_s0": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.9412581920623779,
+  "dur_per_char": 0.24444444444444446
+ },
+ "fast/ch03_vivian_s1": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.933463454246521,
+  "dur_per_char": 0.28
+ },
+ "fast/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9529407024383545,
+  "dur_per_char": 0.2488888888888889
+ },
+ "fast/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9697540998458862,
+  "dur_per_char": 0.2488888888888889
+ },
+ "fast/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.979390561580658,
+  "dur_per_char": 0.26526315789473687
+ },
+ "fast/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9781590700149536,
+  "dur_per_char": 0.2694736842105263
+ },
+ "fast/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式。",
+  "err": 0.0,
+  "sim": 0.9819341897964478,
+  "dur_per_char": 0.25263157894736843
+ },
+ "fast/ch04_serena_s1": {
+  "hyp": "学习并行程序设计,需要理解硬件的运作方式。",
+  "err": 0.0,
+  "sim": 0.9744712114334106,
+  "dur_per_char": 0.24
+ },
+ "fast/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9679015278816223,
+  "dur_per_char": 0.27599999999999997
+ },
+ "fast/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9867017269134521,
+  "dur_per_char": 0.26
+ },
+ "fast/ch05_serena_s0": {
+  "hyp": "她每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.05,
+  "sim": 0.9851227402687073,
+  "dur_per_char": 0.26
+ },
+ "fast/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9889693260192871,
+  "dur_per_char": 0.268
+ },
+ "fast/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05,
+  "sim": 0.9778897166252136,
+  "dur_per_char": 0.244
+ },
+ "fast/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05,
+  "sim": 0.9815773367881775,
+  "dur_per_char": 0.252
+ },
+ "fast/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上九点,欢迎大家前来借书。",
+  "err": 0.0,
+  "sim": 0.9731073379516602,
+  "dur_per_char": 0.23199999999999998
+ },
+ "fast/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05,
+  "sim": 0.9785112142562866,
+  "dur_per_char": 0.22000000000000003
+ },
+ "fast/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9801465272903442,
+  "dur_per_char": 0.3
+ },
+ "fast/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9913407564163208,
+  "dur_per_char": 0.27999999999999997
+ },
+ "fast/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9873955845832825,
+  "dur_per_char": 0.22400000000000003
+ },
+ "fast/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.987964391708374,
+  "dur_per_char": 0.21200000000000002
+ },
+ "fast/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9851362705230713,
+  "dur_per_char": 0.24
+ },
+ "fast/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9762089252471924,
+  "dur_per_char": 0.252
+ },
+ "fast/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9796628952026367,
+  "dur_per_char": 0.20400000000000001
+ },
+ "fast/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.9684611558914185,
+  "dur_per_char": 0.196
+ },
+ "fast/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9872767925262451,
+  "dur_per_char": 0.312
+ },
+ "fast/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9790509939193726,
+  "dur_per_char": 0.272
+ },
+ "fast/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9817159175872803,
+  "dur_per_char": 0.22400000000000003
+ },
+ "fast/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9836009740829468,
+  "dur_per_char": 0.22000000000000003
+ },
+ "fast/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9792574644088745,
+  "dur_per_char": 0.24761904761904763
+ },
+ "fast/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9784490466117859,
+  "dur_per_char": 0.2590476190476191
+ },
+ "fast/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9831335544586182,
+  "dur_per_char": 0.20952380952380953
+ },
+ "fast/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9762331247329712,
+  "dur_per_char": 0.1980952380952381
+ },
+ "fast/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9446976184844971,
+  "dur_per_char": 0.25411764705882356
+ },
+ "fast/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.9514731764793396,
+  "dur_per_char": 0.25882352941176473
+ },
+ "fast/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9848214983940125,
+  "dur_per_char": 0.20705882352941177
+ },
+ "fast/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9778780937194824,
+  "dur_per_char": 0.2023529411764706
+ },
+ "bf16-seedC/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9282019138336182,
+  "dur_per_char": 0.1037037037037037
+ },
+ "bf16-seedC/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.8683451414108276,
+  "dur_per_char": 0.11851851851851852
+ },
+ "bf16-seedC/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9682110548019409,
+  "dur_per_char": 0.09777777777777778
+ },
+ "bf16-seedC/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.971045970916748,
+  "dur_per_char": 0.08592592592592592
+ },
+ "bf16-seedC/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9716732501983643,
+  "dur_per_char": 0.10823529411764705
+ },
+ "bf16-seedC/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9535372257232666,
+  "dur_per_char": 0.10980392156862745
+ },
+ "bf16-seedC/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9843373894691467,
+  "dur_per_char": 0.0784313725490196
+ },
+ "bf16-seedC/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9878220558166504,
+  "dur_per_char": 0.07372549019607842
+ },
+ "bf16-seedC/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9781507253646851,
+  "dur_per_char": 0.09766233766233766
+ },
+ "bf16-seedC/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9726755619049072,
+  "dur_per_char": 0.13922077922077922
+ },
+ "bf16-seedC/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9904118776321411,
+  "dur_per_char": 0.08831168831168831
+ },
+ "bf16-seedC/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9926210045814514,
+  "dur_per_char": 0.08311688311688312
+ },
+ "bf16-seedC/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9795709252357483,
+  "dur_per_char": 0.08342857142857142
+ },
+ "bf16-seedC/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9785386323928833,
+  "dur_per_char": 0.08457142857142858
+ },
+ "bf16-seedC/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9871900677680969,
+  "dur_per_char": 0.07885714285714285
+ },
+ "bf16-seedC/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel,",
+  "err": 0.0,
+  "sim": 0.9925931692123413,
+  "dur_per_char": 0.07428571428571429
+ },
+ "bf16-seedC/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9737198352813721,
+  "dur_per_char": 0.08606060606060606
+ },
+ "bf16-seedC/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9624233245849609,
+  "dur_per_char": 0.07515151515151515
+ },
+ "bf16-seedC/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9844293594360352,
+  "dur_per_char": 0.08
+ },
+ "bf16-seedC/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9689232110977173,
+  "dur_per_char": 0.07393939393939394
+ },
+ "bf16-seedC/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9774307012557983,
+  "dur_per_char": 0.08689655172413793
+ },
+ "bf16-seedC/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.980621337890625,
+  "dur_per_char": 0.1393103448275862
+ },
+ "bf16-seedC/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9801740646362305,
+  "dur_per_char": 0.08137931034482758
+ },
+ "bf16-seedC/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9808103442192078,
+  "dur_per_char": 0.08275862068965517
+ },
+ "bf16-seedC/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9814353585243225,
+  "dur_per_char": 0.10074074074074074
+ },
+ "bf16-seedC/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9642658233642578,
+  "dur_per_char": 0.07703703703703704
+ },
+ "bf16-seedC/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?\"",
+  "err": 0.0,
+  "sim": 0.9844316840171814,
+  "dur_per_char": 0.0637037037037037
+ },
+ "bf16-seedC/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9894672632217407,
+  "dur_per_char": 0.07111111111111111
+ },
+ "bf16-seedC/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9657970070838928,
+  "dur_per_char": 0.0835820895522388
+ },
+ "bf16-seedC/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9761883616447449,
+  "dur_per_char": 0.10029850746268656
+ },
+ "bf16-seedC/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.988979697227478,
+  "dur_per_char": 0.0764179104477612
+ },
+ "bf16-seedC/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9890313148498535,
+  "dur_per_char": 0.08
+ },
+ "bf16-seedC/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9808230400085449,
+  "dur_per_char": 0.096
+ },
+ "bf16-seedC/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9890800714492798,
+  "dur_per_char": 0.08933333333333333
+ },
+ "bf16-seedC/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9789489507675171,
+  "dur_per_char": 0.07733333333333332
+ },
+ "bf16-seedC/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9777427911758423,
+  "dur_per_char": 0.06933333333333333
+ },
+ "bf16-seedC/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9755536913871765,
+  "dur_per_char": 0.08813559322033898
+ },
+ "bf16-seedC/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9751402139663696,
+  "dur_per_char": 0.08542372881355932
+ },
+ "bf16-seedC/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars",
+  "err": 0.0,
+  "sim": 0.9808192253112793,
+  "dur_per_char": 0.07457627118644068
+ },
+ "bf16-seedC/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9794913530349731,
+  "dur_per_char": 0.07593220338983052
+ },
+ "bf16-seedC/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9692039489746094,
+  "dur_per_char": 0.08888888888888888
+ },
+ "bf16-seedC/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9792240858078003,
+  "dur_per_char": 0.09777777777777778
+ },
+ "bf16-seedC/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9912320971488953,
+  "dur_per_char": 0.07619047619047618
+ },
+ "bf16-seedC/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9804058074951172,
+  "dur_per_char": 0.08380952380952382
+ },
+ "bf16-seedC/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9669822454452515,
+  "dur_per_char": 0.09517241379310344
+ },
+ "bf16-seedC/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.8843488693237305,
+  "dur_per_char": 0.14206896551724138
+ },
+ "bf16-seedC/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9832943677902222,
+  "dur_per_char": 0.08827586206896552
+ },
+ "bf16-seedC/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9820783138275146,
+  "dur_per_char": 0.08275862068965517
+ },
+ "bf16-seedC/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9652513265609741,
+  "dur_per_char": 0.22999999999999998
+ },
+ "bf16-seedC/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9723199009895325,
+  "dur_per_char": 0.24
+ },
+ "bf16-seedC/ch00_serena_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9845510125160217,
+  "dur_per_char": 0.20333333333333334
+ },
+ "bf16-seedC/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9854685068130493,
+  "dur_per_char": 0.19333333333333333
+ },
+ "bf16-seedC/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公文散步吧",
+  "err": 0.05555555555555555,
+  "sim": 0.9579964280128479,
+  "dur_per_char": 0.2488888888888889
+ },
+ "bf16-seedC/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9617050290107727,
+  "dur_per_char": 0.27555555555555555
+ },
+ "bf16-seedC/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧!",
+  "err": 0.0,
+  "sim": 0.9906509518623352,
+  "dur_per_char": 0.20888888888888887
+ },
+ "bf16-seedC/ch01_serena_s1": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9797846674919128,
+  "dur_per_char": 0.2222222222222222
+ },
+ "bf16-seedC/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9631589651107788,
+  "dur_per_char": 0.2488888888888889
+ },
+ "bf16-seedC/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9808604717254639,
+  "dur_per_char": 0.28444444444444444
+ },
+ "bf16-seedC/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.970748245716095,
+  "dur_per_char": 0.21777777777777776
+ },
+ "bf16-seedC/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.9700956344604492,
+  "dur_per_char": 0.21777777777777776
+ },
+ "bf16-seedC/ch03_vivian_s0": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.9796617031097412,
+  "dur_per_char": 0.27555555555555555
+ },
+ "bf16-seedC/ch03_vivian_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9682069420814514,
+  "dur_per_char": 0.3422222222222222
+ },
+ "bf16-seedC/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.977246880531311,
+  "dur_per_char": 0.3333333333333333
+ },
+ "bf16-seedC/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9814308285713196,
+  "dur_per_char": 0.28444444444444444
+ },
+ "bf16-seedC/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9769223928451538,
+  "dur_per_char": 0.30315789473684207
+ },
+ "bf16-seedC/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9826329350471497,
+  "dur_per_char": 0.25684210526315787
+ },
+ "bf16-seedC/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9804838299751282,
+  "dur_per_char": 0.25684210526315787
+ },
+ "bf16-seedC/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9663146138191223,
+  "dur_per_char": 0.22736842105263158
+ },
+ "bf16-seedC/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9608482122421265,
+  "dur_per_char": 0.21200000000000002
+ },
+ "bf16-seedC/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.0,
+  "sim": 0.9643375277519226,
+  "dur_per_char": 0.27999999999999997
+ },
+ "bf16-seedC/ch05_serena_s0": {
+  "hyp": "她每天早上六點起床先跑步半個小時再去上班",
+  "err": 0.05,
+  "sim": 0.9792243242263794,
+  "dur_per_char": 0.21600000000000003
+ },
+ "bf16-seedC/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9888644814491272,
+  "dur_per_char": 0.24
+ },
+ "bf16-seedC/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05,
+  "sim": 0.9872979521751404,
+  "dur_per_char": 0.22799999999999998
+ },
+ "bf16-seedC/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放的晚上9点欢迎大家前来借书",
+  "err": 0.1,
+  "sim": 0.9795877933502197,
+  "dur_per_char": 0.244
+ },
+ "bf16-seedC/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05,
+  "sim": 0.9772391319274902,
+  "dur_per_char": 0.20400000000000001
+ },
+ "bf16-seedC/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上九点,欢迎大家前来借书。",
+  "err": 0.0,
+  "sim": 0.9726613759994507,
+  "dur_per_char": 0.20400000000000001
+ },
+ "bf16-seedC/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9817071557044983,
+  "dur_per_char": 0.264
+ },
+ "bf16-seedC/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9898737668991089,
+  "dur_per_char": 0.27999999999999997
+ },
+ "bf16-seedC/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9789674878120422,
+  "dur_per_char": 0.20800000000000002
+ },
+ "bf16-seedC/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9844321608543396,
+  "dur_per_char": 0.22000000000000003
+ },
+ "bf16-seedC/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9840506911277771,
+  "dur_per_char": 0.26
+ },
+ "bf16-seedC/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9825284481048584,
+  "dur_per_char": 0.27599999999999997
+ },
+ "bf16-seedC/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.9832518100738525,
+  "dur_per_char": 0.18
+ },
+ "bf16-seedC/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.9794667363166809,
+  "dur_per_char": 0.20800000000000002
+ },
+ "bf16-seedC/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9852779507637024,
+  "dur_per_char": 0.3
+ },
+ "bf16-seedC/ch09_vivian_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9702671766281128,
+  "dur_per_char": 0.3
+ },
+ "bf16-seedC/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.977221667766571,
+  "dur_per_char": 0.244
+ },
+ "bf16-seedC/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9780272245407104,
+  "dur_per_char": 0.22799999999999998
+ },
+ "bf16-seedC/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9530729651451111,
+  "dur_per_char": 0.26285714285714284
+ },
+ "bf16-seedC/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9715885519981384,
+  "dur_per_char": 0.24
+ },
+ "bf16-seedC/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9697702527046204,
+  "dur_per_char": 0.20952380952380953
+ },
+ "bf16-seedC/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9799556732177734,
+  "dur_per_char": 0.20952380952380953
+ },
+ "bf16-seedC/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.960801362991333,
+  "dur_per_char": 0.22117647058823528
+ },
+ "bf16-seedC/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9763058423995972,
+  "dur_per_char": 0.2776470588235294
+ },
+ "bf16-seedC/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了!",
+  "err": 0.0,
+  "sim": 0.9509936571121216,
+  "dur_per_char": 0.2023529411764706
+ },
+ "bf16-seedC/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9766905307769775,
+  "dur_per_char": 0.24
+ },
+ "cp4_h8-seedC/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon?",
+  "err": 0.0,
+  "sim": 0.9597063660621643,
+  "dur_per_char": 0.09777777777777778
+ },
+ "cp4_h8-seedC/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9469919800758362,
+  "dur_per_char": 0.10074074074074074
+ },
+ "cp4_h8-seedC/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9243898391723633,
+  "dur_per_char": 0.11555555555555556
+ },
+ "cp4_h8-seedC/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9579839706420898,
+  "dur_per_char": 0.09185185185185185
+ },
+ "cp4_h8-seedC/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9381641149520874,
+  "dur_per_char": 0.10196078431372549
+ },
+ "cp4_h8-seedC/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9637287855148315,
+  "dur_per_char": 0.10196078431372549
+ },
+ "cp4_h8-seedC/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9820206165313721,
+  "dur_per_char": 0.07529411764705882
+ },
+ "cp4_h8-seedC/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9828165769577026,
+  "dur_per_char": 0.07686274509803921
+ },
+ "cp4_h8-seedC/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9797236919403076,
+  "dur_per_char": 0.09246753246753246
+ },
+ "cp4_h8-seedC/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9796057343482971,
+  "dur_per_char": 0.08831168831168831
+ },
+ "cp4_h8-seedC/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9820556640625,
+  "dur_per_char": 0.08623376623376623
+ },
+ "cp4_h8-seedC/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9891457557678223,
+  "dur_per_char": 0.08727272727272727
+ },
+ "cp4_h8-seedC/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9716219902038574,
+  "dur_per_char": 0.08571428571428572
+ },
+ "cp4_h8-seedC/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9640961289405823,
+  "dur_per_char": 0.08228571428571428
+ },
+ "cp4_h8-seedC/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9942514896392822,
+  "dur_per_char": 0.072
+ },
+ "cp4_h8-seedC/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9836336970329285,
+  "dur_per_char": 0.07657142857142858
+ },
+ "cp4_h8-seedC/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9822524785995483,
+  "dur_per_char": 0.14666666666666667
+ },
+ "cp4_h8-seedC/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9695488810539246,
+  "dur_per_char": 0.12
+ },
+ "cp4_h8-seedC/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9916637539863586,
+  "dur_per_char": 0.08484848484848484
+ },
+ "cp4_h8-seedC/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9867219924926758,
+  "dur_per_char": 0.0703030303030303
+ },
+ "cp4_h8-seedC/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9706600904464722,
+  "dur_per_char": 0.09655172413793103
+ },
+ "cp4_h8-seedC/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9745626449584961,
+  "dur_per_char": 0.11034482758620691
+ },
+ "cp4_h8-seedC/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9851190447807312,
+  "dur_per_char": 0.09379310344827586
+ },
+ "cp4_h8-seedC/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9858981966972351,
+  "dur_per_char": 0.08689655172413793
+ },
+ "cp4_h8-seedC/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9610986709594727,
+  "dur_per_char": 0.07407407407407407
+ },
+ "cp4_h8-seedC/en06_ryan_s1": {
+  "hyp": " Can you tell me how to get to the nearest train station from here?",
+  "err": 0.07142857142857142,
+  "sim": 0.8814092874526978,
+  "dur_per_char": 0.06518518518518518
+ },
+ "cp4_h8-seedC/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9826229810714722,
+  "dur_per_char": 0.06962962962962962
+ },
+ "cp4_h8-seedC/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9888019561767578,
+  "dur_per_char": 0.06222222222222222
+ },
+ "cp4_h8-seedC/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9787788391113281,
+  "dur_per_char": 0.08597014925373134
+ },
+ "cp4_h8-seedC/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9533915519714355,
+  "dur_per_char": 0.08955223880597014
+ },
+ "cp4_h8-seedC/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9898841381072998,
+  "dur_per_char": 0.07402985074626865
+ },
+ "cp4_h8-seedC/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9949764609336853,
+  "dur_per_char": 0.07522388059701493
+ },
+ "cp4_h8-seedC/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9783748984336853,
+  "dur_per_char": 0.09866666666666667
+ },
+ "cp4_h8-seedC/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only 7 years old.",
+  "err": 0.06666666666666667,
+  "sim": 0.979983925819397,
+  "dur_per_char": 0.10133333333333333
+ },
+ "cp4_h8-seedC/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9854801893234253,
+  "dur_per_char": 0.07466666666666667
+ },
+ "cp4_h8-seedC/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.989044725894928,
+  "dur_per_char": 0.07066666666666667
+ },
+ "cp4_h8-seedC/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9618116617202759,
+  "dur_per_char": 0.08135593220338982
+ },
+ "cp4_h8-seedC/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9793426990509033,
+  "dur_per_char": 0.09627118644067796
+ },
+ "cp4_h8-seedC/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9857277870178223,
+  "dur_per_char": 0.06915254237288136
+ },
+ "cp4_h8-seedC/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9894983768463135,
+  "dur_per_char": 0.07322033898305086
+ },
+ "cp4_h8-seedC/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9859761595726013,
+  "dur_per_char": 0.09650793650793651
+ },
+ "cp4_h8-seedC/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.977139413356781,
+  "dur_per_char": 0.09015873015873016
+ },
+ "cp4_h8-seedC/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9796447157859802,
+  "dur_per_char": 0.07111111111111111
+ },
+ "cp4_h8-seedC/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.980422854423523,
+  "dur_per_char": 0.08126984126984127
+ },
+ "cp4_h8-seedC/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9569882154464722,
+  "dur_per_char": 0.1006896551724138
+ },
+ "cp4_h8-seedC/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9653039574623108,
+  "dur_per_char": 0.0993103448275862
+ },
+ "cp4_h8-seedC/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9837391376495361,
+  "dur_per_char": 0.09379310344827586
+ },
+ "cp4_h8-seedC/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9774251580238342,
+  "dur_per_char": 0.09241379310344829
+ },
+ "cp4_h8-seedC/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.980385422706604,
+  "dur_per_char": 0.2733333333333333
+ },
+ "cp4_h8-seedC/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9885786175727844,
+  "dur_per_char": 0.25
+ },
+ "cp4_h8-seedC/ch00_serena_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9688636660575867,
+  "dur_per_char": 0.19666666666666666
+ },
+ "cp4_h8-seedC/ch00_serena_s1": {
+  "hyp": "其实我真的有发现,我是一个特别善于观察别人情绪的人。",
+  "err": 0.0,
+  "sim": 0.9722768664360046,
+  "dur_per_char": 0.20666666666666667
+ },
+ "cp4_h8-seedC/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9452875852584839,
+  "dur_per_char": 0.27555555555555555
+ },
+ "cp4_h8-seedC/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9632464647293091,
+  "dur_per_char": 0.2577777777777778
+ },
+ "cp4_h8-seedC/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9841897487640381,
+  "dur_per_char": 0.2222222222222222
+ },
+ "cp4_h8-seedC/ch01_serena_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9926024675369263,
+  "dur_per_char": 0.23111111111111113
+ },
+ "cp4_h8-seedC/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.97779381275177,
+  "dur_per_char": 0.2711111111111111
+ },
+ "cp4_h8-seedC/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9812043905258179,
+  "dur_per_char": 0.2622222222222222
+ },
+ "cp4_h8-seedC/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9867416024208069,
+  "dur_per_char": 0.2222222222222222
+ },
+ "cp4_h8-seedC/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.9780466556549072,
+  "dur_per_char": 0.21777777777777776
+ },
+ "cp4_h8-seedC/ch03_vivian_s0": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.952806293964386,
+  "dur_per_char": 0.27555555555555555
+ },
+ "cp4_h8-seedC/ch03_vivian_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9607338309288025,
+  "dur_per_char": 0.2888888888888889
+ },
+ "cp4_h8-seedC/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9823923110961914,
+  "dur_per_char": 0.2622222222222222
+ },
+ "cp4_h8-seedC/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9658256769180298,
+  "dur_per_char": 0.2577777777777778
+ },
+ "cp4_h8-seedC/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9818580150604248,
+  "dur_per_char": 0.2736842105263158
+ },
+ "cp4_h8-seedC/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9847581386566162,
+  "dur_per_char": 0.25263157894736843
+ },
+ "cp4_h8-seedC/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9854403734207153,
+  "dur_per_char": 0.21473684210526317
+ },
+ "cp4_h8-seedC/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式。",
+  "err": 0.0,
+  "sim": 0.9696991443634033,
+  "dur_per_char": 0.21894736842105264
+ },
+ "cp4_h8-seedC/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9790315628051758,
+  "dur_per_char": 0.26
+ },
+ "cp4_h8-seedC/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.0,
+  "sim": 0.9762918949127197,
+  "dur_per_char": 0.26
+ },
+ "cp4_h8-seedC/ch05_serena_s0": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9936983585357666,
+  "dur_per_char": 0.256
+ },
+ "cp4_h8-seedC/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9662765860557556,
+  "dur_per_char": 0.22000000000000003
+ },
+ "cp4_h8-seedC/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0,
+  "sim": 0.9798280596733093,
+  "dur_per_char": 0.248
+ },
+ "cp4_h8-seedC/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0,
+  "sim": 0.9806383848190308,
+  "dur_per_char": 0.272
+ },
+ "cp4_h8-seedC/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上九点,欢迎大家前来借书。",
+  "err": 0.0,
+  "sim": 0.9745079278945923,
+  "dur_per_char": 0.22799999999999998
+ },
+ "cp4_h8-seedC/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05,
+  "sim": 0.9800142645835876,
+  "dur_per_char": 0.21200000000000002
+ },
+ "cp4_h8-seedC/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9686376452445984,
+  "dur_per_char": 0.27599999999999997
+ },
+ "cp4_h8-seedC/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9792950749397278,
+  "dur_per_char": 0.256
+ },
+ "cp4_h8-seedC/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9900132417678833,
+  "dur_per_char": 0.22799999999999998
+ },
+ "cp4_h8-seedC/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9728407263755798,
+  "dur_per_char": 0.22400000000000003
+ },
+ "cp4_h8-seedC/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9830313920974731,
+  "dur_per_char": 0.26
+ },
+ "cp4_h8-seedC/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9830042719841003,
+  "dur_per_char": 0.264
+ },
+ "cp4_h8-seedC/ch08_serena_s0": {
+  "hyp": "阿妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.05,
+  "sim": 0.9756999015808105,
+  "dur_per_char": 0.184
+ },
+ "cp4_h8-seedC/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.9818738102912903,
+  "dur_per_char": 0.23199999999999998
+ },
+ "cp4_h8-seedC/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.960554301738739,
+  "dur_per_char": 0.288
+ },
+ "cp4_h8-seedC/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9697720408439636,
+  "dur_per_char": 0.284
+ },
+ "cp4_h8-seedC/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9828231930732727,
+  "dur_per_char": 0.2
+ },
+ "cp4_h8-seedC/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9651724100112915,
+  "dur_per_char": 0.20800000000000002
+ },
+ "cp4_h8-seedC/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9720878005027771,
+  "dur_per_char": 0.2742857142857143
+ },
+ "cp4_h8-seedC/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9727213382720947,
+  "dur_per_char": 0.26666666666666666
+ },
+ "cp4_h8-seedC/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9794102311134338,
+  "dur_per_char": 0.20952380952380953
+ },
+ "cp4_h8-seedC/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9771748185157776,
+  "dur_per_char": 0.22095238095238093
+ },
+ "cp4_h8-seedC/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9605958461761475,
+  "dur_per_char": 0.24941176470588236
+ },
+ "cp4_h8-seedC/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.9546060562133789,
+  "dur_per_char": 0.22588235294117645
+ },
+ "cp4_h8-seedC/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9786163568496704,
+  "dur_per_char": 0.2023529411764706
+ },
+ "cp4_h8-seedC/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9831606149673462,
+  "dur_per_char": 0.23058823529411765
+ },
+ "cp4_h8_T8-seedC/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9430508613586426,
+  "dur_per_char": 0.12444444444444444
+ },
+ "cp4_h8_T8-seedC/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9495934247970581,
+  "dur_per_char": 0.12444444444444444
+ },
+ "cp4_h8_T8-seedC/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9534953832626343,
+  "dur_per_char": 0.11259259259259259
+ },
+ "cp4_h8_T8-seedC/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9701629877090454,
+  "dur_per_char": 0.09185185185185185
+ },
+ "cp4_h8_T8-seedC/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9788417816162109,
+  "dur_per_char": 0.1207843137254902
+ },
+ "cp4_h8_T8-seedC/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9725855588912964,
+  "dur_per_char": 0.08313725490196079
+ },
+ "cp4_h8_T8-seedC/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9884765148162842,
+  "dur_per_char": 0.07686274509803921
+ },
+ "cp4_h8_T8-seedC/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9814754724502563,
+  "dur_per_char": 0.08
+ },
+ "cp4_h8_T8-seedC/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9901268482208252,
+  "dur_per_char": 0.13714285714285715
+ },
+ "cp4_h8_T8-seedC/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9455897808074951,
+  "dur_per_char": 0.07896103896103897
+ },
+ "cp4_h8_T8-seedC/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9866167902946472,
+  "dur_per_char": 0.07792207792207792
+ },
+ "cp4_h8_T8-seedC/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9753859043121338,
+  "dur_per_char": 0.07792207792207792
+ },
+ "cp4_h8_T8-seedC/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9851551055908203,
+  "dur_per_char": 0.09142857142857143
+ },
+ "cp4_h8_T8-seedC/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9812437295913696,
+  "dur_per_char": 0.08685714285714285
+ },
+ "cp4_h8_T8-seedC/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel,",
+  "err": 0.0,
+  "sim": 0.9900688529014587,
+  "dur_per_char": 0.07542857142857143
+ },
+ "cp4_h8_T8-seedC/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9815872311592102,
+  "dur_per_char": 0.07542857142857143
+ },
+ "cp4_h8_T8-seedC/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9589980244636536,
+  "dur_per_char": 0.08484848484848484
+ },
+ "cp4_h8_T8-seedC/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9739689230918884,
+  "dur_per_char": 0.09818181818181819
+ },
+ "cp4_h8_T8-seedC/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work!",
+  "err": 0.0,
+  "sim": 0.9811497926712036,
+  "dur_per_char": 0.07515151515151515
+ },
+ "cp4_h8_T8-seedC/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9938326478004456,
+  "dur_per_char": 0.06909090909090909
+ },
+ "cp4_h8_T8-seedC/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9738337993621826,
+  "dur_per_char": 0.0993103448275862
+ },
+ "cp4_h8_T8-seedC/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.977660596370697,
+  "dur_per_char": 0.1531034482758621
+ },
+ "cp4_h8_T8-seedC/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9826849699020386,
+  "dur_per_char": 0.07862068965517241
+ },
+ "cp4_h8_T8-seedC/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9831176996231079,
+  "dur_per_char": 0.08413793103448276
+ },
+ "cp4_h8_T8-seedC/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9759939312934875,
+  "dur_per_char": 0.08148148148148149
+ },
+ "cp4_h8_T8-seedC/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9816152453422546,
+  "dur_per_char": 0.07407407407407407
+ },
+ "cp4_h8_T8-seedC/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9806108474731445,
+  "dur_per_char": 0.056296296296296296
+ },
+ "cp4_h8_T8-seedC/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9895151257514954,
+  "dur_per_char": 0.06518518518518518
+ },
+ "cp4_h8_T8-seedC/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9385974407196045,
+  "dur_per_char": 0.08955223880597014
+ },
+ "cp4_h8_T8-seedC/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.979273796081543,
+  "dur_per_char": 0.10865671641791046
+ },
+ "cp4_h8_T8-seedC/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9913729429244995,
+  "dur_per_char": 0.08477611940298507
+ },
+ "cp4_h8_T8-seedC/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America,",
+  "err": 0.0,
+  "sim": 0.9888911843299866,
+  "dur_per_char": 0.07522388059701493
+ },
+ "cp4_h8_T8-seedC/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.987922191619873,
+  "dur_per_char": 0.09733333333333333
+ },
+ "cp4_h8_T8-seedC/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9845633506774902,
+  "dur_per_char": 0.096
+ },
+ "cp4_h8_T8-seedC/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9838106632232666,
+  "dur_per_char": 0.076
+ },
+ "cp4_h8_T8-seedC/en08_aiden_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9850457906723022,
+  "dur_per_char": 0.07733333333333332
+ },
+ "cp4_h8_T8-seedC/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9812281727790833,
+  "dur_per_char": 0.08542372881355932
+ },
+ "cp4_h8_T8-seedC/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9690598249435425,
+  "dur_per_char": 0.09491525423728812
+ },
+ "cp4_h8_T8-seedC/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9880690574645996,
+  "dur_per_char": 0.06915254237288136
+ },
+ "cp4_h8_T8-seedC/en09_aiden_s1": {
+  "hyp": " The meeting's been moved to Thursday, so please update your calendars.",
+  "err": 0.16666666666666666,
+  "sim": 0.9924226999282837,
+  "dur_per_char": 0.06779661016949153
+ },
+ "cp4_h8_T8-seedC/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9610472321510315,
+  "dur_per_char": 0.09396825396825396
+ },
+ "cp4_h8_T8-seedC/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9756680727005005,
+  "dur_per_char": 0.09904761904761905
+ },
+ "cp4_h8_T8-seedC/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9785188436508179,
+  "dur_per_char": 0.08126984126984127
+ },
+ "cp4_h8_T8-seedC/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9863704442977905,
+  "dur_per_char": 0.07111111111111111
+ },
+ "cp4_h8_T8-seedC/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9457120895385742,
+  "dur_per_char": 0.09241379310344829
+ },
+ "cp4_h8_T8-seedC/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.96417635679245,
+  "dur_per_char": 0.10206896551724137
+ },
+ "cp4_h8_T8-seedC/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9868969917297363,
+  "dur_per_char": 0.07724137931034483
+ },
+ "cp4_h8_T8-seedC/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.986224889755249,
+  "dur_per_char": 0.08551724137931034
+ },
+ "cp4_h8_T8-seedC/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9808782935142517,
+  "dur_per_char": 0.25333333333333335
+ },
+ "cp4_h8_T8-seedC/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9742317199707031,
+  "dur_per_char": 0.26333333333333336
+ },
+ "cp4_h8_T8-seedC/ch00_serena_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9798487424850464,
+  "dur_per_char": 0.22999999999999998
+ },
+ "cp4_h8_T8-seedC/ch00_serena_s1": {
+  "hyp": "其实我真的有发现,我是一个特别善于观察别人情绪的人。",
+  "err": 0.0,
+  "sim": 0.9805189371109009,
+  "dur_per_char": 0.18666666666666668
+ },
+ "cp4_h8_T8-seedC/ch01_vivian_s0": {
+  "hyp": "今年的天气非常好我们一起去公园散步吧",
+  "err": 0.05555555555555555,
+  "sim": 0.9732387065887451,
+  "dur_per_char": 0.27555555555555555
+ },
+ "cp4_h8_T8-seedC/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧!",
+  "err": 0.0,
+  "sim": 0.9630622863769531,
+  "dur_per_char": 0.28444444444444444
+ },
+ "cp4_h8_T8-seedC/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9834683537483215,
+  "dur_per_char": 0.21777777777777776
+ },
+ "cp4_h8_T8-seedC/ch01_serena_s1": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9880226254463196,
+  "dur_per_char": 0.24000000000000002
+ },
+ "cp4_h8_T8-seedC/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9729573130607605,
+  "dur_per_char": 0.2711111111111111
+ },
+ "cp4_h8_T8-seedC/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9861117005348206,
+  "dur_per_char": 0.32
+ },
+ "cp4_h8_T8-seedC/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.9715292453765869,
+  "dur_per_char": 0.20888888888888887
+ },
+ "cp4_h8_T8-seedC/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.9775586128234863,
+  "dur_per_char": 0.22666666666666668
+ },
+ "cp4_h8_T8-seedC/ch03_vivian_s0": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.9686103463172913,
+  "dur_per_char": 0.2622222222222222
+ },
+ "cp4_h8_T8-seedC/ch03_vivian_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9706553816795349,
+  "dur_per_char": 0.26666666666666666
+ },
+ "cp4_h8_T8-seedC/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9810434579849243,
+  "dur_per_char": 0.2533333333333333
+ },
+ "cp4_h8_T8-seedC/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.951840877532959,
+  "dur_per_char": 0.23555555555555557
+ },
+ "cp4_h8_T8-seedC/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.97934490442276,
+  "dur_per_char": 0.2694736842105263
+ },
+ "cp4_h8_T8-seedC/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9849181771278381,
+  "dur_per_char": 0.2694736842105263
+ },
+ "cp4_h8_T8-seedC/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9507890939712524,
+  "dur_per_char": 0.21894736842105264
+ },
+ "cp4_h8_T8-seedC/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9164841175079346,
+  "dur_per_char": 0.21894736842105264
+ },
+ "cp4_h8_T8-seedC/ch05_vivian_s0": {
+  "hyp": "她每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.05,
+  "sim": 0.9851430654525757,
+  "dur_per_char": 0.264
+ },
+ "cp4_h8_T8-seedC/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.985357403755188,
+  "dur_per_char": 0.26
+ },
+ "cp4_h8_T8-seedC/ch05_serena_s0": {
+  "hyp": "她每天早上六点起床先把好步半个小时再去上班",
+  "err": 0.15,
+  "sim": 0.9805753231048584,
+  "dur_per_char": 0.256
+ },
+ "cp4_h8_T8-seedC/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9859519004821777,
+  "dur_per_char": 0.22799999999999998
+ },
+ "cp4_h8_T8-seedC/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放的晚上九点欢迎大家前来借书",
+  "err": 0.05,
+  "sim": 0.9816510677337646,
+  "dur_per_char": 0.272
+ },
+ "cp4_h8_T8-seedC/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上9点欢迎大家前来借书",
+  "err": 0.05,
+  "sim": 0.9883824586868286,
+  "dur_per_char": 0.256
+ },
+ "cp4_h8_T8-seedC/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来借书。",
+  "err": 0.05,
+  "sim": 0.9804214239120483,
+  "dur_per_char": 0.22400000000000003
+ },
+ "cp4_h8_T8-seedC/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0,
+  "sim": 0.9834921360015869,
+  "dur_per_char": 0.244
+ },
+ "cp4_h8_T8-seedC/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9812931418418884,
+  "dur_per_char": 0.27599999999999997
+ },
+ "cp4_h8_T8-seedC/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9827026128768921,
+  "dur_per_char": 0.252
+ },
+ "cp4_h8_T8-seedC/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9803980588912964,
+  "dur_per_char": 0.248
+ },
+ "cp4_h8_T8-seedC/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9844814538955688,
+  "dur_per_char": 0.21600000000000003
+ },
+ "cp4_h8_T8-seedC/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9778050184249878,
+  "dur_per_char": 0.272
+ },
+ "cp4_h8_T8-seedC/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9841828346252441,
+  "dur_per_char": 0.3
+ },
+ "cp4_h8_T8-seedC/ch08_serena_s0": {
+  "hyp": "妈妈做的红杀肉是我从小到大最喜欢的一道菜",
+  "err": 0.05,
+  "sim": 0.9561131000518799,
+  "dur_per_char": 0.236
+ },
+ "cp4_h8_T8-seedC/ch08_serena_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜。",
+  "err": 0.0,
+  "sim": 0.9786933064460754,
+  "dur_per_char": 0.22400000000000003
+ },
+ "cp4_h8_T8-seedC/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9868297576904297,
+  "dur_per_char": 0.304
+ },
+ "cp4_h8_T8-seedC/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9800066351890564,
+  "dur_per_char": 0.284
+ },
+ "cp4_h8_T8-seedC/ch09_serena_s0": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9841387271881104,
+  "dur_per_char": 0.236
+ },
+ "cp4_h8_T8-seedC/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.9747260212898254,
+  "dur_per_char": 0.22000000000000003
+ },
+ "cp4_h8_T8-seedC/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9736071825027466,
+  "dur_per_char": 0.26285714285714284
+ },
+ "cp4_h8_T8-seedC/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9765992760658264,
+  "dur_per_char": 0.25523809523809526
+ },
+ "cp4_h8_T8-seedC/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法,可以更快地分析数据。",
+  "err": 0.0,
+  "sim": 0.982658863067627,
+  "dur_per_char": 0.1980952380952381
+ },
+ "cp4_h8_T8-seedC/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法,可以更快地分析数据。",
+  "err": 0.0,
+  "sim": 0.9746132493019104,
+  "dur_per_char": 0.22857142857142856
+ },
+ "cp4_h8_T8-seedC/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目大家都辛苦了",
+  "err": 0.0,
+  "sim": 0.9245009422302246,
+  "dur_per_char": 0.24941176470588236
+ },
+ "cp4_h8_T8-seedC/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9660094976425171,
+  "dur_per_char": 0.3058823529411765
+ },
+ "cp4_h8_T8-seedC/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9684101939201355,
+  "dur_per_char": 0.20705882352941177
+ },
+ "cp4_h8_T8-seedC/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9731417894363403,
+  "dur_per_char": 0.22117647058823528
+ },
+ "cp4_h8_T4g64-seedC/en00_ryan_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9594908952713013,
+  "dur_per_char": 0.11259259259259259
+ },
+ "cp4_h8_T4g64-seedC/en00_ryan_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9650967121124268,
+  "dur_per_char": 0.10666666666666666
+ },
+ "cp4_h8_T4g64-seedC/en00_aiden_s0": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9657964706420898,
+  "dur_per_char": 0.09777777777777778
+ },
+ "cp4_h8_T4g64-seedC/en00_aiden_s1": {
+  "hyp": " She said she would be here by noon.",
+  "err": 0.0,
+  "sim": 0.9517098665237427,
+  "dur_per_char": 0.09185185185185185
+ },
+ "cp4_h8_T4g64-seedC/en01_ryan_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9752023220062256,
+  "dur_per_char": 0.09882352941176471
+ },
+ "cp4_h8_T4g64-seedC/en01_ryan_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the river bank.",
+  "err": 0.0,
+  "sim": 0.9261397123336792,
+  "dur_per_char": 0.11764705882352941
+ },
+ "cp4_h8_T4g64-seedC/en01_aiden_s0": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank.",
+  "err": 0.15384615384615385,
+  "sim": 0.9903226494789124,
+  "dur_per_char": 0.0784313725490196
+ },
+ "cp4_h8_T4g64-seedC/en01_aiden_s1": {
+  "hyp": " The quick brown fox jumps over the lazy dog near the riverbank,",
+  "err": 0.15384615384615385,
+  "sim": 0.9898197054862976,
+  "dur_per_char": 0.0784313725490196
+ },
+ "cp4_h8_T4g64-seedC/en02_ryan_s0": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9810522198677063,
+  "dur_per_char": 0.08311688311688312
+ },
+ "cp4_h8_T4g64-seedC/en02_ryan_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9841053485870361,
+  "dur_per_char": 0.08623376623376623
+ },
+ "cp4_h8_T4g64-seedC/en02_aiden_s0": {
+  "hyp": " Please remember to bring your umbrella, because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.97517991065979,
+  "dur_per_char": 0.08415584415584416
+ },
+ "cp4_h8_T4g64-seedC/en02_aiden_s1": {
+  "hyp": " Please remember to bring your umbrella because the forecast says it will rain all afternoon.",
+  "err": 0.0,
+  "sim": 0.9927815198898315,
+  "dur_per_char": 0.0748051948051948
+ },
+ "cp4_h8_T4g64-seedC/en03_ryan_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9809789061546326,
+  "dur_per_char": 0.07771428571428572
+ },
+ "cp4_h8_T4g64-seedC/en03_ryan_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9726526737213135,
+  "dur_per_char": 0.08114285714285714
+ },
+ "cp4_h8_T4g64-seedC/en03_aiden_s0": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9937429428100586,
+  "dur_per_char": 0.07885714285714285
+ },
+ "cp4_h8_T4g64-seedC/en03_aiden_s1": {
+  "hyp": " Modern graphics processors contain thousands of small cores that work in parallel.",
+  "err": 0.0,
+  "sim": 0.9915702939033508,
+  "dur_per_char": 0.07771428571428572
+ },
+ "cp4_h8_T4g64-seedC/en04_ryan_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9794802069664001,
+  "dur_per_char": 0.09090909090909091
+ },
+ "cp4_h8_T4g64-seedC/en04_ryan_s1": {
+  "hyp": " I can't believe we finally finished a project after three long months of work.",
+  "err": 0.07142857142857142,
+  "sim": 0.9635789394378662,
+  "dur_per_char": 0.12
+ },
+ "cp4_h8_T4g64-seedC/en04_aiden_s0": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9813733100891113,
+  "dur_per_char": 0.07393939393939394
+ },
+ "cp4_h8_T4g64-seedC/en04_aiden_s1": {
+  "hyp": " I can't believe we finally finished the project after three long months of work.",
+  "err": 0.0,
+  "sim": 0.9854522347450256,
+  "dur_per_char": 0.07272727272727272
+ },
+ "cp4_h8_T4g64-seedC/en05_ryan_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9773094058036804,
+  "dur_per_char": 0.09655172413793103
+ },
+ "cp4_h8_T4g64-seedC/en05_ryan_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9595110416412354,
+  "dur_per_char": 0.13379310344827586
+ },
+ "cp4_h8_T4g64-seedC/en05_aiden_s0": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9820424318313599,
+  "dur_per_char": 0.07586206896551725
+ },
+ "cp4_h8_T4g64-seedC/en05_aiden_s1": {
+  "hyp": " The museum opens at 9 in the morning and closes at 6 in the evening.",
+  "err": 0.13333333333333333,
+  "sim": 0.9768168926239014,
+  "dur_per_char": 0.09379310344827586
+ },
+ "cp4_h8_T4g64-seedC/en06_ryan_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9561030864715576,
+  "dur_per_char": 0.08296296296296297
+ },
+ "cp4_h8_T4g64-seedC/en06_ryan_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9764931797981262,
+  "dur_per_char": 0.08148148148148149
+ },
+ "cp4_h8_T4g64-seedC/en06_aiden_s0": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9885380268096924,
+  "dur_per_char": 0.06518518518518518
+ },
+ "cp4_h8_T4g64-seedC/en06_aiden_s1": {
+  "hyp": " Could you tell me how to get to the nearest train station from here?",
+  "err": 0.0,
+  "sim": 0.9586375951766968,
+  "dur_per_char": 0.06666666666666667
+ },
+ "cp4_h8_T4g64-seedC/en07_ryan_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9838811159133911,
+  "dur_per_char": 0.0955223880597015
+ },
+ "cp4_h8_T4g64-seedC/en07_ryan_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9845397472381592,
+  "dur_per_char": 0.0955223880597015
+ },
+ "cp4_h8_T4g64-seedC/en07_aiden_s0": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America",
+  "err": 0.0,
+  "sim": 0.9834836721420288,
+  "dur_per_char": 0.07761194029850746
+ },
+ "cp4_h8_T4g64-seedC/en07_aiden_s1": {
+  "hyp": " Scientists discovered a new species of frog in the rainforests of South America.",
+  "err": 0.0,
+  "sim": 0.9739641547203064,
+  "dur_per_char": 0.0764179104477612
+ },
+ "cp4_h8_T4g64-seedC/en08_ryan_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9869048595428467,
+  "dur_per_char": 0.09066666666666667
+ },
+ "cp4_h8_T4g64-seedC/en08_ryan_s1": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9830840229988098,
+  "dur_per_char": 0.10533333333333333
+ },
+ "cp4_h8_T4g64-seedC/en08_aiden_s0": {
+  "hyp": " My grandmother taught me how to bake bread when I was only seven years old.",
+  "err": 0.0,
+  "sim": 0.9743213653564453,
+  "dur_per_char": 0.07466666666666667
+ },
+ "cp4_h8_T4g64-seedC/en08_aiden_s1": {
+  "hyp": " My grandmother taught to me how to bake bread when I was only seven years old.",
+  "err": 0.06666666666666667,
+  "sim": 0.9834866523742676,
+  "dur_per_char": 0.07333333333333333
+ },
+ "cp4_h8_T4g64-seedC/en09_ryan_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9676868319511414,
+  "dur_per_char": 0.1559322033898305
+ },
+ "cp4_h8_T4g64-seedC/en09_ryan_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9800397157669067,
+  "dur_per_char": 0.09084745762711866
+ },
+ "cp4_h8_T4g64-seedC/en09_aiden_s0": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9866270422935486,
+  "dur_per_char": 0.06644067796610169
+ },
+ "cp4_h8_T4g64-seedC/en09_aiden_s1": {
+  "hyp": " The meeting has been moved to Thursday, so please update your calendars.",
+  "err": 0.0,
+  "sim": 0.9843804836273193,
+  "dur_per_char": 0.07728813559322033
+ },
+ "cp4_h8_T4g64-seedC/en10_ryan_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.979608416557312,
+  "dur_per_char": 0.11047619047619048
+ },
+ "cp4_h8_T4g64-seedC/en10_ryan_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9910149574279785,
+  "dur_per_char": 0.08507936507936509
+ },
+ "cp4_h8_T4g64-seedC/en10_aiden_s0": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage.",
+  "err": 0.0,
+  "sim": 0.9763246178627014,
+  "dur_per_char": 0.08253968253968254
+ },
+ "cp4_h8_T4g64-seedC/en10_aiden_s1": {
+  "hyp": " Learning a new language takes patience, practice, and a little bit of courage",
+  "err": 0.0,
+  "sim": 0.9695711731910706,
+  "dur_per_char": 0.07619047619047618
+ },
+ "cp4_h8_T4g64-seedC/en11_ryan_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9802115559577942,
+  "dur_per_char": 0.0896551724137931
+ },
+ "cp4_h8_T4g64-seedC/en11_ryan_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.8430982232093811,
+  "dur_per_char": 0.11448275862068966
+ },
+ "cp4_h8_T4g64-seedC/en11_aiden_s0": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.924163818359375,
+  "dur_per_char": 0.08827586206896552
+ },
+ "cp4_h8_T4g64-seedC/en11_aiden_s1": {
+  "hyp": " The concert was so loud that my ears were ringing for hours afterwards.",
+  "err": 0.0,
+  "sim": 0.9790130853652954,
+  "dur_per_char": 0.08689655172413793
+ },
+ "cp4_h8_T4g64-seedC/ch00_vivian_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9772740006446838,
+  "dur_per_char": 0.25333333333333335
+ },
+ "cp4_h8_T4g64-seedC/ch00_vivian_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9805638790130615,
+  "dur_per_char": 0.25666666666666665
+ },
+ "cp4_h8_T4g64-seedC/ch00_serena_s0": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9749020934104919,
+  "dur_per_char": 0.22
+ },
+ "cp4_h8_T4g64-seedC/ch00_serena_s1": {
+  "hyp": "其实我真的有发现我是一个特别善于观察别人情绪的人",
+  "err": 0.0,
+  "sim": 0.9733733534812927,
+  "dur_per_char": 0.24666666666666667
+ },
+ "cp4_h8_T4g64-seedC/ch01_vivian_s0": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9718886613845825,
+  "dur_per_char": 0.26666666666666666
+ },
+ "cp4_h8_T4g64-seedC/ch01_vivian_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9555455446243286,
+  "dur_per_char": 0.2577777777777778
+ },
+ "cp4_h8_T4g64-seedC/ch01_serena_s0": {
+  "hyp": "今天的天气非常好,我们一起去公园散步吧。",
+  "err": 0.0,
+  "sim": 0.9815976023674011,
+  "dur_per_char": 0.21333333333333332
+ },
+ "cp4_h8_T4g64-seedC/ch01_serena_s1": {
+  "hyp": "今天的天气非常好我们一起去公园散步吧",
+  "err": 0.0,
+  "sim": 0.9774380922317505,
+  "dur_per_char": 0.21777777777777776
+ },
+ "cp4_h8_T4g64-seedC/ch02_vivian_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9736297130584717,
+  "dur_per_char": 0.26666666666666666
+ },
+ "cp4_h8_T4g64-seedC/ch02_vivian_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9683893322944641,
+  "dur_per_char": 0.30666666666666664
+ },
+ "cp4_h8_T4g64-seedC/ch02_serena_s0": {
+  "hyp": "这家餐厅的牛肉面味道很好,价格也很便宜。",
+  "err": 0.0,
+  "sim": 0.986703634262085,
+  "dur_per_char": 0.21777777777777776
+ },
+ "cp4_h8_T4g64-seedC/ch02_serena_s1": {
+  "hyp": "这家餐厅的牛肉面味道很好价格也很便宜",
+  "err": 0.0,
+  "sim": 0.9563501477241516,
+  "dur_per_char": 0.20444444444444446
+ },
+ "cp4_h8_T4g64-seedC/ch03_vivian_s0": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.9525454044342041,
+  "dur_per_char": 0.2533333333333333
+ },
+ "cp4_h8_T4g64-seedC/ch03_vivian_s1": {
+  "hyp": "请大家注意下一站是台北车站请准备下车",
+  "err": 0.0,
+  "sim": 0.9674798846244812,
+  "dur_per_char": 0.29333333333333333
+ },
+ "cp4_h8_T4g64-seedC/ch03_serena_s0": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.9880633354187012,
+  "dur_per_char": 0.24444444444444446
+ },
+ "cp4_h8_T4g64-seedC/ch03_serena_s1": {
+  "hyp": "请大家注意,下一站是台北车站,请准备下车。",
+  "err": 0.0,
+  "sim": 0.965201735496521,
+  "dur_per_char": 0.2488888888888889
+ },
+ "cp4_h8_T4g64-seedC/ch04_vivian_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9746639728546143,
+  "dur_per_char": 0.27789473684210525
+ },
+ "cp4_h8_T4g64-seedC/ch04_vivian_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9842351675033569,
+  "dur_per_char": 0.27789473684210525
+ },
+ "cp4_h8_T4g64-seedC/ch04_serena_s0": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9571866989135742,
+  "dur_per_char": 0.24421052631578946
+ },
+ "cp4_h8_T4g64-seedC/ch04_serena_s1": {
+  "hyp": "学习并行程序设计需要理解硬件的运作方式",
+  "err": 0.0,
+  "sim": 0.9655671715736389,
+  "dur_per_char": 0.22736842105263158
+ },
+ "cp4_h8_T4g64-seedC/ch05_vivian_s0": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9574613571166992,
+  "dur_per_char": 0.252
+ },
+ "cp4_h8_T4g64-seedC/ch05_vivian_s1": {
+  "hyp": "他每天早上六点起床先跑步半个小时再去上班",
+  "err": 0.0,
+  "sim": 0.9706764817237854,
+  "dur_per_char": 0.264
+ },
+ "cp4_h8_T4g64-seedC/ch05_serena_s0": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9894490242004395,
+  "dur_per_char": 0.236
+ },
+ "cp4_h8_T4g64-seedC/ch05_serena_s1": {
+  "hyp": "她每天早上六点起床,先跑步半个小时再去上班。",
+  "err": 0.05,
+  "sim": 0.9836820960044861,
+  "dur_per_char": 0.22799999999999998
+ },
+ "cp4_h8_T4g64-seedC/ch06_vivian_s0": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0,
+  "sim": 0.9761382341384888,
+  "dur_per_char": 0.27599999999999997
+ },
+ "cp4_h8_T4g64-seedC/ch06_vivian_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0,
+  "sim": 0.9679930806159973,
+  "dur_per_char": 0.272
+ },
+ "cp4_h8_T4g64-seedC/ch06_serena_s0": {
+  "hyp": "图书馆周末开放到晚上9点,欢迎大家前来寄书。",
+  "err": 0.1,
+  "sim": 0.9816998839378357,
+  "dur_per_char": 0.21200000000000002
+ },
+ "cp4_h8_T4g64-seedC/ch06_serena_s1": {
+  "hyp": "图书馆周末开放到晚上九点欢迎大家前来借书",
+  "err": 0.0,
+  "sim": 0.9840087890625,
+  "dur_per_char": 0.20400000000000001
+ },
+ "cp4_h8_T4g64-seedC/ch07_vivian_s0": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9860108494758606,
+  "dur_per_char": 0.27599999999999997
+ },
+ "cp4_h8_T4g64-seedC/ch07_vivian_s1": {
+  "hyp": "这个问题比我们想象中复杂需要更多时间讨论",
+  "err": 0.0,
+  "sim": 0.9844602346420288,
+  "dur_per_char": 0.3
+ },
+ "cp4_h8_T4g64-seedC/ch07_serena_s0": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.985775351524353,
+  "dur_per_char": 0.20800000000000002
+ },
+ "cp4_h8_T4g64-seedC/ch07_serena_s1": {
+  "hyp": "这个问题比我们想象中复杂,需要更多时间讨论。",
+  "err": 0.0,
+  "sim": 0.9873347282409668,
+  "dur_per_char": 0.22000000000000003
+ },
+ "cp4_h8_T4g64-seedC/ch08_vivian_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9758285880088806,
+  "dur_per_char": 0.272
+ },
+ "cp4_h8_T4g64-seedC/ch08_vivian_s1": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9583988785743713,
+  "dur_per_char": 0.268
+ },
+ "cp4_h8_T4g64-seedC/ch08_serena_s0": {
+  "hyp": "妈妈做的红烧肉是我从小到大最喜欢的一道菜",
+  "err": 0.0,
+  "sim": 0.9061165452003479,
+  "dur_per_char": 0.22799999999999998
+ },
+ "cp4_h8_T4g64-seedC/ch08_serena_s1": {
+  "hyp": "妈妈做的好饭了妈妈做的好理想你递不去念电吧先请大家点点丢杯给你",
+  "err": 1.3,
+  "sim": 0.9745861887931824,
+  "dur_per_char": 0.36
+ },
+ "cp4_h8_T4g64-seedC/ch09_vivian_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9710811376571655,
+  "dur_per_char": 0.308
+ },
+ "cp4_h8_T4g64-seedC/ch09_vivian_s1": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9896082878112793,
+  "dur_per_char": 0.264
+ },
+ "cp4_h8_T4g64-seedC/ch09_serena_s0": {
+  "hyp": "如果明天下雨我们的户外活动就改到室内举行",
+  "err": 0.0,
+  "sim": 0.9772657155990601,
+  "dur_per_char": 0.188
+ },
+ "cp4_h8_T4g64-seedC/ch09_serena_s1": {
+  "hyp": "如果明天下雨,我们的户外活动就改到室内举行。",
+  "err": 0.0,
+  "sim": 0.973491370677948,
+  "dur_per_char": 0.22799999999999998
+ },
+ "cp4_h8_T4g64-seedC/ch10_vivian_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9777919054031372,
+  "dur_per_char": 0.26285714285714284
+ },
+ "cp4_h8_T4g64-seedC/ch10_vivian_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9806538820266724,
+  "dur_per_char": 0.2590476190476191
+ },
+ "cp4_h8_T4g64-seedC/ch10_serena_s0": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9737731218338013,
+  "dur_per_char": 0.20952380952380953
+ },
+ "cp4_h8_T4g64-seedC/ch10_serena_s1": {
+  "hyp": "科学家发现了一种新的方法可以更快地分析数据",
+  "err": 0.0,
+  "sim": 0.9776660203933716,
+  "dur_per_char": 0.24
+ },
+ "cp4_h8_T4g64-seedC/ch11_vivian_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9493430852890015,
+  "dur_per_char": 0.2776470588235294
+ },
+ "cp4_h8_T4g64-seedC/ch11_vivian_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9598078727722168,
+  "dur_per_char": 0.27294117647058824
+ },
+ "cp4_h8_T4g64-seedC/ch11_serena_s0": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.9557019472122192,
+  "dur_per_char": 0.23058823529411765
+ },
+ "cp4_h8_T4g64-seedC/ch11_serena_s1": {
+  "hyp": "我们终于完成了这个项目,大家都辛苦了。",
+  "err": 0.0,
+  "sim": 0.975935697555542,
+  "dur_per_char": 0.22117647058823528
+ }
+}

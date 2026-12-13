@@ -1,0 +1,178 @@
+{
+ "meta": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "time": "2026-12-14 00:02:57"
+ },
+ "d2d_GBps": 768.4620789969533,
+ "results": {
+  "bf16": {
+   "frames": 150,
+   "wall_ms_per_frame": 6.502233439999827,
+   "gpu_kernel_ms_per_frame": 6.242521873333287,
+   "kernels_per_frame": 1087.58,
+   "families": {
+    "cuBLAS GEMM/GEMV (BF16)": {
+     "ms_per_frame": 4.907971253333266,
+     "pct": 78.6216108316587,
+     "kernels_per_frame": 428.81333333333333
+    },
+    "flash-attn": {
+     "ms_per_frame": 0.7215861066666975,
+     "pct": 11.559208302483624,
+     "kernels_per_frame": 131.37333333333333
+    },
+    "triton fused (norm/rope/silu)": {
+     "ms_per_frame": 0.40169943333330194,
+     "pct": 6.43489028127039,
+     "kernels_per_frame": 428.78
+    },
+    "sampling/top-k": {
+     "ms_per_frame": 0.10867824666667456,
+     "pct": 1.7409349758296353,
+     "kernels_per_frame": 16.006666666666668
+    },
+    "other elementwise": {
+     "ms_per_frame": 0.08882859333331858,
+     "pct": 1.4229600654308519,
+     "kernels_per_frame": 69.36666666666666
+    },
+    "copy/memset": {
+     "ms_per_frame": 0.013758240000027762,
+     "pct": 0.2203955433268085,
+     "kernels_per_frame": 13.24
+    }
+   }
+  },
+  "cp4+h8": {
+   "frames": 150,
+   "wall_ms_per_frame": 3.9451226000001802,
+   "gpu_kernel_ms_per_frame": 3.6179272933332154,
+   "kernels_per_frame": 1127.58,
+   "families": {
+    "cuBLAS GEMM/GEMV (BF16)": {
+     "ms_per_frame": 1.3010608400000008,
+     "pct": 35.96149768950516,
+     "kernels_per_frame": 113.81333333333333
+    },
+    "packed GEMV (W4/W8)": {
+     "ms_per_frame": 0.937276926666687,
+     "pct": 25.906461094279447,
+     "kernels_per_frame": 335.0
+    },
+    "flash-attn": {
+     "ms_per_frame": 0.7264611999999427,
+     "pct": 20.079485879625018,
+     "kernels_per_frame": 131.37333333333333
+    },
+    "triton fused (norm/rope/silu)": {
+     "ms_per_frame": 0.43066571999991726,
+     "pct": 11.903658782571682,
+     "kernels_per_frame": 428.78
+    },
+    "sampling/top-k": {
+     "ms_per_frame": 0.1089316066666602,
+     "pct": 3.010884349925698,
+     "kernels_per_frame": 16.006666666666668
+    },
+    "other elementwise": {
+     "ms_per_frame": 0.08553357333333622,
+     "pct": 2.3641595421486117,
+     "kernels_per_frame": 69.36666666666666
+    },
+    "copy/memset": {
+     "ms_per_frame": 0.027997426666671453,
+     "pct": 0.773852661944383,
+     "kernels_per_frame": 33.24
+    }
+   }
+  },
+  "cp4+h8+T8": {
+   "frames": 150,
+   "wall_ms_per_frame": 3.289215213333894,
+   "gpu_kernel_ms_per_frame": 2.9827274733334046,
+   "kernels_per_frame": 1127.58,
+   "families": {
+    "packed GEMV (W4/W8)": {
+     "ms_per_frame": 1.6078002733333179,
+     "pct": 53.903693438559095,
+     "kernels_per_frame": 448.00666666666666
+    },
+    "flash-attn": {
+     "ms_per_frame": 0.7387806066666652,
+     "pct": 24.7686258054621,
+     "kernels_per_frame": 131.37333333333333
+    },
+    "triton fused (norm/rope/silu)": {
+     "ms_per_frame": 0.3971003266667313,
+     "pct": 13.313329166574652,
+     "kernels_per_frame": 428.78
+    },
+    "sampling/top-k": {
+     "ms_per_frame": 0.11113371999999384,
+     "pct": 3.7259092891847145,
+     "kernels_per_frame": 16.006666666666668
+    },
+    "other elementwise": {
+     "ms_per_frame": 0.08655605333336029,
+     "pct": 2.9019095477947876,
+     "kernels_per_frame": 69.36666666666666
+    },
+    "copy/memset": {
+     "ms_per_frame": 0.028146153333335734,
+     "pct": 0.9436381159516548,
+     "kernels_per_frame": 33.24
+    },
+    "cuBLAS GEMM/GEMV (BF16)": {
+     "ms_per_frame": 0.013210339999999963,
+     "pct": 0.44289463647298943,
+     "kernels_per_frame": 0.8066666666666666
+    }
+   }
+  },
+  "cp4+h8+T4g64": {
+   "frames": 150,
+   "wall_ms_per_frame": 3.079598460000549,
+   "gpu_kernel_ms_per_frame": 2.768472919999943,
+   "kernels_per_frame": 1127.58,
+   "families": {
+    "packed GEMV (W4/W8)": {
+     "ms_per_frame": 1.377497353333334,
+     "pct": 49.75657675327243,
+     "kernels_per_frame": 448.00666666666666
+    },
+    "flash-attn": {
+     "ms_per_frame": 0.7351826666666414,
+     "pct": 26.555530355942825,
+     "kernels_per_frame": 131.37333333333333
+    },
+    "triton fused (norm/rope/silu)": {
+     "ms_per_frame": 0.4160439599999748,
+     "pct": 15.027922324773305,
+     "kernels_per_frame": 428.78
+    },
+    "sampling/top-k": {
+     "ms_per_frame": 0.11112695333332652,
+     "pct": 4.014016266170623,
+     "kernels_per_frame": 16.006666666666668
+    },
+    "other elementwise": {
+     "ms_per_frame": 0.08630168666665941,
+     "pct": 3.117302901653855,
+     "kernels_per_frame": 69.36666666666666
+    },
+    "copy/memset": {
+     "ms_per_frame": 0.02915966000000653,
+     "pct": 1.0532759699165535,
+     "kernels_per_frame": 33.24
+    },
+    "cuBLAS GEMM/GEMV (BF16)": {
+     "ms_per_frame": 0.013160639999999975,
+     "pct": 0.4753754282704072,
+     "kernels_per_frame": 0.8066666666666666
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "bf16": {
+  "rows": 11,
+  "dram_read_MB": 3286.163968,
+  "dram_write_MB": 4.1792,
+  "gpu_ms": 6.615168,
+  "l2_read_hit": 6.33,
+  "GBps": 497.3937423811459
+ },
+ "cp4_h8": {
+  "rows": 11,
+  "dram_read_MB": 1111.209216,
+  "dram_write_MB": 0.851456,
+  "gpu_ms": 4.01168,
+  "l2_read_hit": 39.32,
+  "GBps": 277.20572727635306
+ },
+ "cp4_h8_T8": {
+  "rows": 11,
+  "dram_read_MB": 693.73952,
+  "dram_write_MB": 3.679744,
+  "gpu_ms": 3.432128,
+  "l2_read_hit": 50.24,
+  "GBps": 203.20316258601076
+ },
+ "cp4_h8_T4g64": {
+  "rows": 11,
+  "dram_read_MB": 553.587968,
+  "dram_write_MB": 3.813632,
+  "gpu_ms": 3.246528,
+  "l2_read_hit": 53.25,
+  "GBps": 171.69160407672445
+ }
+}

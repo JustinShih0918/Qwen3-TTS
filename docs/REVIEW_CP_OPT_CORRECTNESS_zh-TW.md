@@ -1,12 +1,14 @@
 # cp-opt kernel 正確性與同步審查（fused CP／Talker、kopt P1–P6、量化 GEMV、Triton）
 
 > 日期：2026-12-14 · 審查基準：`origin/cp-opt` @ `509f9d3`（含 `benchmarks/cp_reuse_lab`、`benchmarks/kopt_lab`、`benchmarks/quant_lab`、`qwen_tts/core/models/fast_*.py`）· 審查分支：`claude/project-thread-i56gu1`（從 `cp-opt` 分出，**未 merge main**）
-> 環境限制：審查在雲端 CPU 容器完成，**沒有 GPU**。所有「已實證」都是 CPU 上能做到的證據（Triton CPU interpreter、NVRTC 離線編譯與 SASS 檢查、fp64 layout 模擬、mock 測試）；需要 GPU 的部分寫成 `benchmarks/review_lab/` 一鍵腳本，標為「待 GPU 驗證」。
+> 環境限制：審查在雲端 CPU 容器完成，**沒有 GPU**。審查本身的「已實證」是 CPU 上能做到的證據（Triton CPU interpreter、NVRTC 離線編譯與 SASS 檢查、fp64 layout 模擬、mock 測試）；需要 GPU 的部分寫成 `benchmarks/review_lab/` 一鍵腳本，已於 2026-12-14 06:20 在本機 RTX 5070 Ti（torch 2.8.0+cu128，含本分支修正）跑完，結果見 §7.1，並據此更新各項證據等級。
 
 證據等級標示：
 - **已實證**：本次在 CPU 上以測試或編譯結果直接證明（附指令，可重跑）。
 - **推論**：由程式碼審查或既有報告的數據推得，邏輯完整但沒有新的量測。
-- **待 GPU 驗證**：需要本機 RTX 5070 Ti 執行 `benchmarks/review_lab/run_all.sh`。
+- **GPU 實證**：本機 RTX 5070 Ti 執行 `benchmarks/review_lab/run_all.sh` 的結果（§7.1）。
+- **已否證**：GPU 量測與推論相反。
+- **待 GPU 驗證**：尚未完成或執行不完整。
 
 ---
 
@@ -14,18 +16,18 @@
 
 | ID | 項目 | 嚴重度 | 狀態 | 證據等級 |
 |---|---|---|---|---|
-| F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 上已出現符合症狀的 crash，待修正後重跑確認**（§3 F1） |
+| F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 實證：修正後的重建測試 6/6 逐 frame 相同**；修正前在 GPU 上出現符合症狀的 crash（因果仍差一個修正前對照，§3 F1） |
 | F2 | 「早先全面不吻合 = bf16 敏感度」的結論不成立 | 高（文件／判斷） | README 已更正 | 推論（依既有數據） |
-| F3 | PDL 只在 eager 驗證 bit-exact，CUDA Graph 下沒有對照；sanitizer 都在 PDL 關閉時跑 | 中 | 靜態審查無 race；腳本已備 | 推論 + 待 GPU 驗證 |
-| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | 腳本已備 | 推論 + 待 GPU 驗證 |
-| F5 | 「TV vs BF16」無法偵測 fused／kopt 的小 bug，需要直接比對 fused vs unfused | 中（方法） | 腳本已備 | 推論 + 待 GPU 驗證 |
-| F6 | Talker `attn_split` 在長輸出（KV ≥ 約 900）比 flash-attn 慢，e2e 只量 150 frames | 中 | 腳本已備（含 NSPLIT 16/32 候選修正） | 推論（依既有微基準） + 待 GPU 驗證 |
+| F3 | PDL 只在 eager 驗證 bit-exact，CUDA Graph 下沒有對照；sanitizer 都在 PDL 關閉時跑 | 中 | **已解決：無 race** | **GPU 實證**：graph 下 PDL on/off 12/12 case codes 完全相同，graph 與 eager 也相同；PDL=1 的 memcheck／synccheck 0 errors |
+| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator）、synccheck 已補；racecheck／initcheck 仍不完整 | **GPU 實證**（memcheck、synccheck 0 errors）；racecheck、initcheck 被 display watchdog 中斷，**待 GPU 重跑**（腳本已調整） |
+| F5 | 「TV vs BF16」無法偵測 fused／kopt 的小 bug，需要直接比對 fused vs unfused | 中（方法） | **已完成：fused／kopt 與 unfused 等價（都在 noise floor 內）** | **GPU 實證**：CP TV 0.029–0.037、Talker 0.010，floor 為 0.037／0.011 |
+| F6 | Talker `attn_split` 在長輸出（KV ≥ 約 900）比 flash-attn 慢，e2e 只量 150 frames | — | **不成立**，維持 NSPLIT = 8 | **已否證**：200→1400 frames 的邊際 ms/frame 與短輸出相同（koptT 2.355、fusedT 2.912、base 3.286） |
 | F7 | `qk_norm_rope` 遇到 broadcast 的 cos/sin（`[1,S,D]`、B>1）會讀越界 | 低（潛在，現有呼叫端不觸發） | 已修正 | 已實證（CPU interpreter：修前 NaN、修後 bit-exact） |
 | F8 | `Gemv` 沒檢查 W4 code 範圍與權重對齊 | 低（潛在） | 已加 guard | 已實證 |
 | F9 | `tc_gemv` 要求 K % 512 == 0 但未檢查 | 低（潛在） | 已加 `static_assert` | 已實證（編譯矩陣） |
 | F10–F14 | 量化 shim B>1、fake-quant 與實際 GEMV 差異、L2 hint 實驗的 SASS 差異、重複 install、fallback 條件 | 低／方法 | 文件化 | 見 §3 |
 
-**整體判斷**：fused／kopt 的 kernel 本體（GEMV layout、Tensor Core fragment、attention、sampler、PDL 放置、`__syncthreads`／shuffle）審查後**未發現會在目前測試條件下出錯的 bug**；真正的缺陷在 **host 端指標生命週期（F1）** 與 **驗證方法的盲區（F3–F6）**。F1 在「同一個 process 內處理長度變化的多個請求」時才會觸發，正好是目前所有正確性測試都沒有覆蓋的情境。
+**整體判斷**：fused／kopt 的 kernel 本體（GEMV layout、Tensor Core fragment、attention、sampler、PDL 放置、`__syncthreads`／shuffle）審查後**未發現會在目前測試條件下出錯的 bug**；真正的缺陷在 **host 端指標生命週期（F1）**。F1 在「同一個 process 內處理長度變化的多個請求」時才會觸發，正好是原本所有正確性測試都沒有覆蓋的情境。本機 GPU 驗證（§7.1）補上了原本的盲區：修正後 state 重建、PDL + CUDA Graph、直接 TV 等價性、長輸出都通過；只剩 racecheck／initcheck 因 watchdog 中斷需要重跑。
 
 ---
 
@@ -74,9 +76,9 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 
 **為什麼既有測試都沒抓到**：`test_fused.py`、`stress_fused.py`、`kopt_test.py` 都是「先 generate 一次、再 install、再測」，同一個 state；`kopt_bench.py` 每個 mode 都是新 generator、同一長度；品質測試的文字長度變化會觸發重建，但釋放的小 block 若尚未被重用，舊值（剛好等於正確的 j）仍在，結果碰巧正確。這是典型的間歇性 bug。
 
-**證據**：`tests/review/test_launch_pointer_lifetime.py`（mock，CPU）——修正前兩個模組都 FAIL（`cp_attn still reads seqlen from the previous graph state's tensor`），修正後 PASS。**已實證**的是「指標確實沒有跟上」；它在實機上造成多少錯誤屬於**待 GPU 驗證**（`review_lab/check_state_rebuild.py` 會刻意填入垃圾值觸發）。
+**證據**：`tests/review/test_launch_pointer_lifetime.py`（mock，CPU）——修正前兩個模組都 FAIL（`cp_attn still reads seqlen from the previous graph state's tensor`），修正後 PASS。**已實證**的是「指標確實沒有跟上」；修正有效已在 GPU 實證（下方「修正後 GPU 結果」）；修正前在實機上造成多少錯誤仍待修正前對照。
 
-**GPU 線索（2026-12-14，未修正版本）**：本機 benchmark 全量（`run_20261214_054211`，commit `ead78e0`）在 `cp4qad+h8+T8+fused` 的 round 0 出現 illegal memory access，位置是 `fast_generate.py:443` 的 `st["finished"].all().item()`（第一個 host 同步點，代表錯誤發生在之前 replay 的某個 kernel）。該 harness 每個 block 交替使用 F = 50／200 frames，會觸發 graph state 重建，正好是 F1 的觸發條件；`n` 讀到垃圾值時 `cosT[n*128]` 越界讀、`sc[n]` 寫爆 shared memory，都會造成 illegal access。**狀態：GPU 上已出現符合症狀的 crash，待修正後重跑確認**（本機將以 `review/cp-opt-correctness` 分支重跑同一 benchmark 與 `review_lab/run_all.sh`）。這個 crash 與 F1 的對應目前屬於推論：時間點與觸發條件吻合，但尚未以修正前後對照排除其他原因。
+**GPU 線索（2026-12-14，未修正版本）**：本機 benchmark 全量（`run_20261214_054211`，commit `ead78e0`）在 `cp4qad+h8+T8+fused` 的 round 0 出現 illegal memory access，位置是 `fast_generate.py:443` 的 `st["finished"].all().item()`（第一個 host 同步點，代表錯誤發生在之前 replay 的某個 kernel）。該 harness 每個 block 交替使用 F = 50／200 frames，會觸發 graph state 重建，正好是 F1 的觸發條件；`n` 讀到垃圾值時 `cosT[n*128]` 越界讀、`sc[n]` 寫爆 shared memory，都會造成 illegal access。**修正後 GPU 結果（2026-12-14 06:19）**：`check_state_rebuild.py` 在 base／fusedT／koptT（全開，含 PDL）× greedy／sampled 共 6 個 case 都確實觸發重建（KV 容量 256 → 512），並在填入 2 萬個垃圾 tensor 後與全新 install 逐 frame 相同（PASS）；`PYTORCH_NO_CUDA_MEMORY_CACHING=1` 下含重建的 memcheck 為 0 errors。**狀態：修正有效已在 GPU 實證；「當時的 crash 由 F1 造成」仍屬推論**，要完全確認需在修正前的 `509f9d3` 跑同一個 `check_state_rebuild.py`（預期 FAIL 或 illegal access），以及用修正版重跑出錯的那個 benchmark。
 
 **修正**：`fused_step()` 每次呼叫時同步更新 `a.args[7] = g._cp_seqlens[step].data_ptr()`（兩個模組各一行）。CUDA Graph capture 時會複製參數值，所以每次重建後的新 graph 都會拿到新指標。
 
@@ -98,7 +100,7 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 2. 測試端讀到未寫入的 static buffer（例如比對時機早於 kernel 完成，或比對了錯的 buffer）。
 3. NVRTC module 用錯 define 組合（`_module` 以 defs 為 key，同一 process 內正確；跨版本源碼不會混用）——可能性低。
 
-**判斷方式**（待 GPU 驗證）：`review_lab/sanitizer.sh` 在 `PYTORCH_NO_CUDA_MEMORY_CACHING=1` 下跑含 state 重建的 workload；若是第 1 類，**修正前**的程式會被 memcheck 直接抓到 invalid read，修正後應為 0。
+**判斷方式**：`review_lab/sanitizer.sh` 在 `PYTORCH_NO_CUDA_MEMORY_CACHING=1` 下跑含 state 重建的 workload。**修正後**已在 GPU 上得到 0 errors（§7.1）；若是第 1 類，**修正前**（`509f9d3`）的程式應會被 memcheck 直接抓到 invalid read——這個對照尚未跑。
 
 **補充：stress 對照的弱點**（推論）：輸入是隨機常態向量而不是真實 hidden state，且 KV 歷史在兩條路徑各自累積；結論「與 noise floor 相同」大致成立，但較強的證據是 F5 的「同一 teacher-forced token 下 fused vs unfused 的 TV 分布」。
 
@@ -122,7 +124,7 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 - README 的「P2 bit-exact」來自 `kopt_test.py`，它的 CP 與 Talker 比對都是 **eager** 呼叫；`kopt_tv.py` 也是 eager。**CUDA Graph 內的 programmatic edge 從未做過 PDL on/off 的 bit-exact 對照**，只有 96 句品質（CI 重疊）間接背書。
 - `final_checks.sh` 的 sanitizer 全部在 **PDL 關閉**時跑。
 
-**待 GPU 驗證**：`review_lab/check_pdl_graph.py`——同一組 kernel、PDL 0/1、graph 與 eager、greedy 與固定 seed sampling、2 段文字 × 3 seeds，codes 必須逐 frame 相同。kernel 數學完全一樣，只要有任何差異就是同步問題。
+**GPU 實證（已解決）**：`review_lab/check_pdl_graph.py`（同一組 kernel、PDL 0/1、graph 與 eager、greedy 與固定 seed sampling、2 段文字 × 3 seeds、200 frames）12/12 case 在 PDL on/off 之間 codes 逐 frame 相同，graph 與 eager 也相同；直接 TV（§F5）中 PDL 開／關的數值也完全一致；PDL=1 的 memcheck（無 caching allocator）與 synccheck 都是 0 errors。結論：PDL 的放置沒有 race，靜態審查與實測一致。
 
 ### F4　compute-sanitizer 覆蓋缺口（中）
 
@@ -130,13 +132,37 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 2. **initcheck 從未成功跑完**（HANDOFF 第 1 點：torch memcpy 雜訊 + timeout）。用 `--kernel-name` 只監看我們的 kernel 可以避開雜訊。
 3. racecheck／synccheck 沒有在 PDL 開啟時跑。
 
-**待 GPU 驗證**：`review_lab/sanitizer.sh`（memcheck 無 caching allocator、racecheck、synccheck、initcheck，PDL 0/1 各一輪，workload 內含一次 state 重建）。
+**GPU 結果**：
+| 工具 | PDL 0 | PDL 1 | 完整跑完？ |
+|---|---|---|---|
+| memcheck（`PYTORCH_NO_CUDA_MEMORY_CACHING=1`，含 state 重建） | 0 errors | 0 errors | 是（fusedT 也 0 errors） |
+| synccheck | 0 errors | 0 errors | 是 |
+| racecheck | 回報 0 hazards | 回報 0 hazards | **否**：PDL 1 的 log 有 `process didn't terminate successfully`，0 hazards 不能當作結論 |
+| initcheck | 2690 errors | 2690 errors | **否**：最後以 `CUDA error: the launch timed out and was terminated` 中止 |
+
+**initcheck 2690 筆的判讀**：印出的 20 筆全部是同一類 **host API** 錯誤——`cudaMemcpyAsync` 的來源（`torch.cat` → `copy_device_to_device`，固定位址、40960 bytes）含有未初始化的位元組，沒有任何一筆是我們的 kernel 讀到未初始化記憶體。這是 PyTorch 在模型輸入準備階段 `cat` 一個部分未寫入的 `torch.empty` buffer，對結果沒有影響（未初始化的部分不會被讀進計算，否則 memcheck／TV 會異常）。其餘 2670 筆沒有印出，**無法逐筆確認**；PDL 0/1 的 log 位元組完全相同，也支持它們來自與 PDL 無關的 host 端複製。結論：**不是 kernel 問題的機率很高，但 initcheck 對 device kernel 的檢查還沒有完整跑完**。
+
+**中止原因**（推論）：本機 GPU 同時驅動顯示器（Windows／WSL，WDDM），racecheck／initcheck 的 instrumented kernel 超過約 2 秒的 watchdog（TDR）就被終止。`sanitizer.sh` 已改為：racecheck／initcheck 只跑 2 frames（`SAN_FRAMES=2`），initcheck 加 `--check-api-memory-access no` 排除 host API 複製、`--print-limit 200`，最後列出哪些 log 真正跑完（含 `san_driver done`）。若仍被 watchdog 中斷，需要調高 Windows 的 `TdrDelay` 或在不接顯示器的 GPU 上跑。
 
 ### F5　「TV vs BF16」無法驗證 fused／kopt 的等價性（中，方法）
 
 fused 的 TV 0.4175 對 unfused 0.4176、kopt 0.4176／0.4177，這些都是「對 BF16 的距離」，被 W4 量化誤差（0.4 量級）主導。一個讓 logits 偏移 TV 0.01–0.02 的 kernel bug 在這個數字上看不出來（推論）。
 
-**待 GPU 驗證**：`review_lab/check_equivalence_tv.py` 直接以 unfused 量化路徑（`base`）為 reference，在同一組 teacher-forced token 下計算 TV(fused/kopt, base)，並附 noise floor = TV(base 的 Triton kernel, base 改用 torch reference ops)。判讀：CP／Talker TV mean 超過 3 倍 floor 會標 FLAG，屬於「需要看 per-step 離群值」而不是自動判失敗——fused attention 的 P·V 用 fp32（flash-attn 用 bf16 P）本來就會帶來小的系統性差異。
+`review_lab/check_equivalence_tv.py` 直接以 unfused 量化路徑（`base`）為 reference，在同一組 teacher-forced token 下計算 `TV(candidate, base)`，並附 noise floor = `TV(base 的 Triton kernel, base 改用 torch reference ops)`（同一數學、不同捨入與歸約順序）。
+
+**GPU 實證**（6 句 held-out、teacher-forced，eager）：
+
+| 路徑 | CP TV mean ↓ | CP p99 max ↓ | CP argmax 一致 ↑ | Talker TV mean ↓ | Talker p99 max ↓ |
+|---|---:|---:|---:|---:|---:|
+| noise floor（Triton vs torch ops） | 0.0374 | 0.0822 | 0.943 | 0.0106 | 0.0637 |
+| fused（只融合 CP） | 0.0289 | 0.0739 | 0.959 | 0.0000 | 0.0000 |
+| fusedT | 0.0365 | 0.0777 | 0.942 | 0.0103 | 0.0594 |
+| koptT（PDL 0） | 0.0366 | 0.0798 | 0.945 | 0.0103 | 0.0594 |
+| koptT（PDL 1） | 0.0366 | 0.0798 | 0.945 | 0.0103 | 0.0594 |
+
+判讀：所有候選路徑都**不超過** noise floor，沒有 FLAG；fused（只融合 CP）的 Talker TV 為 0 是預期的（Talker 走同一路徑），可當作量測本身的 sanity check。**fused／kopt 與 unfused 在數值上等價**（已實證）。
+
+附帶觀察：只改捨入點（Triton ↔ torch ops）就讓 CP 的 TV 達到 0.037、argmax 一致率只有 94%，說明 CP 對 bf16 捨入本來就非常敏感。這直接支持「stress 測試的 0.98 級離群值是 bf16 敏感度」，但同樣**不能**解釋 cos ≈ 0（F2 結論不變）。
 
 ### F6　長輸出時 Talker `attn_split` 可能退化（中）
 
@@ -144,7 +170,19 @@ fused 的 TV 0.4175 對 unfused 0.4176、kopt 0.4176／0.4177，這些都是「�
 
 原因（推論）：grid 固定為 NSPLIT = 8 × 8 kv heads = 64 個 block，長 n 時每個 block 序列處理 n/8 個 token；flash-attn 的 split heuristic 會用更多 split。候選修正：NSPLIT 16／32（空的 split 成本很低，`MAXCH` 限制也更寬）。
 
-**待 GPU 驗證**：`review_lab/check_long_context.py` 量 200→1400 frames 的**邊際** ms/frame（base、fusedT、koptT × NSPLIT 8/16/32，兩輪交錯）。
+**GPU 結果：已否證**。`review_lab/check_long_context.py`（200 → 1400 frames 的邊際 ms/frame，兩輪交錯，中位數）：
+
+| 路徑 | 200 frames ms/frame ↓ | 1400 frames ms/frame ↓ | 邊際 200→1400 ms/frame ↓ |
+|---|---:|---:|---:|
+| base | 3.278 | 3.285 | 3.286 |
+| fusedT，NSPLIT 8 | 2.916 | 2.913 | 2.912 |
+| fusedT，NSPLIT 16 | 2.946 | 2.942 | 2.942 ▲1.0% 🔴 |
+| fusedT，NSPLIT 32 | 3.005 | 2.993 | 2.991 ▲2.7% 🔴 |
+| koptT，NSPLIT 8 | 2.350 | 2.354 | 2.355 |
+| koptT，NSPLIT 16 | 2.353 | 2.352 | 2.352 ≈ |
+| koptT，NSPLIT 32 | 2.409 | 2.409 | 2.409 ▲2.3% 🔴 |
+
+（▲▼ 相對同路徑 NSPLIT 8。）長輸出區間的邊際成本與短輸出相同，**沒有退化**；微基準中 n ≥ 900 單一 kernel 較慢的現象在 e2e 看不到（推論：被 graph 內其他 kernel 的延遲掩蓋，attention 不在關鍵路徑上）。NSPLIT 16／32 沒有好處，**維持 NSPLIT = 8**。
 
 ### F7　`qk_norm_rope` 的 cos/sin broadcast 越界（低，已修正）
 
@@ -201,7 +239,7 @@ W4 code 為 +8 或 −9 時，加 8 後會溢出到相鄰 nibble，結果靜默�
 
 | 項目 | 評估 |
 |---|---|
-| e2e ms/frame（`kopt_bench.py`） | 合理：固定 frames（`min_new_tokens`）、模式交錯 3 輪、7 trials 中位數、最後重跑第一個模式檢查 drift。限制：只有 medium 文字、150 frames（見 F6）；包含 prefill 攤提，跨模式一致所以公平。 |
+| e2e ms/frame（`kopt_bench.py`） | 合理：固定 frames（`min_new_tokens`）、模式交錯 3 輪、7 trials 中位數、最後重跑第一個模式檢查 drift。限制：只有 medium 文字、150 frames（長輸出已由 review 補測，無退化，見 F6）；包含 prefill 攤提，跨模式一致所以公平。 |
 | teacher-forced TV | 對量化方法排名合理；對 kernel 等價性不夠敏感（見 F5）。`kopt_tv.py` 用 eager，不涵蓋 graph（見 F3）。 |
 | 正確性測試 | 隨機輸入、單一 state、eager；不涵蓋 state 重建（F1）、graph + PDL（F3）、長 KV（F6）。 |
 | sanitizer | 在 caching allocator 開啟與 PDL 關閉的條件下跑，覆蓋範圍比報告文字給人的印象窄（F4）。 |
@@ -228,6 +266,19 @@ cd benchmarks/review_lab
 
 想確認 F1 是不是當年 cos ≈ 0 的原因，可以在修正前的 commit（`509f9d3`）跑步驟 1 與步驟 4 的 memcheck：修正前應 FAIL／出現 invalid read，修正後 PASS。
 
+### 7.1　本機 GPU 結果（2026-12-14 06:19–06:28，RTX 5070 Ti，torch 2.8.0+cu128，本分支修正版，`run_all.sh` exit 0）
+
+| 步驟 | 結果 | 判定 |
+|---|---|---|
+| 1 state 重建 | 6/6 case 觸發重建（256 → 512）且與全新 install 逐 frame 相同 | ✅ PASS |
+| 2 PDL + CUDA Graph | 12/12 case PDL on／off codes 相同；graph 與 eager 相同 | ✅ PASS |
+| 3 直接 TV | fused／fusedT／koptT（PDL 0／1）都在 noise floor 內（見 F5 表） | ✅ 等價 |
+| 4 sanitizer | memcheck（無 caching allocator）、synccheck 0 errors；racecheck、initcheck 被 watchdog 中斷 | ⚠️ 部分完成（F4） |
+| 5 長輸出 | 無退化；NSPLIT 8 最佳（見 F6 表） | ✅ F6 否證 |
+| 6 `kopt_test.py all` | CP exact 14/14、KV exact 14/14、Talker exact 60/60（vs fused）；min cos vs unfused CP 0.9978、Talker 0.99984 | ✅ 與原報告一致 |
+
+原始輸出：project files 的 `review_SUMMARY.txt`、`review_*.json`、`review_san_*.log`。
+
 ---
 
 ## 8　本分支的修改
@@ -248,8 +299,8 @@ kernel 數學與預設開關都沒有改；F1 修正只影響指標綁定，不�
 
 ## 9　後續建議（依優先順序）
 
-1. 本機跑 `review_lab/run_all.sh`，結果回填本報告 §7（特別是步驟 1、2、4）。
-2. 若步驟 5 證實長 KV 退化：把 Talker `attn_split` 的 NSPLIT 改為 16 或依容量選擇，或在 n > 約 500 時由 device 端改走較多 split 的版本。
+1. 用調整後的 `sanitizer.sh` 重跑 racecheck／initcheck（2 frames；仍被 watchdog 中斷就調高 `TdrDelay`），確認每個 log 都有 `san_driver done`。
+2. 在修正前的 `509f9d3` 跑一次 `check_state_rebuild.py`，並用修正版重跑出現 illegal memory access 的 benchmark（`run_20261214_054211` 設定），把 F1 與該 crash 的因果從推論升級為實證。
 3. install 函式改為冪等（重複 install 時拒絕或先還原），並在 benchmark JSON 記錄實際走的路徑（fused／fallback）。
 4. 正確性測試加入「同一 process 內不同長度的請求」與「graph 模式」兩個維度，作為之後 Tensor Core／megakernel 等改動的回歸測試基線。
 5. 品質報告用語統一為「未偵測到退化（CI 內）」，避免寫成「無差異」。

@@ -82,7 +82,7 @@ python benchmarks/repro/leakage_check.py                       # 各資料集之
 
 ## 6　限制
 
-- 雲端審查環境沒有 GPU：`block.py`、`prepare.py`、`tv_eval.py`、`quality_gen.py`、`gemv16.py` 都**尚未在 GPU 上執行過**。第一次本機執行請先用 `--rounds 1` 試跑。
+- 本機試跑（`--only cp4+h8+T8 --rounds 1`）已通過 `prepare` 與 `timing`（含 e2e）。`tv_eval.py`、`quality_gen.py`、`gemv16.py` 以及 fused／kopt hook 還沒有在 GPU 上執行過。
 - `utmos_score.py` 依賴 torch.hub（`tarepan/SpeechMOS`），雲端不允許執行下載的程式碼，所以尚未驗證。
 - 不支援 `mode: hf` 的計時（HF 路徑不經過 `FastTalkerGenerator`，`FrameControl` 無法固定長度）。
 - 鎖頻需要 admin 權限，harness 只記錄 clock，不會鎖頻。

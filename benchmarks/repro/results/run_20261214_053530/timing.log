@@ -1,0 +1,4 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 6.484  marginal 6.441 ms/frame  fixed 8.4 ms  SM 2903 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4+h8+T8                    amortized 3.338  marginal 3.296 ms/frame  fixed 8.8 ms  SM 2902 MHz  throttle 0%

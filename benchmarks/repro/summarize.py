@@ -45,7 +45,7 @@ def change_pct(ratios):
 
 def verdict(m, lo, hi, lower_is_better=True, min_effect=1.0):
     if lo is None or hi is None:
-        return "?"
+        return "（1 round，無 CI）"
     if lo <= 0 <= hi or abs(m) < min_effect:
         return "≈"
     better = (m < 0) == lower_is_better
@@ -109,7 +109,7 @@ def timing_table(by, suite):
         lines.append(
             f"| {n} | {fmt(m['mean'])}{ci} | {cell(*m['change_pct'], True, minfx) if n != base else '—'} | "
             f"{m['speedup']:.2f}× | {fmt(a['mean'])} | {fmt(f['mean'], 1)} | {m['rounds']} | "
-            f"{fmt(m['between_cv'] and m['between_cv'] * 100, 2)}% | {fmt(m['within_cv_median'] and m['within_cv_median'] * 100, 2)}% | "
+            f"{fmt(m['between_cv'] * 100 if m['between_cv'] is not None else None, 2)}% | {fmt(m['within_cv_median'] * 100 if m['within_cv_median'] is not None else None, 2)}% | "
             f"{fmt(statistics.fmean(sm) if sm else None, 0)} | {fmt(max(tmax) if tmax else None, 0)} | "
             f"{fmt(max(thr) * 100 if thr else None, 0)}% |")
     return "\n".join(lines), dict(amortized=A, marginal=M, fixed=F)

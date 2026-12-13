@@ -5,7 +5,7 @@
 
 - 日期：2026-12-14；審查對象：`cp-opt` @ `509f9d3`（`quant_lab`、`cp_reuse_lab`、`kopt_lab`、`benchmarks/*.py`）。
 - 本次產出：本報告，以及統一的 harness [`benchmarks/repro/`](repro/README.md)（一條指令重跑全部配置，輸出帶 ↑／↓ 與 CI 的表格）。
-- 本次在雲端完成，**沒有 GPU**：所有新的 GPU 量測都還沒跑。報告中的數字全部來自 repo 內既有結果檔（【重析】），或是程式碼閱讀（【推論】）。
+- 本次在雲端完成，**沒有 GPU**。報告中的數字來自 repo 內既有結果檔（【重析】）、程式碼閱讀（【推論】），以及本機試跑 harness 的 1 個 round（`run_20261214_053530`，bf16 與 cp4+h8+T8；標為【實測】）。全量 5 rounds 與 TV 尚未跑完。
 
 ## 0　TL;DR
 
@@ -35,7 +35,7 @@
 | ID | 嚴重度 | 問題 | 證據 | 影響 | harness 的處理 |
 |---|---|---|---|---|---|
 | T1 | 高 | `min_new_tokens` 被忽略，「固定 frames」不成立 | 【推論】`modeling_qwen3_tts.py` 的 `talker_kwargs["min_new_tokens"] = 2` 為寫死值，`**kwargs` 收下的 `min_new_tokens` 沒有被使用；【實測】`real_bench_qad.json` 的 `frames_seen`：bf16 [141, 143, 146, 150]、cp4qad+h8+T4qad [138, 139, 142, 146, 150] | 各配置在同一組 seed 下生成的長度不同（取樣軌跡不同），因此 per-frame 正規化攤提的 prefill 不同；`prof_lab.py` 一律除以 150（`FR`），frame 數不足時 kernels/frame 與 ms/frame 會被低估；同一個 bf16 配置在兩次 profile 中 kernels/frame 為 1088 與 1066【實測】，原因可能是 frame 數不同或 code tree 不同【待驗證】 | `FrameControl` 在 `FastTalkerGenerator.generate` 把 `SamplingCfg.min_new_tokens` 設為同一個極大常數，由 `max_new_tokens` 決定長度。用常數是因為 `min_new_tokens` 屬於 `cfg.key()`，若隨長度改變，每換一次長度就會重建 buffer 並重新 capture graph。每次呼叫都檢查實際 frame 數，量測區間內 graph state 若被重建也會直接報錯 |
-| T2 | 中 | ms/frame 含 prefill 攤提，定義不清 | 【推論】`ms/frame = t / f`，其中 t = 固定成本 + f × 穩態成本；固定成本約 10–20 ms（e2e TTFA@4f 為 30–46 ms，扣掉 4 frames 與 decoder） | 數值比穩態高約 1–4%【推論】；f 不同時，配置之間的偏差最多約 0.3%【推論】 | 量 F=50 與 F=200 兩個長度：**marginal** = Δt ÷ Δf 為穩態 decode；**amortized** = t(200) ÷ 200 與舊定義相同；另外回報固定開銷 |
+| T2 | 低 | ms/frame 含 prefill 攤提，定義不清 | 【推論】`ms/frame = t / f`，其中 t = 固定成本 + f × 穩態成本；【實測】harness 試跑（1 round）量到固定成本 bf16 8.4 ms、cp4+h8+T8 8.8 ms | 【實測】amortized 比 marginal 高 0.043 ms（bf16，0.7%）與 0.042 ms（cp4+h8+T8，1.3%）；f 在 136–150 間變動造成的配置間偏差約 0.2%【推論】，影響小 | 量 F=50 與 F=200 兩個長度：**marginal** = Δt ÷ Δf 為穩態 decode；**amortized** = t(200) ÷ 200 與舊定義相同；另外回報固定開銷 |
 | T3 | 高 | 統計單位錯誤：只有 process 內的 trials，沒有跨 process 的重複 | 【重析】session 內 CV 0.05–0.66%；同一份乾淨副本、同一配置在兩個 session 之間：cp4+h8+T8 3.288 vs 3.238（1.52%）、cp4+h8+T4g64 3.012 vs 3.051（1.30%）、bf16 0.42%（`repro/reanalysis/timing_existing_results.md`） | 小於約 1.5% 的差異都無法區分：QAD vs clip-GPTQ（3.245 vs 3.288）、T4g64 vs T4qad（3.012 vs 3.053，同 kernel 卻差 1.4%）、e2e 的 RTF 0.0459 vs 0.0448 與 TTFA 34 vs 32 ms，這些都被標了顏色 | 每個（round, config）開一個新 process；5 rounds 的 t 區間；與基準在同一 round 內配對算 ratio；🟢／🔴 只在 CI 不含 0 且 \|Δ\| ≥ 1% 時使用 |
 | T4 | 中 | 沒有記錄 GPU clock、溫度、功耗，也沒有鎖頻 | 【推論】所有 `meta()` 只記 gpu／torch／cuda／time；GPU 也被其他 thread 共用（`gpulock.sh` 只能管住自己的 lab） | T3 的跨 session 差異無法歸因 | `telemetry.py` 以 NVML（無則用 `nvidia-smi`）背景取樣 SM／mem clock、溫度、功耗、throttle reasons；每個 block 都記錄其他 GPU process；鎖頻要 admin 權限，列為本機選項（見 §5） |
 | T5 | 中 | 配置的執行順序固定 | 【推論】`real_bench.py` 依參數順序執行，只在最後重跑第一個配置檢查漂移（bf16 漂移 < 0.15%，這點做得好）；`fused_bench.py`、`kopt_bench.py` 有交錯 3 輪（好） | 熱狀態、allocator 狀態等順序效應會與配置混在一起 | 每個 round 隨機排序（seed 記錄在 `run_meta.json`），block 之間 cooldown |
@@ -130,7 +130,7 @@
 | `tv_eval.py`：真實 kernel、dev6／test12、greedy／sampled、cluster bootstrap CI | V1–V4 |
 | `quality_gen.py` → `eval_score.py --ref bf16 --sim-centroid loto` → `quality_stats.py` → `utmos_score.py`（選配） | Q1–Q6、T11 |
 
-雲端自測【實測】：`repro/tests/test_harness_cpu.py` 7 項全數通過，涵蓋 suite 解析、t 區間、顯著性上色、summary 端到端（假資料）、cluster bootstrap、Holm、FrameControl 覆寫邏輯，以及 `gemv16.cu`、`cp_gemv.cu` 用 NVRTC 12.8 在 sm_120／sm_89、K = 1024／2048／3072 的編譯。GPU 上的完整執行**尚未跑過**【待驗證】。
+雲端自測【實測】：`repro/tests/test_harness_cpu.py` 7 項全數通過，涵蓋 suite 解析、t 區間、顯著性上色、summary 端到端（假資料）、cluster bootstrap、Holm、FrameControl 覆寫邏輯，以及 `gemv16.cu`、`cp_gemv.cu` 用 NVRTC 12.8 在 sm_120／sm_89、K = 1024／2048／3072 的編譯。本機試跑 1 round 已通過【實測】：沒有 frame 數或 graph 重建錯誤，SM clock 穩定在 2902 MHz，throttle 0%；bf16 marginal 6.441／amortized 6.484 ms/frame，cp4+h8+T8 3.296／3.338（1.95×），e2e medium RTF 0.0862 → 0.0466。全量與 TV 尚未跑完【待驗證】。
 
 ## 6　本機執行計畫（給 Codex／Claude Code）
 

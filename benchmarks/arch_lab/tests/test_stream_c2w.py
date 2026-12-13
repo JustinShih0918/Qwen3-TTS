@@ -4,7 +4,7 @@
 Run:  PYTHONPATH=<repo>:<repo>/benchmarks/arch_lab python -m pytest -q benchmarks/arch_lab/tests/test_stream_c2w.py
       FULLSIZE=1 ... also runs the full-size (default config) decoder.
 
-Numerics: everything runs in float64 except RoPE, which the HF module (and therefore the reference) always
+Numerics: everything runs in float64 except RoPE and the attention softmax, which the HF module (the reference) always
 computes in fp32; PyTorch's CPU cos/sin are vectorised, so the same position can differ by 1 fp32 ulp depending
 on the call length. That gives ~1e-8 relative differences in the transformer output, which the random
 (chaotic: random SnakeBeta alpha) conv stack then amplifies. Hence three checks:
@@ -192,3 +192,15 @@ def test_fullsize():
     with torch.inference_mode():
         out = run_chunks(lambda x, n: sc.back(x), h, [1, 3])
     assert rel(out, ref) < 1e-9
+
+
+def test_chunk_schedule_invariance():
+    """Same codes, different chunk schedules -> same samples (fixed RoPE table; fp64 softmax in fp64 mode)."""
+    dec = make_decoder(window=6, seed=3)
+    codes = torch.randint(0, 64, (1, 16, 23))
+    outs = []
+    for chunks in ([23], [1], [4], [2, 7, 1]):
+        sc = StreamingCode2Wav(dec, batch=1, max_chunk=23)
+        outs.append(stream_decode(sc, codes, chunks))
+    for o in outs[1:]:
+        assert rel(o, outs[0]) < 1e-10  # fp64 round-off only

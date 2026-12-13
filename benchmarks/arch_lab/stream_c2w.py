@@ -52,9 +52,11 @@ class StreamingCode2Wav:
     decoder: the ``Qwen3TTSTokenizerV2Decoder`` module (``tokenizer.model.decoder``).
     batch: number of independent streams decoded together (all advance by the same N per step).
     max_chunk: largest N that will be passed to ``step``.
+    max_frames: longest stream (frames) between ``reset()`` calls (RoPE table size).
     """
 
-    def __init__(self, decoder: "M.Qwen3TTSTokenizerV2Decoder", batch: int = 1, max_chunk: int = 64):
+    def __init__(self, decoder: "M.Qwen3TTSTokenizerV2Decoder", batch: int = 1, max_chunk: int = 64,
+                 max_frames: int = 1 << 15):
         self.dec = decoder
         self.cfg = decoder.config
         self.B = batch
@@ -72,6 +74,11 @@ class StreamingCode2Wav:
         self._conv_state: Dict[int, torch.Tensor] = {}
         self._kv: List[List[torch.Tensor]] = []
         self.pos = torch.zeros((), dtype=torch.long, device=self.device)  # frames decoded so far (device)
+        # softmax in fp32 like the HF eager path; fp64 only when the whole module is fp64 (CPU tests), where an fp32
+        # softmax would make the result depend on the chunk schedule at the 1e-8 level
+        self._sm_dtype = torch.float64 if self.dtype == torch.float64 else torch.float32
+        self.max_frames = max_frames  # RoPE table size: 2^15 frames = 43 min of audio per stream (reset() restarts)
+        self._build_rope(max_frames + max_chunk)
         self._alloc()
 
     # ------------------------------------------------------------------ state
@@ -162,13 +169,19 @@ class StreamingCode2Wav:
         raise TypeError(f"unexpected module in decoder: {type(mod)}")
 
     # ------------------------------------------------------------------ transformer
-    def _rope(self, n):
-        pos = (self.pos + torch.arange(n, device=self.device)).float()  # [n]
-        freqs = pos[:, None] * self.inv_freq[None, :]  # same fp32 product as the HF module
+    def _build_rope(self, max_pos):
+        # One table for all positions, computed like the HF module (fp32 inv_freq x pos, cat, cos/sin, scale, cast).
+        # Gathering from a fixed table makes the output independent of the chunk schedule (a per-call computation
+        # can differ by 1 fp32 ulp depending on the call length, because CPU/GPU cos/sin are vectorised).
+        pos = torch.arange(max_pos, device=self.device).float()
+        freqs = pos[:, None] * self.inv_freq[None, :]
         emb = torch.cat([freqs, freqs], dim=-1)
-        cos = (emb.cos() * self.rope_scale).to(self.dtype)
-        sin = (emb.sin() * self.rope_scale).to(self.dtype)
-        return cos[None, None], sin[None, None]  # [1,1,n,hd]
+        self._cos = (emb.cos() * self.rope_scale).to(self.dtype)
+        self._sin = (emb.sin() * self.rope_scale).to(self.dtype)
+
+    def _rope(self, n):
+        idx = self.pos + torch.arange(n, device=self.device)
+        return self._cos[idx][None, None], self._sin[idx][None, None]  # [1,1,n,hd]
 
     def _mask(self, n):
         W = self.W
@@ -204,7 +217,7 @@ class StreamingCode2Wav:
                 kk = M.repeat_kv(kk, a.num_key_value_groups)
                 vv = M.repeat_kv(vv, a.num_key_value_groups)
             att = torch.matmul(q, kk.transpose(2, 3)) * a.scaling + mask
-            att = F.softmax(att, dim=-1, dtype=torch.float32).to(q.dtype)
+            att = F.softmax(att, dim=-1, dtype=self._sm_dtype).to(q.dtype)
             o = torch.matmul(att, vv).transpose(1, 2).reshape(B, n, -1)
             o = a.o_proj(o)
             # slide the window: keep the newest W-1 frames at the front

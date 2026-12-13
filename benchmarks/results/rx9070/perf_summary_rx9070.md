@@ -17,7 +17,7 @@ AMD attention: `sdpa` = torch SDPA over the static cache, `triton` = our split-K
 | fast-eager-triton | 17.92 | 3.8x | 53.58 | 56.91 | 2.1x | 11% |
 | fast-graph | 11.63 | 5.8x | 33.78 | 26.58 | 4.2x | 22% |
 | fast | 6.37 | 10.7x | 19.68 | 12.49 | 8.9x | 47% |
-| fast + Triton GEMV + fused SiLU GEMV (AMD only; ROCm default) | - | - | - | 9.58 | 11.7x | 62% |
+| fast + Triton GEMV + fused SiLU GEMV + fused KV append (AMD only; ROCm default) | - | - | - | 9.39 | 11.9x | 63% |
 | fast + fused sampler (4090 only) | 5.89 | 11.6x | - | - | - | - |
 
 ## End-to-end RTF (bs=1, medium text; generation time / audio length, lower is better)

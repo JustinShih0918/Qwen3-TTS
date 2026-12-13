@@ -93,29 +93,20 @@ _MAX_DECODE_ROWS = 64
 if HAS_TRITON:
 
     @triton.jit
-    def _append_kv_kernel(k_ptr, v_ptr, kc_ptr, vc_ptr, seqlens_ptr,
-                          s_kb, s_ks, s_kh, s_vb, s_vs, s_vh, s_cb, s_ch, s_cn, S, HD: tl.constexpr):
-        """cache[b, h, seqlens[b] + i, :] = new[b, i, h, :] for k and v. Grid (B*S, nkv).
-        k and v may have different strides (views into the fused qkv output, or fresh tensors)."""
-        pid = tl.program_id(0)
-        h = tl.program_id(1)
-        b = pid // S
-        i = pid % S
-        pos = tl.load(seqlens_ptr + b) + i
-        d = tl.arange(0, HD)
-        dst = b * s_cb + h * s_ch + pos * s_cn + d
-        tl.store(kc_ptr + dst, tl.load(k_ptr + b * s_kb + i * s_ks + h * s_kh + d))
-        tl.store(vc_ptr + dst, tl.load(v_ptr + b * s_vb + i * s_vs + h * s_vh + d))
-
-    @triton.jit
-    def _decode_attn_kernel(q_ptr, kc_ptr, vc_ptr, seqlens_ptr, o_ptr, mbuf, lbuf, obuf,
+    def _decode_attn_kernel(q_ptr, kc_ptr, vc_ptr, kn_ptr, vn_ptr, seqlens_ptr, o_ptr, mbuf, lbuf, obuf,
                             s_qb, s_qs, s_qh, s_cb, s_ch, s_cn, s_ob, s_os, s_oh,
+                            s_kb, s_ks, s_kh, s_vb, s_vs, s_vh,
                             S, NKV, sm_scale_log2,
                             G: tl.constexpr, HD: tl.constexpr, BLOCK_M: tl.constexpr,
-                            BLOCK_N: tl.constexpr, NSPLIT: tl.constexpr):
+                            BLOCK_N: tl.constexpr, NSPLIT: tl.constexpr, SB: tl.constexpr):
         """One program = (sequence b, kv head h, key split sp). Online softmax over this split's
         keys for all G*S query rows that read kv head h. NSPLIT == 1 writes the output directly;
-        otherwise it writes (max, sum, unnormalized acc) partials for _combine_kernel."""
+        otherwise it writes (max, sum, unnormalized acc) partials for _combine_kernel.
+
+        KV append fused as a tail step: the main loop reads only cached keys (< seqlen), then the
+        S new keys are scored straight from the k/v inputs in one extra block (padded to SB), and
+        split 0 writes them into the cache. No program reads a cache row written in the same
+        launch. (Folding the new keys into every block's loads instead was 1.8x slower.)"""
         bh = tl.program_id(0)
         sp = tl.program_id(1)
         b = bh // NKV
@@ -138,9 +129,10 @@ if HAS_TRITON:
         l_i = tl.zeros([BLOCK_M], tl.float32)
         acc = tl.zeros([BLOCK_M, HD], tl.float32)
         base = b * s_cb + h * s_ch
-        for n0 in range(start, end, BLOCK_N):
+        end_old = tl.minimum(end, seqlen)
+        for n0 in range(start, end_old, BLOCK_N):
             n = n0 + tl.arange(0, BLOCK_N)
-            kv_ok = n < end
+            kv_ok = n < end_old
             k = tl.load(kc_ptr + base + n[:, None] * s_cn + d[None, :], mask=kv_ok[:, None], other=0.0)
             s = tl.dot(q, tl.trans(k)) * sm_scale_log2  # log2 domain
             s = tl.where((n[None, :] <= qpos[:, None]) & kv_ok[None, :], s, float("-inf"))
@@ -151,6 +143,29 @@ if HAS_TRITON:
             v = tl.load(vc_ptr + base + n[:, None] * s_cn + d[None, :], mask=kv_ok[:, None], other=0.0)
             acc = acc * alpha[:, None] + tl.dot(p.to(v.dtype), v)
             m_i = m_new
+        # tail: the S new keys (positions seqlen .. seqlen+S-1) that fall in [start, end)
+        if (seqlen < end) & (seqlen + S > start):
+            si = tl.arange(0, SB)
+            pos = seqlen + si
+            ok = (si < S) & (pos >= start) & (pos < end)
+            kn = tl.load(kn_ptr + b * s_kb + si[:, None] * s_ks + h * s_kh + d[None, :], mask=ok[:, None], other=0.0)
+            vn = tl.load(vn_ptr + b * s_vb + si[:, None] * s_vs + h * s_vh + d[None, :], mask=ok[:, None], other=0.0)
+            s = tl.dot(q, tl.trans(kn)) * sm_scale_log2
+            s = tl.where(ok[None, :] & (si[None, :] <= i[:, None]), s, float("-inf"))
+            m_new = tl.maximum(m_i, tl.max(s, 1))
+            alpha = tl.exp2(m_i - m_new)
+            p = tl.exp2(s - m_new[:, None])
+            l_i = l_i * alpha + tl.sum(p, 1)
+            acc = acc * alpha[:, None] + tl.dot(p.to(vn.dtype), vn)
+            m_i = m_new
+        if sp == 0:
+            si = tl.arange(0, SB)
+            ok = si < S
+            kn = tl.load(kn_ptr + b * s_kb + si[:, None] * s_ks + h * s_kh + d[None, :], mask=ok[:, None], other=0.0)
+            vn = tl.load(vn_ptr + b * s_vb + si[:, None] * s_vs + h * s_vh + d[None, :], mask=ok[:, None], other=0.0)
+            dst = b * s_cb + h * s_ch + (seqlen + si)[:, None] * s_cn + d[None, :]
+            tl.store(kc_ptr + dst, kn, mask=ok[:, None])
+            tl.store(vc_ptr + dst, vn, mask=ok[:, None])
         if NSPLIT == 1:
             out = acc / l_i[:, None]
             tl.store(o_ptr + b * s_ob + i[:, None] * s_os + (h * G + gi)[:, None] * s_oh + d[None, :],
@@ -208,11 +223,6 @@ if HAS_TRITON:
             return attn_with_kvcache_sdpa(q, k_cache, v_cache, k, v, cache_seqlens)
         assert q.stride(-1) == 1 and k.stride(-1) == 1 and v.stride(-1) == 1
         assert k_cache.is_contiguous() and v_cache.is_contiguous()
-        _append_kv_kernel[(B * S, nkv)](
-            k, v, k_cache, v_cache, cache_seqlens, k.stride(0), k.stride(1), k.stride(2),
-            v.stride(0), v.stride(1), v.stride(2),
-            k_cache.stride(0), k_cache.stride(1), k_cache.stride(2), S, HD=hd, num_warps=1,
-        )
         o = torch.empty(B, S, nh, hd, device=q.device, dtype=q.dtype)
         BLOCK_M = max(16, triton.next_power_of_2(G * S))
         nsplit = _num_splits(L)
@@ -224,12 +234,13 @@ if HAS_TRITON:
             mbuf = lbuf = obuf = o  # unused
         sm_scale_log2 = (1.0 / hd**0.5) * 1.4426950408889634
         _decode_attn_kernel[(B * nkv, nsplit)](
-            q, k_cache, v_cache, cache_seqlens, o, mbuf, lbuf, obuf,
+            q, k_cache, v_cache, k, v, cache_seqlens, o, mbuf, lbuf, obuf,
             q.stride(0), q.stride(1), q.stride(2),
             k_cache.stride(0), k_cache.stride(1), k_cache.stride(2),
             o.stride(0), o.stride(1), o.stride(2),
+            k.stride(0), k.stride(1), k.stride(2), v.stride(0), v.stride(1), v.stride(2),
             S, nkv, sm_scale_log2,
-            G=G, HD=hd, BLOCK_M=BLOCK_M, BLOCK_N=64, NSPLIT=nsplit, num_warps=4,
+            G=G, HD=hd, BLOCK_M=BLOCK_M, BLOCK_N=64, NSPLIT=nsplit, SB=max(16, triton.next_power_of_2(S)), num_warps=4,
         )
         if nsplit > 1:
             _combine_kernel[(B * nkv,)](

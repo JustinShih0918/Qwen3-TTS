@@ -119,9 +119,9 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
 | | RTX 4090（上面的數據） | RX 9070 |
 |---|---|---|
 | 原版每 frame | 68.0 ms | 111.7 ms |
-| fast path 每 frame | 5.9 ms（11.6×） | **9.6 ms（11.6×）** |
+| fast path 每 frame | 5.9 ms（11.6×） | **9.4 ms（11.9×）** |
 | 實測 D2D 頻寬 → 每 frame 下限 | 921 GB/s → 3.6 ms | 559 GB/s → 5.9 ms |
-| roofline 效率 | 61% | **62%** |
+| roofline 效率 | 61% | **63%** |
 | 端對端 RTF（含語音 decoder） | 0.85 → 0.077 | 1.66 → **0.13** |
 
 結論：加速倍率和頻寬利用率都和 4090 相同。絕對時間的差距來自記憶體頻寬差距（640 vs 1008 GB/s 規格），不是實作。
@@ -130,7 +130,8 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
 
 1. **沒有 flash-attn**：`flash_attn_with_kvcache` 在 gfx1201 沒有可用的 build。所以 attention 改成可以切換的 backend（`qwen_tts/core/models/attn_backends.py`，`QWEN_TTS_ATTN=flash|triton|sdpa`）：
    - `sdpa`：用 torch SDPA 對整個 static cache 加 mask。正確，但每步都讀整個 cache。
-   - `triton`：自寫 split-K decode attention（append → partial → combine，GQA 不複製 K/V），只讀有效長度。prefill 走 sdpa。fast path 從 19.7 降到 12.5 ms/frame。
+   - `triton`：自寫 split-K decode attention（partial → combine，GQA 不複製 K/V），只讀有效長度。prefill 走 sdpa。fast path 從 19.7 降到 12.5 ms/frame。
+   - KV append 融合進 attention kernel：主迴圈只讀 cache 裡的舊 key，新的 1–2 個 key 在最後多算一個 block，split 0 順便寫回 cache。每 frame 約快 0.1 ms。
 2. **語音 decoder 很慢（MIOpen）**：原版 decoder 在 AMD 上要 1.4–15.6 s（4090 是 0.03–0.07 s）。原因是 MIOpen 每遇到新的輸入長度就做一次 7–16 s 的 kernel 搜尋，而 TTS 每個請求的長度都不同。修法有兩個：
    - `MIOPEN_FIND_MODE=FAST`（`qwen_tts/__init__.py`）。
    - 把 decoder 輸入補到 50 frame 的倍數（`QWEN_TTS_DECODE_BUCKET`，ROCm 預設開啟），讓調好的 kernel 可以重用。decoder 是 causal，fp32 下補齊前後 bit-exact。
@@ -138,7 +139,7 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
 3. **batch=1 GEMV 頻寬太低**：PyTorch/hipBLASLt 在這些形狀只有 160–460 GB/s，cp head（2048×1024）只有 101–162 GB/s，而 GEMV 佔一個 frame 約 90%。所以自寫 Triton GEMV（`gemv_kernels.py`，per-shape autotune，結果存到磁碟），做到 440–570 GB/s，每 frame 的 GEMV 從 9.0 降到 6.3 ms。ROCm 預設使用（`QWEN_TTS_GEMV`）。
    - gate_up 的 GEMV 另外把 SiLU×mul 融合進 epilogue，少一個 kernel，每 frame 約快 0.3 ms。
    - 多列（bs>1）試過兩種 Triton 寫法（tl.dot、向量單元），在 2–16 列都比 hipBLASLt 慢，所以 batch 仍用 torch。
-   - KV append 融合進 attention 反而變慢（每 frame 多 1.4 ms，每個 key block 多兩次 masked load），已撤回。
+   - KV append 的另一種融合寫法（每個 key block 都多讀兩次新 key）反而每 frame 慢 1.4 ms，已改成上面的寫法。
 4. **hipGraph 可用**：CUDA Graph capture/replay 在 RX 9070 + WSL 上結果和 eager 完全相同（測試涵蓋）。實測每個 graph node 約 2.2 µs，eager launch 約 9.9 µs，每 frame 約 1,160 個 kernel。
 
 **驗證**

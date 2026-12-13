@@ -75,12 +75,12 @@ def main():
         fmt = lambda x: "-" if x is None else f"{x:.2f}"
         L.append(f"| {label} | {nv_ms:.2f} | {nv_base/nv_ms:.1f}x | {fmt(a_sdpa)} | {fmt(a_tri)} | "
                  f"{amd_base/best:.1f}x | {lb_amd/best*100:.0f}% |")
-    g = (medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_fusedsilu_run1_20261213.json"))
+    g = (medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_tailfused_run1_20261213.json"))
          or medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_autobackends_run1_20261213.json"))
          or medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_tritonattn_tritongemv_20261213.json")))
     if g:
         ms = g["talker_ms_per_step"]
-        L.append(f"| fast + Triton GEMV + fused SiLU GEMV (AMD only; ROCm default) | - | - | - | {ms:.2f} | {amd_base/ms:.1f}x | {lb_amd/ms*100:.0f}% |")
+        L.append(f"| fast + Triton GEMV + fused SiLU GEMV + fused KV append (AMD only; ROCm default) | - | - | - | {ms:.2f} | {amd_base/ms:.1f}x | {lb_amd/ms*100:.0f}% |")
     nvs = medium(os.path.join(RES, "ablation_fast_sampler_bs1.json"))
     if nvs:
         L.append(f"| fast + fused sampler (4090 only) | {nvs['talker_ms_per_step']:.2f} | "
@@ -90,7 +90,7 @@ def main():
           "| config | RTX 4090 | RX 9070 |", "|---|---|---|"]
     nv_hf = medium(os.path.join(RES, "ablation_hf_bs1.json"))
     nv_fast = medium(os.path.join(RES, "ablation_fast_sampler_bs1.json")) or medium(os.path.join(RES, "ablation_fast_bs1.json"))
-    a_fast = (medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_fusedsilu_run1_20261213.json"))
+    a_fast = (medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_tailfused_run1_20261213.json"))
               or medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_autobackends_run1_20261213.json"))
               or medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_tritonattn_tritongemv_20261213.json"))
               or medium(os.path.join(AMD, "ablation_fast_bs1_rx9070_tritonattn_20261213.json")))

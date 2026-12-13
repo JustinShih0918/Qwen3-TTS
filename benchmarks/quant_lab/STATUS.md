@@ -1,6 +1,6 @@
 # Quantization lab — handoff (2026-12-14)
 
-Base: `origin/docker-dev-env` @ `100ee98`. This directory is self-contained: it adds no files outside `benchmarks/` and changes no existing file.
+Branch: `cp-opt` (trunk for Code Predictor / inference optimizations; the quantization work is the `quant:` commits on it, later versions such as the fused CP kernel follow as further commits). Base: `origin/docker-dev-env` @ `100ee98`. This directory is self-contained: it adds no files outside `benchmarks/` and changes no existing file.
 Full report (read first): [`../QUANT_OPTLOG_zh-TW.md`](../QUANT_OPTLOG_zh-TW.md). Extra analyses: [`docs/`](docs/).
 
 ## Recommended configuration (batch 1, RTX 5070 Ti, CUDA Graph)

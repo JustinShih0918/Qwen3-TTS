@@ -302,3 +302,6 @@ bash ./run.sh bash -lc "ncu --profile-from-start off --graph-profiling graph --c
 ```
 """)
 open("OPTLOG_quant_zh-TW.md", "w", encoding="utf-8").write("\n".join(o))
+
+import zhfmt
+zhfmt.main("OPTLOG_quant_zh-TW.md")

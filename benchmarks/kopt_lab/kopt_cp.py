@@ -237,6 +237,7 @@ def install_fused(tts):
             k_qkv()
             a = attn(i, step)
             a.args[5].value = cp_k[i].data_ptr(); a.args[6].value = cp_v[i].data_ptr()   # cache pointers (static in graph state)
+            a.args[7].value = g._cp_seqlens[step].data_ptr()   # review fix: _get_state() rebuilds re-allocate _cp_seqlens
             a()
             k_o(); k_gu(); k_dn()
         head_k[j]()

@@ -1,0 +1,21 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+========= COMPUTE-SANITIZER
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 1/14  kv_exact 0/14  min cos vs fused 0.9993229  min cos vs unfused 0.999493 (fused vs unfused 0.999307)
+STEP0 min cos 0.998754  argmax 6/8  min kv cos 0.999596
+Talker {'calls': 60, 'exact': 60, 'kv_exact': 60, 'min_cos_vs_fused': 0.9999998807907104, 'min_cos_vs_unfused': 0.9997614622116089, 'min_cos_fused_vs_unfused': 0.9997614622116089, 'seqlen': (40, 99)}
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,54 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+base                                     median 3.325 ms/frame  min 3.314
+fusedT                                   median 2.902 ms/frame  min 2.899
+koptT_all:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 median 2.356 ms/frame  min 2.350
+base                                     median 3.272 ms/frame  min 3.260
+fusedT                                   median 2.959 ms/frame  min 2.955
+koptT_all:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 median 2.334 ms/frame  min 2.324
+base                                     median 3.250 ms/frame  min 3.234
+fusedT                                   median 2.971 ms/frame  min 2.970
+koptT_all:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 median 2.350 ms/frame  min 2.340
+base                                     median 3.242 ms/frame  min 3.239
+base                                     3.272 ms/frame  +0.0%  codes==first: True
+fusedT                                   2.959 ms/frame  -9.6%  codes==first: False
+koptT_all:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 2.350 ms/frame  -28.2%  codes==first: False
+drift: first mode rounds [3.3253411140944595, 3.2723893157886317, 3.2503922500003077, 3.242119233333748]
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"mode": "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1", "frames": 149, "wall_ms_per_frame": 2.3508, "span_ms_per_frame": 2.6979, "kernel_busy_ms_per_frame": 5.4638, "kernels_per_frame": 585.6107, "gap_ms_per_frame": 0.4815, "small_gap_ms_per_frame": 0.0114, "big_gap_ms_per_frame": 0.4701, "big_gaps_per_frame": 3.1678}
+    2569.5 us/frame   198.0 x  12.98 us  kv_gemv
+    1615.5 us/frame   225.0 x   7.18 us  tc_gemv
+     575.2 us/frame    70.0 x   8.22 us  cp_attn
+     361.6 us/frame    28.0 x  12.91 us  attn_split
+     163.8 us/frame    15.0 x  10.92 us  k_sample
+      51.4 us/frame     5.0 x  10.27 us  kv_gemv2
+      50.4 us/frame     5.0 x  10.08 us  cp_attn_pre
+      19.8 us/frame     1.0 x  19.70 us  _sample_topk_kernel
+      10.5 us/frame    12.2 x   0.86 us  void at::native::vectorized_elementwise_kernel<4, 
+       8.2 us/frame     0.6 x  13.57 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf1
+       4.9 us/frame     0.2 x  26.18 us  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16
+       4.6 us/frame     5.1 x   0.91 us  void at::native::vectorized_elementwise_kernel<2, 
+       4.5 us/frame     1.0 x   4.48 us  void at::native::reduce_kernel<128, 4, at::native:
+       3.5 us/frame     2.0 x   1.73 us  void at::native::index_elementwise_kernel<128, 4, 
+    149 x   368.6 us  Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native
+    150 x    52.1 us  Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)
+     16 x    49.6 us  _qk_norm_rope_kernel -> void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits
+     15 x    44.7 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _add_rmsnorm_kernel
+     13 x    37.5 us  void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kerne -> void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g
+     15 x    31.3 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _qk_norm_rope_kernel
+      9 x    46.2 us  _add_rmsnorm_kernel -> void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_re
+      6 x    56.2 us  _silu_mul_kernel -> void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g

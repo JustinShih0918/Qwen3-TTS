@@ -1,0 +1,189 @@
+{
+ "flags": {
+  "KOPT_GEMV": "v128",
+  "KOPT_PDL": "1",
+  "KOPT_ATTN": "",
+  "KOPT_SAMPLE": "cuda",
+  "KOPT_STEP0": "1",
+  "KOPT_TC": "",
+  "KOPT_AO": ""
+ },
+ "cp": [
+  {
+   "step": 1,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9999555349349976,
+   "cos_fused_vs_unfused": 0.9999555349349976
+  },
+  {
+   "step": 2,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 1.0,
+   "cos_fused_vs_unfused": 1.0
+  },
+  {
+   "step": 3,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0000001192092896,
+   "cos_vs_unfused": 0.9999984502792358,
+   "cos_fused_vs_unfused": 0.9999984502792358
+  },
+  {
+   "step": 4,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9999290108680725,
+   "cos_fused_vs_unfused": 0.9999290108680725
+  },
+  {
+   "step": 5,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.99997878074646,
+   "cos_fused_vs_unfused": 0.99997878074646
+  },
+  {
+   "step": 6,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9996247291564941,
+   "cos_fused_vs_unfused": 0.9996247291564941
+  },
+  {
+   "step": 7,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 0.9999999403953552,
+   "cos_vs_unfused": 0.9999385476112366,
+   "cos_fused_vs_unfused": 0.9999385476112366
+  },
+  {
+   "step": 8,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9995760917663574,
+   "cos_fused_vs_unfused": 0.9995760917663574
+  },
+  {
+   "step": 9,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0000001192092896,
+   "cos_vs_unfused": 0.9999674558639526,
+   "cos_fused_vs_unfused": 0.9999674558639526
+  },
+  {
+   "step": 10,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9989064931869507,
+   "cos_fused_vs_unfused": 0.9989064931869507
+  },
+  {
+   "step": 11,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9978092312812805,
+   "cos_fused_vs_unfused": 0.9978092312812805
+  },
+  {
+   "step": 12,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 0.9999998807907104,
+   "cos_vs_unfused": 0.9999826550483704,
+   "cos_fused_vs_unfused": 0.9999826550483704
+  },
+  {
+   "step": 13,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9998845458030701,
+   "cos_fused_vs_unfused": 0.9998845458030701
+  },
+  {
+   "step": 14,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 0.9999998807907104,
+   "cos_vs_unfused": 0.9999432563781738,
+   "cos_fused_vs_unfused": 0.9999432563781738
+  }
+ ],
+ "step0": [
+  {
+   "cos": 0.9995418787002563,
+   "maxdiff": 0.40625,
+   "argmax": true,
+   "kv_min_cos": 0.9995080828666687
+  },
+  {
+   "cos": 0.9993368983268738,
+   "maxdiff": 0.2734375,
+   "argmax": true,
+   "kv_min_cos": 0.9997981190681458
+  },
+  {
+   "cos": 0.9999011754989624,
+   "maxdiff": 0.1328125,
+   "argmax": true,
+   "kv_min_cos": 0.9999072551727295
+  },
+  {
+   "cos": 0.9996705055236816,
+   "maxdiff": 0.1875,
+   "argmax": true,
+   "kv_min_cos": 0.9997626543045044
+  },
+  {
+   "cos": 0.9999991655349731,
+   "maxdiff": 0.03125,
+   "argmax": true,
+   "kv_min_cos": 0.9999806880950928
+  },
+  {
+   "cos": 0.999998927116394,
+   "maxdiff": 0.03125,
+   "argmax": true,
+   "kv_min_cos": 0.9999800324440002
+  },
+  {
+   "cos": 0.9996364116668701,
+   "maxdiff": 0.21875,
+   "argmax": true,
+   "kv_min_cos": 0.999601423740387
+  },
+  {
+   "cos": 0.9994903802871704,
+   "maxdiff": 0.25,
+   "argmax": true,
+   "kv_min_cos": 0.9998863935470581
+  }
+ ]
+}

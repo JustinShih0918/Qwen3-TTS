@@ -1,0 +1,51 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 14/14  kv_exact 14/14  min cos vs fused 0.9999999  min cos vs unfused 0.997809 (fused vs unfused 0.997809)
+Talker {'calls': 60, 'exact': 60, 'kv_exact': 60, 'min_cos_vs_fused': 0.9999997615814209, 'min_cos_vs_unfused': 0.9998881816864014, 'min_cos_fused_vs_unfused': 0.9998881816864014, 'seqlen': (40, 99)}
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 14/14  kv_exact 14/14  min cos vs fused 0.9999999  min cos vs unfused 0.997809 (fused vs unfused 0.997809)
+Talker {'calls': 60, 'exact': 60, 'kv_exact': 60, 'min_cos_vs_fused': 0.9999997615814209, 'min_cos_vs_unfused': 0.9998881816864014, 'min_cos_fused_vs_unfused': 0.9998881816864014, 'seqlen': (40, 99)}
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 1/14  kv_exact 1/14  min cos vs fused 0.9995242  min cos vs unfused 0.997822 (fused vs unfused 0.997809)
+Talker {'calls': 60, 'exact': 3, 'kv_exact': 3, 'min_cos_vs_fused': 0.9999133944511414, 'min_cos_vs_unfused': 0.9998910427093506, 'min_cos_fused_vs_unfused': 0.9999016523361206, 'seqlen': (40, 99)}
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+koptT                                    median 2.904 ms/frame  min 2.903
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        median 2.941 ms/frame  min 2.939
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        median 2.866 ms/frame  min 2.864
+koptT_v8s2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2 median 3.091 ms/frame  min 3.089
+koptT_v8s2_t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2;KOPT_TNW=4;KOPT_TSK=1 median 2.954 ms/frame  min 2.949
+koptT_v2:KOPT_GEMV=v128;KOPT_NW=2        median 3.552 ms/frame  min 3.545
+koptT                                    median 2.877 ms/frame  min 2.875
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        median 3.246 ms/frame  min 3.238
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        median 3.007 ms/frame  min 3.003
+koptT_v8s2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2 median 2.949 ms/frame  min 2.944
+koptT_v8s2_t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2;KOPT_TNW=4;KOPT_TSK=1 median 2.946 ms/frame  min 2.944
+koptT_v2:KOPT_GEMV=v128;KOPT_NW=2        median 3.538 ms/frame  min 3.535
+koptT                                    median 2.885 ms/frame  min 2.882
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        median 3.293 ms/frame  min 3.290
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        median 3.046 ms/frame  min 3.003
+koptT_v8s2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2 median 9.233 ms/frame  min 9.022
+koptT_v8s2_t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2;KOPT_TNW=4;KOPT_TSK=1 median 24.920 ms/frame  min 24.227
+koptT_v2:KOPT_GEMV=v128;KOPT_NW=2        median 24.783 ms/frame  min 24.601
+koptT                                    median 24.316 ms/frame  min 23.710
+koptT                                    2.885 ms/frame  +0.0%  codes==first: True
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        3.246 ms/frame  +12.5%  codes==first: True
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        3.007 ms/frame  +4.2%  codes==first: True
+koptT_v8s2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2 3.091 ms/frame  +7.1%  codes==first: False
+koptT_v8s2_t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SK=2;KOPT_TNW=4;KOPT_TSK=1 2.954 ms/frame  +2.4%  codes==first: False
+koptT_v2:KOPT_GEMV=v128;KOPT_NW=2        3.552 ms/frame  +23.1%  codes==first: False
+drift: first mode rounds [2.9042908322148895, 2.877246805369304, 2.8851984100717782, 24.316391866666436]

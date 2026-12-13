@@ -1,0 +1,44 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+`torch_dtype` is deprecated! Use `dtype` instead!
+Device set to use cuda
+`return_token_timestamps` is deprecated for WhisperFeatureExtractor and will be removed in Transformers v5. Use `return_attention_mask` instead, as the number of frames can be inferred from it.
+/opt/venv/lib/python3.12/site-packages/zhconv/zhconv.py:33: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream
+/opt/venv/lib/python3.12/site-packages/torch/nn/functional.py:6041: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[hf] scored 96 wavs
+[fast] scored 96 wavs
+[bf16-seedC] scored 96 wavs
+[cp4_h8_T8-seedC] scored 96 wavs
+[cp4_h8_T8_fusedT-seedC] scored 96 wavs
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+[cp4_h8_T8_kopt-seedC] scored 96 wavs
+impl       |              WER(en) % |              CER(zh) % |                    SIM |               sec/char
+--------------------------------------------------------------------------------------------------------------
+hf         |       2.19 [0.79,3.98] |       0.83 [0.21,1.56] |    0.970 [0.966,0.974] |    0.162 [0.146,0.179]
+fast       |    37.81 [1.15,109.80] |       0.61 [0.19,1.11] |    0.973 [0.967,0.977] |    0.170 [0.152,0.189]
+bf16-seedC |       1.75 [0.56,3.18] |       0.74 [0.21,1.38] |    0.974 [0.970,0.978] |    0.167 [0.150,0.183]
+cp4_h8_T8-seedC |       2.42 [0.90,4.13] |       1.05 [0.42,1.89] |    0.976 [0.973,0.979] |    0.169 [0.153,0.186]
+cp4_h8_T8_fusedT-seedC |       1.62 [0.55,2.99] |       0.64 [0.10,1.40] |    0.974 [0.972,0.977] |    0.170 [0.153,0.186]
+cp4_h8_T8_kopt-seedC |       2.00 [0.56,3.84] |       0.42 [0.10,0.83] |    0.974 [0.970,0.977] |    0.171 [0.154,0.188]
+
+paired difference vs hf (mean [95% CI]); an interval containing 0 => no detectable change
+fast       | wer_en: +35.623 [-1.190,+107.655] | cer_zh: -0.226 [-0.625,+0.156] | sim: +0.003 [-0.004,+0.008] | dur_per_char: +0.008 [-0.001,+0.021]
+bf16-seedC | wer_en: -0.435 [-1.981,+0.833] | cer_zh: -0.093 [-0.521,+0.243] | sim: +0.004 [+0.001,+0.008] | dur_per_char: +0.004 [-0.000,+0.009]
+cp4_h8_T8-seedC | wer_en: +0.233 [-1.511,+1.873] | cer_zh: +0.220 [-0.417,+0.857] | sim: +0.005 [+0.001,+0.010] | dur_per_char: +0.007 [+0.003,+0.011]
+cp4_h8_T8_fusedT-seedC | wer_en: -0.564 [-2.055,+0.662] | cer_zh: -0.192 [-0.938,+0.674] | sim: +0.004 [-0.000,+0.009] | dur_per_char: +0.008 [+0.003,+0.013]
+cp4_h8_T8_kopt-seedC | wer_en: -0.189 [-1.735,+1.208] | cer_zh: -0.417 [-0.833,-0.104] | sim: +0.003 [-0.000,+0.008] | dur_per_char: +0.008 [+0.002,+0.014]

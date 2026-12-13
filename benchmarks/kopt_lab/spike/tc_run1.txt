@@ -1,0 +1,45 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+device NVIDIA GeForce RTX 5070 Ti sm_120 SMs=70
+correctness vs fp64 reference (cosine, max |err| / max |ref|):
+  4096x1024 FMA (kv_gemv, 8 rows/block)    cos 0.9999986  err 2.54e-03
+  4096x1024 TC  K-split 1 (8 tiles/block)  cos 0.9999986  err 2.54e-03
+  4096x1024 TC  K-split 8 (1 tile/block)   cos 0.9999986  err 2.54e-03
+  1024x2048 FMA (kv_gemv, 8 rows/block)    cos 0.9999986  err 1.88e-03
+  1024x2048 TC  K-split 1 (8 tiles/block)  cos 0.9999986  err 1.88e-03
+  1024x2048 TC  K-split 8 (1 tile/block)   cos 0.9999986  err 1.88e-03
+  6144x1024 FMA (kv_gemv, 8 rows/block)    cos 0.9999986  err 2.74e-03
+  6144x1024 TC  K-split 1 (8 tiles/block)  cos 0.9999986  err 2.74e-03
+  6144x1024 TC  K-split 8 (1 tile/block)   cos 0.9999986  err 2.74e-03
+  1024x3072 FMA (kv_gemv, 8 rows/block)    cos 0.9999986  err 1.79e-03
+  1024x3072 TC  K-split 1 (8 tiles/block)  cos 0.9999986  err 1.79e-03
+  1024x3072 TC  K-split 8 (1 tile/block)   cos 0.9999986  err 1.79e-03
+CP W4 chain, 14 x 20 = 280 GEMV per graph (us per graph / us per GEMV):
+       FMA (kv_gemv, 8 rows/block)       738.4 us   2.64 us/GEMV  (+0.0%)
+       TC  K-split 1 (8 tiles/block)    2179.3 us   7.78 us/GEMV  (+195.2%)
+       TC  K-split 2                    1135.9 us   4.06 us/GEMV  (+53.8%)
+       TC  K-split 4                     759.5 us   2.71 us/GEMV  (+2.9%)
+       TC  K-split 8 (1 tile/block)      633.6 us   2.26 us/GEMV  (-14.2%)
+  PDL  FMA (kv_gemv, 8 rows/block)       690.1 us   2.46 us/GEMV  (-6.5%)
+  PDL  TC  K-split 1 (8 tiles/block)    1295.2 us   4.63 us/GEMV  (+75.4%)
+  PDL  TC  K-split 2                     925.0 us   3.30 us/GEMV  (+25.3%)
+  PDL  TC  K-split 4                     789.5 us   2.82 us/GEMV  (+6.9%)
+  PDL  TC  K-split 8 (1 tile/block)      585.7 us   2.09 us/GEMV  (-20.7%)
+per shape, 70 back-to-back GEMVs of one layer's matrix (us/GEMV):
+  4096x1024  FMA 2.43  TC1 4.37  TC2 3.12  TC4 2.73  TC8 2.14
+  1024x2048  FMA 1.97  TC1 3.76  TC2 2.87  TC4 2.21  TC8 2.24
+  6144x1024  FMA 3.11  TC1 4.47  TC2 2.73  TC4 2.90  TC8 2.11
+  1024x3072  FMA 3.19  TC1 6.56  TC2 3.38  TC4 3.41  TC8 3.00

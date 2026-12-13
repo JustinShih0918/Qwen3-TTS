@@ -1,0 +1,151 @@
+{
+ "flags": {
+  "KOPT_GEMV": "v128",
+  "KOPT_PDL": "",
+  "KOPT_ATTN": "",
+  "KOPT_SAMPLE": "",
+  "KOPT_STEP0": "",
+  "KOPT_TC": "",
+  "KOPT_AO": ""
+ },
+ "cp": [
+  {
+   "step": 1,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9999555349349976,
+   "cos_fused_vs_unfused": 0.9999555349349976
+  },
+  {
+   "step": 2,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 1.0,
+   "cos_fused_vs_unfused": 1.0
+  },
+  {
+   "step": 3,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0000001192092896,
+   "cos_vs_unfused": 0.9999984502792358,
+   "cos_fused_vs_unfused": 0.9999984502792358
+  },
+  {
+   "step": 4,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9999290108680725,
+   "cos_fused_vs_unfused": 0.9999290108680725
+  },
+  {
+   "step": 5,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.99997878074646,
+   "cos_fused_vs_unfused": 0.99997878074646
+  },
+  {
+   "step": 6,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9996247291564941,
+   "cos_fused_vs_unfused": 0.9996247291564941
+  },
+  {
+   "step": 7,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 0.9999999403953552,
+   "cos_vs_unfused": 0.9999385476112366,
+   "cos_fused_vs_unfused": 0.9999385476112366
+  },
+  {
+   "step": 8,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9995760917663574,
+   "cos_fused_vs_unfused": 0.9995760917663574
+  },
+  {
+   "step": 9,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0000001192092896,
+   "cos_vs_unfused": 0.9999674558639526,
+   "cos_fused_vs_unfused": 0.9999674558639526
+  },
+  {
+   "step": 10,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9989064931869507,
+   "cos_fused_vs_unfused": 0.9989064931869507
+  },
+  {
+   "step": 11,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9978092312812805,
+   "cos_fused_vs_unfused": 0.9978092312812805
+  },
+  {
+   "step": 12,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 0.9999998807907104,
+   "cos_vs_unfused": 0.9999826550483704,
+   "cos_fused_vs_unfused": 0.9999826550483704
+  },
+  {
+   "step": 13,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9998845458030701,
+   "cos_fused_vs_unfused": 0.9998845458030701
+  },
+  {
+   "step": 14,
+   "exact_vs_fused": true,
+   "kv_exact": true,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 0.9999998807907104,
+   "cos_vs_unfused": 0.9999432563781738,
+   "cos_fused_vs_unfused": 0.9999432563781738
+  }
+ ],
+ "talker": {
+  "calls": 60,
+  "exact": 60,
+  "kv_exact": 60,
+  "min_cos_vs_fused": 0.9999997615814209,
+  "min_cos_vs_unfused": 0.9998881816864014,
+  "min_cos_fused_vs_unfused": 0.9998881816864014,
+  "seqlen": [
+   40,
+   99
+  ]
+ }
+}

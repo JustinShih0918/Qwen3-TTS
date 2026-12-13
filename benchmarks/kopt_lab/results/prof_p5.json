@@ -1,0 +1,238 @@
+{
+ "mode": "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1",
+ "kernels": {
+  "kv_gemv": {
+   "us_per_frame": 3765.1142054794896,
+   "per_frame": 408.0068493150685,
+   "avg_us": 9.228066175359759
+  },
+  "attn_split": {
+   "us_per_frame": 357.80164383561777,
+   "per_frame": 28.0,
+   "avg_us": 12.778630136986349
+  },
+  "cp_attn": {
+   "us_per_frame": 279.20058219179253,
+   "per_frame": 70.0,
+   "avg_us": 3.9885797455970358
+  },
+  "kv_gemv2": {
+   "us_per_frame": 190.17804794520012,
+   "per_frame": 20.0,
+   "avg_us": 9.508902397260005
+  },
+  "k_sample": {
+   "us_per_frame": 114.60094520547838,
+   "per_frame": 15.0,
+   "avg_us": 7.640063013698559
+  },
+  "cp_attn_pre": {
+   "us_per_frame": 23.75936301370207,
+   "per_frame": 5.0,
+   "avg_us": 4.751872602740414
+  },
+  "_sample_topk_kernel": {
+   "us_per_frame": 19.796808219175585,
+   "per_frame": 1.0068493150684932,
+   "avg_us": 19.662136054419285
+  },
+  "void at::native::vectorized_elementwise_kernel<4, ": {
+   "us_per_frame": 10.459472602745075,
+   "per_frame": 12.178082191780822,
+   "avg_us": 0.8588768278969521
+  },
+  "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf1": {
+   "us_per_frame": 8.376075342465823,
+   "per_frame": 0.6164383561643836,
+   "avg_us": 13.587855555555668
+  },
+  "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16": {
+   "us_per_frame": 5.0377876712328815,
+   "per_frame": 0.1917808219178082,
+   "avg_us": 26.268464285714312
+  },
+  "void at::native::vectorized_elementwise_kernel<2, ": {
+   "us_per_frame": 4.622184931504799,
+   "per_frame": 5.054794520547945,
+   "avg_us": 0.9144159891594861
+  },
+  "void at::native::reduce_kernel<128, 4, at::native:": {
+   "us_per_frame": 4.490321917811056,
+   "per_frame": 1.0,
+   "avg_us": 4.490321917811056
+  },
+  "void at::native::index_elementwise_kernel<128, 4, ": {
+   "us_per_frame": 3.535308219179688,
+   "per_frame": 2.0205479452054793,
+   "avg_us": 1.7496779661024895
+  },
+  "memcpy32_post": {
+   "us_per_frame": 3.487034246577884,
+   "per_frame": 5.0,
+   "avg_us": 0.6974068493155767
+  },
+  "void at::native::unrolled_elementwise_kernel<at::n": {
+   "us_per_frame": 3.0826712328779062,
+   "per_frame": 2.0136986301369864,
+   "avg_us": 1.5308503401366473
+  },
+  "void at::native::(anonymous namespace)::indexSelec": {
+   "us_per_frame": 2.883047945203649,
+   "per_frame": 2.047945205479452,
+   "avg_us": 1.4077759197315478
+  },
+  "void at::native::elementwise_kernel<128, 4, at::na": {
+   "us_per_frame": 2.102075342466808,
+   "per_frame": 1.0205479452054795,
+   "avg_us": 2.059751677853382
+  },
+  "void at::native::(anonymous namespace)::CatArrayBa": {
+   "us_per_frame": 1.987123287675873,
+   "per_frame": 2.041095890410959,
+   "avg_us": 0.9735570469821392
+  },
+  "void flash::flash_fwd_splitkv_kernel<Flash_fwd_ker": {
+   "us_per_frame": 1.6539109589040941,
+   "per_frame": 0.1917808219178082,
+   "avg_us": 8.623964285714205
+  },
+  "k_add_rmsnorm": {
+   "us_per_frame": 1.2017739726021965,
+   "per_frame": 1.0,
+   "avg_us": 1.2017739726021965
+  },
+  "void at::native::_scatter_gather_elementwise_kerne": {
+   "us_per_frame": 1.0095547945191556,
+   "per_frame": 1.0068493150684932,
+   "avg_us": 1.002687074828549
+  },
+  "Memcpy DtoD (Device -> Device)": {
+   "us_per_frame": 0.8824520547937712,
+   "per_frame": 1.082191780821918,
+   "avg_us": 0.8154303797461431
+  },
+  "Memcpy DtoH (Device -> Pinned)": {
+   "us_per_frame": 0.8497397260262005,
+   "per_frame": 1.0273972602739727,
+   "avg_us": 0.8270799999988352
+  },
+  "_add_rmsnorm_kernel": {
+   "us_per_frame": 0.4957876712328969,
+   "per_frame": 0.3835616438356164,
+   "avg_us": 1.2925892857143384
+  },
+  "void flash::flash_fwd_splitkv_combine_kernel<Flash": {
+   "us_per_frame": 0.43265753424659176,
+   "per_frame": 0.1917808219178082,
+   "avg_us": 2.2560000000000855
+  },
+  "_qk_norm_rope_kernel": {
+   "us_per_frame": 0.265452054794504,
+   "per_frame": 0.1917808219178082,
+   "avg_us": 1.384142857142771
+  },
+  "_silu_mul_kernel": {
+   "us_per_frame": 0.1902671232876307,
+   "per_frame": 0.1917808219178082,
+   "avg_us": 0.9921071428569316
+  },
+  "std::enable_if<!(false), void>::type internal::gem": {
+   "us_per_frame": 0.08526027397260494,
+   "per_frame": 0.0136986301369863,
+   "avg_us": 6.22400000000016
+  },
+  "void at::native::reduce_kernel<512, 1, at::native:": {
+   "us_per_frame": 0.0392328767121984,
+   "per_frame": 0.02054794520547945,
+   "avg_us": 1.9093333333269886
+  },
+  "void at::native::vectorized_gather_kernel<16, long": {
+   "us_per_frame": 0.03660958904109764,
+   "per_frame": 0.0273972602739726,
+   "avg_us": 1.3362500000000637
+  },
+  "Memcpy DtoH (Device -> Pageable)": {
+   "us_per_frame": 0.03616438356164209,
+   "per_frame": 0.00684931506849315,
+   "avg_us": 5.279999999999745
+  },
+  "Memcpy HtoD (Pageable -> Device)": {
+   "us_per_frame": 0.023000000000001197,
+   "per_frame": 0.0821917808219178,
+   "avg_us": 0.27983333333334787
+  },
+  "void at_cuda_detail::cub::DeviceSelectSweepKernel<": {
+   "us_per_frame": 0.010732876712328816,
+   "per_frame": 0.00684931506849315,
+   "avg_us": 1.5670000000000073
+  },
+  "void cublasLt::splitKreduce_kernel<32, 16, int, __": {
+   "us_per_frame": 0.009205479452055144,
+   "per_frame": 0.00684931506849315,
+   "avg_us": 1.344000000000051
+  },
+  "void (anonymous namespace)::elementwise_kernel_wit": {
+   "us_per_frame": 0.009205479452055144,
+   "per_frame": 0.0136986301369863,
+   "avg_us": 0.6720000000000255
+  },
+  "_rmsnorm_kernel": {
+   "us_per_frame": 0.008767123287675718,
+   "per_frame": 0.00684931506849315,
+   "avg_us": 1.2800000000006548
+  },
+  "void at_cuda_detail::cub::DeviceReduceSingleTileKe": {
+   "us_per_frame": 0.007013698630139328,
+   "per_frame": 0.00684931506849315,
+   "avg_us": 1.024000000000342
+  },
+  "void at_cuda_detail::cub::DeviceCompactInitKernel<": {
+   "us_per_frame": 0.0048219178082235135,
+   "per_frame": 0.00684931506849315,
+   "avg_us": 0.704000000000633
+  }
+ },
+ "frames": 146,
+ "wall_ms_per_frame": 2.448563328767107,
+ "span_ms_per_frame": 2.7628734520547944,
+ "kernel_busy_ms_per_frame": 4.807766308219202,
+ "kernels_per_frame": 585.6643835616438,
+ "gap_ms_per_frame": 0.43752841095889333,
+ "small_gap_ms_per_frame": 0.010951376712315148,
+ "big_gap_ms_per_frame": 0.42657703424657817,
+ "big_gaps_per_frame": 3.452054794520548,
+ "big_gap_pairs": {
+  "Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native": {
+   "n": 146,
+   "mean_us": 345.2739657534265
+  },
+  "Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)": {
+   "n": 147,
+   "mean_us": 48.10984353741546
+  },
+  "_qk_norm_rope_kernel -> void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits": {
+   "n": 20,
+   "mean_us": 26.211000000000148
+  },
+  "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _add_rmsnorm_kernel": {
+   "n": 28,
+   "mean_us": 16.913071428571193
+  },
+  "_add_rmsnorm_kernel -> void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_re": {
+   "n": 20,
+   "mean_us": 17.152049999999964
+  },
+  "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _qk_norm_rope_kernel": {
+   "n": 21,
+   "mean_us": 14.148523809523708
+  },
+  "Memcpy HtoD (Pageable -> Device) -> void at::native::(anonymous namespace)::indexSelectSmallInde": {
+   "n": 5,
+   "mean_us": 44.09619999999986
+  },
+  "_add_rmsnorm_kernel -> void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g": {
+   "n": 20,
+   "mean_us": 10.860749999999962
+  }
+ }
+}

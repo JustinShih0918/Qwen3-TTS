@@ -1,0 +1,51 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 14/14  kv_exact 14/14  min cos vs fused 0.9999999  min cos vs unfused 0.997809 (fused vs unfused 0.997809)
+Talker {'calls': 60, 'exact': 16, 'kv_exact': 16, 'min_cos_vs_fused': 0.9998993873596191, 'min_cos_vs_unfused': 0.9998688101768494, 'min_cos_fused_vs_unfused': 0.9998881816864014, 'seqlen': (40, 99)}
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+koptT_p2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1 median 2.645 ms/frame  min 2.636
+koptT_p3:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=2 median 2.867 ms/frame  min 2.851
+koptT_p3c32:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=2;KOPT_CH=32 median 2.762 ms/frame  min 2.758
+Traceback (most recent call last):
+  File "/home/dev/kopt_lab/kopt_bench.py", line 10, in <module>
+    install_mode(tts, m)
+  File "/home/dev/kopt_lab/kopt_common.py", line 36, in install_mode
+    kopt_cp.install(tts, talker=name.startswith("koptT"))
+  File "/home/dev/kopt_lab/kopt_cp.py", line 311, in install
+    if talker: install_fused_talker(tts)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/kopt_lab/kopt_cp.py", line 250, in install_fused_talker
+    adrv, afn = _fn(dev, "attn_chunk", [("K", 1024), ("GROUP", 0), ("CH", chunk), ("MAXSP", maxsp), ("PDL", int(PD))])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/kopt_lab/kopt_cp.py", line 37, in _fn
+    driver, mod = _module(device, tuple(defs))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/kopt_lab/kopt_cp.py", line 28, in _module
+    rtc.nvrtcGetProgramLog(prog, log); raise RuntimeError(log.value.decode(errors="replace"))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: kopt_cp.cu(87): warning #177-D: variable "red" was declared but never referenced
+      __shared__ float red[4];
+                       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+kopt_cp.cu(428): warning #177-D: variable "red" was declared but never referenced
+      __shared__ float red[4];
+                       ^
+
+ptxas error   : Entry function 'attn_chunk' uses too much shared data (0x11234 bytes, 0xc000 max)
+

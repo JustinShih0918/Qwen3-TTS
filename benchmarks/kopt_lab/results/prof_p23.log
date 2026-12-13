@@ -1,0 +1,87 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"mode": "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1", "frames": 145, "wall_ms_per_frame": 2.6031, "span_ms_per_frame": 2.7951, "kernel_busy_ms_per_frame": 4.5739, "kernels_per_frame": 677.6828, "gap_ms_per_frame": 0.3432, "small_gap_ms_per_frame": 0.0443, "big_gap_ms_per_frame": 0.2989, "big_gaps_per_frame": 5.8345}
+    3705.7 us/frame   448.0 x   8.27 us  kv_gemv
+     359.0 us/frame    28.0 x  12.82 us  attn_split
+     239.3 us/frame    70.0 x   3.42 us  cp_attn
+     108.9 us/frame    16.0 x   6.80 us  _sample_topk_kernel
+      39.3 us/frame     5.2 x   7.58 us  void flash::flash_fwd_splitkv_kernel<Flash_fwd_ker
+      21.8 us/frame    17.0 x   1.28 us  void at::native::(anonymous namespace)::indexSelec
+      18.0 us/frame    24.0 x   0.75 us  void at::native::(anonymous namespace)::CatArrayBa
+      12.4 us/frame    10.4 x   1.19 us  _add_rmsnorm_kernel
+      11.2 us/frame    17.0 x   0.66 us  memcpy32_post
+      10.5 us/frame    12.2 x   0.87 us  void at::native::vectorized_elementwise_kernel<4, 
+       8.4 us/frame     0.6 x  13.60 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf1
+       5.1 us/frame     5.2 x   0.98 us  _qk_norm_rope_kernel
+       5.1 us/frame     0.2 x  26.27 us  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16
+       4.6 us/frame     5.1 x   0.91 us  void at::native::vectorized_elementwise_kernel<2, 
+    145 x   135.2 us  memcpy32_post -> kv_gemv
+    145 x    68.4 us  Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native
+    146 x    53.1 us  Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)
+     25 x    25.0 us  _qk_norm_rope_kernel -> void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits
+     26 x    17.4 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _qk_norm_rope_kernel
+     30 x    14.9 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _add_rmsnorm_kernel
+     66 x     6.2 us  kv_gemv -> kv_gemv
+     23 x    14.7 us  _add_rmsnorm_kernel -> void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_re
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"mode": "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=cp", "frames": 145, "wall_ms_per_frame": 2.677, "span_ms_per_frame": 2.8673, "kernel_busy_ms_per_frame": 4.7589, "kernels_per_frame": 677.6828, "gap_ms_per_frame": 0.3513, "small_gap_ms_per_frame": 0.0439, "big_gap_ms_per_frame": 0.3074, "big_gaps_per_frame": 5.931}
+    3824.8 us/frame   448.0 x   8.54 us  kv_gemv
+     358.4 us/frame    28.0 x  12.80 us  attn_split
+     306.4 us/frame    70.0 x   4.38 us  cp_attn2
+     108.9 us/frame    16.0 x   6.80 us  _sample_topk_kernel
+      38.7 us/frame     5.2 x   7.46 us  void flash::flash_fwd_splitkv_kernel<Flash_fwd_ker
+      21.3 us/frame    17.0 x   1.25 us  void at::native::(anonymous namespace)::indexSelec
+      18.0 us/frame    24.0 x   0.75 us  void at::native::(anonymous namespace)::CatArrayBa
+      12.6 us/frame    10.4 x   1.21 us  _add_rmsnorm_kernel
+      11.2 us/frame    17.0 x   0.66 us  memcpy32_post
+      10.5 us/frame    12.2 x   0.87 us  void at::native::vectorized_elementwise_kernel<4, 
+       8.4 us/frame     0.6 x  13.61 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf1
+       5.1 us/frame     5.2 x   0.99 us  _qk_norm_rope_kernel
+       5.1 us/frame     0.2 x  26.27 us  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16
+       4.6 us/frame     5.1 x   0.91 us  void at::native::vectorized_elementwise_kernel<2, 
+    145 x   138.3 us  memcpy32_post -> kv_gemv
+    145 x    71.5 us  Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native
+    146 x    53.3 us  Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)
+     35 x    19.9 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _add_rmsnorm_kernel
+     88 x     6.4 us  kv_gemv -> kv_gemv
+     28 x    15.6 us  _qk_norm_rope_kernel -> void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits
+     24 x    13.5 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _qk_norm_rope_kernel
+     61 x     5.2 us  kv_gemv -> void at::native::(anonymous namespace)::CatArrayBatchedCopy_
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"mode": "koptT:KOPT_GEMV=v128;KOPT_NW=8", "frames": 145, "wall_ms_per_frame": 2.902, "span_ms_per_frame": 3.1283, "kernel_busy_ms_per_frame": 2.6517, "kernels_per_frame": 677.6828, "gap_ms_per_frame": 0.4766, "small_gap_ms_per_frame": 0.1989, "big_gap_ms_per_frame": 0.2778, "big_gaps_per_frame": 14.5103}
+    2037.8 us/frame   448.0 x   4.55 us  kv_gemv
+     181.7 us/frame    28.0 x   6.49 us  attn_split
+     162.8 us/frame    70.0 x   2.33 us  cp_attn
+     108.8 us/frame    16.0 x   6.80 us  _sample_topk_kernel
+      39.3 us/frame     5.2 x   7.57 us  void flash::flash_fwd_splitkv_kernel<Flash_fwd_ker
+      21.8 us/frame    17.0 x   1.28 us  void at::native::(anonymous namespace)::indexSelec
+      18.0 us/frame    24.0 x   0.75 us  void at::native::(anonymous namespace)::CatArrayBa
+      12.4 us/frame    10.4 x   1.19 us  _add_rmsnorm_kernel
+      11.1 us/frame    17.0 x   0.65 us  memcpy32_post
+      10.5 us/frame    12.2 x   0.86 us  void at::native::vectorized_elementwise_kernel<4, 
+       8.4 us/frame     0.6 x  13.58 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf1
+       5.1 us/frame     5.2 x   0.98 us  _qk_norm_rope_kernel
+       5.1 us/frame     0.2 x  26.15 us  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16
+       4.6 us/frame     5.1 x   0.91 us  void at::native::vectorized_elementwise_kernel<2, 
+    145 x    77.4 us  Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native
+    900 x     9.9 us  kv_gemv -> kv_gemv
+    146 x    35.5 us  Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)
+     17 x   153.6 us  void at::native::(anonymous namespace)::indexSelectSmallInde -> memcpy32_post
+     24 x    76.5 us  kv_gemv -> _sample_topk_kernel
+    167 x     6.1 us  kv_gemv -> cp_attn
+    130 x     6.4 us  cp_attn -> kv_gemv
+     28 x    19.5 us  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616g -> _add_rmsnorm_kernel

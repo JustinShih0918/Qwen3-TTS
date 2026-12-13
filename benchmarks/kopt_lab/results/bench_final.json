@@ -1,0 +1,27 @@
+{
+ "rounds": {
+  "base": [
+   3.3253411140944595,
+   3.2723893157886317,
+   3.2503922500003077,
+   3.242119233333748
+  ],
+  "fusedT": [
+   2.902074760868345,
+   2.9590745771812306,
+   2.971407275168567
+  ],
+  "koptT_all:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1": [
+   2.3557145625008817,
+   2.334190593102966,
+   2.3499354000015393
+  ]
+ },
+ "median": {
+  "base": 3.272,
+  "fusedT": 2.959,
+  "koptT_all:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1": 2.35
+ },
+ "frames": 150,
+ "trials": 7
+}

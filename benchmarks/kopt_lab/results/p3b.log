@@ -1,0 +1,34 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+koptT_p2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1 median 2.594 ms/frame  min 2.588
+koptT_p3cp:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=cp median 2.725 ms/frame  min 2.722
+koptT_p3t32:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=32 median 2.715 ms/frame  min 2.714
+koptT_p3t16:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=16 median 2.716 ms/frame  min 2.714
+koptT_p2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1 median 2.673 ms/frame  min 2.667
+koptT_p3cp:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=cp median 2.709 ms/frame  min 2.708
+koptT_p3t32:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=32 median 2.712 ms/frame  min 2.709
+koptT_p3t16:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=16 median 2.674 ms/frame  min 2.672
+koptT_p2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1 median 2.638 ms/frame  min 2.634
+koptT_p3cp:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=cp median 2.689 ms/frame  min 2.684
+koptT_p3t32:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=32 median 2.746 ms/frame  min 2.741
+koptT_p3t16:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=16 median 2.662 ms/frame  min 2.659
+koptT_p2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1 median 2.676 ms/frame  min 2.672
+koptT_p2:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1 2.638 ms/frame  +0.0%  codes==first: True
+koptT_p3cp:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=cp 2.709 ms/frame  +2.7%  codes==first: True
+koptT_p3t32:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=32 2.715 ms/frame  +2.9%  codes==first: False
+koptT_p3t16:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_ATTN=talker;KOPT_CH=16 2.674 ms/frame  +1.4%  codes==first: False
+drift: first mode rounds [2.5936645179842714, 2.6734674202896422, 2.6379361798560543, 2.6760823154364095]

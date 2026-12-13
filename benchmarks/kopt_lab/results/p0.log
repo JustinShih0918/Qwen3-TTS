@@ -1,0 +1,56 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 14/14  kv_exact 14/14  min cos vs fused 0.9999999  min cos vs unfused 0.997809 (fused vs unfused 0.997809)
+Talker {'calls': 60, 'exact': 60, 'kv_exact': 60, 'min_cos_vs_fused': 0.9999997615814209, 'min_cos_vs_unfused': 0.9998881816864014, 'min_cos_fused_vs_unfused': 0.9998881816864014, 'seqlen': (40, 99)}
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+base                                     median 3.251 ms/frame  min 3.243
+fusedT                                   median 2.904 ms/frame  min 2.900
+koptT                                    median 2.959 ms/frame  min 2.953
+base                                     median 3.249 ms/frame  min 3.245
+fusedT                                   median 2.972 ms/frame  min 2.966
+koptT                                    median 2.954 ms/frame  min 2.951
+base                                     median 3.270 ms/frame  min 3.263
+fusedT                                   median 2.956 ms/frame  min 2.952
+koptT                                    median 2.977 ms/frame  min 2.971
+base                                     median 3.271 ms/frame  min 3.261
+base                                     3.251 ms/frame  +0.0%  codes==first: True
+fusedT                                   2.956 ms/frame  -9.1%  codes==first: False
+koptT                                    2.959 ms/frame  -9.0%  codes==first: False
+drift: first mode rounds [3.25115381294975, 3.248847229166469, 3.2701713758867417, 3.270936288590869]
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"mode": "koptT", "frames": 145, "wall_ms_per_frame": 2.9245, "span_ms_per_frame": 3.1308, "kernel_busy_ms_per_frame": 2.6967, "kernels_per_frame": 677.6828, "gap_ms_per_frame": 0.4341, "small_gap_ms_per_frame": 0.2047, "big_gap_ms_per_frame": 0.2294, "big_gaps_per_frame": 12.9655}
+    145 x    67.2 us  Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native
+    146 x    36.2 us  Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)
+    389 x    10.9 us  cp_gemv_p -> cp_gemv_p
+     26 x    74.6 us  void at::native::(anonymous namespace)::indexSelectSmallInde -> memcpy32_post
+    266 x     5.9 us  cp_gemv_p -> cp_attn
+     70 x    21.4 us  cp_gemv_p -> _sample_topk_kernel
+    233 x     5.4 us  cp_attn -> cp_gemv_p
+     80 x     8.0 us  cp_gemv -> cp_gemv
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"mode": "base", "frames": 150, "wall_ms_per_frame": 3.2447, "span_ms_per_frame": 3.6445, "kernel_busy_ms_per_frame": 2.9784, "kernels_per_frame": 1127.58, "gap_ms_per_frame": 0.6662, "small_gap_ms_per_frame": 0.3102, "big_gap_ms_per_frame": 0.3559, "big_gaps_per_frame": 22.7467}
+    150 x    89.2 us  Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native
+    651 x     9.9 us  cp_gemv -> _add_rmsnorm_kernel
+    150 x    40.0 us  Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)
+    355 x    13.3 us  cp_gemv -> _qk_norm_rope_kernel
+    436 x     8.5 us  cp_gemv -> _silu_mul_kernel
+    104 x    24.4 us  _silu_mul_kernel -> cp_gemv
+     18 x   138.1 us  void at::native::index_elementwise_kernel<128, 4, at::native -> _rmsnorm_kernel
+    290 x     6.9 us  _add_rmsnorm_kernel -> cp_gemv
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+fusedT                                   CP tv_mean 0.4175 argmax 0.4276 | Talker tv_mean 0.0153
+koptT                                    CP tv_mean 0.4175 argmax 0.4276 | Talker tv_mean 0.0153

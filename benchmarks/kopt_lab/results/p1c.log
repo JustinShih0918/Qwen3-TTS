@@ -1,0 +1,41 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 14/14  kv_exact 14/14  min cos vs fused 0.9999999  min cos vs unfused 0.997809 (fused vs unfused 0.997809)
+Talker {'calls': 60, 'exact': 60, 'kv_exact': 60, 'min_cos_vs_fused': 0.9999997615814209, 'min_cos_vs_unfused': 0.9998881816864014, 'min_cos_fused_vs_unfused': 0.9998881816864014, 'seqlen': (40, 99)}
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+koptT                                    median 2.892 ms/frame  min 2.887
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        median 2.873 ms/frame  min 2.863
+koptT_v8t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_TNW=4 median 2.874 ms/frame  min 2.859
+koptT_v8ns:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SHARE=0 median 2.907 ms/frame  min 2.882
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        median 3.006 ms/frame  min 2.998
+koptT                                    median 2.938 ms/frame  min 2.935
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        median 2.919 ms/frame  min 2.915
+koptT_v8t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_TNW=4 median 2.901 ms/frame  min 2.896
+koptT_v8ns:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SHARE=0 median 2.860 ms/frame  min 2.857
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        median 2.958 ms/frame  min 2.954
+koptT                                    median 2.925 ms/frame  min 2.919
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        median 2.881 ms/frame  min 2.876
+koptT_v8t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_TNW=4 median 2.930 ms/frame  min 2.923
+koptT_v8ns:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SHARE=0 median 2.913 ms/frame  min 2.909
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        median 2.991 ms/frame  min 2.989
+koptT                                    median 2.919 ms/frame  min 2.915
+koptT                                    2.925 ms/frame  +0.0%  codes==first: True
+koptT_v8:KOPT_GEMV=v128;KOPT_NW=8        2.881 ms/frame  -1.5%  codes==first: True
+koptT_v8t4:KOPT_GEMV=v128;KOPT_NW=8;KOPT_TNW=4 2.901 ms/frame  -0.8%  codes==first: True
+koptT_v8ns:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SHARE=0 2.907 ms/frame  -0.6%  codes==first: True
+koptT_v4:KOPT_GEMV=v128;KOPT_NW=4        2.991 ms/frame  +2.3%  codes==first: True
+drift: first mode rounds [2.892493651006894, 2.9376441379311253, 2.9250346978418382, 2.919312436241298]

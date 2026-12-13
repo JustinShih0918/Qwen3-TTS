@@ -1,0 +1,17 @@
+{
+ "0": {
+  "trials": 20000,
+  "mismatches": 0,
+  "emb_mismatch": 0
+ },
+ "1": {
+  "trials": 20000,
+  "mismatches": 0,
+  "emb_mismatch": 0
+ },
+ "2": {
+  "trials": 20000,
+  "mismatches": 0,
+  "emb_mismatch": 0
+ }
+}

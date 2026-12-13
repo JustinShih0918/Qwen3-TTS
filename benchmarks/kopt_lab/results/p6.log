@@ -1,0 +1,36 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+CP  exact 1/14  kv_exact 0/14  min cos vs fused 0.9993229  min cos vs unfused 0.999493 (fused vs unfused 0.999307)
+STEP0 min cos 0.998754  argmax 6/8  min kv cos 0.999596
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+koptT_p5:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1 median 2.467 ms/frame  min 2.459
+koptT_p6:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 median 2.326 ms/frame  min 2.321
+koptT_p6go:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1;KOPT_TC_MATS=gu median 2.354 ms/frame  min 2.350
+koptT_p5:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1 median 2.494 ms/frame  min 2.490
+koptT_p6:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 median 2.355 ms/frame  min 2.353
+koptT_p6go:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1;KOPT_TC_MATS=gu median 2.380 ms/frame  min 2.378
+koptT_p5:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1 median 2.523 ms/frame  min 2.521
+koptT_p6:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 median 2.406 ms/frame  min 2.404
+koptT_p6go:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1;KOPT_TC_MATS=gu median 2.366 ms/frame  min 2.366
+koptT_p5:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1 median 2.443 ms/frame  min 2.439
+koptT_p5:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1 2.494 ms/frame  +0.0%  codes==first: True
+koptT_p6:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 2.355 ms/frame  -5.6%  codes==first: False
+koptT_p6go:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1;KOPT_TC_MATS=gu 2.366 ms/frame  -5.1%  codes==first: False
+drift: first mode rounds [2.466849553957545, 2.494406287768071, 2.523410821919392, 2.443124359710343]
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+koptT_p5:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1 CP tv_mean 0.4177 argmax 0.4264 | Talker tv_mean 0.0153
+koptT_p6:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 CP tv_mean 0.4176 argmax 0.4277 | Talker tv_mean 0.0153

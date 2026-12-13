@@ -1,0 +1,46 @@
+{
+ "mode": "koptT",
+ "frames": 145,
+ "wall_ms_per_frame": 2.924537462068844,
+ "span_ms_per_frame": 3.1308285862068965,
+ "kernel_busy_ms_per_frame": 2.696738786206965,
+ "kernels_per_frame": 677.6827586206897,
+ "gap_ms_per_frame": 0.43408979999993147,
+ "small_gap_ms_per_frame": 0.20471404137923863,
+ "big_gap_ms_per_frame": 0.22937575862069282,
+ "big_gaps_per_frame": 12.96551724137931,
+ "big_gap_pairs": {
+  "Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native": {
+   "n": 145,
+   "mean_us": 67.15043448275937
+  },
+  "Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)": {
+   "n": 146,
+   "mean_us": 36.167897260271026
+  },
+  "cp_gemv_p -> cp_gemv_p": {
+   "n": 389,
+   "mean_us": 10.91299485861264
+  },
+  "void at::native::(anonymous namespace)::indexSelectSmallInde -> memcpy32_post": {
+   "n": 26,
+   "mean_us": 74.64565384615442
+  },
+  "cp_gemv_p -> cp_attn": {
+   "n": 266,
+   "mean_us": 5.939030075190634
+  },
+  "cp_gemv_p -> _sample_topk_kernel": {
+   "n": 70,
+   "mean_us": 21.40714285714286
+  },
+  "cp_attn -> cp_gemv_p": {
+   "n": 233,
+   "mean_us": 5.424472103002652
+  },
+  "cp_gemv -> cp_gemv": {
+   "n": 80,
+   "mean_us": 7.957449999998266
+  }
+ }
+}

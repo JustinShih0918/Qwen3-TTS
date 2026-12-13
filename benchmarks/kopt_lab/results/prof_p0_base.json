@@ -1,0 +1,46 @@
+{
+ "mode": "base",
+ "frames": 150,
+ "wall_ms_per_frame": 3.244733779999933,
+ "span_ms_per_frame": 3.6445330733333337,
+ "kernel_busy_ms_per_frame": 2.9783943266666557,
+ "kernels_per_frame": 1127.58,
+ "gap_ms_per_frame": 0.666155180000011,
+ "small_gap_ms_per_frame": 0.31021438666667406,
+ "big_gap_ms_per_frame": 0.35594079333333684,
+ "big_gaps_per_frame": 22.746666666666666,
+ "big_gap_pairs": {
+  "Memcpy DtoH (Device -> Pinned) -> void at::native::vectorized_elementwise_kernel<2, at::native": {
+   "n": 150,
+   "mean_us": 89.1865933333346
+  },
+  "cp_gemv -> _add_rmsnorm_kernel": {
+   "n": 651,
+   "mean_us": 9.933620583717806
+  },
+  "Memcpy DtoD (Device -> Device) -> Memcpy DtoH (Device -> Pinned)": {
+   "n": 150,
+   "mean_us": 40.01856000000133
+  },
+  "cp_gemv -> _qk_norm_rope_kernel": {
+   "n": 355,
+   "mean_us": 13.316957746478392
+  },
+  "cp_gemv -> _silu_mul_kernel": {
+   "n": 436,
+   "mean_us": 8.499830275228973
+  },
+  "_silu_mul_kernel -> cp_gemv": {
+   "n": 104,
+   "mean_us": 24.401548076925618
+  },
+  "void at::native::index_elementwise_kernel<128, 4, at::native -> _rmsnorm_kernel": {
+   "n": 18,
+   "mean_us": 138.11027777777358
+  },
+  "_add_rmsnorm_kernel -> cp_gemv": {
+   "n": 290,
+   "mean_us": 6.88656896551714
+  }
+ }
+}

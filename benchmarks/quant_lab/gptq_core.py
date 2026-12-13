@@ -123,6 +123,9 @@ def quantize(W, bits, group, method="rtn", gram=None, damping=0.01, cross=None, 
 def fake_quant(W, bits, group, method="rtn", gram=None, damping=0.01, cross=None):
     if bits >= 16:
         return W
+    if method.startswith(("sinq", "nvfp4", "nf4", "keep")):
+        import frontier
+        return frontier.fake_quant(W, method, group, gram).to(W.dtype)
     codes, s = quantize(W, bits, group, method, gram, damping, cross)
     return dequant(codes, s, group).to(W.dtype)
 

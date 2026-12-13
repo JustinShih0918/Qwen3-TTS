@@ -42,7 +42,7 @@ for name in names:
     spec = C.CONFIGS[name]
     real.uninstall(); configure(tts, "fast")
     cfg = {k: (b_, g_, "rtn") for k, (b_, g_, m_) in spec["cfg"].items()}
-    real.install(tts, cfg, {}, cp_prefill_gemv=spec.get("cp_prefill_gemv", False))
+    real.install(tts, cfg, {}, cp_prefill_gemv=spec.get("cp_prefill_gemv", False), qstore=C.load_qstore(spec))
     run(); run(); torch.cuda.synchronize()
     t0 = time.perf_counter(); run(); torch.cuda.synchronize(); wall = time.perf_counter() - t0
     with profile(activities=[ProfilerActivity.CUDA, ProfilerActivity.CPU]) as prof:

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: ./run.sh <command...>   (runs inside the team's benchmark image, repo mounted read-write, lab mounted)
-MSYS_NO_PATHCONV=1 docker run --rm --gpus all --shm-size 4g \
+QADENV=(); for v in $(env | grep -E "^(QAD_|E2E_|PROF_)" | cut -d= -f1); do QADENV+=(-e "$v=${!v}"); done
+MSYS_NO_PATHCONV=1 docker run "${QADENV[@]}" --rm --gpus all --shm-size 4g \
   -v "${REPO_HOST:-D:/Projects/PP/final/Qwen3-TTS}:/home/dev/Qwen3-TTS" \
   -v "D:/Projects/PP/final/quant_lab:/home/dev/quant_lab" \
   -v "qwen3-tts-bench_hf-cache:/home/dev/.cache/huggingface" \

@@ -39,7 +39,7 @@ for idx, name in enumerate(order):
     real.uninstall()
     configure(tts, "fast")
     n_ops = real.install(tts, spec["cfg"], lab.grams, skip=spec.get("skip", ()),
-                                    cp_prefill_gemv=spec.get("cp_prefill_gemv", False))
+                                    cp_prefill_gemv=spec.get("cp_prefill_gemv", False), qstore=C.load_qstore(spec))
     torch.cuda.reset_peak_memory_stats()
     t0 = time.perf_counter(); timed(0); warm = time.perf_counter() - t0
     runs = [timed(100 + i) for i in range(args.trials)]

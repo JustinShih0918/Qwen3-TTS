@@ -29,7 +29,7 @@ tts = lab.tts
 for name in names:
     spec = C.CONFIGS[name]
     real.uninstall(); configure(tts, "fast")
-    real.install(tts, spec["cfg"], lab.grams, skip=spec.get("skip", ()), cp_prefill_gemv=spec.get("cp_prefill_gemv", False))
+    real.install(tts, spec["cfg"], lab.grams, skip=spec.get("skip", ()), cp_prefill_gemv=spec.get("cp_prefill_gemv", False), qstore=C.load_qstore(spec))
     d = f"{OUT}/{name.replace('+','_')}{SUF}"; os.makedirs(d, exist_ok=True)
     rec = dict(mode="fast+lab", lab_config={k: list(v) for k, v in spec["cfg"].items()}, seeds=SEEDS[SET], batch=1,
                max_new_tokens=1024, natural_eos=True, model=base["model"], model_revision=base["model_revision"],

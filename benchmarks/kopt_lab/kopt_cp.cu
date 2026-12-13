@@ -960,6 +960,7 @@ extern "C" __global__ void __launch_bounds__(256) tc_gemv(const uint4* __restric
                                     const uint4* __restrict__ w, const float* __restrict__ scale,
                                     unsigned short* __restrict__ y, int rows, float eps) {
     constexpr int NG = K / 64, GPW = NG / 8;
+    static_assert(NG % 8 == 0, "tc_gemv: 8 warps split K/64 scale groups evenly; K must be a multiple of 512");
     __shared__ uint4 hs[MT][K / 8];
     __shared__ float red[2][4];
     __shared__ float part[8][MT][16];

@@ -168,8 +168,11 @@ def qk_norm_rope(q, k, qn, kn, cos, sin, eps):
     # stride of a size-1 dim is arbitrary in PyTorch; derive the per-token stride robustly
     stride_tok = q.stride(1) if S > 1 else q.stride(0)
     assert B == 1 or q.stride(0) == S * stride_tok, "tokens must be uniformly strided"
-    cos = cos.contiguous()
-    sin = sin.contiguous()
+    # The kernel indexes COS + tok * D for tok < B * S, so cos/sin must hold one row per token. The torch
+    # reference broadcasts e.g. [1, S, D] over B; expand here (no-op copy when already [B, S, D]) instead of
+    # reading past the end of the table.
+    cos = cos.expand(B, S, D).contiguous()
+    sin = sin.expand(B, S, D).contiguous()
     _qk_norm_rope_kernel[(B * S, nh + nkv)](q, qn, kn, cos, sin, stride_tok, nh, eps, HALF=D // 2, num_warps=1,
                                                  enable_fp_fusion=False)
     return q, k

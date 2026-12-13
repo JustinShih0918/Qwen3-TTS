@@ -150,3 +150,8 @@
 - HF 原始實作與 fast path 的語速差異（Q4）。
 - UTMOS 腳本的實際執行，以及 TV 與 WER／UTMOS 的相關性。
 - batch > 1、其他 GPU（4090 sm_89）的結論是否成立。
+
+## 8　全量執行紀錄
+
+- **`run_20261214_054211`（本機，`c574150`／`ead78e0`）**：`cp4qad+h8+T8+fused` 在 round 0 於 `fast_generate.py:443`（`finished.all().item()`，也就是非同步錯誤浮現的同步點）發生 illegal memory access【實測】。原因應是 correctness 審查找到的 fused／kopt `cp_attn` seqlen 懸空指標（`review/cp-opt-correctness` 的 `55e079b` 已修正）：`_get_state()` 重建 static buffers 後，fused kernel 仍指向舊的 `_cp_seqlens`【推論】。harness 會觸發 state 重建（固定長度量測之後的 e2e 換成自然 EOS 的 `SamplingCfg`，key 改變），舊的 benchmark 從不重建，所以一直沒有發現這個 bug。這也說明 benchmark 應該涵蓋真實使用中會發生的 state 重建（換文本長度、換取樣設定）。
+- harness 已改為隔離失敗的配置（`8644647`），並已合併 `review/cp-opt-correctness`（`5052bb7`）。合併後 `qwen_tts/core/models/fast_kernels.py` 有一處變動（`qk_norm_rope` 的 cos／sin 改為 `expand(B, S, D)`；B = 1 時形狀不變），`quant_lab/gemv.py` 新增的檢查只在建構時執行，所以 batch 1 的 graph replay 效能應不受影響【推論】。但被測程式的 fingerprint 會改變，因此補跑時把 baseline 與參考配置一起放進**新的 run 資料夾**，避免跨 session 的比較（T3）。

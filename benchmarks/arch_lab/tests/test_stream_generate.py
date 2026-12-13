@@ -47,6 +47,7 @@ def fake_cuda(monkeypatch):
     monkeypatch.setattr(torch.cuda, "Event", _Ev)
     monkeypatch.setattr(torch.cuda, "Stream", lambda *a, **k: s)
     monkeypatch.setattr(torch.cuda, "current_stream", lambda *a, **k: s)
+    monkeypatch.setattr(torch.cuda, "current_stream", lambda *a, **k: s)
     monkeypatch.setattr(torch.cuda, "stream", lambda st: contextlib.nullcontext())
     monkeypatch.setattr(torch.cuda, "synchronize", lambda *a, **k: None)
 
@@ -115,13 +116,15 @@ def call(gen_fn, max_new):
 @pytest.mark.parametrize("eos_at", [7, 13, 1, None])
 @pytest.mark.parametrize("sync,lag", [("item", 1), ("lag", 1), ("lag", 3)])
 @pytest.mark.parametrize("first,chunk", [(1, 4), (2, 3), (4, 4)])
-def test_runner_matches_reference(fake_cuda, eos_at, sync, lag, first, chunk):
+@pytest.mark.parametrize("mode", ["ov", "ser", "fsp"])
+def test_runner_matches_reference(fake_cuda, eos_at, sync, lag, first, chunk, mode):
     dec = make_decoder(window=6)  # fp64: see test_stream_c2w.py on fp32 round-off amplification
     tts = make_tts(eos_at if eos_at is not None else 10**9, dec)
     g = tts.model.fast_generator
     max_new = 20
     ref_codes, ref_h = call(lambda **k: FG.FastTalkerGenerator.generate(g, **k), max_new)
-    r = SG.StreamingRunner(tts, first_chunk=first, chunk=chunk, lag=lag, overlap=True, c2w_graph=False, sync=sync).install()
+    r = SG.StreamingRunner(tts, first_chunk=first, chunk=chunk, lag=lag, overlap=mode != "ser", c2w_graph=False,
+                           sync=sync, priority=mode == "fsp", first_serial=mode == "fsp").install()
     codes, hid = call(tts.model.fast_generator.generate, max_new)
     r.uninstall()
     assert torch.equal(codes, ref_codes), (codes.shape, ref_codes.shape)

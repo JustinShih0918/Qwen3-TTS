@@ -1,0 +1,10 @@
+{
+ "frames": 1041,
+ "temp": 0.9,
+ "top_k": 50,
+ "jacobi": {},
+ "parallel_pass_ms_bf16_graph": 0.8664495944976807,
+ "parallel_pass_timing_mode": "graph+sdpa",
+ "cp_step_budget_us": 90.0,
+ "break_even_passes": 1.5580825573386703
+}

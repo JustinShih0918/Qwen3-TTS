@@ -8,6 +8,9 @@ Variants (all batch 1, CUDA Graph, natural EOS, same seeds):
   gen_lag       our loop, EOS flag read LAG frames later, no decode    -> isolates the host-sync bubble
   s{F}x{C}_ov   streaming: first packet F frames, then C-frame chunks, Code2Wav on a side stream (overlap)
   s{F}x{C}_ser  same, Code2Wav on the main stream (no overlap)          -> isolates the overlap effect
+  s{F}x{C}_ovp  overlap, generation on a highest-priority stream
+  s{F}x{C}_fs   first packet decoded on the generation stream, later chunks overlapped
+  s{F}x{C}_fsp  fs + priority
 
 usage: python bench_stream_e2e.py <out.json> [path modes...]
   path mode = base | fusedT | koptT:KOPT_...   (kopt_lab/kopt_common.install_mode; needs kopt_lab + cp_reuse_lab on
@@ -69,8 +72,13 @@ def make_runner(tts, v):
         return StreamingRunner(tts, decode=False, sync="item")
     if v == "gen_lag":
         return StreamingRunner(tts, decode=False, sync="lag", lag=LAG)
-    f, c = v[1:].split("_")[0].split("x")
-    return StreamingRunner(tts, first_chunk=int(f), chunk=int(c), lag=LAG, overlap=v.endswith("_ov"),
+    # s{F}x{C}_{mode}: mode = ser | ov | ovp (overlap + high-priority generation stream) | fs (first packet serial,
+    # rest overlapped) | fsp (fs + priority)
+    head, mode = v[1:].split("_")
+    f, c = head.split("x")
+    assert mode in ("ser", "ov", "ovp", "fs", "fsp"), v
+    return StreamingRunner(tts, first_chunk=int(f), chunk=int(c), lag=LAG, overlap=mode != "ser",
+                           priority=mode in ("ovp", "fsp"), first_serial=mode in ("fs", "fsp"),
                            snake=os.environ.get("ARCH_SNAKE", "precompute"))
 
 

@@ -1,0 +1,140 @@
+==========
+== CUDA ==
+==========
+CUDA Version 12.8.1
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.337 TTFA=28.3ms last_audio=385ms (reference)
+[r0] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.400 TTFA=29.5ms last_audio=824ms (reference)
+[r0] koptT:KOPT_GEMV=v128;KOP s1x4_ov    medium frames=145 ms/frame=2.642 TTFA=14.4ms last_audio=393ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x4_ov    long   frames=306 ms/frame=2.733 TTFA=14.9ms last_audio=851ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x4_ser   medium frames=145 ms/frame=3.034 TTFA=11.4ms last_audio=447ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x4_ser   long   frames=306 ms/frame=3.119 TTFA=11.5ms last_audio=970ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s2x8_ov    medium frames=145 ms/frame=2.503 TTFA=17.8ms last_audio=376ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s2x8_ov    long   frames=306 ms/frame=2.595 TTFA=18.2ms last_audio=804ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_ov   medium frames=145 ms/frame=2.443 TTFA=14.4ms last_audio=367ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_ov   long   frames=306 ms/frame=2.534 TTFA=15.0ms last_audio=793ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.335 TTFA=28.6ms last_audio=381ms (reference)
+[r1] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.410 TTFA=29.8ms last_audio=828ms (reference)
+[r1] koptT:KOPT_GEMV=v128;KOP s1x4_ov    medium frames=145 ms/frame=2.644 TTFA=14.4ms last_audio=394ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x4_ov    long   frames=306 ms/frame=2.738 TTFA=15.0ms last_audio=852ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x4_ser   medium frames=145 ms/frame=3.014 TTFA=11.0ms last_audio=444ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x4_ser   long   frames=306 ms/frame=3.100 TTFA=11.4ms last_audio=963ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s2x8_ov    medium frames=145 ms/frame=2.501 TTFA=17.7ms last_audio=375ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s2x8_ov    long   frames=306 ms/frame=2.598 TTFA=18.2ms last_audio=806ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_ov   medium frames=145 ms/frame=2.448 TTFA=14.5ms last_audio=368ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_ov   long   frames=306 ms/frame=2.542 TTFA=15.1ms last_audio=796ms codes==ref 7/7
+{
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|ref|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.336937417681524,
+  "ttfa_ms": 28.510690499842894,
+  "last_audio_ms": 384.10928500013597,
+  "wall_ms": 338.8485010000295,
+  "decode_ms": 43.257078500005264,
+  "ttfa_gen_ms": 15.548279999961778,
+  "ttfa_dec_ms": 13.011333000008563
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|ref|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.4043255368340923,
+  "ttfa_ms": 29.63427700012744,
+  "last_audio_ms": 826.1197854999409,
+  "wall_ms": 735.5659309999965,
+  "decode_ms": 90.66127999994933,
+  "ttfa_gen_ms": 16.165563000072325,
+  "ttfa_dec_ms": 13.375012500091543
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x4_ov|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.643107121200854,
+  "ttfa_ms": 14.420338470325987,
+  "last_audio_ms": 393.9600372314453,
+  "wall_ms": 396.299539499978,
+  "prefill_ms": 4.857391834259033,
+  "host_pre_ms": 1.4651495000634895,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x4_ov|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.735305596644582,
+  "ttfa_ms": 14.938750974301911,
+  "last_audio_ms": 851.6858215332031,
+  "wall_ms": 853.9676374999772,
+  "prefill_ms": 5.163984060287476,
+  "host_pre_ms": 1.4734645000089586,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x4_ser|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 3.0195391290730784,
+  "ttfa_ms": 11.198539283105674,
+  "last_audio_ms": 447.0587615966797,
+  "wall_ms": 452.763943500031,
+  "prefill_ms": 4.9894561767578125,
+  "host_pre_ms": 1.5282014999229432,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x4_ser|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 3.1100518021231593,
+  "ttfa_ms": 11.472959813917441,
+  "last_audio_ms": 964.3338012695312,
+  "wall_ms": 968.0528325000068,
+  "prefill_ms": 5.1701600551605225,
+  "host_pre_ms": 1.4866645000211065,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s2x8_ov|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.5023502579081356,
+  "ttfa_ms": 17.81920259958315,
+  "last_audio_ms": 375.3647155761719,
+  "wall_ms": 377.9638949999935,
+  "prefill_ms": 5.006063938140869,
+  "host_pre_ms": 1.5310060000501835,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s2x8_ov|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.5951739224520596,
+  "ttfa_ms": 18.200271687794157,
+  "last_audio_ms": 805.218994140625,
+  "wall_ms": 807.4361725000472,
+  "prefill_ms": 5.245728015899658,
+  "host_pre_ms": 1.582327999926747,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_ov|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.4445283691150737,
+  "ttfa_ms": 14.470628958202724,
+  "last_audio_ms": 367.2334289550781,
+  "wall_ms": 370.10612999995374,
+  "prefill_ms": 4.976032018661499,
+  "host_pre_ms": 1.4751549999800773,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_ov|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.5422026975259504,
+  "ttfa_ms": 15.062747746665991,
+  "last_audio_ms": 794.1622314453125,
+  "wall_ms": 796.2909345000071,
+  "prefill_ms": 5.30785608291626,
+  "host_pre_ms": 1.530106500013062,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ }
+}

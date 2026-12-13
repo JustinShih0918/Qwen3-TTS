@@ -52,14 +52,21 @@ class _Proxy:
 
 class StreamingRunner:
     def __init__(self, tts, first_chunk: int = 1, chunk: int = 4, lag: int = 2, overlap: bool = True,
-                 decode: bool = True, c2w_graph: bool = True, sync: str = "lag", snake: str = "precompute"):
+                 decode: bool = True, c2w_graph: bool = True, sync: str = "lag", snake: str = "precompute",
+                 priority: bool = False, first_serial: bool = False):
         """sync: 'lag' (async EOS flag, read ``lag`` frames later) | 'item' (reference: blocking check per frame).
-        decode=False runs only the generation loop (to isolate the sync policy)."""
+        decode=False runs only the generation loop (to isolate the sync policy).
+        priority: run the whole generation on a highest-priority stream (Code2Wav's side stream keeps the default,
+        lowest priority) so the block scheduler prefers the latency-critical Talker/CP kernels.
+        first_serial: decode the first packet on the generation stream (nothing competes with it), later chunks on
+        the side stream."""
         assert sync in ("lag", "item")
         self.tts = tts
         self.m = tts.model
         self.first_chunk, self.chunk, self.lag = first_chunk, chunk, max(lag, 1)
         self.overlap, self.decode, self.c2w_graph, self.sync, self.snake = overlap, decode, c2w_graph, sync, snake
+        self.priority, self.first_serial = priority, first_serial
+        self._hi = None
         self.g = None
         self.sc: Optional[StreamingCode2Wav] = None
         self.graphs: Dict[int, GraphedStep] = {}
@@ -77,7 +84,7 @@ class StreamingRunner:
         if self.decode and self.sc is None:
             dec = self.m.speech_tokenizer.model.decoder
             self.sc = StreamingCode2Wav(dec, batch=1, max_chunk=max(self.first_chunk, self.chunk), snake=self.snake)
-            self.side = torch.cuda.Stream() if self.overlap else torch.cuda.current_stream()
+            self.side = torch.cuda.Stream() if self.overlap else None  # None = the generation stream
             if self.c2w_graph:
                 for n in sorted({self.first_chunk, self.chunk}):
                     self.graphs[n] = GraphedStep(self.sc, n, stream=torch.cuda.Stream())
@@ -101,8 +108,20 @@ class StreamingRunner:
         return wav[..., : n * self.sc.upsample]
 
     # ------------------------------------------------------------------ main loop
+    def _generate(self, *a, **k):
+        if not self.priority:
+            return self._generate_impl(*a, **k)
+        if self._hi is None:
+            self._hi = torch.cuda.Stream(priority=-100)  # clamped to the device's highest priority
+        prev = torch.cuda.current_stream()
+        self._hi.wait_stream(prev)
+        with torch.cuda.stream(self._hi):
+            out = self._generate_impl(*a, **k)
+        prev.wait_stream(self._hi)
+        return out
+
     @torch.inference_mode()
-    def _generate(self, inputs_embeds, attention_mask, trailing_text_hidden, tts_pad_embed, max_new_tokens,
+    def _generate_impl(self, inputs_embeds, attention_mask, trailing_text_hidden, tts_pad_embed, max_new_tokens,
                   eos_token_id, suppress_tokens, cfg):
         g = self.g
         torch.cuda.synchronize()
@@ -164,13 +183,16 @@ class StreamingRunner:
             nonlocal emitted
             ev = torch.cuda.Event()
             ev.record(main)
-            with torch.cuda.stream(self.side):
-                self.side.wait_event(ev)
+            side = self.side
+            if side is None or (self.first_serial and emitted == 0):
+                side = main
+            with torch.cuda.stream(side):
+                side.wait_event(ev)
                 c = st["codes"][:, emitted : emitted + n_real, :].transpose(1, 2)  # [1, Q, n]
                 c = torch.where(c >= cb, torch.zeros_like(c), c)  # frames past EOS carry the EOS id
                 w = self._c2w(c, n_pad)
                 done = torch.cuda.Event(enable_timing=True)
-                done.record(self.side)
+                done.record(side)
             wavs.append(w)
             chunk_ev.append(done)
             chunk_frames.append(n_real)

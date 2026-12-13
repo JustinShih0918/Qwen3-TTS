@@ -2,13 +2,13 @@
 
 建在 `cp-opt` @ `509f9d3`（kopt_lab）之上。**不修改 repo 既有檔案**，只讀取模型權重，以 wrapper 方式掛上去。分析與結論見 [`ARCH_OPPORTUNITIES_zh-TW.md`](ARCH_OPPORTUNITIES_zh-TW.md)。
 
-## 狀態（2026-12-14，第一輪本機 GPU 已回填）
+## 狀態（2026-12-14，兩輪本機 GPU 已回填）
 
 | 項目 | 程式 | CPU 驗證 | GPU 實測（RTX 5070 Ti） |
 |---|---|---|---|
 | Exact stateful streaming Code2Wav（＋ CUDA Graph、Snake 常數預算／compile） | `stream_c2w.py` | ✅ `tests/test_stream_c2w.py`（fp64，含 full-size） | ✅ 解 4 frame 12.5 → 3.0 ms，SNR 與 bf16 完整 forward 相同（`results/bench_c2w.json`） |
-| Streaming 生成 loop（side-stream Code2Wav、lagged EOS） | `stream_generate.py` | ✅ `tests/test_stream_generate.py`（CUDA mock；以 repo 原 `generate` 為 reference，codes 逐 bit 相同） | lagged EOS：只快 0.8%（負面結果，`results/sync.json`）；streaming e2e：第一輪 capture 錯誤已修正，⏳ 待重跑 |
-| CP Jacobi／speculative go／no-go 探針 | `cp_parallel_probe.py` | — | ✅ 平均 10.06 pass → no-go；M = 16 計時 ⏳ 待重跑 |
+| Streaming 生成 loop（side-stream Code2Wav、lagged EOS） | `stream_generate.py` | ✅ `tests/test_stream_generate.py`（CUDA mock；以 repo 原 `generate` 為 reference，codes 逐 bit 相同） | lagged EOS：只快 0.8%（負面結果，`results/sync.json`）；streaming：TTFA 28.5 → 11.2 ms（同 stream）、side stream chunk 16 的最後音訊早 4%（`results/stream.json`）；首包優先版 ⏳ 第 3 輪 |
+| CP Jacobi／speculative go／no-go 探針 | `cp_parallel_probe.py` | — | ✅ 平均 10.06 pass；HF BF16 的 M = 16 pass 0.866 ms → no-go |
 | Code2Wav 靜態成本模型（MAC、eager op 數） | `c2w_cost_model.py` | ✅ 報告 §1.2 | — |
 
 ## 本機執行（RTX 5070 Ti，約 35–50 分鐘）
@@ -22,8 +22,8 @@ cd benchmarks/arch_lab
 # 2) host 同步：reference loop vs lagged EOS（只生成，不解碼；約 10 分鐘）
 KOPT='koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1'
 ARCH_VARIANTS=ref,gen_item,gen_lag ./run.sh python bench_stream_e2e.py results/sync.json "$KOPT"
-# 3) streaming TTFA / overlap（約 15 分鐘）
-ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x4_ov,s1x4_ser,s2x8_ov,s1x16_ov ./run.sh python bench_stream_e2e.py results/stream.json "$KOPT"
+# 3) streaming TTFA / overlap（約 15 分鐘）；變體 s{首包}x{chunk}_{ser|ov|ovp|fs|fsp}
+ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x16_ov,s1x16_ovp,s1x16_fs,s1x16_fsp,s2x16_fsp ./run.sh python bench_stream_e2e.py results/stream_r3.json "$KOPT"
 # 4) CP Jacobi 探針（完整約 5–10 分鐘；JAC_SKIP_STATS=1 只量 M = 16 pass 的時間）
 ./run.sh python cp_parallel_probe.py results/cp_parallel_probe.json
 ```
@@ -35,7 +35,8 @@ ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x4_ov,s1x4_ser,s2x8_ov,s1x16_ov ./run.sh 
 ```python
 from stream_generate import StreamingRunner, generate_timed
 # 先 enable_fast_generate() 與任何路徑安裝（quant_lab real.install、kopt_cp.install …）
-r = StreamingRunner(tts, first_chunk=1, chunk=4, lag=2, overlap=True).install()
+r = StreamingRunner(tts, first_chunk=1, chunk=16, lag=2, overlap=True, first_serial=True, priority=True,
+                    snake="compile").install()
 codes, info = generate_timed(tts, gen_kwargs, r, seed=0)   # info: ttfa_ms, gen_ms_per_frame, wav, chunk_ready_ms …
 r.uninstall()
 ```

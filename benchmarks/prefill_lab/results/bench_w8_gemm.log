@@ -1,0 +1,27 @@
+qkv   [ 4096, 1024] M=  16  bf16    11.4 us (  738 GB/s)  w8     6.8 us (  615 GB/s)  x1.67
+qkv   [ 4096, 1024] M=  37  bf16    13.4 us (  625 GB/s)  w8     7.4 us (  569 GB/s)  x1.82
+qkv   [ 4096, 1024] M=  77  bf16    12.6 us (  664 GB/s)  w8    11.3 us (  372 GB/s)  x1.12
+qkv   [ 4096, 1024] M= 128  bf16    13.0 us (  645 GB/s)  w8    12.2 us (  343 GB/s)  x1.06
+qkv   [ 4096, 1024] M= 256  bf16    16.0 us (  524 GB/s)  w8    17.9 us (  235 GB/s)  x0.90
+o     [ 1024, 2048] M=  16  bf16    12.1 us (  347 GB/s)  w8     5.2 us (  404 GB/s)  x2.33
+o     [ 1024, 2048] M=  37  bf16     8.7 us (  484 GB/s)  w8     5.7 us (  368 GB/s)  x1.52
+o     [ 1024, 2048] M=  77  bf16     9.0 us (  464 GB/s)  w8     7.1 us (  294 GB/s)  x1.27
+o     [ 1024, 2048] M= 128  bf16     9.1 us (  459 GB/s)  w8     9.2 us (  228 GB/s)  x0.99
+o     [ 1024, 2048] M= 256  bf16    11.3 us (  371 GB/s)  w8    13.0 us (  162 GB/s)  x0.87
+gu    [ 6144, 1024] M=  16  bf16    15.8 us (  795 GB/s)  w8     9.1 us (  691 GB/s)  x1.74
+gu    [ 6144, 1024] M=  37  bf16    16.9 us (  746 GB/s)  w8    11.8 us (  535 GB/s)  x1.43
+gu    [ 6144, 1024] M=  77  bf16    22.1 us (  571 GB/s)  w8    12.1 us (  521 GB/s)  x1.83
+gu    [ 6144, 1024] M= 128  bf16    19.4 us (  647 GB/s)  w8    20.0 us (  315 GB/s)  x0.97
+gu    [ 6144, 1024] M= 256  bf16    25.9 us (  486 GB/s)  w8    31.3 us (  201 GB/s)  x0.83
+down  [ 1024, 3072] M=  16  bf16    17.8 us (  353 GB/s)  w8     7.6 us (  414 GB/s)  x2.34
+down  [ 1024, 3072] M=  37  bf16    10.8 us (  584 GB/s)  w8     7.6 us (  412 GB/s)  x1.41
+down  [ 1024, 3072] M=  77  bf16    11.3 us (  557 GB/s)  w8     9.9 us (  317 GB/s)  x1.14
+down  [ 1024, 3072] M= 128  bf16    11.4 us (  550 GB/s)  w8    13.3 us (  236 GB/s)  x0.86
+down  [ 1024, 3072] M= 256  bf16    14.4 us (  438 GB/s)  w8    18.4 us (  171 GB/s)  x0.78
+
+28-layer Talker GEMM total (ms):
+  M=  16  bf16 1.599  w8 0.804  saved 0.795
+  M=  37  bf16 1.392  w8 0.910  saved 0.483
+  M=  77  bf16 1.541  w8 1.130  saved 0.410
+  M= 128  bf16 1.485  w8 1.532  saved -0.047
+  M= 256  bf16 1.892  w8 2.256  saved -0.363

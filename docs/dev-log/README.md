@@ -42,9 +42,11 @@
 | F streaming Code2Wav | exact streaming，`s1x16_fsp`：TTFA 28.8 → 11.1 ms | ✅ 實測 | `arch_lab/` | [06](06-streaming-code2wav.md) |
 | I prefill TTFA | prefill graph + prompt cache：TTFA 11.0 → 7.4 ms，bit-identical | ✅ 實測 | `prefill_lab/` | [07](07-prefill-ttfa.md) |
 | J 速度旋鈕 | Talker W4 + tail heads：▼23.5%，品質 ≈；prior／early exit 否決 | ✅ 實測 | `speed_lab/` | [08](08-speed-tradeoff.md) |
-| H batch ≤ 8 | Bmax 8 生成 1581 frames/s；B = 1 與 kopt 逐 bit 相同 | ✅ 實測；⚠ Code2Wav 未接 engine | `batch_lab/` | [09](09-batch-serving.md) |
+| H batch ≤ 8 | Bmax 8 生成 1581 frames/s；B = 1 與 kopt 逐 bit 相同 | ✅ 實測；Code2Wav 已接（見 [11](11-code2wav-kernel.md) §5） | `batch_lab/` | [09](09-batch-serving.md) |
 | G NF4 LUT GEMV | 不採用（e2e ▲5.3%🔴） | ✅ 負面結果，未併入 | 備份 bundle | [10](10-negative-results.md) |
 | K 其他負面結果 | L2 駐留、megakernel、Jacobi、host sync、split-K 等 | ✅ 實測 | 多個 | [10](10-negative-results.md) |
+| L Code2Wav kernel（12/15，4090） | fused causal-conv Triton + bucket CUDA Graph：整句 decode 3.3–3.5×；koptT e2e RTF ▼5.6–19.0%；streaming step ▼23–49%；engine 接上音訊 | ✅ 實測 | `c2w_lab/` | [11](11-code2wav-kernel.md) |
+| M W8 prefill + install 冪等化（12/15，4090） | W8 Talker prefill：TTFA ▼1.8–4.4%，Talker TV +0.0015 → 選項、不預設；F13 已修 | ✅ 實測 | `prefill_lab/`、`review_lab/` | [12](12-w8-prefill-idempotent.md) |
 
 ## 3　文件導覽
 
@@ -60,8 +62,10 @@
 | [06-streaming-code2wav.md](06-streaming-code2wav.md) | exact streaming Code2Wav、side stream、TTFA | ✅ |
 | [07-prefill-ttfa.md](07-prefill-ttfa.md) | prefill CUDA Graph、prompt cache | ✅ |
 | [08-speed-tradeoff.md](08-speed-tradeoff.md) | 速度旋鈕：Talker W4、tail heads、品質 | ✅ |
-| [09-batch-serving.md](09-batch-serving.md) | batch ≤ 8 kernels 與 engine | ✅；⚠ Code2Wav 未接 |
+| [09-batch-serving.md](09-batch-serving.md) | batch ≤ 8 kernels 與 engine | ✅（Code2Wav 接法見 11） |
 | [10-negative-results.md](10-negative-results.md) | NF4、L2 駐留、megakernel、Jacobi、host sync 等 | ✅ |
+| [11-code2wav-kernel.md](11-code2wav-kernel.md) | Code2Wav fused conv kernel、bucket CUDA Graph、streaming、engine 接音訊（4090） | ✅ |
+| [12-w8-prefill-idempotent.md](12-w8-prefill-idempotent.md) | W8 Talker prefill（TTFA）與 install 冪等化（F13）（4090） | ✅ |
 | [pitfalls.md](pitfalls.md) | 已知陷阱（CRLF、F1、WDDM／OOM、`--out`、寫死路徑…） | — |
 | [reproduce.md](reproduce.md) | 重現指令（含整合回歸） | — |
 | [branches-and-backups.md](branches-and-backups.md) | 原分支對照、備份 bundle、共享資料夾索引 | — |

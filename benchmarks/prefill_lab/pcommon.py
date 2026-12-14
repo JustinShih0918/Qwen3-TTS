@@ -59,10 +59,11 @@ KOPT = ("koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1
 
 def variant_spec(v: str):
     """'base' | 'fp' | 'fp+e' | 'fp+g0' | 'fp+g16+pre' | 'fp+g16+pre+tok': host builder (fp), engine (e = eager engine,
-    gN = CUDA Graph with bucket N, 0 = exact length), prefix-KV reuse (pre), tokenizer cache (tok)."""
+    gN = CUDA Graph with bucket N, 0 = exact length), prefix-KV reuse (pre), tokenizer cache (tok), W8 dequant-GEMM for the
+    Talker prefill (w8, needs a ...+T8 quant config: w8_prefill.py)."""
     parts = v.split("+")
     spec = dict(fp="fp" in parts or any(p.startswith("g") or p == "e" for p in parts), engine=None, bucket=0,
-                prefix="pre" in parts, tok="tok" in parts)
+                prefix="pre" in parts, tok="tok" in parts, w8="w8" in parts)
     for p in parts:
         if p == "e":
             spec["engine"] = "eager"
@@ -81,6 +82,12 @@ def apply_variant(tts, v, snake_runner=None):
     if spec["fp"]:
         FP.install(tts, tok_cache=256 if spec["tok"] else 0)
         undo.append(lambda: FP.uninstall(tts))
+    if spec["w8"]:  # before the prefill graph capture, so the graph records the W8 GEMMs
+        import w8_prefill as W8
+        n8 = W8.install(tts)
+        print(f"[w8_prefill] {n8} Talker W8 matrices on the int8 GEMM", flush=True)
+        assert n8 > 0, "w8 variant needs a W8 Talker (…+T8 quant config)"
+        undo.append(W8.uninstall)
     if spec["engine"]:
         PG.install(tts, mode=spec["engine"], bucket=spec["bucket"], prefix=spec["prefix"])
         undo.append(lambda: PG.uninstall(tts))

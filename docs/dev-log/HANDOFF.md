@@ -37,6 +37,9 @@
 | CP tail heads | `speed_knobs.install(tts)`（裝在 kopt 之後）+ `SPEED_CP_PASSES=12 SPEED_TAIL=heads`（K12h）或 `=10`（K10h） | 關（不設 = kopt） | K12h ▼8.5%、K10h ▼15.3% | ≈ | [08](08-speed-tradeoff.md) |
 | CP prior／zero 截斷、early exit | `SPEED_TAIL=prior|zero`、`SPEED_EXIT_LAYERS`／`SPEED_EXIT_FROM` | 關 | — | **不採用**（TV 大幅變差） | [08](08-speed-tradeoff.md) |
 | NF4 LUT GEMV | 未併入 | — | e2e ▲5.3%🔴 | — | [10](10-negative-results.md) |
+| **Code2Wav fused kernel + bucket graph**（4090） | `c2w_lab/fast_c2w.install(tts)`（`C2W_MODE=graph`／`eager`）；config `…+c2w`（post_install `fast_c2w:install`） | 不裝 | 整句 decode 3.3–3.5×；koptT RTF ▼5.6–19.0% | SNR 對 fp32 高於 eager BF16 | [11](11-code2wav-kernel.md) |
+| streaming Code2Wav fused | `StreamingRunner(..., snake="fused")` 或 `ARCH_SNAKE=fused` | `compile` | step ▼23–49%；TTFA 6.19 → 5.86 ms | 同上 | [11](11-code2wav-kernel.md) |
+| W8 Talker prefill（4090） | `prefill_lab/w8_prefill.install(tts)`（prefill graph 之前）；`PF_VARIANTS=…+w8` | 不裝 | prefill 2.05 → 1.79 ms，TTFA ▼1.8–4.4% | Talker TV +0.0015（選項） | [12](12-w8-prefill-idempotent.md) |
 
 **不要開**：`KOPT_ATTN`（P3，負面）、`SPEED_TAIL=prior|zero`、`SPEED_EXIT_*`、prefill `prefix=True`（不是 bit-identical）、單用 `priority` 不加 `first_serial`。
 
@@ -63,6 +66,8 @@
 
 ## 6　下一步建議（依預期收益排序）
 
+> **12/15 進度（RTX 4090，容器內 `*_ct.sh`）**：#1 ✅ 完成（[11](11-code2wav-kernel.md)：整句 decode 3.3–3.5×、koptT e2e RTF ▼5.6–19.0%、streaming step ▼23–49%）；#2 ✅ 接上（`c2w_lab/serve_audio.py`，見 [11](11-code2wav-kernel.md) §5）；#3 ✅ 實測（[12](12-w8-prefill-idempotent.md)：TTFA ▼1.8–4.4%，TV 略升 → 選項）；#6 ✅ install 冪等化（F13，[12](12-w8-prefill-idempotent.md) §2）。#4 未做；#5 UTMOS 需要 `torch.hub` 下載第三方 repo，容器內的權限規則不允許，保留。
+
 | # | 方向 | 為什麼 | 預期 | 起點 |
 |---:|---|---|---|---|
 | 1 | **Code2Wav 本體 kernel** | 非串流的 speech decoder 每句約 47–48 ms（medium），在 koptT 已占 e2e 約 12%（short 21%），是**最大的未優化區塊**；串流時首包也有約 2.2 ms 的固定成本（約 4 µs／graph node） | 融合 SnakeBeta＋conv、減少 graph node，固定成本與每 frame 成本都可降 | `arch_lab/stream_c2w.py`、`c2w_cost_model.py`、`bench_c2w.py` |
@@ -87,5 +92,7 @@
 | `benchmarks/prefill_lab/` | prefill graph、prompt cache |
 | `benchmarks/batch_lab/` | batch kernels（`bserve.cu`）、engine、Code2Wav batch 分析 |
 | `benchmarks/speed_lab/` | `SPEED_*` 旋鈕、`suite_speed.json`、`run_speed.sh` |
+| `benchmarks/c2w_lab/` | Code2Wav fused conv kernels、bucket CUDA Graph（`fast_c2w.install`）、`serve_audio.py`（engine + 音訊） |
+| `benchmarks/ct_env.sh`、`*/run_ct.sh`、`regression_ct.sh` | 容器內直接執行的腳本（不經 docker），共用 `.gpu_lock` |
 | `docs/dev-log/` | 本資料夾：各線紀錄、陷阱、重現、分支 |
 | `docs/REVIEW_CP_OPT_CORRECTNESS_zh-TW.md`、`benchmarks/BENCHMARK_METHODOLOGY_REVIEW_zh-TW.md` | 正確性與方法審查完整報告 |

@@ -1,0 +1,10 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+cp4qad+h8+T8+koptT           dev6/greedy      talker TV 0.0123 [0.0108,0.0136]  CP TV 0.1604 [0.1524,0.1674]
+cp4qad+h8+T8+koptT           dev6/sampled     talker TV 0.0140 [0.0126,0.0152]  CP TV 0.1613 [0.1520,0.1701]
+cp4qad+h8+T8+koptT           test12/greedy    talker TV 0.0138 [0.0128,0.0149]  CP TV 0.1583 [0.1556,0.1615]
+cp4qad+h8+T8+koptT           test12/sampled   talker TV 0.0145 [0.0133,0.0159]  CP TV 0.1582 [0.1553,0.1611]
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+cp4qad+h8+T8+koptT+w8pf      dev6/greedy      talker TV 0.0134 [0.0117,0.0151]  CP TV 0.1622 [0.1542,0.1692]
+cp4qad+h8+T8+koptT+w8pf      dev6/sampled     talker TV 0.0167 [0.0140,0.0189]  CP TV 0.1627 [0.1535,0.1713]
+cp4qad+h8+T8+koptT+w8pf      test12/greedy    talker TV 0.0153 [0.0138,0.0169]  CP TV 0.1602 [0.1573,0.1636]
+cp4qad+h8+T8+koptT+w8pf      test12/sampled   talker TV 0.0159 [0.0142,0.0177]  CP TV 0.1600 [0.1571,0.1628]

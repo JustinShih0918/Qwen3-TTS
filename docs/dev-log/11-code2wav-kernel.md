@@ -86,7 +86,44 @@ SNR（對 fp32 整句 forward）：eager streaming 32.7–33.4 dB → fused stre
 
 ## 5　batch engine 接上音訊（HANDOFF §6 #2）
 
-（待補：`serve_audio.py` 負載測試結果）
+【實測】`benchmarks/c2w_lab/serve_audio.py`：batch_lab 的 `BatchEngine`（koptT 的 batch kernels，Bmax 8）加上 `AudioStage`。
+
+**AudioStage 的運作**：
+- 每 K = 4 個 engine step，對所有有音訊進度的列做一次 batched streaming Code2Wav（`RowStreamingCode2Wav`，一張 `GraphedStep(K)`，exact state）。
+- 新請求一定是「從 0 開始」跟著同一個 boundary 對齊，請求結束時把剩下的 frame flush 掉。
+- slot 以 `move_row` 保持緊密排列。
+- 計時用 CUDA event 加輪詢（`event.query()`），不會為了計時而同步。
+
+負載：48 個請求，Poisson 到達，`medium` 長度分佈，每個請求最多 400 frames，3 種負載。`none` 是只生成 codes 的上限（不做 Code2Wav）。
+
+| impl | req/s | frames/s ↑ | 相對 none | 首包 p50 ms ↓ | 首包 p95 ms ↓ | c2w ms／boundary ↓ | c2w 占 GPU 時間 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| none | 20 | 1524 | — | 22（TTFF） | 226 | — | — |
+| compile（原本的 streaming） | 20 | 1213 | ▼20.4% | 235 | 749 | 5.36 | 26% |
+| **fused** | 20 | **1300** | ▼14.7% | **143** | **456** | **3.21** | 18% |
+| none | 40 | 1725 | — | 464 | 949 | — | — |
+| compile | 40 | 1265 | ▼26.7% | 850 | 1664 | 5.36 | 26% |
+| **fused** | 40 | **1392** | ▼19.3% | **751** | **1410** | **3.21** | 17% |
+
+（低負載 5 req/s 時三者 frames/s 都由到達率決定（≈ 470）；首包 p50 為 none 13、compile 55、fused 42 ms。）
+
+**side-stream overlap**（`fused_ov`）：Code2Wav 的 replay 改放到另一條 stream。codes 來自 host 端的 ring，與生成之間沒有資料相依，所以 Code2Wav kernel 可以塞進生成時那些小 kernel 之間的空檔。所有 state 操作（replay、`reset_rows`、`move_row`）都在同一條 side stream 上，避免 race。
+
+| impl | req/s | frames/s ↑ | 首包 p50／p95 ms ↓ | c2w ms／boundary |
+|---|---:|---:|---|---:|
+| none | 20 | 1496 | 20／225 | — |
+| fused | 20 | 1290 | 134／517 | 3.25 |
+| **fused_ov** | 20 | **1379（▲6.9% vs fused）** | **122／328** | 4.22 |
+| none | 40 | 1717 | 424／908 | — |
+| fused | 40 | 1385 | 707／1386 | 3.25 |
+| **fused_ov** | 40 | **1500（▲8.3% vs fused）** | **615／1275** | 4.19 |
+
+- 與 compile（原本做法）比較，fused + overlap 在 40 req/s 下 **1265 → 1500 frames/s（▲18.6%）**；Code2Wav 帶來的吞吐損失從 ▼26.7% 縮小到 ▼12.6%。
+- overlap 時單次 replay 變慢（3.25 → 4.2 ms），原因是和生成共用 SM；但它不再阻塞生成，所以總吞吐上升。
+- 另外試了 `SA_PRIO=1`（engine 跑在高優先權的 stream）：吞吐 1512（≈），40 req/s 的 p50 反而變差（747 ms）。不採用。
+- 40 req/s 已經超過容量：none 的 TTFF p50 也有 424 ms，延遲主要來自排隊。20 req/s 的數字比較能代表正常負載。
+- 每組只跑一次；同設定兩次之間的差異約 ±2%（none 在 20 req/s 時兩次分別為 1524 與 1496）。
+- 結果檔：`results/serve_audio.{json,log}`（none／compile／fused × 5／20／40）、`results/serve_audio_ov*.{json,log}`。
 
 ## 6　harness e2e（decode_ms、RTF）【實測】
 

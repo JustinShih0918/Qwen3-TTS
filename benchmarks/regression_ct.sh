@@ -25,6 +25,10 @@ if [ "$WHAT" != cpu ]; then
   step bserve_vs_kopt   bash -c "cd '$B/batch_lab' && ./run_ct.sh python diag_vs_kopt.py results/regress_y.json"
   step prefill_gpu      bash -c "cd '$B/prefill_lab' && ./run_ct.sh python -m pytest -q -s test_prefill_gpu.py"
   step speed_smoke      bash -c "cd '$REPO' && ./benchmarks/speed_lab/run_speed_ct.sh test"
+  # 12/15 additions: fused Code2Wav kernels, W8 prefill GEMM, install idempotency (F13)
+  step c2w_gpu          bash -c "cd '$B/c2w_lab' && C2W_AUTOTUNE=0 ./run_ct.sh python -m pytest -q tests/"
+  step w8_prefill_gpu   bash -c "cd '$B/prefill_lab' && ./run_ct.sh python -m pytest -q test_w8_prefill.py"
+  step idempotent       bash -c "cd '$B/review_lab' && ./run_ct.sh python check_idempotent.py"
 fi
 # check_state_rebuild.py writes the committed (5070 Ti) results/state_rebuild.json: keep this run's copy in the log dir
 SR=benchmarks/review_lab/results/state_rebuild.json

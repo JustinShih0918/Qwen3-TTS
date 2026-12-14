@@ -1,0 +1,107 @@
+{
+ "_doc": "prefill_lab W8 prefill (HANDOFF #3): koptT with and without the int8 Talker prefill GEMM (w8_prefill.install). TV vs bf16 measures what the W8 prefill adds on top of koptT.",
+ "baseline": "bf16",
+ "repos": {
+  "base": "${REPO_BASE}"
+ },
+ "pythonpath": [
+  "${BENCH}/quant_lab",
+  "${BENCH}/cp_reuse_lab",
+  "${BENCH}/kopt_lab",
+  "${BENCH}/repro",
+  "${BENCH}/arch_lab",
+  "${BENCH}/c2w_lab",
+  "${BENCH}/prefill_lab"
+ ],
+ "cache_dir": "${BENCH}/repro/cache",
+ "timing": {
+  "rounds": 2,
+  "trials": 5,
+  "warmup": 3,
+  "frames_short": 50,
+  "frames_long": 200,
+  "text": "medium",
+  "seed0": 100,
+  "order_seed": 1,
+  "cooldown_s": 5,
+  "gap_s": 0,
+  "telemetry_interval_s": 0.2,
+  "block_timeout_s": 1200,
+  "quarantine_after_failures": 1
+ },
+ "e2e": {
+  "enabled": true,
+  "texts": [
+   "short",
+   "medium",
+   "long"
+  ],
+  "trials": 7,
+  "seed0": 100,
+  "chunk_frames": 4
+ },
+ "quality": {
+  "seedsets": [
+   "A",
+   "B",
+   "C"
+  ],
+  "utmos": false,
+  "score_args": [
+   "--offline",
+   "--asr-model",
+   "${HF_HOME}/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "--speaker-model",
+   "${HF_HOME}/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+  ]
+ },
+ "report": {
+  "min_effect_pct": 1.0,
+  "pairs": [
+   [
+    "cp4qad+h8+T8+koptT+w8pf",
+    "cp4qad+h8+T8+koptT"
+   ]
+  ]
+ },
+ "configs": [
+  {
+   "name": "bf16",
+   "lab": "bf16",
+   "note": "team fast path (CUDA Graph + Triton), BF16 weights through cuBLAS"
+  },
+  {
+   "name": "cp4qad+h8+T8+koptT",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1"
+   },
+   "post_install": [
+    "kopt_cp:install"
+   ],
+   "note": "kopt_lab P1-P6 all on (kopt_lab README: 2.350 ms/frame with RTN codes). kopt_cp.install(tts) = koptT (CP + Talker). KOPT_ATTN / KOPT_CH are negative results, keep off"
+  },
+  {
+   "name": "cp4qad+h8+T8+koptT+w8pf",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "w8_prefill:install"
+   ],
+   "note": "koptT + Talker prefill on the W8 int8 GEMM (prefill_lab/w8_prefill.py) instead of BF16 cuBLAS"
+  }
+ ]
+}

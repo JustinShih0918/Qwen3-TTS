@@ -1,0 +1,101 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] fp+g16           medium L=37 host_pre=0.18 prefill=2.05 first=3.63 TTFA=5.86 TTFA_api=6.03 
+[r0] fp+g16           long   L=77 host_pre=0.18 prefill=2.27 first=3.65 TTFA=6.10 TTFA_api=6.35 
+[w8_prefill] 112 Talker W8 matrices on the int8 GEMM
+[r0] fp+g16+w8        medium L=37 host_pre=0.18 prefill=1.79 first=3.63 TTFA=5.60 TTFA_api=5.77 
+[r0] fp+g16+w8        long   L=77 host_pre=0.18 prefill=2.15 first=3.66 TTFA=5.99 TTFA_api=6.24 
+[r1] fp+g16           medium L=37 host_pre=0.18 prefill=2.05 first=3.63 TTFA=5.86 TTFA_api=6.04 
+[r1] fp+g16           long   L=77 host_pre=0.18 prefill=2.26 first=3.65 TTFA=6.10 TTFA_api=6.35 
+[w8_prefill] 112 Talker W8 matrices on the int8 GEMM
+[r1] fp+g16+w8        medium L=37 host_pre=0.18 prefill=1.79 first=3.63 TTFA=5.59 TTFA_api=5.77 
+[r1] fp+g16+w8        long   L=77 host_pre=0.18 prefill=2.15 first=3.65 TTFA=5.99 TTFA_api=6.24 
+{
+ "fp+g16|medium": {
+  "frames": 142.0,
+  "frames_iqr": 9.0,
+  "L": 37.0,
+  "L_iqr": 0.0,
+  "tokenize_ms": 0.16790308291092515,
+  "tokenize_ms_iqr": 0.01049033016897738,
+  "host_pre_ms": 0.18014799570664763,
+  "host_pre_ms_iqr": 0.0035650155041366816,
+  "prefill_ms": 2.052095890045166,
+  "prefill_ms_iqr": 0.001024007797241211,
+  "first_ms": 3.6275200843811035,
+  "first_ms_iqr": 0.0030718445777893066,
+  "ttfa_ms": 5.8599174823611975,
+  "ttfa_ms_iqr": 0.007401421433314681,
+  "ttfa_api_ms": 6.034730007871985,
+  "ttfa_api_ms_iqr": 0.01383472909219563,
+  "gen_ms_per_frame": 2.2365617925612336,
+  "gen_ms_per_frame_iqr": 0.002823693403631644,
+  "last_audio_ms": 326.32203674316406,
+  "last_audio_ms_iqr": 20.742637634277344
+ },
+ "fp+g16|long": {
+  "frames": 318.0,
+  "frames_iqr": 22.0,
+  "L": 77.0,
+  "L_iqr": 0.0,
+  "tokenize_ms": 0.2468705060891807,
+  "tokenize_ms_iqr": 0.01322000753134489,
+  "host_pre_ms": 0.1787824439816177,
+  "host_pre_ms_iqr": 0.002654996933415532,
+  "prefill_ms": 2.2629120349884033,
+  "prefill_ms_iqr": 0.008783996105194092,
+  "first_ms": 3.6546558141708374,
+  "first_ms_iqr": 0.002559959888458252,
+  "ttfa_ms": 6.0989115801639855,
+  "ttfa_ms_iqr": 0.01085552154108882,
+  "ttfa_api_ms": 6.347469611093402,
+  "ttfa_api_ms_iqr": 0.008560491725802422,
+  "gen_ms_per_frame": 2.2959988328403957,
+  "gen_ms_per_frame_iqr": 0.005319762286225771,
+  "last_audio_ms": 739.4073181152344,
+  "last_audio_ms_iqr": 55.89628601074219
+ },
+ "fp+g16+w8|medium": {
+  "frames": 146.0,
+  "frames_iqr": 15.0,
+  "L": 37.0,
+  "L_iqr": 0.0,
+  "tokenize_ms": 0.16960297944024205,
+  "tokenize_ms_iqr": 0.002864515408873558,
+  "host_pre_ms": 0.17939298413693905,
+  "host_pre_ms_iqr": 0.0017925340216606855,
+  "prefill_ms": 1.78684800863266,
+  "prefill_ms_iqr": 0.0023040175437927246,
+  "first_ms": 3.6295679807662964,
+  "first_ms_iqr": 0.0053757429122924805,
+  "ttfa_ms": 5.593230228871107,
+  "ttfa_ms_iqr": 0.007309772074222565,
+  "ttfa_api_ms": 5.769016523845494,
+  "ttfa_api_ms_iqr": 0.008711602073162794,
+  "gen_ms_per_frame": 2.2365821949722027,
+  "gen_ms_per_frame_iqr": 0.0061296840905127326,
+  "last_audio_ms": 335.6608581542969,
+  "last_audio_ms_iqr": 33.89030456542969
+ },
+ "fp+g16+w8|long": {
+  "frames": 306.0,
+  "frames_iqr": 48.0,
+  "L": 77.0,
+  "L_iqr": 0.0,
+  "tokenize_ms": 0.245620496571064,
+  "tokenize_ms_iqr": 0.006960763130337,
+  "host_pre_ms": 0.1792125403881073,
+  "host_pre_ms_iqr": 0.0021799642127007246,
+  "prefill_ms": 2.1523680686950684,
+  "prefill_ms_iqr": 0.002880096435546875,
+  "first_ms": 3.6556798219680786,
+  "first_ms_iqr": 0.003584444522857666,
+  "ttfa_ms": 5.987977710086852,
+  "ttfa_ms_iqr": 0.006397946737706661,
+  "ttfa_api_ms": 6.239141406491399,
+  "ttfa_api_ms_iqr": 0.01088500558398664,
+  "gen_ms_per_frame": 2.293629465539471,
+  "gen_ms_per_frame_iqr": 0.012167544880297587,
+  "last_audio_ms": 711.3849792480469,
+  "last_audio_ms_iqr": 113.17967224121094
+ }
+}

@@ -1,0 +1,11 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"impl": "none", "rate": 20.0, "frames": 4528, "frames_per_s": 1470.2945620626183, "audio_x": 117.62356496500948, "ttfa_p50": 22.281443473721076, "ttfa_p95": 232.3165193138208, "steps": 863, "prefill_ms_mean": 8.911860733254192}
+{"impl": "fused_ov", "rate": 20.0, "frames": 4664, "frames_per_s": 1401.7453612999122, "audio_x": 112.13962890399299, "ttfa_p50": 109.98962642056176, "ttfa_p95": 407.4505085743607, "steps": 777, "prefill_ms_mean": 8.268124351161532, "c2w_boundaries": 194, "c2w_ms_per_boundary": 4.439124463759747, "c2w_share": 0.25882703522937134, "max_backlog": 7, "slot_waits": 1}
+{"impl": "none", "rate": 40.0, "frames": 4578, "frames_per_s": 1717.7665825403005, "audio_x": 137.42132660322403, "ttfa_p50": 462.53549224943833, "ttfa_p95": 979.9970201905966, "steps": 693, "prefill_ms_mean": 6.769633619114757}
+{"impl": "fused_ov", "rate": 40.0, "frames": 4860, "frames_per_s": 1511.9923084675645, "audio_x": 120.95938467740517, "ttfa_p50": 747.3288002541752, "ttfa_p95": 1395.925411853057, "steps": 731, "prefill_ms_mean": 6.8621498527742615, "c2w_boundaries": 182, "c2w_ms_per_boundary": 4.4147008408556925, "c2w_share": 0.24996890045920897, "max_backlog": 7, "slot_waits": 1}
+| impl | req/s | frames/s ↑ | audio x ↑ | first audio p50 ms ↓ | p95 ms ↓ | c2w ms/boundary ↓ | c2w share |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| none | 20 | 1470 | 118 | 22 | 232 | 0.00 | 0% |
+| fused_ov | 20 | 1402 | 112 | 110 | 407 | 4.44 | 26% |
+| none | 40 | 1718 | 137 | 463 | 980 | 0.00 | 0% |
+| fused_ov | 40 | 1512 | 121 | 747 | 1396 | 4.41 | 25% |

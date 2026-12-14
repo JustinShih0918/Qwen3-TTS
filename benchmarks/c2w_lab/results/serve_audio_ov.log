@@ -1,0 +1,15 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"impl": "none", "rate": 20.0, "frames": 4558, "frames_per_s": 1496.4834849109418, "audio_x": 119.71867879287534, "ttfa_p50": 19.507794260232636, "ttfa_p95": 224.91717870961247, "steps": 858, "prefill_ms_mean": 8.648857564063897}
+{"impl": "fused", "rate": 20.0, "frames": 4594, "frames_per_s": 1289.585470498708, "audio_x": 103.16683763989663, "ttfa_p50": 134.24454576806167, "ttfa_p95": 517.04118034649, "steps": 784, "prefill_ms_mean": 7.870052235375624, "c2w_boundaries": 196, "c2w_ms_per_boundary": 3.2456470326501496, "c2w_share": 0.17857328996775884, "max_backlog": 7, "slot_waits": 1}
+{"impl": "fused_ov", "rate": 20.0, "frames": 4493, "frames_per_s": 1378.8293306129942, "audio_x": 110.30634644903954, "ttfa_p50": 121.85148981870154, "ttfa_p95": 328.28959604245387, "steps": 755, "prefill_ms_mean": 7.732626397531324, "c2w_boundaries": 189, "c2w_ms_per_boundary": 4.223819332778769, "c2w_share": 0.24498598059946883, "max_backlog": 7, "slot_waits": 2}
+{"impl": "none", "rate": 40.0, "frames": 4545, "frames_per_s": 1716.5606306381335, "audio_x": 137.32485045105068, "ttfa_p50": 423.7561080233514, "ttfa_p95": 907.9378767787039, "steps": 700, "prefill_ms_mean": 6.708440472721122}
+{"impl": "fused", "rate": 40.0, "frames": 4474, "frames_per_s": 1385.2613538078656, "audio_x": 110.82090830462926, "ttfa_p50": 707.2000499909133, "ttfa_p95": 1385.9562458387136, "steps": 688, "prefill_ms_mean": 6.427399455181633, "c2w_boundaries": 172, "c2w_ms_per_boundary": 3.245999831099843, "c2w_share": 0.17286723216901856, "max_backlog": 7, "slot_waits": 0}
+{"impl": "fused_ov", "rate": 40.0, "frames": 4645, "frames_per_s": 1500.1429340363284, "audio_x": 120.01143472290629, "ttfa_p50": 614.7638289304859, "ttfa_p95": 1275.1974581964462, "steps": 703, "prefill_ms_mean": 6.280042808308887, "c2w_boundaries": 175, "c2w_ms_per_boundary": 4.190280583245413, "c2w_share": 0.2368252888056869, "max_backlog": 7, "slot_waits": 1}
+| impl | req/s | frames/s ↑ | audio x ↑ | first audio p50 ms ↓ | p95 ms ↓ | c2w ms/boundary ↓ | c2w share |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| none | 20 | 1496 | 120 | 20 | 225 | 0.00 | 0% |
+| fused | 20 | 1290 | 103 | 134 | 517 | 3.25 | 18% |
+| fused_ov | 20 | 1379 | 110 | 122 | 328 | 4.22 | 24% |
+| none | 40 | 1717 | 137 | 424 | 908 | 0.00 | 0% |
+| fused | 40 | 1385 | 111 | 707 | 1386 | 3.25 | 17% |
+| fused_ov | 40 | 1500 | 120 | 615 | 1275 | 4.19 | 24% |

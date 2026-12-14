@@ -1,0 +1,52 @@
+{
+ "mode": "bsk",
+ "bmax": 8,
+ "K": 4,
+ "n": 12,
+ "device": "NVIDIA GeForce RTX 4090",
+ "runs": {
+  "none|20.0": {
+   "impl": "none",
+   "rate": 20.0,
+   "frames": 1144,
+   "frames_per_s": 1127.549876758389,
+   "audio_x": 90.20399014067111,
+   "ttfa_p50": 16.186929687956624,
+   "ttfa_p95": 23.57318515169593,
+   "steps": 337,
+   "prefill_ms_mean": 10.032891586888582
+  },
+  "fused|20.0": {
+   "impl": "fused",
+   "rate": 20.0,
+   "frames": 1069,
+   "frames_per_s": 946.3269383704376,
+   "audio_x": 75.706155069635,
+   "ttfa_p50": 55.93389732578346,
+   "ttfa_p95": 66.38815070791756,
+   "steps": 267,
+   "prefill_ms_mean": 8.730310655664653,
+   "c2w_boundaries": 67,
+   "c2w_ms_per_boundary": 3.2428317746119713,
+   "c2w_share": 0.1923369479415974,
+   "max_backlog": 7,
+   "slot_waits": 0
+  },
+  "compile|20.0": {
+   "impl": "compile",
+   "rate": 20.0,
+   "frames": 1110,
+   "frames_per_s": 894.9084921574158,
+   "audio_x": 71.59267937259327,
+   "ttfa_p50": 62.51755766060363,
+   "ttfa_p95": 76.33792076549148,
+   "steps": 258,
+   "prefill_ms_mean": 11.538665673773115,
+   "c2w_boundaries": 64,
+   "c2w_ms_per_boundary": 5.360424019396305,
+   "c2w_share": 0.27658891396164853,
+   "max_backlog": 7,
+   "slot_waits": 0
+  }
+ }
+}

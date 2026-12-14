@@ -13,13 +13,15 @@ Design (HANDOFF §6 #2; batch_lab/09-batch-serving: "Code2Wav not connected to t
   samples are cut), then the slot is reset and the last slot is moved into it (``move_row``) to keep slots compact.
 * Requests get a c2w slot at the boundary after admission. ``rows`` = bmax + 2 spare slots so that requests finishing
   in the K steps before a boundary do not block new ones.
+* overlap (``fused_ov`` / ``compile_ov``): the replay runs on a side stream, concurrent with the generation steps;
+  ``SA_PRIO=1`` additionally runs the engine on a high-priority stream (the block scheduler prefers its kernels).
 * Timing: the Code2Wav replay runs on the generation stream between engine steps; its completion is detected by polling a
   CUDA event once per engine step (no pipeline stall), which stamps per request the time to first AUDIO (arrival ->
   first decoded chunk ready on the GPU, observed by the host) and the time its last chunk is ready. c2w_ms_per_boundary
   is the GPU time of the replay (CUDA events).
 
-usage: python serve_audio.py <out.json>   env: SA_BMAX=8 SA_RATES=5,20,40 SA_N=48 SA_K=4 SA_IMPLS=none,compile,fused
-                                               SA_MAXF=400 SA_MODE=bsk (batch_lab mode)
+usage: python serve_audio.py <out.json>   env: SA_BMAX=8 SA_RATES=5,20,40 SA_N=48 SA_K=4 SA_MAXF=400 SA_MODE=bsk
+             SA_IMPLS=none,compile,fused (+ fused_ov / compile_ov: side-stream overlap)  SA_PRIO=1 (engine on hi-prio stream)
 """
 import json, os, random, statistics, sys, time
 
@@ -37,8 +39,11 @@ from fast_c2w import fused_class  # noqa: E402
 
 
 class AudioStage:
-    def __init__(self, dec, rows: int, K: int, impl: str = "fused"):
+    def __init__(self, dec, rows: int, K: int, impl: str = "fused", overlap: bool = False):
         self.K, self.rows, self.impl = K, rows, impl
+        # overlap: replay on a side stream (the codes come from the host, so there is no dependency on the generation
+        # stream); the generation keeps its stream, the Code2Wav kernels fill the gaps between its small kernels
+        self.side = torch.cuda.Stream() if overlap else None
         if impl == "fused":
             self.sc = fused_class(RowStreamingCode2Wav)(dec, batch=rows, max_chunk=K)
         else:
@@ -93,22 +98,24 @@ class AudioStage:
                 fresh.append(s)  # not started: rides along, reset afterwards (exact)
             elif not r.done:
                 raise RuntimeError("started request without K new frames at a boundary (engine/stage out of step)")
-        if not take:
+        # every Code2Wav state op (replay, reset_rows, move_row) goes on one stream: with overlap the side stream
+        with torch.cuda.stream(self.side or torch.cuda.current_stream()):
+            if not take:
+                self._finish(fresh)
+                return
+            ea, eb = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            ea.record()
+            self.g(self.codes_d.copy_(ch, non_blocking=True))
+            eb.record()
+            self.stats["boundaries"] += 1
+            reqs = []
+            for s, n in take.items():
+                r = self.slots[s]
+                r.dec += n
+                r.audio_chunks += 1
+                reqs.append(r)
+            self.pending.append((ea, eb, reqs))
             self._finish(fresh)
-            return
-        ea, eb = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
-        ea.record()
-        self.g(self.codes_d.copy_(ch, non_blocking=True))
-        eb.record()
-        self.stats["boundaries"] += 1
-        reqs = []
-        for s, n in take.items():
-            r = self.slots[s]
-            r.dec += n
-            r.audio_chunks += 1
-            reqs.append(r)
-        self.pending.append((ea, eb, reqs))
-        self._finish(fresh)
         # the pinned codes buffer is reused by the next boundary: make sure this H2D copy has been consumed
         self.h2d_done = eb
 
@@ -207,7 +214,11 @@ def main():
     tts = BC.load(os.environ["MODEL_DIR"])
     dec = tts.model.speech_tokenizer.model.decoder
     res = dict(mode=mode, bmax=bmax, K=K, n=N, device=torch.cuda.get_device_name(), runs={})
-    with torch.inference_mode():
+    prio = os.environ.get("SA_PRIO", "0") == "1"
+    hi = torch.cuda.Stream(priority=torch.cuda.Stream.priority_range()[1]) if prio else None
+    res["prio"] = prio
+    import contextlib
+    with torch.inference_mode(), (torch.cuda.stream(hi) if hi is not None else contextlib.nullcontext()):
         g = BC.install_mode(tts, mode)
         tmpl = capture_inputs(tts, list(EVAL) + [TEXTS["short"], TEXTS["medium"]], maxf)
         cfg = tmpl[0]["cfg"]
@@ -215,7 +226,9 @@ def main():
         eng = AudioEngine(g, tmpl[0]["pad"], tmpl[0]["eos"], tmpl[0]["suppress"], cfg, bmax=bmax, buckets=buckets,
                           max_len=1024, max_trailing=256, use_graph=True, lag=2)
         eng.warmup()
-        stages = {impl: (None if impl == "none" else AudioStage(dec, bmax + 2, K, impl)) for impl in impls}
+        stages = {impl: (None if impl == "none" else
+                         AudioStage(dec, bmax + 2, K, impl.replace("_ov", ""), overlap=impl.endswith("_ov")))
+                  for impl in impls}
 
         def mk(rate, n):
             rnd = random.Random(int(rate * 100) + bmax)

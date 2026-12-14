@@ -172,7 +172,7 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 1. 所有 3 個配置 × 5 個指標共 15 個組合在 Holm 校正後都沒有可偵測差異（p_holm = 1.000）。**不能寫成「品質相同」**，只能寫成「差異小於可偵測下限」：WER 約 2.4–3.4 pp、CER 約 0.26–0.35 pp、SIM 約 0.003–0.004、異常率約 1.3–1.7 pp。
 2. fusedT／koptT 的 WER 點估計低於 BF16 約 1.3 pp（CI 上界 +0.10 ～ +0.24），不應解讀為「變好」：BF16 本身在 seed A 有 runaway，這是同一個 seed 內的噪音；kernel 數值等價的前提下，改善 CER／WER 沒有機制可言。
 3. 取樣生成下，不同 kernel 的浮點差異會使軌跡分歧，所以本檢驗是分佈層級的，不是逐 token 一致；逐 token 一致由 TV（§3.4）與 correctness 審查（`04-correctness-review`）覆蓋。
-4. fusedT／koptT 沒有與推薦配置直接配對比較，兩者都是相對 BF16；若要直接證明「fused／kopt 不改變量化模型的輸出」，應另做 `fusedT vs cp4qad` 的同 seed 配對（資料已在 `quality_gen` 輸出中，只需 `quality_stats.py <qdir> --refs A=cp4qad_h8_T8,B=cp4qad_h8_T8-seedB,C=cp4qad_h8_T8-seedC`；未實際跑過）【待驗證】。
+4. **fusedT／koptT 對推薦配置（cp4qad）的直接同 seed 配對**【重析】（`quality_stats.py --refs A=cp4qad_h8_T8,…`，`repro/results/run_quality/quality_stats_vs_cp4qad.md`）：WER 截斷 Δ fusedT −1.09 [−2.61, −0.05]、koptT −1.13 [−2.78, +0.05]；CER Δ +0.07；SIM Δ fusedT +0.003 [+0.001, +0.006]、koptT +0.002 [−0.000, +0.003]；15 個組合 Holm 後全部不顯著（最小 p_holm 0.488，fusedT 的 SIM）。fusedT 的 SIM 相對 BF16 與相對 cp4qad 都略高 0.002–0.003，沒有機制可解釋，不能寫成「更好」，也不能排除小幅真實差異；CP TV 與推薦配置差 ≤ 0.0003。
 5. 沒有 UTMOS（Q6）；中文 CER 以 Whisper 轉寫計算，與 48 句／語言的樣本量一起決定上面的 MDE。
 
 ## 4　對既有結論的影響
@@ -229,7 +229,7 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 - **跨 session 的 2% 漂移來源**（clock 已排除；剩餘：driver／Windows 背景工作、容器、記憶體溫度）。
 - `bf16+gemv16` 的計時：custom kernel 本身帶來多少加速。
 - QAD vs clip-GPTQ、Talker W4 vs W8 在 harness 下的速度差。
-- CUDA Graph 與 PDL 路徑的 TV（目前 TV 只有 eager）；`fusedT／koptT vs cp4qad` 的直接同 seed 配對（§3.5 限制 4）。
+- CUDA Graph 與 PDL 路徑的 TV（目前 TV 只有 eager）。
 - Talker prefill 部署為 BF16（V4）：是否要把 prefill 也改走量化（會影響 TTFA 與顯存）。
 - 固定開銷在 Talker fused 後減半的原因。
 - HF 原始實作與 fast path 的語速差異（Q4）。

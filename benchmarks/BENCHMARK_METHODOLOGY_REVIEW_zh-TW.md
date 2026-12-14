@@ -6,7 +6,8 @@
 - 日期：2026-12-14；審查對象：`cp-opt` @ `509f9d3`（`quant_lab`、`cp_reuse_lab`、`kopt_lab`、`benchmarks/*.py`）。
 - 本次產出：本報告，以及統一的 harness [`benchmarks/repro/`](repro/README.md)（一條指令重跑全部配置，輸出帶 ↑／↓ 與 CI 的表格）。
 - 本報告在雲端撰寫（沒有 GPU），harness 之後由本機執行。證據來源：repo 內既有結果檔（【重析】）、程式碼閱讀（【推論】），以及 harness 在本機 RTX 5070 Ti 上的執行（【實測】）：試跑 `run_20261214_053530`（1 round）、補跑 `run_fused_rerun`（`ba6dbb5`，5 配置 × 5 rounds，含 e2e）、以及 9 個配置的 TV（`run_20261214_054211` 的 TV 與補跑的 TV）。
-- **尚缺**：`cp4+h8`、`cp4+h8+T8`、`cp4+h8+T4g64`、`cp4qad+h8+T4qad`、`bf16+gemv16` 的 harness 計時（第一次全量在 fused 的 round 0 crash，當時 harness 還沒有失敗隔離，只留下 3 個 round-0 block）；harness 版的品質評測（`quality`）也還沒跑。補跑指令見 §6。
+- **尚缺**：`cp4+h8`、`cp4+h8+T8`、`cp4+h8+T4g64`、`cp4qad+h8+T4qad`、`bf16+gemv16` 的 harness 計時（第一次全量在 fused 的 round 0 crash，當時 harness 還沒有失敗隔離，只留下 3 個 round-0 block；歸因 run 本機進行中）。補跑指令見 §6。
+- **已補**：harness 版同 seed 品質評測 `run_quality`（BF16、推薦配置、fusedT、koptT；3 組 seed × 96 句 = 每配置 288 clips），結果見 §3.5。
 
 ## 0　TL;DR
 
@@ -21,6 +22,7 @@
 9. **QAD 的品質增益在從未參與決策的 test12 上仍成立**【實測】：CP TV 0.270 → 0.157（−42%，配對差異 −0.115 [−0.124, −0.107]），沒有選擇偏差的跡象；fused／fusedT／koptT 的 TV 與推薦配置相差 ≤ 0.0003，遠低於 BF16 自身的 kernel 噪音底（0.037）。但 TV 只在 eager 模式量測，沒有涵蓋 CUDA Graph 與 PDL 的實際路徑（§3.4）。
 10. **session 之間仍有約 2% 的漂移，但 5 輪的 CI 只反映 process 之間的變異**【實測】：同一個 BF16 配置在試跑與補跑相差 +2.1%；koptT 的某一輪整個 process 慢了 5%（其餘 4 輪 2.349–2.359，那一輪 2.468，GPU clock、溫度、功率都看不出差異）。引用時請使用同一個 run 內的比值，並說明 CI 的範圍（§3.3）。
 11. **我先前對 V4 的描述是錯的**：`validate_team_tv.json` 是 fake-quant 在乾淨副本上的重跑，不是 shim 與 fake-quant 的比較。真實 kernel 的 TV 與 fake-quant 在 CP 上完全相符（0.2650 vs 0.2651），但 Talker 低約 14%（W8 0.0126 vs 0.0147；W4g64 0.0643 vs 0.0751），推測原因是部署時 prefill 仍是 BF16（§2.3 V4）。
+12. **fused／koptT 的品質與 BF16 無可偵測差異**【實測】（`run_quality`，同 seed 配對，3 組 seed × 96 句）：koptT 相對同 seed BF16 的 WER 截斷 Δ −1.35 pp [−3.27, +0.10]、CER 截斷 Δ −0.10 pp [−0.32, +0.15]、SIM Δ +0.000 [−0.002, +0.003]；fusedT 與推薦配置同樣如此，所有配置 × 指標經 Holm 校正後 p = 1.000。這只代表差異小於可偵測下限（WER 約 2.4–3.4 pp、CER 約 0.26–0.35 pp、SIM 約 0.003–0.004，§3.5），而且生成用取樣，fused／kopt 與 BF16 的軌跡不會逐 token 相同，所以是分佈層級的檢驗，不是 bit-exact 的證明。
 
 ## 1　審查範圍
 
@@ -152,6 +154,27 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 4. **限制**：TV 在 `fast-eager-triton` + `debug_force` 下量測，**沒有涵蓋 CUDA Graph replay 與 PDL 的實際路徑**，也不會觸發 graph-state 重建。這些由 correctness 線的 `review_lab`（`check_pdl_graph.py`、`check_state_rebuild.py`）覆蓋，品質評測（用真實取樣路徑）則是另一道防線，但 harness 版的品質評測還沒跑。
 5. **QAD 不等於聽感**：TV 與聽感的關係仍未量過（V6）。
 
+### 3.5　Harness 品質評測：`run_quality`（同 seed 配對，3 組 seed × 96 句）
+
+生成：BF16、推薦配置（`cp4qad_h8_T8`）、`+fusedT`、`+koptT` 各 3 組 seed（A／B／C），每組 96 句（英文 48／中文 48）；每個配置各 288 個 clips。Δ ＝ 配置 − **同 seed** 的 BF16；CI 為以句子為 cluster 的 bootstrap；p 值已對全部配置 × 指標做 Holm 校正。原始檔：`repro/results/run_quality/`（`quality_stats.md`／`.json`、`quality_report.txt`、log）。【實測】
+
+| 配置（3 組 seed 合併，n = 144／144／288／288） | WER 截斷 Δ pp ↓（MDE80） | CER 截斷 Δ pp ↓（MDE80） | 異常率 Δ pp ↓（MDE80） | SIM Δ ↑（MDE80） | 判定（Holm） |
+|---|---|---|---|---|---|
+| cp4qad+h8+T8（推薦） | −0.22 [−2.58, +2.14]（3.36） | −0.17 [−0.35, +0.01]（0.26） | −0.35 [−1.39, +0.69]（1.68） | −0.001 [−0.004, +0.002]（0.004） | ≈ |
+| +fusedT | −1.31 [−3.22, +0.24]（2.47） | −0.10 [−0.28, +0.10]（0.28） | −0.69 [−1.74, +0.00]（1.31） | +0.002 [−0.000, +0.004]（0.003） | ≈ |
+| +koptT | −1.35 [−3.27, +0.10]（2.39） | −0.10 [−0.32, +0.15]（0.35） | −0.35 [−1.39, +0.69]（1.67） | +0.000 [−0.002, +0.003]（0.004） | ≈ |
+
+描述統計（截斷 WER 平均 % ↓／CER % ↓／異常句數 ↓）：BF16 3.25／0.69／2；推薦 3.03／0.52／1；fusedT 1.94／0.59／0；koptT 1.90／0.59／1。BF16 的**未截斷** WER 平均為 15.01%，來自 seed A 的 runaway 句（單句 WER 約 110%，BF16 自己就會發生），所以主要指標用截斷 WER；報告的 WER 比較不應使用未截斷的平均。
+
+噪音底：BF16 自己換 seed（seedB − seedA）WER 截斷 Δ −0.32 [−6.57, +5.93]、CER +0.12 [−0.17, +0.52]、SIM −0.000 [−0.005, +0.006]，也是 ≈。
+
+解讀與限制：
+1. 所有 3 個配置 × 5 個指標共 15 個組合在 Holm 校正後都沒有可偵測差異（p_holm = 1.000）。**不能寫成「品質相同」**，只能寫成「差異小於可偵測下限」：WER 約 2.4–3.4 pp、CER 約 0.26–0.35 pp、SIM 約 0.003–0.004、異常率約 1.3–1.7 pp。
+2. fusedT／koptT 的 WER 點估計低於 BF16 約 1.3 pp（CI 上界 +0.10 ～ +0.24），不應解讀為「變好」：BF16 本身在 seed A 有 runaway，這是同一個 seed 內的噪音；kernel 數值等價的前提下，改善 CER／WER 沒有機制可言。
+3. 取樣生成下，不同 kernel 的浮點差異會使軌跡分歧，所以本檢驗是分佈層級的，不是逐 token 一致；逐 token 一致由 TV（§3.4）與 correctness 審查（`04-correctness-review`）覆蓋。
+4. fusedT／koptT 沒有與推薦配置直接配對比較，兩者都是相對 BF16；若要直接證明「fused／kopt 不改變量化模型的輸出」，應另做 `fusedT vs cp4qad` 的同 seed 配對（資料已在 `quality_gen` 輸出中，只需 `quality_stats.py <qdir> --refs A=cp4qad_h8_T8,B=cp4qad_h8_T8-seedB,C=cp4qad_h8_T8-seedC`；未實際跑過）【待驗證】。
+5. 沒有 UTMOS（Q6）；中文 CER 以 Whisper 轉寫計算，與 48 句／語言的樣本量一起決定上面的 MDE。
+
 ## 4　對既有結論的影響
 
 | 既有結論 | 狀態 | 說明 |
@@ -159,7 +182,7 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 | BF16 6.52 → 推薦 3.25 ms/frame（2.01×） | **成立**【實測】 | harness 重測：marginal 6.574 → 3.259（2.02×，CI 2.00–2.03）；絕對值有 session 漂移（§3.3 觀察 6），請引用比值 |
 | QAD 與 clip-GPTQ「速度相同」 | 合理但 harness 尚未量到 | 同 kernel、同格式【推論】；舊表格中 RTF、TTFA 的 🟢／🔴 應改為 ≈（T3）；`cp4+h8+T8` 的 harness 計時待補跑 |
 | fused −10.8%、kopt −28.2%（vs base） | **成立**【實測】 | harness 重測（QAD codes、5 rounds）：fused −8.1%、fusedT −9.4%、koptT −27.1%（皆相對推薦配置，CI 不含 0）；fusedT 相對 fused 的 −1.5% 量不出差異 |
-| 品質「無可偵測差異」 | 成立，但要附 MDE | 見 §3.2 |
+| 品質「無可偵測差異」 | 成立，但要附 MDE | 見 §3.2；fused／koptT 已用 harness 同 seed 重驗（§3.5），推薦配置、fusedT、koptT 相對 BF16 都 ≈（Holm p = 1.000） |
 | SIM ▲+0.004🟢、▼−0.005🔴 | 不成立 | Q2 的 artifact |
 | kopt「zh CER −0.42」 | 不成立 | Q1 的跨 seed artifact |
 | CP TV 0.265 → 0.158（−40%） | **成立**【實測】 | test12／真實 kernel／sampled：0.270 → 0.157（−42%），沒有選擇偏差（§3.4） |
@@ -184,7 +207,7 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 | `tv_eval.py`：真實 kernel、dev6／test12、greedy／sampled、cluster bootstrap CI | V1–V4 |
 | `quality_gen.py` → `eval_score.py --ref bf16 --sim-centroid loto` → `quality_stats.py` → `utmos_score.py`（選配） | Q1–Q6、T11 |
 
-雲端自測【實測】：`repro/tests/test_harness_cpu.py` 9 項全數通過，涵蓋 suite 解析、t 區間、顯著性上色、summary 端到端（假資料）、cluster bootstrap、Holm、FrameControl 覆寫邏輯、失敗隔離、`--out` 路徑解析，以及 `gemv16.cu`、`cp_gemv.cu` 用 NVRTC 12.8 在 sm_120／sm_89、K = 1024／2048／3072 的編譯。本機執行【實測】：試跑 1 round 與補跑 5 rounds（5 個配置）都沒有 frame 數或 graph 重建錯誤，`prepare`、`timing`（含 e2e）、`tv` 三個步驟都已在 GPU 上跑通，fused／kopt hook 與 QAD qstore 載入都正常。尚未在 GPU 上執行過的部分：`quality`（`quality_gen.py` → `eval_score.py` → `quality_stats.py`）、`utmos_score.py`；`bf16+gemv16` 只跑過 TV，計時尚未跑。
+雲端自測【實測】：`repro/tests/test_harness_cpu.py` 9 項全數通過，涵蓋 suite 解析、t 區間、顯著性上色、summary 端到端（假資料）、cluster bootstrap、Holm、FrameControl 覆寫邏輯、失敗隔離、`--out` 路徑解析，以及 `gemv16.cu`、`cp_gemv.cu` 用 NVRTC 12.8 在 sm_120／sm_89、K = 1024／2048／3072 的編譯。本機執行【實測】：試跑 1 round 與補跑 5 rounds（5 個配置）都沒有 frame 數或 graph 重建錯誤，`prepare`、`timing`（含 e2e）、`tv` 三個步驟都已在 GPU 上跑通，fused／kopt hook 與 QAD qstore 載入都正常。`quality`（`quality_gen.py` → `eval_score.py` → `quality_stats.py`）也已在本機跑通（`run_quality`）。尚未在 GPU 上執行過的部分：`utmos_score.py`；`bf16+gemv16` 只跑過 TV，計時尚未跑。
 
 ## 6　本機執行計畫（給 Codex／Claude Code）
 
@@ -193,9 +216,9 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 1. **補齊計時與歸因**（約 30–40 分鐘【推論】）：
    `benchmarks/repro/run_all.sh --only cp4qad+h8+T8,cp4+h8,cp4+h8+T8,cp4+h8+T4g64,cp4qad+h8+T4qad,bf16+gemv16 --out benchmarks/repro/results/run_attrib`
    會自動加入 bf16。回答三個問題：QAD 與 clip-GPTQ 速度是否相同、Talker W4 比 W8 快多少、`bf16+gemv16` 揭示多少加速來自 custom kernel 而非 bit 數。
-2. **品質**（生成每個配置每組 seed 約 20–50 秒，已由舊 lab 的 log 推估；Whisper 與 WavLM 評分時間未知，估計總共 30–60 分鐘【推論】）：
+2. **品質**（✅ 已跑完，結果見 §3.5；生成每個配置每組 seed 約 17–49 秒）：
    `benchmarks/repro/run_all.sh quality --only cp4qad+h8+T8,cp4qad+h8+T8+fusedT,cp4qad+h8+T8+koptT --out benchmarks/repro/results/run_quality`
-   （bf16 自動加入，作為同 seed 參考。）這是 fused／kopt 唯一還沒有用同 seed 配對檢驗過的環節。
+   （bf16 自動加入，作為同 seed 參考。）
 3. **更多 round**：koptT 的 round 間 CV 為 2.2%，若要更窄的 CI，把 `timing.rounds` 提高到 8–10，只補跑 `--only cp4qad+h8+T8+koptT,cp4qad+h8+T8+fusedT`（同一個 `--out` 會跳過已完成的 block，但新的 round 與舊 round 屬同一個 run，可以合併）。
 4. 選配：UTMOS（`suite.json` 設 `"quality": {"utmos": true}`，先確認 BF16 分數落在合理範圍約 4.0–4.4）；以 admin 權限鎖頻（`nvidia-smi -lgc <固定 MHz>`；在 Windows／WSL2 下是否可行【待驗證】）。
 5. 用 `summary.md` 取代 README／優化日誌中的舊數字，並把 §4 標為「不成立」的項目改掉。
@@ -206,7 +229,7 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 - **跨 session 的 2% 漂移來源**（clock 已排除；剩餘：driver／Windows 背景工作、容器、記憶體溫度）。
 - `bf16+gemv16` 的計時：custom kernel 本身帶來多少加速。
 - QAD vs clip-GPTQ、Talker W4 vs W8 在 harness 下的速度差。
-- fused／kopt 的品質（harness 版、同 seed 配對）；CUDA Graph 與 PDL 路徑的 TV（目前 TV 只有 eager）。
+- CUDA Graph 與 PDL 路徑的 TV（目前 TV 只有 eager）；`fusedT／koptT vs cp4qad` 的直接同 seed 配對（§3.5 限制 4）。
 - Talker prefill 部署為 BF16（V4）：是否要把 prefill 也改走量化（會影響 TTFA 與顯存）。
 - 固定開銷在 Talker fused 後減半的原因。
 - HF 原始實作與 fast path 的語速差異（Q4）。
@@ -218,4 +241,5 @@ dev6 = 曾用於選 QAD 超參數的 6 句；test12 = 從未參與決策的 12 �
 - **`run_20261214_054211`（本機，`c574150`／`ead78e0`）**：`cp4qad+h8+T8+fused` 在 round 0 於 `fast_generate.py:443`（`finished.all().item()`，也就是非同步錯誤浮現的同步點）發生 illegal memory access【實測】。原因應是 correctness 審查找到的 fused／kopt `cp_attn` seqlen 懸空指標（`review/cp-opt-correctness` 的 `55e079b` 已修正）：`_get_state()` 重建 static buffers 後，fused kernel 仍指向舊的 `_cp_seqlens`【推論】。harness 會觸發 state 重建（固定長度量測之後的 e2e 換成自然 EOS 的 `SamplingCfg`，key 改變），舊的 benchmark 從不重建，所以一直沒有發現這個 bug。這也說明 benchmark 應該涵蓋真實使用中會發生的 state 重建（換文本長度、換取樣設定）。
 - harness 已改為隔離失敗的配置（`8644647`），並已合併 `review/cp-opt-correctness`（`5052bb7`）。合併後 `qwen_tts/core/models/fast_kernels.py` 有一處變動（`qk_norm_rope` 的 cos／sin 改為 `expand(B, S, D)`；B = 1 時形狀不變），`quant_lab/gemv.py` 新增的檢查只在建構時執行，所以 batch 1 的 graph replay 效能應不受影響【推論】。但被測程式的 fingerprint 會改變，因此補跑時把 baseline 與參考配置一起放進**新的 run 資料夾**，避免跨 session 的比較（T3）。
 - **`run_fused_rerun`（本機，`ba6dbb5`）**：補跑 5 個配置 × 5 rounds，timing 與 TV 都沒有 crash【實測】，結果見 §3.3、§3.4。
+- **`run_quality`（本機，cp-opt 之上的 harness）**：BF16、推薦配置、fusedT、koptT × 3 組 seed × 96 句，生成（BF16 43–49 s／組，量化配置 17–24 s／組）與評分都完成，沒有 crash【實測】，結果見 §3.5。
 - 舊的 `run_20261214_054211` 只留下 3 個 round-0 block（其中 fused 的 e2e 階段 crash，log 顯示 timing 已完成：`[r0] cp4qad+h8+T8+fused amortized 3.024`，之後才出現 illegal memory access）【實測】，因此該 crash 發生在 e2e 換成自然 EOS 的取樣設定、graph state 重建之後，與上方的推論一致。它的 TV 步驟照常完成，9 個配置的 TV 都在 `repro/results/run_20261214_054211_partial/tv/`。

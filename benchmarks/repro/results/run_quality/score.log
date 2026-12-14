@@ -1,0 +1,86 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Device set to use cuda
+`return_token_timestamps` is deprecated for WhisperFeatureExtractor and will be removed in Transformers v5. Use `return_attention_mask` instead, as the number of frames can be inferred from it.
+/opt/venv/lib/python3.12/site-packages/zhconv/zhconv.py:33: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream
+/opt/venv/lib/python3.12/site-packages/torch/nn/functional.py:6041: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[bf16] scored 96 wavs
+[bf16-seedB] scored 96 wavs
+[bf16-seedC] scored 96 wavs
+[cp4qad_h8_T8] scored 96 wavs
+[cp4qad_h8_T8-seedB] scored 96 wavs
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+[cp4qad_h8_T8-seedC] scored 96 wavs
+[cp4qad_h8_T8_fusedT] scored 96 wavs
+[cp4qad_h8_T8_fusedT-seedB] scored 96 wavs
+[cp4qad_h8_T8_fusedT-seedC] scored 96 wavs
+[cp4qad_h8_T8_koptT] scored 96 wavs
+[cp4qad_h8_T8_koptT-seedB] scored 96 wavs
+[cp4qad_h8_T8_koptT-seedC] scored 96 wavs
+impl       |              WER(en) % |              CER(zh) % |                    SIM |               sec/char
+--------------------------------------------------------------------------------------------------------------
+bf16       |    37.81 [1.15,109.80] |       0.61 [0.19,1.11] |    0.972 [0.966,0.976] |    0.170 [0.152,0.189]
+bf16-seedB |      5.47 [0.88,13.51] |       0.73 [0.31,1.25] |    0.971 [0.968,0.974] |    0.166 [0.150,0.182]
+bf16-seedC |       1.75 [0.56,3.18] |       0.74 [0.21,1.38] |    0.973 [0.969,0.976] |    0.167 [0.150,0.183]
+cp4qad_h8_T8 |       2.23 [0.92,3.78] |       0.52 [0.10,1.04] |    0.971 [0.967,0.975] |    0.166 [0.149,0.182]
+cp4qad_h8_T8-seedB |       2.22 [0.92,3.76] |       0.42 [0.10,0.83] |    0.970 [0.966,0.973] |    0.166 [0.149,0.182]
+cp4qad_h8_T8-seedC |      7.03 [1.45,16.62] |       0.64 [0.21,1.16] |    0.971 [0.964,0.976] |    0.170 [0.151,0.190]
+cp4qad_h8_T8_fusedT |       1.68 [0.55,3.03] |       0.62 [0.21,1.15] |    0.974 [0.971,0.977] |    0.166 [0.150,0.183]
+cp4qad_h8_T8_fusedT-seedB |       1.90 [0.70,3.33] |       0.42 [0.10,0.83] |    0.975 [0.972,0.977] |    0.164 [0.148,0.180]
+cp4qad_h8_T8_fusedT-seedC |       2.23 [0.92,3.78] |       0.73 [0.31,1.25] |    0.972 [0.968,0.975] |    0.165 [0.148,0.180]
+cp4qad_h8_T8_koptT |       1.75 [0.56,3.18] |       0.73 [0.21,1.46] |    0.974 [0.971,0.977] |    0.164 [0.148,0.181]
+cp4qad_h8_T8_koptT-seedB |       1.89 [0.69,3.37] |       0.53 [0.10,0.97] |    0.972 [0.968,0.975] |    0.164 [0.148,0.181]
+cp4qad_h8_T8_koptT-seedC |       2.06 [0.83,3.50] |       0.52 [0.10,1.04] |    0.971 [0.967,0.974] |    0.167 [0.150,0.184]
+
+paired difference vs hf (mean [95% CI]); an interval containing 0 => no detectable change
+bf16-seedB | wer_en: -32.337 [-107.532,+10.520] | cer_zh: +0.122 [-0.295,+0.538] | sim: -0.000 [-0.005,+0.005] | dur_per_char: -0.004 [-0.018,+0.005]
+bf16-seedC | wer_en: -36.058 [-107.853,+0.000] | cer_zh: +0.133 [-0.284,+0.637] | sim: +0.001 [-0.003,+0.006] | dur_per_char: -0.004 [-0.017,+0.005]
+cp4qad_h8_T8 | wer_en: -35.577 [-107.212,+0.481] | cer_zh: -0.087 [-0.399,+0.226] | sim: -0.000 [-0.006,+0.006] | dur_per_char: -0.004 [-0.017,+0.003]
+cp4qad_h8_T8-seedB | wer_en: -35.588 [-107.212,+0.446] | cer_zh: -0.191 [-0.590,+0.208] | sim: -0.002 [-0.007,+0.004] | dur_per_char: -0.005 [-0.018,+0.004]
+cp4qad_h8_T8-seedC | wer_en: -30.781 [-106.891,+10.260] | cer_zh: +0.029 [-0.382,+0.440] | sim: -0.001 [-0.008,+0.006] | dur_per_char: -0.000 [-0.016,+0.017]
+cp4qad_h8_T8_fusedT | wer_en: -36.132 [-108.045,+0.160] | cer_zh: +0.017 [-0.260,+0.312] | sim: +0.003 [-0.002,+0.008] | dur_per_char: -0.004 [-0.015,+0.003]
+cp4qad_h8_T8_fusedT-seedB | wer_en: -35.909 [-107.555,+0.298] | cer_zh: -0.191 [-0.486,+0.000] | sim: +0.003 [-0.001,+0.009] | dur_per_char: -0.006 [-0.020,+0.002]
+cp4qad_h8_T8_fusedT-seedC | wer_en: -35.577 [-107.212,+0.481] | cer_zh: +0.122 [-0.174,+0.434] | sim: +0.000 [-0.005,+0.006] | dur_per_char: -0.006 [-0.019,+0.003]
+cp4qad_h8_T8_koptT | wer_en: -36.058 [-107.853,+0.000] | cer_zh: +0.122 [-0.174,+0.521] | sim: +0.003 [-0.002,+0.009] | dur_per_char: -0.006 [-0.019,+0.002]
+cp4qad_h8_T8_koptT-seedB | wer_en: -35.919 [-107.714,+0.278] | cer_zh: -0.075 [-0.440,+0.260] | sim: +0.001 [-0.004,+0.007] | dur_per_char: -0.006 [-0.019,+0.002]
+cp4qad_h8_T8_koptT-seedC | wer_en: -35.749 [-107.532,+0.470] | cer_zh: -0.087 [-0.521,+0.330] | sim: -0.001 [-0.006,+0.005] | dur_per_char: -0.004 [-0.018,+0.007]
+> ↓ 越低越好、↑ 越高越好；Δ = 配置 − 同 seed 的 BF16 參考；CI 為以句子為 cluster 的 bootstrap；MDE80 = 80% 檢定力下可偵測的最小差異；p_holm 已對所有配置 × 指標做多重比較校正。
+
+## A　描述統計（三組 seed 合併）
+
+| 配置 | seed 組 | clips | WER 平均 % ↓ | WER 截斷平均 % ↓ | WER 中位數 % ↓ | CER 平均 % ↓ | CER 截斷平均 % ↓ | 異常句 ↓ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| bf16 | ABC | 288 | 15.01 | 3.25 | 0.00 | 0.69 | 0.69 | 2 |
+| cp4qad_h8_T8 | ABC | 288 | 3.83 | 3.03 | 0.00 | 0.52 | 0.52 | 1 |
+| cp4qad_h8_T8_fusedT | ABC | 288 | 1.94 | 1.94 | 0.00 | 0.59 | 0.59 | 0 |
+| cp4qad_h8_T8_koptT | ABC | 288 | 1.90 | 1.90 | 0.00 | 0.59 | 0.59 | 1 |
+
+## B　與同 seed BF16 參考的配對差異
+
+| 配置 | seed 組 | 指標 | n | Δ（95% CI） | MDE80 | p | p_holm | 判定 |
+|---|---|---|---:|---|---:|---:|---:|---|
+| cp4qad_h8_T8 | ABC | WER_en_clipped_% ↓ | 144 | -0.221 [-2.583, +2.137] | 3.361 | 0.882 | 1.000 | ≈ |
+| cp4qad_h8_T8 | ABC | CER_zh_clipped_% ↓ | 144 | -0.168 [-0.349, +0.012] | 0.262 | 0.086 | 1.000 | ≈ |
+| cp4qad_h8_T8 | ABC | anomaly_rate_% ↓ | 288 | -0.347 [-1.389, +0.694] | 1.683 | 0.759 | 1.000 | ≈ |
+| cp4qad_h8_T8 | ABC | SIM ↑ | 288 | -0.001 [-0.004, +0.002] | 0.004 | 0.466 | 1.000 | ≈ |
+| cp4qad_h8_T8 | ABC | sec_per_char  | 288 | -0.001 [-0.006, +0.005] | 0.008 | 0.841 | 1.000 | ≈ |
+| cp4qad_h8_T8_fusedT | ABC | WER_en_clipped_% ↓ | 144 | -1.311 [-3.217, +0.242] | 2.468 | 0.142 | 1.000 | ≈ |
+| cp4qad_h8_T8_fusedT | ABC | CER_zh_clipped_% ↓ | 144 | -0.102 [-0.280, +0.104] | 0.276 | 0.321 | 1.000 | ≈ |
+| cp4qad_h8_T8_fusedT | ABC | anomaly_rate_% ↓ | 288 | -0.694 [-1.736, +0.000] | 1.314 | 0.266 | 1.000 | ≈ |
+| cp4qad_h8_T8_fusedT | ABC | SIM ↑ | 288 | +0.002 [-0.000, +0.004] | 0.003 | 0.108 | 1.000 | ≈ |
+| cp4qad_h8_T8_fusedT | ABC | sec_per_char  | 288 | -0.003 [-0.007, +0.001] | 0.005 | 0.142 | 1.000 | ≈ |
+| cp4qad_h8_T8_koptT | ABC | WER_en_clipped_% ↓ | 144 | -1.346 [-3.274, +0.100] | 2.391 | 0.126 | 1.000 | ≈ |
+| cp4qad_h8_T8_koptT | ABC | CER_zh_clipped_% ↓ | 144 | -0.098 [-0.320, +0.150] | 0.345 | 0.464 | 1.000 | ≈ |
+| cp4qad_h8_T8_koptT | ABC | anomaly_rate_% ↓ | 288 | -0.347 [-1.389, +0.694] | 1.670 | 0.770 | 1.000 | ≈ |
+| cp4qad_h8_T8_koptT | ABC | SIM ↑ | 288 | +0.000 [-0.002, +0.003] | 0.004 | 0.752 | 1.000 | ≈ |
+| cp4qad_h8_T8_koptT | ABC | sec_per_char  | 288 | -0.003 [-0.008, +0.002] | 0.007 | 0.271 | 1.000 | ≈ |
+
+## C　噪音底：bf16-seedB − bf16（同一 BF16 實作，只換 seed）
+
+| 指標 | Δ（95% CI） | p |
+|---|---|---:|
+| WER_en_clipped_% | -0.321 [-6.571, +5.929] | 0.890 |
+| CER_zh_clipped_% | +0.122 [-0.174, +0.521] | 0.416 |
+| SIM | -0.000 [-0.005, +0.006] | 0.957 |
+| sec_per_char | -0.004 [-0.018, +0.006] | 0.496 |

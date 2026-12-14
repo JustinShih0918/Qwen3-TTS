@@ -1,0 +1,16 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+bf16: 96 wavs, 49s
+bf16-seedB: 96 wavs, 43s
+bf16-seedC: 96 wavs, 43s
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+cp4qad_h8_T8: 96 wavs, 24s
+cp4qad_h8_T8-seedB: 96 wavs, 23s
+cp4qad_h8_T8-seedC: 96 wavs, 24s
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+cp4qad_h8_T8_fusedT: 96 wavs, 22s
+cp4qad_h8_T8_fusedT-seedB: 96 wavs, 20s
+cp4qad_h8_T8_fusedT-seedC: 96 wavs, 21s
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+cp4qad_h8_T8_koptT: 96 wavs, 18s
+cp4qad_h8_T8_koptT-seedB: 96 wavs, 17s
+cp4qad_h8_T8_koptT-seedC: 96 wavs, 17s

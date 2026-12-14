@@ -1,0 +1,50 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+koptT           amortized 2.385  marginal 2.359 ms/frame  fixed 5.3 ms  SM 2911 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+fused           amortized 2.971  marginal 2.930 ms/frame  fixed 8.2 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8                 amortized 3.268  marginal 3.224 ms/frame  fixed 8.7 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 6.612  marginal 6.572 ms/frame  fixed 8.9 ms  SM 2906 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+fusedT          amortized 3.009  marginal 2.984 ms/frame  fixed 4.7 ms  SM 2897 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8+fused           amortized 3.077  marginal 3.030 ms/frame  fixed 9.1 ms  SM 2901 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8+fusedT          amortized 2.961  marginal 2.938 ms/frame  fixed 5.0 ms  SM 2897 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8+koptT           amortized 2.381  marginal 2.358 ms/frame  fixed 4.6 ms  SM 2909 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8                 amortized 3.320  marginal 3.274 ms/frame  fixed 9.2 ms  SM 2907 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16                         amortized 6.607  marginal 6.568 ms/frame  fixed 8.1 ms  SM 2903 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] cp4qad+h8+T8                 amortized 3.317  marginal 3.271 ms/frame  fixed 8.9 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] cp4qad+h8+T8+fused           amortized 3.075  marginal 3.029 ms/frame  fixed 8.9 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] bf16                         amortized 6.617  marginal 6.579 ms/frame  fixed 7.7 ms  SM 2903 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] cp4qad+h8+T8+fusedT          amortized 2.977  marginal 2.955 ms/frame  fixed 4.8 ms  SM 2897 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] cp4qad+h8+T8+koptT           amortized 2.370  marginal 2.349 ms/frame  fixed 4.3 ms  SM 2909 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r3] cp4qad+h8+T8+koptT           amortized 2.367  marginal 2.349 ms/frame  fixed 3.5 ms  SM 2908 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r3] cp4qad+h8+T8                 amortized 3.303  marginal 3.254 ms/frame  fixed 9.9 ms  SM 2903 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r3] bf16                         amortized 6.615  marginal 6.577 ms/frame  fixed 9.1 ms  SM 2904 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r3] cp4qad+h8+T8+fused           amortized 3.041  marginal 2.988 ms/frame  fixed 9.4 ms  SM 2901 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r3] cp4qad+h8+T8+fusedT          amortized 2.964  marginal 2.940 ms/frame  fixed 5.6 ms  SM 2898 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r4] cp4qad+h8+T8                 amortized 3.320  marginal 3.271 ms/frame  fixed 9.7 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r4] cp4qad+h8+T8+koptT           amortized 2.495  marginal 2.468 ms/frame  fixed 5.2 ms  SM 2907 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r4] cp4qad+h8+T8+fused           amortized 3.048  marginal 3.004 ms/frame  fixed 8.8 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r4] bf16                         amortized 6.611  marginal 6.571 ms/frame  fixed 8.0 ms  SM 2907 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r4] cp4qad+h8+T8+fusedT          amortized 2.956  marginal 2.937 ms/frame  fixed 4.1 ms  SM 2896 MHz  throttle 0%

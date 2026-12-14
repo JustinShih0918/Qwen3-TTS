@@ -189,8 +189,9 @@ def score(args):
     with open(os.path.join(args.out, "testset.json"), encoding="utf-8") as f:
         items = json.load(f)
     impls = args.impls.split(",")
-    if "hf" not in impls:
-        raise ValueError("Scoring requires hf in --impls for the speaker centroid and paired comparison")
+    ref = getattr(args, "ref", "hf")
+    if ref not in impls:
+        raise ValueError(f"Scoring requires the reference {ref!r} in --impls for the speaker centroid and paired comparison")
     manifest_path = os.path.join(args.out, "generation.json")
     if os.path.exists(manifest_path):
         with open(manifest_path, encoding="utf-8") as f:
@@ -269,14 +270,21 @@ def score(args):
                     rows[(impl, x["id"], si)]["emb"] = e
         print(f"[{impl}] scored {len(keys)} wavs", flush=True)
 
-    # SIM vs HF centroid per speaker (leave-one-out for hf itself)
-    ref = "hf"
+    # SIM vs the reference centroid per speaker.
+    # sim_centroid="loto" (default since 2026-12-14): for EVERY impl the centroid excludes all reference clips of the
+    # same sentence, so the reference is not favoured (old "loo" excluded only the reference clip itself, which
+    # left the same-sentence reference clips in the centroid for other impls: hf-seedB - hf SIM = +0.005, CI > 0,
+    # see benchmarks/BENCHMARK_METHODOLOGY_REVIEW_zh-TW.md).
+    mode = getattr(args, "sim_centroid", "loto")
     by_spk = {}
     for (impl, id_, si), r in rows.items():
         if impl == ref:
             by_spk.setdefault(r["spk"], []).append(((id_, si), r["emb"]))
     for (impl, id_, si), r in rows.items():
-        embs = [e for k, e in by_spk[r["spk"]] if not (impl == ref and k == (id_, si))]
+        if mode == "loo":
+            embs = [e for k, e in by_spk[r["spk"]] if not (impl == ref and k == (id_, si))]
+        else:
+            embs = [e for k, e in by_spk[r["spk"]] if k[0] != id_]
         c = torch.nn.functional.normalize(torch.stack(embs).mean(0), dim=0)
         r["sim"] = float(r["emb"] @ c)
 
@@ -346,6 +354,10 @@ def main():
                     help="Use 1 for mixed short- and long-form Whisper inputs")
     ap.add_argument("--asr-model", default="openai/whisper-large-v3-turbo")
     ap.add_argument("--speaker-model", default="microsoft/wavlm-base-plus-sv")
+    ap.add_argument("--ref", default="hf", help="reference impl for the SIM centroid and the paired differences")
+    ap.add_argument("--sim-centroid", choices=["loto", "loo"], default="loto",
+                    help="loto: exclude all reference clips of the same sentence for every impl (unbiased); "
+                         "loo: legacy (exclude only the reference clip itself)")
     args = ap.parse_args()
     if args.asr_batch_size < 1:
         ap.error("--asr-batch-size must be positive")

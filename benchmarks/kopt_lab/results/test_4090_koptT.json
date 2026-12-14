@@ -1,0 +1,203 @@
+{
+ "flags": {
+  "KOPT_GEMV": "v128",
+  "KOPT_PDL": "1",
+  "KOPT_ATTN": "",
+  "KOPT_SAMPLE": "cuda",
+  "KOPT_STEP0": "1",
+  "KOPT_TC": "1",
+  "KOPT_AO": "",
+  "KOPT_TTC": "",
+  "KOPT_TTC_MATS": ""
+ },
+ "cp": [
+  {
+   "step": 1,
+   "exact_vs_fused": true,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.0,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 0.9999531507492065,
+   "cos_fused_vs_unfused": 0.9999531507492065
+  },
+  {
+   "step": 2,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.03125,
+   "cos_vs_fused": 1.0,
+   "cos_vs_unfused": 1.0,
+   "cos_fused_vs_unfused": 1.0
+  },
+  {
+   "step": 3,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.03125,
+   "cos_vs_fused": 0.9999983310699463,
+   "cos_vs_unfused": 0.9999979734420776,
+   "cos_fused_vs_unfused": 0.9999979138374329
+  },
+  {
+   "step": 4,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.09375,
+   "cos_vs_fused": 0.9999501705169678,
+   "cos_vs_unfused": 0.999923825263977,
+   "cos_fused_vs_unfused": 0.9999081492424011
+  },
+  {
+   "step": 5,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.375,
+   "cos_vs_fused": 0.9997886419296265,
+   "cos_vs_unfused": 0.9997661709785461,
+   "cos_fused_vs_unfused": 0.999988317489624
+  },
+  {
+   "step": 6,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.43359375,
+   "cos_vs_fused": 0.9997783303260803,
+   "cos_vs_unfused": 0.9996722936630249,
+   "cos_fused_vs_unfused": 0.9993069767951965
+  },
+  {
+   "step": 7,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.232421875,
+   "cos_vs_fused": 0.9996848702430725,
+   "cos_vs_unfused": 0.9996958374977112,
+   "cos_fused_vs_unfused": 0.9999277591705322
+  },
+  {
+   "step": 8,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.09375,
+   "cos_vs_fused": 0.9999302625656128,
+   "cos_vs_unfused": 0.999825119972229,
+   "cos_fused_vs_unfused": 0.999807596206665
+  },
+  {
+   "step": 9,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.046875,
+   "cos_vs_fused": 0.9999822974205017,
+   "cos_vs_unfused": 0.9999604821205139,
+   "cos_fused_vs_unfused": 0.9999779462814331
+  },
+  {
+   "step": 10,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.1484375,
+   "cos_vs_fused": 0.9996662139892578,
+   "cos_vs_unfused": 0.999687135219574,
+   "cos_fused_vs_unfused": 0.999411940574646
+  },
+  {
+   "step": 11,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.203125,
+   "cos_vs_fused": 0.9993228912353516,
+   "cos_vs_unfused": 0.999504029750824,
+   "cos_fused_vs_unfused": 0.9999077320098877
+  },
+  {
+   "step": 12,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.09375,
+   "cos_vs_fused": 0.999988317489624,
+   "cos_vs_unfused": 0.9999842643737793,
+   "cos_fused_vs_unfused": 0.9999912977218628
+  },
+  {
+   "step": 13,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.125,
+   "cos_vs_fused": 0.9998729825019836,
+   "cos_vs_unfused": 0.9998505115509033,
+   "cos_fused_vs_unfused": 0.9998989701271057
+  },
+  {
+   "step": 14,
+   "exact_vs_fused": false,
+   "kv_exact": false,
+   "maxdiff_vs_fused": 0.08203125,
+   "cos_vs_fused": 0.9999650120735168,
+   "cos_vs_unfused": 0.9999351501464844,
+   "cos_fused_vs_unfused": 0.9999445676803589
+  }
+ ],
+ "step0": [
+  {
+   "cos": 0.9998175501823425,
+   "maxdiff": 0.28125,
+   "argmax": true,
+   "kv_min_cos": 0.9997637271881104
+  },
+  {
+   "cos": 0.9987538456916809,
+   "maxdiff": 0.353515625,
+   "argmax": true,
+   "kv_min_cos": 0.9996681809425354
+  },
+  {
+   "cos": 0.9997755885124207,
+   "maxdiff": 0.1953125,
+   "argmax": false,
+   "kv_min_cos": 0.999813973903656
+  },
+  {
+   "cos": 0.999823808670044,
+   "maxdiff": 0.1640625,
+   "argmax": false,
+   "kv_min_cos": 0.999596118927002
+  },
+  {
+   "cos": 0.9999991059303284,
+   "maxdiff": 0.03125,
+   "argmax": true,
+   "kv_min_cos": 0.9999806880950928
+  },
+  {
+   "cos": 0.9999988079071045,
+   "maxdiff": 0.03125,
+   "argmax": true,
+   "kv_min_cos": 0.9999788999557495
+  },
+  {
+   "cos": 0.9996345639228821,
+   "maxdiff": 0.25,
+   "argmax": true,
+   "kv_min_cos": 0.999601423740387
+  },
+  {
+   "cos": 0.9996771216392517,
+   "maxdiff": 0.203125,
+   "argmax": true,
+   "kv_min_cos": 0.9998713731765747
+  }
+ ],
+ "talker": {
+  "calls": 60,
+  "exact": 60,
+  "kv_exact": 60,
+  "min_cos_vs_fused": 0.9999998807907104,
+  "min_cos_vs_unfused": 0.9997780323028564,
+  "min_cos_fused_vs_unfused": 0.9997780323028564,
+  "seqlen": [
+   40,
+   99
+  ]
+ }
+}

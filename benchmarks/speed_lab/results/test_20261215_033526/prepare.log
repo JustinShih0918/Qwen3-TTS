@@ -1,0 +1,6 @@
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/prepare.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --only bf16,kopt,kopt+T4,kopt+T4tc,kopt+T4tc_qg,kopt+K12p,kopt+K10p,kopt+K8p,kopt+K10z,kopt+K12h,kopt+K10h,kopt+X3@8,kopt+X4@4,kopt+T4tc+K12p,kopt+T4tc+K10p,kopt+T4tc_qg+K12h,kopt+T4tc_qg+K10h
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+calibration Grams: 148 matrices, 19s
+kopt: 148 matrices -> qstore_43d0697b7f27bec7.pt (10s)
+kopt+T4: 148 matrices -> qstore_c824470b7dc54858.pt (1s)
+index: /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/index.json

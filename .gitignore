@@ -28,3 +28,7 @@ env/
 # benchmark artifacts that are large and reproducible
 benchmarks/results/trace_*.json
 benchmarks/results/quality/*/
+
+# QAD stores symlinked in by benchmarks/ct_env.sh (download from Drive, see docs/dev-log/HANDOFF.md)
+benchmarks/quant_lab/results/*_qstore.pt
+benchmarks/regression_logs/

@@ -1,0 +1,43 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+bf16                     OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.06680234521627426, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+kopt                     OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.06483438611030579, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+kopt+T4                  OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.06287971884012222, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+kopt+T4tc                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.038214489817619324, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+kopt+T4tc_qg             OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.056436147540807724, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 12, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 12, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+K12p                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "tail_is_prior_argmax": true, "wav_finite": true, "wav_rms": 0.09878754615783691, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 10, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 10, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+K10p                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "tail_is_prior_argmax": true, "wav_finite": true, "wav_rms": 0.04904429242014885, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 8, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 8, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+K8p                 OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "tail_is_prior_argmax": true, "wav_finite": true, "wav_rms": 0.06360858678817749, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 10, 'tail': 'zero', 'dec': 'zero', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 10, 'tail': 'zero', 'dec': 'zero', 'L': 5, 'j0': 15}
+kopt+K10z                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "tail_is_prior_argmax": true, "wav_finite": true, "wav_rms": 0.0677253007888794, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+K12h                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.055142227560281754, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+K10h                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.06094171851873398, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 15, 'tail': 'prior', 'dec': 'none', 'L': 3, 'j0': 8}
+[speed_knobs] {'K': 15, 'tail': 'prior', 'dec': 'none', 'L': 3, 'j0': 8}
+kopt+X3@8                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.0998697504401207, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 15, 'tail': 'prior', 'dec': 'none', 'L': 4, 'j0': 4}
+[speed_knobs] {'K': 15, 'tail': 'prior', 'dec': 'none', 'L': 4, 'j0': 4}
+kopt+X4@4                OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.09821393340826035, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 12, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 12, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+T4tc+K12p           OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "tail_is_prior_argmax": true, "wav_finite": true, "wav_rms": 0.05130510777235031, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 10, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 10, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+T4tc+K10p           OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "tail_is_prior_argmax": true, "wav_finite": true, "wav_rms": 0.08773618191480637, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+T4tc_qg+K12h        OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.05556761473417282, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+T4tc_qg+K10h        OK  {"ok": true, "frames": 40, "codes_rows": 40, "deterministic": true, "in_range": true, "wav_finite": true, "wav_rms": 0.04899470880627632, "rebuild_frames": 300, "forced_cp_rows": 180, "forced_cp_rows_ok": true}
+ALL OK

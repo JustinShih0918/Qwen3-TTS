@@ -1,0 +1,89 @@
+{
+ "base": {
+  "greedy": {
+   "rebuilt": true,
+   "cap": [
+    256,
+    512
+   ],
+   "frames": [
+    150,
+    150
+   ],
+   "identical": true,
+   "first_diff_frame": null
+  },
+  "sampled": {
+   "rebuilt": true,
+   "cap": [
+    256,
+    512
+   ],
+   "frames": [
+    148,
+    148
+   ],
+   "identical": true,
+   "first_diff_frame": null
+  }
+ },
+ "fusedT": {
+  "greedy": {
+   "rebuilt": true,
+   "cap": [
+    256,
+    512
+   ],
+   "frames": [
+    146,
+    146
+   ],
+   "identical": true,
+   "first_diff_frame": null
+  },
+  "sampled": {
+   "rebuilt": true,
+   "cap": [
+    256,
+    512
+   ],
+   "frames": [
+    142,
+    142
+   ],
+   "identical": true,
+   "first_diff_frame": null
+  }
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1": {
+  "greedy": {
+   "rebuilt": true,
+   "cap": [
+    256,
+    512
+   ],
+   "frames": [
+    145,
+    145
+   ],
+   "identical": true,
+   "first_diff_frame": null
+  },
+  "sampled": {
+   "rebuilt": true,
+   "cap": [
+    256,
+    512
+   ],
+   "frames": [
+    158,
+    158
+   ],
+   "identical": true,
+   "first_diff_frame": null
+  }
+ },
+ "time": "2026-12-15 03:32:14",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "torch": "2.8.0+cu128"
+}

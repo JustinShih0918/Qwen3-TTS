@@ -4,7 +4,7 @@
 #   ./benchmarks/speed_lab/run_speed.sh timing     # 1. prepare + 3 rounds x 15 configs + summary.md (~60-80 min)
 #   ./benchmarks/speed_lab/run_speed.sh tv         # 2. per-codebook teacher-forced TV, test12, sampled+greedy (~20-30 min)
 #   ./benchmarks/speed_lab/run_speed.sh codec      # 3. decoder-only truncation: 96 clips x 13 variants + Whisper/WavLM (~30 min)
-#   ./benchmarks/speed_lab/run_speed.sh quality kopt,kopt+K12p,...   # 4. 96 clips x 3 seed sets per config (+ bf16 ref)
+#   [SEEDSETS=A] ./benchmarks/speed_lab/run_speed.sh quality kopt,kopt+T4tc_qg,kopt+K10h,...   # 4. 96 clips per seed set per config (+ bf16 ref)
 #   ./benchmarks/speed_lab/run_speed.sh all        # 0-3 in order (stop at the first failure)
 # Results: benchmarks/speed_lab/results/<step>_<stamp>/ ; upload the whole folder.
 set -euo pipefail
@@ -68,14 +68,21 @@ step_codec() {
   local out="benchmarks/speed_lab/results/codec_$STAMP"; mkdir -p "$REPO/$out"
   lock codec
   dock python benchmarks/speed_lab/codec_trunc.py --out "$out" 2>&1 | tee "$REPO/$out/codec.log"
-  IMPLS="$(cd "$REPO/$out" && ls -d codec_* | tr '\n' ',' | sed 's/,$//')"
+  # directories only: `ls -d codec_*` also matched codec_trunc.json / codec.log (eval_score rejects names with a dot)
+  IMPLS="$(cd "$REPO/$out" && ls -d codec_*/ | tr -d / | tr '\n' ',' | sed 's/,$//')"
+  case "$IMPLS" in *[!A-Za-z0-9_,-]*) echo "bad --impls: $IMPLS"; unlock; exit 2;; esac
   dock python benchmarks/quant_lab/eval_score.py score --out "$out" --impls "$IMPLS" --ref codec_full \
     --sim-centroid loto --asr-batch-size 1 --offline --asr-model $ASR --speaker-model $SPK 2>&1 | tee "$REPO/$out/score.log"
   dock python benchmarks/speed_lab/tables.py codec "$out" > "$REPO/$out/codec_table.md" || true
   unlock
 }
-step_quality() {   # $1 = comma list of configs (bf16 is added by run_suite as the reference)
-  "$REPO/benchmarks/repro/run_all.sh" quality --suite $SUITE --only "${1:?configs}" --keep-going \
+step_quality() {   # $1 = comma list of configs (bf16 is added by run_suite as the reference); SEEDSETS=A runs one seed set first
+  local suite=$SUITE
+  if [ -n "${SEEDSETS:-}" ]; then
+    suite=benchmarks/speed_lab/results/suite_seedsets_$STAMP.json; mkdir -p "$REPO/benchmarks/speed_lab/results"
+    python3 -c "import json,sys;s=json.load(open('$HERE/suite_speed.json'));s['quality']['seedsets']='$SEEDSETS'.split(',');json.dump(s,open('$REPO/$suite','w'),indent=1)"
+  fi
+  "$REPO/benchmarks/repro/run_all.sh" quality --suite $suite --only "${1:?configs}" --keep-going \
     --out "benchmarks/speed_lab/results/quality_$STAMP"
 }
 

@@ -2,21 +2,43 @@
 
 > 分支 `exp/speed-tradeoff`（基於 `review/benchmark-methodology` 7a21ac0，其上為 `cp-opt` 509f9d3 + F1 修正）· 目標硬體 RTX 5070 Ti · 日期 2026-12-14
 > 圖例：**↓** 越低越好、**↑** 越高越好；▼/▲ 為相對 `kopt` 的變化。
-> **狀態：雲端沒有 GPU，本文的速度與品質數字全部是「估算」或「待量測」，沒有任何一個是實測值。** 實作與測試腳本已備好（§5），由本機執行（§6）。
+> **狀態：§1 為本機實測（speed、TV）；§2–§4 的原始估算保留作對照；96 句品質與 codec 的 Whisper/WavLM 尚待跑（§6）。**
 
-## 1　結論先講
+## 1　實測結果與更新後的優先序
 
-現有推薦（CP W4 g64 QAD、CP heads W8、Talker W8、`kopt` 2.35 ms/frame）的瓶頸是 **latency，不是頻寬**（DRAM 約 22–27% peak）。所以「再少讀幾個 bit」（CP W3/W2、更大的 group）幾乎不會變快；能變快的只有 **減少依序執行的工作**：
+> 2026-12-14 本機 RTX 5070 Ti，f44b806：smoke 全過；timing 3 rounds × 15 configs（marginal ms/frame，每個配對 CI 乾淨）；TV 為 test12、sampled（greedy 結論相同）、teacher-forced 對 BF16。**品質只量到 TV（與 decoder-only 上界），96 句 Whisper/WavLM 與聽測還沒跑**，所以下面「品質代價」是 TV，不是最終品質。
 
-| 優先 | 方向 | 估算 ms/frame ↓（相對 2.35） | 品質風險 | 狀態 |
-|---:|---|---|---|---|
-| 1 | **CP codebook 截斷**：只跑前 K 個 CP pass，其餘 15−K 個 codebook 用 usage prior 補（K = 12 / 10 / 8） | K12：−0.27（▼11%）· K10：−0.45（▼19%）· K8：−0.63（▼27%） | 中，隨 K 變大；後段 RVQ 殘差能量小，但 Talker 回饋輸入會偏移 | **已實作**，待 GPU |
-| 2 | **Talker W4（QAD）+ Tensor Core GEMV**（`KOPT_TTC=1`） | −0.15～−0.25（▼6–10%） | 低～中；QAD 後 Talker TV 0.060，288 句中文 0 亂碼（但樣本小） | **已實作**（開關），待 GPU |
-| 3 | 尾端 codebook 用「廉價 head」：K 個 pass 後，用最後 hidden 一次套 head 取樣 15−K 個（`SPEED_TAIL=heads`） | K10：−0.37（▼16%） | 中～高；head 的輸入分布不對，預期 TV 只比 prior 好一點 | **已實作**，待 GPU |
-| 4 | CP early exit：後段 pass 只跑前 L 層（`SPEED_EXIT_*`） | L3 從 pass 8：−0.20（▼8%）· L4 從 pass 4：−0.18（▼8%） | **高**；沒有訓練過的 exit，head 吃淺層 hidden | **已實作**，預期不採用 |
-| — | 1 + 2 合併（T4tc + K10p） | ≈ −0.65（▼28%，約 1.7 ms/frame） | 兩者疊加 | 已備 config |
+| 配置 | ms/frame ↓ | Δ vs kopt 實測（括號為原估算） | Talker TV ↓ | CP TV 已生成 codebooks ↓（kopt 同範圍） | tail codebooks TV ↓ |
+|---|---:|---|---:|---:|---:|
+| kopt（基準） | 2.355 | — | 0.014 | 0.157（全 15） | — |
+| **T4tc_qg**（Talker W4 QAD，TC 只用 qkv/gu） | 2.040 | ▼13.4%🟢（估 6–10%） | 0.063 ▲4.5× | 0.213 ▲36% | — |
+| T4tc／T4（FMA） | 2.048／2.077 | ▼13.0%／▼11.8% | 0.063／0.062 | 0.213 | — |
+| K12h（12 pass + tail heads） | 2.158 | ▼8.4%🟢（估 9%） | **0.014（無變化）** | 0.144（0.143） | 0.454 |
+| **K10h** | 2.006 | ▼14.8%🟢（估 16%） | **0.014（無變化）** | 0.136（0.135） | 0.529 |
+| K12p（prior tail） | 2.141 | ▼9.1%🟢（估 11%） | 0.045 ▲3.2× | 0.186（0.143）▲30% | 0.934 |
+| K10p | 1.965 | ▼16.6%🟢（估 19%） | 0.064 ▲4.6× | 0.222（0.135）▲64% | 0.937 |
+| K8p | 1.788 | ▼24.1%🟢（估 27%） | 0.090 ▲6.4× | 0.283（0.125）▲126% | 0.938 |
+| K10z（tail = 0） | 1.970 | ▼16.4%🟢 | 0.083 | 0.258 | 0.937 |
+| X3@8（early exit） | 2.145 | ▼8.9%🟢 | 0.014 | **0.520（全 15）▲232%**，argmax 43% | — |
+| X4@4（early exit） | 2.155 | ▼8.5%🟢 | 0.014 | **0.711 ▲354%**，argmax 24% | — |
+| T4tc+K12p | 1.813 | ▼23.0%🟢 | 0.076 | 0.231 | 0.934 |
+| T4tc+K10p | 1.654 | ▼29.8%🟢 | 0.086 | 0.256 | 0.937 |
 
-**最有潛力的是 1（再疊 2）**：它直接把 15 個依序 pass 變成 K 個，是唯一能打到 latency 鏈本身的品質換速度旋鈕。建議本機先跑 §6 的 smoke → timing → TV → codec 四步，再用 96 句 × 3 seed 品質驗證通過 TV 門檻的 1–2 個點。
+重點：
+1. **每少一個 CP pass 約省 0.071 ms（▼3%）**，比估算的 90 µs 小；Talker W4 的收益（▼13%）比估算大。
+2. **tail heads 比 prior／zero 好得多**：速度只差約 2%（K10h ▼14.8% vs K10p ▼16.6%），但 **Talker TV 完全不變**（回饋是取樣到的真實 code，沒有偏移），而且已生成的 codebook TV 也不受影響；prior 截斷把 Talker TV 拉到 3–6 倍，連「保留的」codebook 都變差 30–126%（CP 的輸入含 Talker hidden）。prior／zero 的 tail TV 0.93 就是「幾乎沒預測」。**因此 prior／zero 被 heads 取代，K8p 不建議。**
+3. **early exit 否決**：TV 3–4.5 倍、argmax 一致率 24–43%，速度只省約 8.5%。
+4. **Talker W4 的代價是明確的**：Talker TV 0.014→0.063（與先前 QAD 結果 0.060 一致）、CP TV +36%。品質上是否可接受需要 96 句＋多 seed 驗證（先前 288 句中文 0 亂碼，但樣本小）。
+
+**更新後的優先序**
+| 優先 | 方向 | 速度 | 品質狀態 |
+|---:|---|---|---|
+| 1 | **Talker W4（T4tc_qg）** | ▼13.4% | TV 已知；先前小樣本品質 OK，待 96×3 |
+| 2 | **tail heads K10h／K12h** | ▼14.8%／▼8.4% | Talker／已生成 TV 無損；**tail code 本身不準（TV 0.45–0.64）**，對音質的影響未知 → 最需要 96 句品質驗證 |
+| 3 | 1+2 合併（新增 config `kopt+T4tc_qg+K10h`／`K12h`） | 預期約 ▼26%（未量） | 疊加後未量 |
+| — | prior／zero 截斷、early exit | — | 不採用 |
+
+**decoder-only 上界（`codec` 步驟）**：直接丟掉 tail codebook 的 log-mel 距離為 K14 1.00／K12 1.43／K10 1.84／K8 2.34／K6 3.13／K4 4.36 dB（只量頻譜距離，Whisper／WavLM 步驟因腳本錯誤未跑，見 §6）。丟 1 個 codebook 就有 1 dB，表示尾端並非可忽略；prior 與 zero 的 decoder 結果相同到小數兩位，表示 RVQ 殘差碼本的使用率加權平均 ≈ 0，**prior 的價值只在 Talker 回饋，不在 decoder**。
 
 ## 2　每個方向的評估（含不做的理由）
 
@@ -85,6 +107,12 @@ cd <repo>   # 套用 exp/speed-tradeoff 之後
 python benchmarks/speed_lab/tables.py frontier <timing_dir> <tv_speed.json> [quality_dir]   # 合併 Pareto 表
 ```
 上傳 `benchmarks/speed_lab/results/*`（wav 不用）。若 smoke 在 `T4tc` 失敗，先退回 `kopt+T4`（FMA）再比。
+
+## 6.0　下一步（依實測更新）
+
+1. **codec 重跑（約 10 分鐘）**：上次失敗是 `run_speed.sh` 的 `$IMPLS` 用 `ls -d codec_*`，連 `codec_trunc.json`／`codec.log` 也列進去，eval_score 拒絕含 `.` 的名稱。已改成只列目錄並加檢查。
+2. **96 句品質（優先）**：`SEEDSETS=A ./benchmarks/speed_lab/run_speed.sh quality kopt,kopt+T4tc_qg,kopt+K12h,kopt+K10h,kopt+T4tc_qg+K10h`（先 seed A；差異不明顯再補 B、C）。
+3. 若 tail heads 音質不夠：訓練 tail heads（KL 蒸餾），把 tail TV 從 0.45–0.64 拉低，速度不變。
 
 ## 6.1　更新（本機 smoke 第一輪）
 

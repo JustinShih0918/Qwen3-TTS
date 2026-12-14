@@ -1,0 +1,19 @@
+{
+ "nvrtc": "13.2",
+ "time": "2026-12-13 22:07:48",
+ "arches": {
+  "sm_89": {
+   "configs": 192,
+   "failures": 0,
+   "fail": [],
+   "seconds": 381.9
+  },
+  "sm_120": {
+   "configs": 192,
+   "failures": 0,
+   "fail": [],
+   "seconds": 379.3
+  }
+ },
+ "ptxas": {}
+}

@@ -101,7 +101,7 @@ Nsight：DRAM 讀取 3286 → 694 MB/frame（▼79%🟢），只用實測可達�
 | kernels / frame ↓ | 1128 | 820 ▼27%🟢 |
 | ms/frame ↓（e2e，推薦配置） | 3.32 | 3.04 ▼8.4%🟢 |
 
-正確性：逐層輸出 cosine ≥ 0.9999；96 句品質與未融合無差異；`compute-sanitizer` memcheck / racecheck / synccheck 0 錯誤。早先一次「不吻合」經查是 bf16 數值敏感度，不是 bug（對未融合路徑加 1 ulp 輸入雜訊也會出現同量級的差異）。
+正確性：逐層輸出 cosine ≥ 0.9999；96 句品質與未融合無差異；`compute-sanitizer` memcheck / racecheck / synccheck 0 錯誤。（2026-12-14 review 更正）這裡原本把兩件事混為一談：stress 測試在小輸入 scale 的離群值（cosine 最低約 0.984）與「未融合路徑加 1 ulp 輸入雜訊」的底噪同量級，可歸為 bf16 敏感度；但早先 `test_fused.py` 的「全面不吻合」是 cosine ≈ 0，比底噪低兩個數量級，**不能**用 bf16 敏感度解釋，根因仍未確認。Review 找到一個會造成同類症狀的潛在 bug（CP attention 的 seqlen 指標在 graph state 重建後懸空）並已修正，詳見 [`../../docs/REVIEW_CP_OPT_CORRECTNESS_zh-TW.md`](../../docs/REVIEW_CP_OPT_CORRECTNESS_zh-TW.md)。
 
 ---
 

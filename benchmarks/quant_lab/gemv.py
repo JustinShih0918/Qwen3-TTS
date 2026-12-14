@@ -48,6 +48,11 @@ class Gemv:
         assert self.k in (1024, 2048, 3072), self.k
         self.device = codes.device
         self.group = group                                   # 0 = int8 per-row
+        # Review guards: a W4 code outside [-8, 7] spills into the neighbouring nibble after the +8 offset
+        # (silent wrong answer); the kernel reads int2 / uint32 / fp32 vectors, so storage must be aligned.
+        if group:
+            assert int(codes.min()) >= -8 and int(codes.max()) <= 7, "W4 codes must be in [-8, 7]"
+        assert codes.data_ptr() % 8 == 0 and scales.data_ptr() % 4 == 0, "misaligned packed weights"
         if group:
             q = (codes + 8).to(torch.uint8)
             self.q = (q[:, ::2] | (q[:, 1::2] << 4)).contiguous()

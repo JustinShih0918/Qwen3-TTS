@@ -264,6 +264,26 @@ arch_lab 在 5070 Ti 上量了 graphed streaming Code2Wav（B = 1，`stream_grap
 - e2e 的 row 0 == B = 1：prefill 仍是 BF16 cuBLAS，B 不同時 cuBLAS 可能選不同演算法，使 prefill hidden 有 ulp 級差異。若 `first_mismatch_frame` 是 0 或很早，先檢查 prefill，而不是 decode kernel。
 - `bs` vs `bsk` 的 B = 1 codes 不會完全相同（W8 kernel 不同），只報 agreement。
 
+### 7.1　步驟 1–2 本機結果（commit 8619270，RTX 5070 Ti）與 `bs` vs kopt 一致率 0.27 的解讀
+
+【實測，本機，`/mnt/project-files/batch12_*`】`test_bserve_gpu.py all` 全部通過：kernels 0 failures（worst rel_err 0.0034；每個 BM 的 batch invariance 逐 bit 成立；`tcb` BM=1 == kopt `tc_gemv` MT1、`kvb` BM=1／2 == kopt `kv_gemv`／`kv_gemv2` 逐 bit）；attention 三個 kernel 與 kopt 逐 bit 相同；sampler 2000 trials 0 mismatch；e2e 的 row 0 在 B = 2／4／8 與 B = 1 的 60 frames 完全相同；graph replay == eager（B = 1／2／4／8）。memcheck、synccheck 0 errors；racecheck 被 Docker VM OOM 中斷（未完成，待重跑）。
+
+**`bs_B1_vs_kopt_B1_code_agreement = 0.27` 是否符合預期？**
+- 【推論】符合預期，不是 Philox 定址的問題。sampler 本身已逐 bit 對過：CP 的 `kb_sample` == Triton `sample_topk`（V = 2048，BLOCK = 2048，offset `(call_id·4096 + row)·BLOCK + col`），kopt 的 `k_sample` 用同一個定址；Talker 的取樣兩條路徑都是同一個 Triton `sample_topk`。所以相同 seed 下，兩邊抽到的是**同一串隨機數**。
+- 那個比較的是 `bs`（預設 `BS_W8=tc`，W8 走 `tc8b_gemv`）對 kopt（W8 走 CUDA-core `kv_gemv`）。兩者的 fp32 加總順序不同（tc8b 是兩個 nibble plane 的 mma 後 `16·hi + lo`），輸出 logits 在 bf16 捨入後會有 1 ulp 的差。取樣是 top-k + Gumbel-max，只要有一個 near-tie 被翻轉，之後的自回歸 context 不同，整段後續 codes 就是另一次抽樣，所以 frame 級一致率會掉到很低。這和 §3.2 的 CPU 測試是同一個現象（B = 4 的 free-running 測試 2 列在 4 個 frame 內因 margin 0.0002–0.003 的 near-tie 分岔）。
+- 【假說，待驗證】0.27 只是「第一次 near-tie 翻轉」之後的一致率；翻轉不是系統性地很早發生。舊的 e2e 沒有記錄 `first_mismatch_frame`，所以沒法直接區分。
+
+**驗證方法（已寫進 `test_bserve_gpu.py e2e`，不需重跑其他部分）**：`./run.sh python test_bserve_gpu.py e2e results/test_gpu_e2e.json`（約 5 min）。現在會輸出：
+
+| 比較 | 預期 | 意義 |
+|---|---|---|
+| `bs_W8kv_B1_vs_kopt`（`BS_B1=1;BS_W8=kv`） | **codes 完全相同**（`identical: true`） | 這個變體的所有 GEMV、attention、sampler 都已逐 bit 對過 kopt；若不相同，代表 GEMV 以外還有差異（RMSNorm／embedding 加總／step 0 chain），那才是需要修的 bug |
+| `bs_W4kv_W8kv_B1_vs_kopt` | 可能不同（W4 的 kv 與 kopt 的 tc 加總順序不同） | 對照 |
+| `bs_tc_B1_vs_kopt`（預設） | 不完全相同；看 `first_mismatch_frame`、`first_frame_code_agreement` | 一致率 0.27 的細節 |
+| `control_kopt_seed123_vs_seed124` | 接近 chance | 對照：不同隨機數的一致率下界 |
+
+若 `bs_W8kv_B1_vs_kopt` 相同，結論是：兩條路徑的差異完全來自 W8 `tc8b` 與 `kv_gemv` 的捨入差，分布層級的等價性由 `batched_tv.py`（步驟 5，TV vs BF16，`bs` 與 `bs-kv`）判斷，不需要「修成一致」。
+
 ---
 
 ## 8　已知限制與開放問題

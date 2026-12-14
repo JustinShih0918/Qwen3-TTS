@@ -215,11 +215,30 @@ def e2e(frames=60):
         eq = (a[:n] == b[:n]).all(-1)
         first = int((~eq).nonzero()[0]) if (~eq).any() else None
         res_e[f"row0_B{B}_vs_B1"] = dict(identical=bool(eq.all()) and len(a) == len(b), first_mismatch_frame=first, frames=n)
+    # bs (B = 1 through the batched kernels) vs kopt (B = 1 kernels), same seed. The sampled codes are NOT expected to agree
+    # frame for frame: logits are rounded to bf16 and any 1-ulp difference flips a near-tie sample, after which the
+    # autoregressive context differs and the rest of the sequence is a different draw. What can be checked exactly is:
+    #   (1) variants whose kernels are bit-identical to kopt's (kvb == kv_gemv, tcb == tc_gemv, attention, sampler) must give
+    #       IDENTICAL codes;  (2) variants that differ in summation order (tc8b vs kv) must agree up to the first near-tie flip
+    #       and the flip must not come systematically early (compare with the control: kopt itself with another seed).
+    def agree(a, b):
+        n = min(len(a), len(b))
+        eq = (a[:n] == b[:n]).all(-1)
+        first = int((~eq).nonzero()[0]) if (~eq).any() else None
+        return dict(identical=bool(eq.all()) and len(a) == len(b), first_mismatch_frame=first, frames=n,
+                    code_agreement=float((a[:n] == b[:n]).float().mean()),
+                    first_frame_code_agreement=float((a[0] == b[0]).float().mean()))
     BC.install_mode(tts, "bsk")
     _, ck = BC.timed(tts, BC.gen_args(tts, frames, 1), seed=123)
-    a, b = runs[1][0], ck[0].cpu()
-    n = min(len(a), len(b))
-    res_e["bs_B1_vs_kopt_B1_code_agreement"] = float((a[:n] == b[:n]).float().mean())
+    kref = ck[0].cpu()
+    _, ck2 = BC.timed(tts, BC.gen_args(tts, frames, 1), seed=124)
+    res_e["control_kopt_seed123_vs_seed124"] = agree(kref, ck2[0].cpu())            # chance-level agreement
+    res_e["bs_B1_vs_kopt_B1_code_agreement"] = float((runs[1][0][:len(kref)] == kref[:len(runs[1][0])]).float().mean())  # legacy key
+    res_e["bs_tc_B1_vs_kopt"] = agree(runs[1][0], kref)
+    for tag, mode in (("bs_W8kv_B1_vs_kopt", "bs:BS_B1=1;BS_W8=kv"), ("bs_W4kv_W8kv_B1_vs_kopt", "bs:BS_B1=1;BS_W8=kv;BS_W4=kv")):
+        BC.install_mode(tts, mode)
+        _, cv = BC.timed(tts, BC.gen_args(tts, frames, 1), seed=123)
+        res_e[tag] = agree(cv[0].cpu(), kref)
     report("e2e", res_e)
 
 

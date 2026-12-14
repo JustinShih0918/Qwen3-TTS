@@ -2,7 +2,7 @@
 
 > [← 回到總覽](README.md) · 指標與 benchmark 定義見 [00-metrics.md](00-metrics.md) · 開關總表與推薦配置見 [HANDOFF.md](HANDOFF.md)。
 
-**前提**：Docker（GPU）、image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（含 checkpoint `85e237c1…`、Whisper-large-v3-turbo、WavLM-sv）。QAD 權重不在 git，預設從 repo 上一層的 `quant_lab/results` 掛載（`QAD_QSTORE_DIR` 可覆寫），沒有就跑 `benchmarks/quant_lab/qad_repro.sh`（約 40 分鐘）。所有 `run.sh`／`run_all.sh` 都會先取 repo 上一層的 `.gpu_lock`（`mkdir` 原子鎖，`GPU_LOCK` 可覆寫），一次只跑一個 GPU job。
+**前提**：Docker（GPU）、image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（`docker compose -f docker/compose.benchmark.yaml run --rm --build bench` 建立）（含 checkpoint `85e237c1…`、Whisper-large-v3-turbo、WavLM-sv）。QAD 權重不在 git，預設從 repo 上一層的 `quant_lab/results` 掛載（`QAD_QSTORE_DIR` 可覆寫），沒有就跑 `benchmarks/quant_lab/qad_repro.sh`（約 40 分鐘）。所有 `run.sh`／`run_all.sh` 都會先取 repo 上一層的 `.gpu_lock`（`mkdir` 原子鎖，`GPU_LOCK` 可覆寫），一次只跑一個 GPU job。
 
 ```bash
 # 0. 整合回歸（12/14 用的同一組指令；約 40 分鐘，不含品質）

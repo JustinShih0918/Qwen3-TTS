@@ -15,7 +15,7 @@
 
 ## 2　環境與第一次跑起來
 
-1. **硬體與環境**：RTX 5070 Ti（sm_120）上開發與量測；RTX 4090（sm_89）可跑，但沒有 PDL（自動 no-op），數字不可直接比。Docker image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（checkpoint `85e237c1…`、Whisper-large-v3-turbo、WavLM-sv）。
+1. **硬體與環境**：RTX 5070 Ti（sm_120）上開發與量測；RTX 4090（sm_89）可跑，但沒有 PDL（自動 no-op），數字不可直接比。Docker image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（checkpoint `85e237c1…`、Whisper-large-v3-turbo、WavLM-sv）。兩者都由 repo 根目錄的 `docker compose -f docker/compose.benchmark.yaml run --rm --build bench` 建立（`docker/Dockerfile` 的 `benchmark` stage；預設會跑 `verify_env.py --smoke`），各 lab 的 `run.sh` 直接用這個 image 名稱。
 2. **QAD 權重不在 git**：放在 repo 上一層的 `quant_lab/results/`（`qad_cp_a_qstore.pt`、`qad_t_c_qstore.pt`），或設 `QAD_QSTORE_DIR`；沒有就跑 `benchmarks/quant_lab/qad_repro.sh`（約 40 分鐘）。
 3. **GPU 鎖**：每個 `run.sh`／`run_all.sh` 會先 `mkdir ../.gpu_lock`（repo 上一層），同一張卡一次只跑一個 job，否則計時互相污染。卡住時先看 `../.gpu_lock/owner` 與 `docker ps`。
 4. **先跑回歸**（約 40 分鐘，指令在 [reproduce.md](reproduce.md) §0）：kopt_test、state rebuild、PDL graph、各 lab 的 GPU 測試、speed smoke。全部 PASS 再改東西。

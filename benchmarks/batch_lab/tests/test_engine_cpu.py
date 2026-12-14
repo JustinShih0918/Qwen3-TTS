@@ -73,3 +73,21 @@ def test_engine_greedy_matches_solo(setup, lag):
         assert torch.equal(got, solo[r.rid]), r.rid
     assert eng.stats["moves"] >= 1 and len(eng.stats["by_bucket"]) >= 2
     assert eng.n == 0 and all(s is None for s in eng.slots)
+
+
+def test_cp_constants_keep_their_address_across_engines(setup):
+    """kopt_cp caches the raw pointer of g._cp_seqlens[step]: engines of any bmax, created one after the other, must hand out
+    views of the same process-wide tensors (bench_serve crashed with an illegal access when the third engine reused freed memory)."""
+    g = FG.FastTalkerGenerator(build_talker(seed=11), use_cuda_graph=False, use_triton=False)
+    ops, prefill = quantize(g)
+    FG.F = CB.RefShim(ops, prefill)
+    cfg = FG.SamplingCfg(do_sample=False, sub_do_sample=False, min_new_tokens=2)
+    pad = torch.zeros(1, 1, 1024, dtype=torch.bfloat16)
+    ptrs = []
+    for bmax, buckets in ((1, (1,)), (4, (1, 2, 4)), (8, (1, 2, 4, 8))):
+        e = E.BatchEngine(g, pad, eos_token_id=2150, suppress_tokens=[2049], cfg=cfg, bmax=bmax, buckets=buckets, max_len=64,
+                          max_trailing=16, use_graph=False, lag=0)
+        ptrs.append(([t.data_ptr() for t in g._cp_seqlens], g._cp_pos_prefill.data_ptr(), [t.data_ptr() for t in g._cp_pos]))
+        assert [int(t[0]) for t in g._cp_seqlens] == list(range(g.G + 1)) and g._cp_seqlens[3].shape[0] == bmax
+        del e
+    assert ptrs[0] == ptrs[1] == ptrs[2]

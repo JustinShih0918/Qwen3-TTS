@@ -31,6 +31,20 @@ import torch.nn.functional as TF
 from qwen_tts.core.models import fast_generate as FG
 
 
+MAXROWS = 16
+_CONSTS = {}
+
+
+def _consts(dev, G):
+    """Process-wide constant CP tensors (never freed, never re-allocated): kopt_cp keeps raw pointers to g._cp_seqlens[step]."""
+    key = (str(dev), G)
+    if key not in _CONSTS:
+        _CONSTS[key] = dict(seqlens=[torch.full((MAXROWS,), j, dtype=torch.int32, device=dev) for j in range(G + 1)],
+                            pos_prefill=torch.arange(2, device=dev).view(1, 2).expand(MAXROWS, 2).contiguous(),
+                            pos=[torch.full((MAXROWS, 1), j, dtype=torch.long, device=dev) for j in range(G + 1)])
+    return _CONSTS[key]
+
+
 @dataclass
 class Request:
     rid: int
@@ -53,7 +67,7 @@ class BatchEngine:
                  max_len=2048, max_trailing=256, use_graph=True, lag=2, clock=time.perf_counter):
         self.g, self.cfg, self.bmax = g, cfg, bmax
         self.buckets = sorted(b for b in buckets if b <= bmax)
-        assert self.buckets[-1] == bmax
+        assert self.buckets[-1] == bmax and bmax <= MAXROWS
         self.use_graph, self.lag, self.clock = use_graph, max(0, lag), clock
         dev, dt, H, V, G = g.device, g.dtype, g.H, g.V, g.G
         self.dev, self.H, self.V, self.G = dev, H, V, G
@@ -70,12 +84,13 @@ class BatchEngine:
         self.eos_t = torch.tensor(eos_token_id, dtype=torch.long, device=dev)
         self.pad = tts_pad_embed.to(dev, dt).view(1, 1, H)
         g._seed = torch.zeros(1, dtype=torch.long, device=dev)
-        # FastTalkerGenerator's CP path reads these (built per state in FG; here once for bmax). kopt_cp caches raw pointers
-        # to the _cp_seqlens tensors of the first state it saw: keep those tensors alive (their values are constants).
-        self._keep_alive = (getattr(g, "_cp_seqlens", None), getattr(g, "_cp_pos_prefill", None), getattr(g, "_cp_pos", None))
-        g._cp_seqlens = [torch.full((bmax,), j, dtype=torch.int32, device=dev) for j in range(G + 1)]
-        g._cp_pos_prefill = torch.arange(2, device=dev).view(1, 2).expand(bmax, 2).contiguous()
-        g._cp_pos = [torch.full((bmax, 1), j, dtype=torch.long, device=dev) for j in range(G + 1)]
+        # FastTalkerGenerator's CP path reads these (built per state in FG; here once). kopt_cp caches the RAW POINTER of
+        # g._cp_seqlens[step] in its first Launch (the dangling-pointer problem of the correctness review, F1), so the tensors
+        # must outlive every engine: one process-wide set with MAXROWS rows, each engine uses prefix views (same base pointer).
+        c = _consts(dev, G)
+        g._cp_seqlens = [t[:bmax] for t in c["seqlens"]]
+        g._cp_pos_prefill = c["pos_prefill"][:bmax]
+        g._cp_pos = [t[:bmax] for t in c["pos"]]
         self.graphs, self.pool = {}, None
         self.slots: List[Optional[Request]] = [None] * bmax
         self.n = 0

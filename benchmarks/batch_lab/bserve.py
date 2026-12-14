@@ -8,7 +8,7 @@ Install order (each step wraps the previous one, nothing in qwen_tts is modified
 
 What changes for B > 1 (FastTalkerGenerator already runs a static batch of B requests; before this file every B > 1 decode
 fell back to BF16 cuBLAS because the quant_lab shim only intercepts one row and kopt only handles B = 1):
-  * GEMV: every packed weight gets a batched op (BS_W4 / BS_W8 = tc | kv): W4 g64 -> tcb_gemv (Tensor Cores, kopt P6 layout),
+  * GEMV: every packed weight gets a batched op (BS_W4 / BS_W8 = tc | kv): W4 g64 -> tcb_gemv (Tensor Cores, kopt P6 layout; only the CP matrices in BS_TC_MATS, default qkv,gu,down, like kopt),
     W8 per-row -> tc8b_gemv (Tensor Cores, exact nibble split) or kvb_gemv (CUDA cores, kopt P1 layout).
   * F.linear shim: one-token-per-sequence calls with M = 2..16 rows (and M = 1 with BS_B1=1) go to the batched op
     (codec head logits, any fallback path); Talker prefill ([1, n, H]) keeps the BF16 weights as before.
@@ -375,7 +375,18 @@ def install(tts, bmax=8):
     assert 1 <= bmax <= MAXM // 2, "step 0 runs 2B tokens; kernels support up to 16"
     w4, w8 = os.environ.get("BS_W4", "tc"), os.environ.get("BS_W8", "tc")
     b1 = os.environ.get("BS_B1", "0") == "1"
-    bops = {wid: BOp(op, w4 if op.group else w8) for wid, op in inner.ops.items()}
+    # Which W4 matrices use Tensor Cores must match kopt (KOPT_TC_MATS, default qkv,gu,down; the CP attention output projection
+    # `o` stays on the CUDA-core kv_gemv there). Otherwise B = 1 is not bit-identical to kopt: diag_vs_kopt.py (teacher forced,
+    # same codes, W8 = kv) showed logits differing from CP step 0 on while every kernel was exact in isolation.
+    tc_names = os.environ.get("BS_TC_MATS", os.environ.get("KOPT_TC_MATS", "qkv,gu,down")).split(",")
+    tc_ids = {id(getattr(L, "w_" + n)) for L in g.cp_stack.layers for n in tc_names}
+
+    def kind(wid, op):
+        if not op.group:
+            return w8
+        return "tc" if (w4 == "tc" and wid in tc_ids) else "kv"
+
+    bops = {wid: BOp(op, kind(wid, op)) for wid, op in inner.ops.items()}
     FG.F = BShim(inner, bops, b1)
     cp, tk = BatchCP(g, bops, bmax), BatchTalker(g, bops, bmax)
     cp_ok = all(id(w) in bops for L in g.cp_stack.layers for w in (L.w_qkv, L.w_o, L.w_gu, L.w_down)) and all(id(h) in bops for h in g.cp_heads)

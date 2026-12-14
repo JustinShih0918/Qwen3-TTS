@@ -24,7 +24,7 @@
 | 4 | 端到端 wiring（CP 15 步、Talker 28 層、sampler）在 CPU mock 上與參考路徑一致：teacher-forced B = 1／3／8，**每一列**的 CP 與 Talker logits cos > 0.999 | 【實測，CPU】`tests/test_bserve_cpu.py` | 證明 row／stride／step／pointer 綁定正確 | ✅ |
 | 5 | Continuous batching engine：每個 slot 獨立 step／seqlen／EOS，per-bucket（1／2／4／8）CUDA Graph 共用同一份狀態，slot 壓縮只搬已用的 KV | 【實測，CPU】greedy 下每個請求的 codes 與單獨跑**完全相同** | 讓請求可以隨時加入／離開 | ✅ CPU；GPU 待測 |
 | 6 | Code2Wav 是 batch 服務的主要吞吐瓶頸：graphed streaming 每次呼叫有**約 2.45 ms 的固定成本**（arch_lab 實測擬合），若每個請求在自己的 chunk 相位觸發，幾乎每一步都要付一次 | 【實測】arch_lab B = 1 數據；【估算】模擬 | Bmax = 8 飽和吞吐 1083 → 1359 frames/s（▲25%），只靠「對齊 chunk」 | 📝 模擬；`c2w_batch.py` 已備 |
-| 7 | 模擬（全估算）：Bmax = 8＋對齊 Code2Wav 每 4 步，飽和約 **1358 frames/s（109× realtime）**，是 Bmax = 1（312 frames/s）的 **4.4×**；中低負載 TTFA p50 約 15–18 ms | 【估算】`sim_serve.py` | 給出 throughput／latency 取捨曲線 | 📝 待以實測表重算 |
+| 7 | 本機實測（§7.3）：B = 8 靜態 batch **3.76 ms/step＝2126 frames/s**（BF16 的 2.04×，B = 1 的 4.3×）；以實測表重算的服務曲線，Bmax = 8＋對齊 Code2Wav 飽和 **1310 frames/s（105× realtime）**，低負載 TTFA p50 14–18 ms | 【實測】bench_batch；【估算】sim_serve（用實測表） | 給出 throughput／latency 取捨曲線 | ✅ 實測；e2e（含 Code2Wav 的真實負載測試）未做 |
 | 8 | kopt 的 CP attention launch 快取了 `g._cp_seqlens[step]` 的裸指標，FastTalkerGenerator 重建 state 後**懸空**（本 thread 獨立發現；正確性審查 thread 已列為 F1 並修正） | 【推論】本 thread 讀程式碼；【實測】審查 thread 修正後 state rebuild 6/6 PASS | batch 路徑會頻繁換 B，必須避開 | ✅ bserve／engine 不依賴該指標；修正在 `review/cp-opt-correctness`，本 branch 的基底尚未包含 |
 
 ---
@@ -292,14 +292,16 @@ arch_lab 在 5070 Ti 上量了 graphed streaming Code2Wav（B = 1，`stream_grap
 GEMV 參數（kopt 的 `KOPT_NW=8`、`KOPT_SK=1`，Talker 同；`kvb` NW = 8）；Talker 的 qkv／gu 的 prologue 與殘差串接；`attn_split` 與 `talkb_attn` 的 NSPLIT = 8、MAXCH = 512；CP step 0 的 token layout、`head0` 讀第二個 token；Philox offset `(call_id·4096 + row)·V + col`、`inv_temp`、`top_k`、seed 指標；`emb.sum(1)` 的形狀；Talker 的取樣走同一個 Triton `sample_topk`。
 **沒有被逐 bit 比過的地方**：kopt 的 `tc_gemv` MT = 2（CP step 0）對 `tcb` BM = 2、PRO = 1／2 的 prologue（只對過 MT = 1）；kopt `k_sample` 對 `kb_sample`（兩者各自只對過 Triton）；兩條路徑各自的 run-to-run 決定性。
 
-**下一步（已寫好腳本，約 3–5 min）**：`./run.sh python diag_vs_kopt.py results/diag_vs_kopt.json`。兩條路徑被強制吃**同一串 codes**（取自 kopt 的 free run），所以沒有取樣分岔的連鎖效應；逐 bit 比對每個 CP step（frame f、step j）與每個 Talker step 的 logits，並含對照組（kopt 跑兩次、`bs W8=kv` 跑兩次）。
-- 只有 CP step 0 的 logits 不同 → step 0 鏈（`tc_gemv` MT = 2 對 `tcb` BM = 2、`cp_attn_pre`、`head0`）。
-- 只有 j ≥ 1 不同 → decode 鏈。
-- Talker logits 不同 → `talkb_attn`／最後的 `k_add_rmsnorm`／codec head。
-- logits 全部相同，但 e2e codes 仍不同 → sampler 或 host 端（`kb_sample` 對 `k_sample` 的 tie 處理）。
-- 對照組自己就不同 → 非決定性（race／PDL），這比取樣差異嚴重得多，優先處理。
+**diag_vs_kopt 結果**【實測，本機，`batch12_diag_vs_kopt.json`，teacher-forced 40 frames，同一串 codes】
 
-是否需要修，要等這個結果：若 logits 差異只有 bf16 ulp 級且不系統性偏向某處，視為可接受的數值差異（分布層級由 `batched_tv.py` 判斷）；若有某個 step／kernel 系統性不同，才是 bug。
+| 比較（對 kopt） | CP logits 逐 bit 相同 | Talker logits 逐 bit 相同 | 備註 |
+|---|---:|---:|---|
+| 對照：kopt 再跑一次 | 600 / 600 | 41 / 41 | 決定性成立，沒有 race |
+| `bs`，`BS_W8=kv` | 330 / 600 | 41 / 41 | step 0 就有 2 / 40 個 frame 不同（max abs 0.125），逐 step 累積 |
+| `bs` 預設（tc8b） | 13 / 600 | 41 / 41 | 預期：W8 加總順序不同 |
+
+【推論，已修】Talker 完全相同、對照組決定性成立，差異只在 CP。原因是矩陣的 kernel 種類不一致：kopt 的 `KOPT_TC_MATS` 預設只有 `qkv,gu,down` 走 Tensor Core，CP 的 attention 輸出 `o` 留在 CUDA-core `kv_gemv`；bserve 卻把所有 W4 都走 `tcb_gemv`。`tcb` 與 `kv_gemv` 單獨都對過 kopt（`o` 的 `tc` 列對的是 `tc_gemv`，不是 kopt 實際用的 `kv_gemv`），所以孤立測試看不出來。step 0 之後 KV cache 帶著差異，所以逐 step 擴大。
+修正：`bserve.install` 依 `BS_TC_MATS`（預設沿用 `KOPT_TC_MATS`，`qkv,gu,down`）決定 W4 哪些走 `tc`，其餘走 `kv`。【假說，待驗證】修正後 `bs W8=kv` 的 CP logits 應全部逐 bit 相同，e2e codes 也應完全相同；請重跑 `diag_vs_kopt.py` 與 `test_bserve_gpu.py e2e`。若仍有差異，next suspect：kopt `tc_gemv` MT = 2（step 0）對 `tcb` BM = 2，與 kopt `k_sample` 對 `kb_sample`。
 
 ---|---|---|
 | `bs_W8kv_B1_vs_kopt`（`BS_B1=1;BS_W8=kv`） | **codes 完全相同**（`identical: true`） | 這個變體的所有 GEMV、attention、sampler 都已逐 bit 對過 kopt；若不相同，代表 GEMV 以外還有差異（RMSNorm／embedding 加總／step 0 chain），那才是需要修的 bug |
@@ -310,6 +312,46 @@ GEMV 參數（kopt 的 `KOPT_NW=8`、`KOPT_SK=1`，Talker 同；`kvb` NW = 8）�
 若 `bs_W8kv_B1_vs_kopt` 相同，結論是：兩條路徑的差異完全來自 W8 `tc8b` 與 `kv_gemv` 的捨入差，分布層級的等價性由 `batched_tv.py`（步驟 5，TV vs BF16，`bs` 與 `bs-kv`）判斷，不需要「修成一致」。
 
 ---
+
+### 7.3　步驟 3–8 本機結果（RTX 5070 Ti，commit c3983ab）【實測】
+
+**靜態 batch 掃描**（`batch38_bench_batch.json`，同一句、固定長度，step ms 取斜率）：
+
+| mode | B = 1 | B = 2 | B = 4 | B = 8 |
+|---|---:|---:|---:|---:|
+| bf16，ms/step ↓ | 5.71 | 6.97 | 7.34 | 7.68 |
+| q（只有 shim），ms/step ↓ | 2.73 | 5.37 | 7.35 | 7.69 |
+| **bsk**，ms/step ↓ | **2.01** | **2.28** | **2.76** | **3.76** |
+| **bsk**，frames/s ↑ | 499 | 879 | 1449 | **2126** |
+| bsk，每請求 RTF ↓ | 0.025 | 0.029 | 0.035 | 0.047 |
+| bsk-kv（W8 走 CUDA core），ms/step ↓ | 1.97 | 2.33 | 2.84 | 4.28 |
+
+- B = 8 吞吐 2126 frames/s，是 BF16（1042）的 2.04×、q（shim only，B > 1 退回 BF16）的 2.04×；每請求的 inter-frame 時間 3.76 ms（RTF 0.047）。【估算】先前的 3.30 ms 偏樂觀約 14%。
+- W8 的 Tensor Core（tc8b）在 B = 8 比 CUDA core 快 12%（3.76 vs 4.28 ms），B ≤ 2 相近，預設 `BS_W8=tc` 正確。
+- `prof_batch`：B = 8 時 GEMV 佔 GPU 時間約 78%（profiler 下 gpu 8.39 ms/step，絕對值被 profiler 放大），attention 14%，sampler 3%；kernel 數隨 B 不變（428 個 GEMV、103 個 attention）。
+
+**品質**（`batched_tv.py`，6 個 EVAL prompt，teacher-forced 對 BF16）：batch B = 6 與 6 × B = 1 一致（CP TV 0.4154 vs 0.4154；Talker TV 0.0150 vs 0.0158），CP TV 與 kopt B = 1 參考值 0.4176 同級。→ batching 本身沒有改變分布。
+
+**Code2Wav**（`bench_c2w_batch.py`，graphed streaming，precompute）：
+
+| B × N frames | 1×1 | 1×4 | 4×4 | 8×1 | 8×4 | 8×8 |
+|---|---:|---:|---:|---:|---:|---:|
+| ms/呼叫 ↓ | 2.40 | 3.19 | 5.04 | 3.63 | 6.96 | 11.98 |
+| ms/frame ↓ | 2.40 | 0.80 | 0.31 | 0.45 | 0.22 | 0.19 |
+
+擬合：固定 **2.52 ms ＋ 0.146 ms/frame**。固定成本確實與 B 無關（先前假說成立），但每 frame 成本比 arch_lab 單路的 0.18 低。非串流整句 batched decode：0.28 → 0.22 ms/frame（B = 1 → 8）。
+
+**服務曲線**（`sim_serve.py`，step 表與 Code2Wav 表都用上面的實測值；模擬，不是實測的負載測試）：
+
+| 政策 | Bmax = 1 | Bmax = 2 | Bmax = 4 | Bmax = 8 |
+|---|---:|---:|---:|---:|
+| 各請求 chunk 相位（預設），飽和 frames/s ↑ | 352 | 531 | 760 | 1055 |
+| Code2Wav 對齊每 4 步，飽和 frames/s ↑ | 351 | 600 | 943 | **1310**（▲24%，105× realtime） |
+| 對齊每 4 步，低負載（2–5 req/s）TTFA p50 ms ↓ | 580（2 req/s 已排隊） | 15 | 14–20 | **14–18** |
+
+Bmax = 8、每秒 10 個請求時 TTFA p50 1.2 s、p95 3.9 s（已超出容量）；Bmax = 8 在 5 req/s（58× realtime）仍是 18 ms／27 ms。underrun 全為 0。
+
+**真實 engine 負載測試**（`bench_serve.py`，只算生成）：Bmax = 1：428 frames/s；Bmax = 4：1167 frames/s（93× realtime，每請求 inter-frame 3.08 ms，prefill 約 5.8–9.6 ms，TTFF p50 在 5 req/s 以下 13.6 ms）。Bmax = 8 **crash**（illegal memory access）。原因【推論，已修】：`bench_serve` 的三個 engine 共用同一個 generator，kopt 的 CP attention launch 第一次建立時快取了 `g._cp_seqlens[step]` 的裸指標（正確性審查 F1），而每個 engine 都重新配置這些 tensor；第三個 engine（bmax = 8）建立時，第一個 engine 的 tensor 已被釋放。修正：`engine.py` 改成 process-wide 常數 tensor，各 engine 只拿 prefix view（同一個 base pointer）；CPU 測試 `test_cp_constants_keep_their_address_across_engines` 檢查指標不變。【假說，待驗證】重跑 `bench_serve.py` 後 Bmax = 8 應可通過；本 branch 基底仍沒有 F1 的 kopt 修正，bench_serve 以外在同一 process 重建 FastTalkerGenerator state 仍會碰到。
 
 ## 8　已知限制與開放問題
 

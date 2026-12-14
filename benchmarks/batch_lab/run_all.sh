@@ -27,8 +27,8 @@ step "batched_tv"; ./run.sh python batched_tv.py results/batched_tv.json bs "bs-
 step "bench_c2w_batch"; ./run.sh python bench_c2w_batch.py results/bench_c2w_batch.json > results/bench_c2w_batch.log 2>&1
 # 7. continuous batching under Poisson load, generation only (≈ 10 min)
 step "bench_serve"; ./run.sh python bench_serve.py results/bench_serve.json bsk > results/bench_serve.log 2>&1
-# 8. serving curves from the measured tables (CPU, seconds)
+# 8. serving curves from the measured tables (CPU, seconds; host python (python3 does not exist on the Windows host))
 step "sim_serve"
-python3 sim_serve.py --bench results/bench_batch.json --mode bsk --c2w results/bench_c2w_batch.json --out results/sim_serve_measured.json > results/sim_serve_measured.log 2>&1
-python3 sim_serve.py --bench results/bench_batch.json --mode bsk --c2w results/bench_c2w_batch.json --every 4 --out results/sim_serve_measured_every4.json > results/sim_serve_measured_every4.log 2>&1
+python sim_serve.py --bench results/bench_batch.json --mode bsk --c2w results/bench_c2w_batch.json --out results/sim_serve_measured.json > results/sim_serve_measured.log 2>&1
+python sim_serve.py --bench results/bench_batch.json --mode bsk --c2w results/bench_c2w_batch.json --every 4 --out results/sim_serve_measured_every4.json > results/sim_serve_measured_every4.log 2>&1
 echo ALLDONE > results/run_all.done

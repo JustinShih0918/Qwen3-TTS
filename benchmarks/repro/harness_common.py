@@ -171,7 +171,7 @@ def environment(repo_dir=None):
                repo_rev=(git_rev(repo_dir) if repo_dir else None) or os.environ.get("REPO_REV"),
                repo_fp=tree_fingerprint(Path(repo_dir) / "qwen_tts") if repo_dir else None,
                relevant_env={k: v for k, v in os.environ.items()
-                             if k.startswith(("FUSED_", "KOPT_", "CUDA_", "TORCH_", "QWEN_TTS_", "PYTORCH_"))})
+                             if k.startswith(("FUSED_", "KOPT_", "SPEED_", "CUDA_", "TORCH_", "QWEN_TTS_", "PYTORCH_"))})
     try:
         import torch
         env.update(torch=torch.__version__, cuda=torch.version.cuda, cudnn=torch.backends.cudnn.version())

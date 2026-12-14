@@ -44,7 +44,7 @@ def block_env(suite, config):
     env = dict(os.environ)
     # drop switches inherited from the caller so a config only sees its own
     for k in list(env):
-        if k.startswith(("FUSED_", "KOPT_", "ALIAS_FUSED")):
+        if k.startswith(("FUSED_", "KOPT_", "ALIAS_FUSED", "SPEED_")):
             del env[k]
     env.update({k: str(v) for k, v in config["env"].items()})
     env["PYTHONPATH"] = os.pathsep.join(paths)

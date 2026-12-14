@@ -157,6 +157,10 @@ def share_layout(g=None):
     if os.environ.get("KOPT_TC") == "1" and g is not None:
         names = os.environ.get("KOPT_TC_MATS", "qkv,gu,down").split(",")
         tc = {id(getattr(L, "w_" + n)) for L in g.cp_stack.layers for n in names}
+    if os.environ.get("KOPT_TTC") == "1" and g is not None:          # speed_lab: Talker W4 g64 matrices on the Tensor Core GEMV too
+        names = os.environ.get("KOPT_TTC_MATS", "qkv,gu,down").split(",")
+        tc |= {id(getattr(L, "w_" + n)) for L in g.talker_stack.layers for n in names
+               if getattr(ops.get(id(getattr(L, "w_" + n))), "group", 0) == 64}
     for k, op in list(ops.items()):
         if isinstance(op, KvOp): continue
         ops[k] = TcOp(op) if k in tc else KvOp(op, nwarp)
@@ -346,6 +350,10 @@ def install_fused(tts):
 
     g._code_predictor = code_predictor
     g._orig_code_predictor = orig
+    # speed_lab hooks (benchmarks/speed_lab/speed_knobs.py) rebuild the CP loop from these pre-bound pieces
+    g._kopt_parts = dict(layer_k=layer_k, head_k=head_k, attn=attn, gl=gl, nl=nl, xb=xb, dn=dn, xin=xin, logits=logits,
+                         step0=step0 if STEP0 else None, samp=samp if SAMPLE else None, emb=emb if SAMPLE else None,
+                         codes_buf=codes_buf if SAMPLE else None, V=V if SAMPLE else None, SAMPLE=SAMPLE, STEP0=STEP0)
     if SAMPLE and STEP0: g._kopt_step0 = step0
     g._fused_step = fused_step
     g._fb = dict(qkv=qkv, ao=ao, od=od, gu=gu, dn=dn, xa=xa, xb=xb, xin=xin, logits=logits)
@@ -418,7 +426,7 @@ def install_fused_talker(tts, nsplit=8, maxch=512):
     return g
 
 
-FLAGS = ("KOPT_GEMV", "KOPT_PDL", "KOPT_ATTN", "KOPT_SAMPLE", "KOPT_STEP0", "KOPT_TC", "KOPT_AO")
+FLAGS = ("KOPT_GEMV", "KOPT_PDL", "KOPT_ATTN", "KOPT_SAMPLE", "KOPT_STEP0", "KOPT_TC", "KOPT_AO", "KOPT_TTC", "KOPT_TTC_MATS")
 
 
 def flags():

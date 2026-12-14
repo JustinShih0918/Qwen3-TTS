@@ -1,0 +1,393 @@
+{
+ "config": {
+  "name": "bf16+c2w",
+  "lab": "bf16",
+  "note": "bf16 + fused Code2Wav vocoder",
+  "post_install": [
+   "fast_c2w:install"
+  ],
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "env": {},
+  "extra_pythonpath": []
+ },
+ "round": 0,
+ "env": {
+  "time": "2026-12-15 05:12:13",
+  "host": "qwen3-tts",
+  "python": "3.12.3",
+  "harness_rev": "5eec0542659e9971699d2decd76ba6cdcb217803-dirty",
+  "harness_fp": "5374e986fc04d5ab",
+  "repo_dir": "/home/justinshih/Warehouse/Qwen3-TTS",
+  "repo_rev": "5eec0542659e9971699d2decd76ba6cdcb217803-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "sm_count": 128,
+  "gpu_mem_GiB": 23.52,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "580.196.07",
+   "name": "NVIDIA GeForce RTX 4090",
+   "clocks.max.sm": "3120",
+   "clocks.max.mem": "10501",
+   "clocks.applications.graphics": "[N/A]",
+   "power.limit": "450.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "50",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": [
+   "2786887, [Not Found], 2854"
+  ]
+ },
+ "installed": {
+  "gemv_ops": 0,
+  "hooks": [
+   "fast_c2w:install"
+  ]
+ },
+ "load_s": 2.452280914061703,
+ "warmup_s": 3.192434331984259,
+ "qstore": null,
+ "qstore_sha256": null,
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.2960410680389032,
+   "t200": 1.1620298960478976
+  },
+  {
+   "seed": 101,
+   "t200": 1.162333908956498,
+   "t50": 0.2963755539385602
+  },
+  {
+   "seed": 102,
+   "t50": 0.2958648500498384,
+   "t200": 1.1621154779568315
+  },
+  {
+   "seed": 103,
+   "t200": 1.1620115310652182,
+   "t50": 0.29633543197996914
+  },
+  {
+   "seed": 104,
+   "t50": 0.29575140401721,
+   "t200": 1.161956959986128
+  }
+ ],
+ "amortized_ms_per_frame": [
+  5.810149480239488,
+  5.8116695447824895,
+  5.810577389784157,
+  5.810057655326091,
+  5.80978479993064
+ ],
+ "marginal_ms_per_frame": [
+  5.773258853393296,
+  5.773055700119585,
+  5.77500418604662,
+  5.77117399390166,
+  5.774703706459452
+ ],
+ "fixed_overhead_ms": [
+  7.378125369238376,
+  7.722768932580948,
+  7.114640747507451,
+  7.7767322848861795,
+  7.016218694237409
+ ],
+ "median": {
+  "amortized": 5.810149480239488,
+  "marginal": 5.773258853393296,
+  "fixed": 7.378125369238376
+ },
+ "peak_GiB": 2.1787633895874023,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 32,
+  "sm": {
+   "mean": 2730.0,
+   "min": 2730.0,
+   "max": 2730.0
+  },
+  "mem": {
+   "mean": 10251.0,
+   "min": 10251.0,
+   "max": 10251.0
+  },
+  "temp": {
+   "mean": 57.5,
+   "min": 57.0,
+   "max": 58.0
+  },
+  "power": {
+   "mean": 238.9075,
+   "min": 237.27,
+   "max": 240.05
+  },
+  "util": {
+   "mean": 99.40625,
+   "min": 95.0,
+   "max": 100.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ },
+ "e2e": {
+  "short": {
+   "trials": [
+    {
+     "seed": 100,
+     "frames": 33,
+     "audio_s": 2.64,
+     "talker_ms": 199.2512249853462,
+     "decode_ms": 23194.12259000819,
+     "rtf": 8.86112644507331,
+     "ttfa_proxy_ms": 22244.254198973067,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 101,
+     "frames": 34,
+     "audio_s": 2.72,
+     "talker_ms": 205.9638019418344,
+     "decode_ms": 3.5662640584632754,
+     "rtf": 0.07703311250010943,
+     "ttfa_proxy_ms": 32.66960196197033,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 102,
+     "frames": 47,
+     "audio_s": 3.76,
+     "talker_ms": 281.3244970748201,
+     "decode_ms": 3.5638929111883044,
+     "rtf": 0.07576818882606606,
+     "ttfa_proxy_ms": 32.541366992518306,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 103,
+     "frames": 36,
+     "audio_s": 2.88,
+     "talker_ms": 217.10530295968056,
+     "decode_ms": 3.5242419689893723,
+     "rtf": 0.07660748087801039,
+     "ttfa_proxy_ms": 32.5093159917742,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 104,
+     "frames": 46,
+     "audio_s": 3.68,
+     "talker_ms": 275.6997880060226,
+     "decode_ms": 3.6094660172238946,
+     "rtf": 0.0758992538106648,
+     "ttfa_proxy_ms": 33.36296393536031,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 105,
+     "frames": 44,
+     "audio_s": 3.52,
+     "talker_ms": 263.87121400330216,
+     "decode_ms": 3.4549289848655462,
+     "rtf": 0.07594492698527491,
+     "ttfa_proxy_ms": 32.52448595594615,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 106,
+     "frames": 68,
+     "audio_s": 5.44,
+     "talker_ms": 404.09363189246505,
+     "decode_ms": 1943.1615310022607,
+     "rtf": 0.43148072847329516,
+     "ttfa_proxy_ms": 33.00708800088614,
+     "ttfa_frames": 4
+    }
+   ],
+   "frames": 44,
+   "talker_ms": 263.87121400330216,
+   "decode_ms": 3.5662640584632754,
+   "rtf": 0.07660748087801039,
+   "ttfa_proxy_ms": 32.66960196197033
+  },
+  "medium": {
+   "trials": [
+    {
+     "seed": 100,
+     "frames": 152,
+     "audio_s": 12.16,
+     "talker_ms": 894.3630650173873,
+     "decode_ms": 22430.329981958494,
+     "rtf": 1.918149099257885,
+     "ttfa_proxy_ms": 33.15006394404918,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 101,
+     "frames": 147,
+     "audio_s": 11.76,
+     "talker_ms": 865.3284839820117,
+     "decode_ms": 9.028505068272352,
+     "rtf": 0.07435008410291531,
+     "ttfa_proxy_ms": 32.66172099392861,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 102,
+     "frames": 144,
+     "audio_s": 11.52,
+     "talker_ms": 847.6575209060684,
+     "decode_ms": 8.724251063540578,
+     "rtf": 0.07433869548347301,
+     "ttfa_proxy_ms": 32.827930990606546,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 103,
+     "frames": 147,
+     "audio_s": 11.76,
+     "talker_ms": 865.4169860528782,
+     "decode_ms": 8.803465054370463,
+     "rtf": 0.07433847373360958,
+     "ttfa_proxy_ms": 33.62546698190272,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 104,
+     "frames": 153,
+     "audio_s": 12.24,
+     "talker_ms": 900.8327550254762,
+     "decode_ms": 9.07470693346113,
+     "rtf": 0.07433884493128573,
+     "ttfa_proxy_ms": 32.973655965179205,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 105,
+     "frames": 158,
+     "audio_s": 12.64,
+     "talker_ms": 929.803878068924,
+     "decode_ms": 8.692548028193414,
+     "rtf": 0.07424813497603776,
+     "ttfa_proxy_ms": 33.3166120108217,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 106,
+     "frames": 145,
+     "audio_s": 11.6,
+     "talker_ms": 854.0694940602407,
+     "decode_ms": 8.689198992215097,
+     "rtf": 0.07437574940107378,
+     "ttfa_proxy_ms": 33.11887290328741,
+     "ttfa_frames": 4
+    }
+   ],
+   "frames": 147,
+   "talker_ms": 865.4169860528782,
+   "decode_ms": 8.803465054370463,
+   "rtf": 0.07433884493128573,
+   "ttfa_proxy_ms": 33.11887290328741
+  },
+  "long": {
+   "trials": [
+    {
+     "seed": 100,
+     "frames": 293,
+     "audio_s": 23.44,
+     "talker_ms": 1718.667462002486,
+     "decode_ms": 2048.081884975545,
+     "rtf": 0.1606974977379706,
+     "ttfa_proxy_ms": 33.33782101981342,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 101,
+     "frames": 336,
+     "audio_s": 26.88,
+     "talker_ms": 1970.1315589481965,
+     "decode_ms": 129.11938596516848,
+     "rtf": 0.0780971333673127,
+     "ttfa_proxy_ms": 33.473879913799465,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 102,
+     "frames": 314,
+     "audio_s": 25.12,
+     "talker_ms": 1841.5760380448774,
+     "decode_ms": 20.63189900945872,
+     "rtf": 0.0741324815706344,
+     "ttfa_proxy_ms": 33.03931897971779,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 103,
+     "frames": 316,
+     "audio_s": 25.28,
+     "talker_ms": 1853.3707200549543,
+     "decode_ms": 19.943326944485307,
+     "rtf": 0.07410261261864871,
+     "ttfa_proxy_ms": 32.90326101705432,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 104,
+     "frames": 327,
+     "audio_s": 26.16,
+     "talker_ms": 1917.3044679919258,
+     "decode_ms": 20.536164054647088,
+     "rtf": 0.0740764767601901,
+     "ttfa_proxy_ms": 32.99701795913279,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 105,
+     "frames": 331,
+     "audio_s": 26.48,
+     "talker_ms": 1940.7845759997144,
+     "decode_ms": 21.33567095734179,
+     "rtf": 0.07409819663735107,
+     "ttfa_proxy_ms": 33.087900024838746,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 106,
+     "frames": 342,
+     "audio_s": 27.36,
+     "talker_ms": 2004.7939480282366,
+     "decode_ms": 22.031920962035656,
+     "rtf": 0.07407989287245148,
+     "ttfa_proxy_ms": 33.14004396088421,
+     "ttfa_frames": 4
+    }
+   ],
+   "frames": 327,
+   "talker_ms": 1917.3044679919258,
+   "decode_ms": 21.33567095734179,
+   "rtf": 0.07410261261864871,
+   "ttfa_proxy_ms": 33.087900024838746
+  }
+ }
+}

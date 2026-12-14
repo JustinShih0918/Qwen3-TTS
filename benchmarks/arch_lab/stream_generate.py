@@ -83,7 +83,13 @@ class StreamingRunner:
         self.m.fast_generator = _Proxy(self, g)
         if self.decode and self.sc is None:
             dec = self.m.speech_tokenizer.model.decoder
-            self.sc = StreamingCode2Wav(dec, batch=1, max_chunk=max(self.first_chunk, self.chunk), snake=self.snake)
+            if self.snake == "fused":  # c2w_lab fused-vocoder Code2Wav (same exact streaming state, ~60 kernels/step)
+                import os, sys
+                sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "c2w_lab"))
+                from fast_c2w import FusedStreamingCode2Wav
+                self.sc = FusedStreamingCode2Wav(dec, batch=1, max_chunk=max(self.first_chunk, self.chunk))
+            else:
+                self.sc = StreamingCode2Wav(dec, batch=1, max_chunk=max(self.first_chunk, self.chunk), snake=self.snake)
             self.side = torch.cuda.Stream() if self.overlap else None  # None = the generation stream
             if self.c2w_graph:
                 for n in sorted({self.first_chunk, self.chunk}):

@@ -1,0 +1,51 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] fp+g16           medium L=37 host_pre=0.20 prefill=2.06 first=3.96 TTFA=6.21 TTFA_api=6.41 
+[r0] fp+g16           long   L=77 host_pre=0.21 prefill=2.27 first=3.98 TTFA=6.47 TTFA_api=6.76 
+[r1] fp+g16           medium L=37 host_pre=0.17 prefill=2.05 first=3.96 TTFA=6.18 TTFA_api=6.34 
+[r1] fp+g16           long   L=77 host_pre=0.24 prefill=2.28 first=3.99 TTFA=6.50 TTFA_api=6.87 
+{
+ "fp+g16|medium": {
+  "frames": 142.0,
+  "frames_iqr": 9.0,
+  "L": 37.0,
+  "L_iqr": 0.0,
+  "tokenize_ms": 0.17678795848041773,
+  "tokenize_ms_iqr": 0.051694660214707255,
+  "host_pre_ms": 0.17620803555473685,
+  "host_pre_ms_iqr": 0.04387649823911488,
+  "prefill_ms": 2.052527904510498,
+  "prefill_ms_iqr": 0.014199972152709961,
+  "first_ms": 3.958783984184265,
+  "first_ms_iqr": 0.0028159022331237793,
+  "ttfa_ms": 6.190925993490964,
+  "ttfa_ms_iqr": 0.05043576774187386,
+  "ttfa_api_ms": 6.373018998187035,
+  "ttfa_api_ms_iqr": 0.09871346363797784,
+  "gen_ms_per_frame": 2.2844292326867315,
+  "gen_ms_per_frame_iqr": 0.00557499976211373,
+  "last_audio_ms": 333.82861328125,
+  "last_audio_ms_iqr": 21.3145751953125
+ },
+ "fp+g16|long": {
+  "frames": 318.0,
+  "frames_iqr": 22.0,
+  "L": 77.0,
+  "L_iqr": 0.0,
+  "tokenize_ms": 0.32326451037079096,
+  "tokenize_ms_iqr": 0.09835956734605134,
+  "host_pre_ms": 0.22612506290897727,
+  "host_pre_ms_iqr": 0.08587166666984558,
+  "prefill_ms": 2.2686400413513184,
+  "prefill_ms_iqr": 0.012215971946716309,
+  "first_ms": 3.9854081869125366,
+  "first_ms_iqr": 0.0028162002563476562,
+  "ttfa_ms": 6.48563156882301,
+  "ttfa_ms_iqr": 0.09402951551601291,
+  "ttfa_api_ms": 6.815001520793885,
+  "ttfa_api_ms_iqr": 0.20272559532895684,
+  "gen_ms_per_frame": 2.3421423427762114,
+  "gen_ms_per_frame_iqr": 0.006541939514297379,
+  "last_audio_ms": 754.8031921386719,
+  "last_audio_ms_iqr": 57.13124084472656
+ }
+}

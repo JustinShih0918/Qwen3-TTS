@@ -1,0 +1,289 @@
+{
+ "frames": {
+  "short": 33,
+  "medium": 151,
+  "long": 235
+ },
+ "device": "NVIDIA GeForce RTX 4090",
+ "rep": 20,
+ "snr_db": {
+  "short": {
+   "eager_bf16_vs_fp32": 32.02115249633789,
+   "fast_bf16_vs_fp32": 32.10736083984375,
+   "fast_vs_eager": 37.94214630126953,
+   "graph_bf16_vs_fp32": 33.02045440673828,
+   "graph_vs_eager": 35.99601745605469,
+   "max_abs_fast_vs_eager": 0.009765625
+  },
+  "medium": {
+   "eager_bf16_vs_fp32": 32.121864318847656,
+   "fast_bf16_vs_fp32": 33.5530891418457,
+   "fast_vs_eager": 37.81847381591797,
+   "graph_bf16_vs_fp32": 34.268611907958984,
+   "graph_vs_eager": 34.18638610839844,
+   "max_abs_fast_vs_eager": 0.01953125
+  },
+  "long": {
+   "eager_bf16_vs_fp32": 35.178646087646484,
+   "fast_bf16_vs_fp32": 36.30268478393555,
+   "fast_vs_eager": 40.13451385498047,
+   "graph_bf16_vs_fp32": 36.57088851928711,
+   "graph_vs_eager": 38.28240966796875,
+   "max_abs_fast_vs_eager": 0.0111083984375
+  }
+ },
+ "latency_ms": {
+  "short": {
+   "eager": 11.170016288757324,
+   "fast": 8.812464237213135,
+   "graph": 3.3056159019470215,
+   "frames": 33,
+   "eager_ms_per_frame": 0.3384853420835553,
+   "speedup_eager": 1.0,
+   "fast_ms_per_frame": 0.26704437082464044,
+   "speedup_fast": 1.2675247227204345,
+   "graph_ms_per_frame": 0.10017017884687944,
+   "speedup_graph": 3.3791029024812405,
+   "speedup": 3.3791029024812405
+  },
+  "medium": {
+   "eager": 28.272175788879395,
+   "fast": 13.957312107086182,
+   "graph": 8.459551811218262,
+   "frames": 151,
+   "eager_ms_per_frame": 0.1872329522442344,
+   "speedup_eager": 1.0,
+   "fast_ms_per_frame": 0.09243253051050451,
+   "speedup_fast": 2.0256175094433475,
+   "graph_ms_per_frame": 0.05602352192859776,
+   "speedup_graph": 3.3420418031351846,
+   "speedup": 3.3420418031351846
+  },
+  "long": {
+   "eager": 43.84190368652344,
+   "fast": 17.646559715270996,
+   "graph": 12.53711986541748,
+   "frames": 235,
+   "eager_ms_per_frame": 0.18656129228307847,
+   "speedup_eager": 1.0,
+   "fast_ms_per_frame": 0.07509174346923828,
+   "speedup_fast": 2.4844448092952356,
+   "graph_ms_per_frame": 0.05334944623581907,
+   "speedup_graph": 3.4969677371800034,
+   "speedup": 3.4969677371800034
+  },
+  "medium_B4": {
+   "eager": 108.61507034301758,
+   "fast": 33.62596893310547,
+   "graph": 33.55484962463379,
+   "frames": 604,
+   "eager_ms_per_frame": 0.179826275402347,
+   "speedup_eager": 1.0,
+   "fast_ms_per_frame": 0.05567213399520773,
+   "speedup_fast": 3.2300948876474984,
+   "graph_ms_per_frame": 0.05555438679575131,
+   "speedup_graph": 3.2369410549609334,
+   "speedup": 3.2369410549609334
+  }
+ },
+ "profile": {
+  "eager": {
+   "kernel_ms": 47.72318233333325,
+   "launches": 1992.0,
+   "top": [
+    {
+     "name": "aten::cudnn_convolution",
+     "ms": 9.072994999999988,
+     "calls": 29.0
+    },
+    {
+     "name": "aten::add",
+     "ms": 3.0211906666666146,
+     "calls": 137.0
+    },
+    {
+     "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(i",
+     "ms": 2.9247953333333085,
+     "calls": 72.0
+    },
+    {
+     "name": "aten::mul",
+     "ms": 2.83666933333334,
+     "calls": 181.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, ",
+     "ms": 2.7694690000000155,
+     "calls": 125.0
+    },
+    {
+     "name": "void implicit_convolve_sgemm<__nv_bfloat16, __nv_bfloat16, 1024, 5, 5, 3, 3, 3, 1, false, false, false>(int, int, int, _",
+     "ms": 2.743470666666662,
+     "calls": 2.0
+    },
+    {
+     "name": "Command Buffer Full",
+     "ms": 2.651970666666666,
+     "calls": 21.666666666666668
+    },
+    {
+     "name": "void implicit_convolve_sgemm<__nv_bfloat16, __nv_bfloat16, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, __",
+     "ms": 1.790594666666669,
+     "calls": 2.0
+    },
+    {
+     "name": "aten::copy_",
+     "ms": 1.5292496666666777,
+     "calls": 89.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16",
+     "ms": 1.4744189999999846,
+     "calls": 52.0
+    },
+    {
+     "name": "aten::add_",
+     "ms": 1.4347706666666635,
+     "calls": 37.0
+    },
+    {
+     "name": "aten::cudnn_convolution_transpose",
+     "ms": 1.316796000000005,
+     "calls": 6.0
+    }
+   ]
+  },
+  "fast": {
+   "kernel_ms": 9.661664666666686,
+   "launches": 1148.3333333333333,
+   "top": [
+    {
+     "name": "_cconv_kernel",
+     "ms": 6.64620933333333,
+     "calls": 30.0
+    },
+    {
+     "name": "aten::mm",
+     "ms": 0.3446550000000111,
+     "calls": 57.0
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>(cutlass_80_wmma_tensorop_bf16",
+     "ms": 0.24449300000000526,
+     "calls": 40.0
+    },
+    {
+     "name": "aten::mul",
+     "ms": 0.17939600000000094,
+     "calls": 94.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, ",
+     "ms": 0.1427656666666629,
+     "calls": 67.0
+    },
+    {
+     "name": "aten::addmm",
+     "ms": 0.13624766666666377,
+     "calls": 5.0
+    },
+    {
+     "name": "aten::cudnn_convolution_transpose",
+     "ms": 0.11519166666666994,
+     "calls": 2.0
+    },
+    {
+     "name": "aten::copy_",
+     "ms": 0.1119593333333424,
+     "calls": 60.0
+    },
+    {
+     "name": "aten::add",
+     "ms": 0.09933066666666021,
+     "calls": 67.0
+    },
+    {
+     "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__nv_bfloat16, __nv_bfloat16, float, false, true, (cudnnKernelDataType",
+     "ms": 0.09898833333333551,
+     "calls": 6.0
+    },
+    {
+     "name": "aten::_efficient_attention_forward",
+     "ms": 0.08659366666666149,
+     "calls": 8.0
+    },
+    {
+     "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm8",
+     "ms": 0.08659366666666149,
+     "calls": 8.0
+    }
+   ]
+  },
+  "graph": {
+   "kernel_ms": 8.453158333333317,
+   "launches": 577.0,
+   "top": [
+    {
+     "name": "_cconv_kernel",
+     "ms": 7.0284213333333305,
+     "calls": 30.0
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>(cutlass_80_wmma_tensorop_bf16",
+     "ms": 0.23939433333333093,
+     "calls": 40.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, ",
+     "ms": 0.1311600000000009,
+     "calls": 67.0
+    },
+    {
+     "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__nv_bfloat16, __nv_bfloat16, float, false, true, (cudnnKernelDataType",
+     "ms": 0.09851766666666599,
+     "calls": 6.0
+    },
+    {
+     "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm8",
+     "ms": 0.0842136666666678,
+     "calls": 8.0
+    },
+    {
+     "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+     "ms": 0.07036933333333234,
+     "calls": 16.0
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s1681",
+     "ms": 0.06318966666666666,
+     "calls": 2.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16",
+     "ms": 0.04956833333333399,
+     "calls": 22.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, ",
+     "ms": 0.04747799999999927,
+     "calls": 16.0
+    },
+    {
+     "name": "ampere_bf16_s1688gemm_bf16_64x128_sliced1x2_ldg8_relu_f2f_tn",
+     "ms": 0.04259266666666766,
+     "calls": 1.0
+    },
+    {
+     "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned ",
+     "ms": 0.03641633333333046,
+     "calls": 16.0
+    },
+    {
+     "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsi",
+     "ms": 0.03525399999999816,
+     "calls": 17.0
+    }
+   ]
+  }
+ }
+}

@@ -2,6 +2,8 @@
 
 > [← 回到總覽](README.md) · 指標與 benchmark 定義見 [00-metrics.md](00-metrics.md) · 開關總表與推薦配置見 [HANDOFF.md](HANDOFF.md)。
 
+**在 dev／bench 容器內直接跑（12/15 新增，不需要 docker CLI）**：每個 `run.sh`／`run_all.sh`／`run_speed.sh`／`repro/run_all.sh` 都有同名的 `*_ct.sh` 版本（例如 `kopt_lab/run_ct.sh`、`repro/run_all_ct.sh`、`speed_lab/run_speed_ct.sh`），參數相同、環境變數與 `PYTHONPATH` 相同、取同一個 `.gpu_lock`；共用設定在 `benchmarks/ct_env.sh`（`MODEL_DIR` 預設取 HF cache、QAD 權重從 `../quant_lab/results` symlink 進 `benchmarks/quant_lab/results/`）。下面第 0 步整組可用 `./benchmarks/regression_ct.sh [cpu|gpu|all]` 一次跑完，log 在 `benchmarks/regression_logs/<時間>/`（RTX 4090 12/15 全部 PASS）。
+
 **前提**：Docker（GPU）、image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（`docker compose -f docker/compose.benchmark.yaml run --rm --build bench` 建立）（含 checkpoint `85e237c1…`、Whisper-large-v3-turbo、WavLM-sv）。QAD 權重不在 git，預設從 repo 上一層的 `quant_lab/results` 掛載（`QAD_QSTORE_DIR` 可覆寫），沒有就跑 `benchmarks/quant_lab/qad_repro.sh`（約 40 分鐘）。所有 `run.sh`／`run_all.sh` 都會先取 repo 上一層的 `.gpu_lock`（`mkdir` 原子鎖，`GPU_LOCK` 可覆寫），一次只跑一個 GPU job。
 
 ```bash

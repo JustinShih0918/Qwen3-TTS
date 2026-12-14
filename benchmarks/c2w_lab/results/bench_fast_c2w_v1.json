@@ -1,0 +1,197 @@
+{
+ "frames": {
+  "short": 33,
+  "medium": 151,
+  "long": 235
+ },
+ "device": "NVIDIA GeForce RTX 4090",
+ "rep": 20,
+ "snr_db": {
+  "short": {
+   "eager_bf16_vs_fp32": 32.02115249633789,
+   "fast_bf16_vs_fp32": 32.17767333984375,
+   "fast_vs_eager": 37.45803451538086,
+   "max_abs_fast_vs_eager": 0.013671875
+  },
+  "medium": {
+   "eager_bf16_vs_fp32": 32.121864318847656,
+   "fast_bf16_vs_fp32": 33.63738250732422,
+   "fast_vs_eager": 37.55485153198242,
+   "max_abs_fast_vs_eager": 0.01953125
+  },
+  "long": {
+   "eager_bf16_vs_fp32": 35.178646087646484,
+   "fast_bf16_vs_fp32": 36.269474029541016,
+   "fast_vs_eager": 39.938140869140625,
+   "max_abs_fast_vs_eager": 0.0145263671875
+  }
+ },
+ "latency_ms": {
+  "short": {
+   "eager": 10.9584321975708,
+   "fast": 12.653200149536133,
+   "speedup": 0.8660601324616317,
+   "frames": 33,
+   "fast_ms_per_frame": 0.383430307561701,
+   "eager_ms_per_frame": 0.3320737029566909
+  },
+  "medium": {
+   "eager": 28.130191802978516,
+   "fast": 28.892160415649414,
+   "speedup": 0.9736271500050866,
+   "frames": 151,
+   "fast_ms_per_frame": 0.191338810699665,
+   "eager_ms_per_frame": 0.18629266094687758
+  },
+  "long": {
+   "eager": 43.676048278808594,
+   "fast": 41.172719955444336,
+   "speedup": 1.0608006545614006,
+   "frames": 235,
+   "fast_ms_per_frame": 0.17520306364018867,
+   "eager_ms_per_frame": 0.18585552459067486
+  },
+  "medium_B4": {
+   "eager": 108.39230346679688,
+   "fast": 96.37580871582031,
+   "speedup": 1.124683724174073,
+   "frames": 604,
+   "fast_ms_per_frame": 0.15956259721162303,
+   "eager_ms_per_frame": 0.17945745607085575
+  }
+ },
+ "profile": {
+  "eager": {
+   "kernel_ms": 47.85974666666665,
+   "launches": 1992.0,
+   "top": [
+    {
+     "name": "aten::cudnn_convolution",
+     "ms": 9.087298666666682,
+     "calls": 29.0
+    },
+    {
+     "name": "aten::add",
+     "ms": 3.015339999999956,
+     "calls": 137.0
+    },
+    {
+     "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(i",
+     "ms": 2.9187413333333208,
+     "calls": 72.0
+    },
+    {
+     "name": "aten::mul",
+     "ms": 2.863591333333329,
+     "calls": 181.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, ",
+     "ms": 2.7961679999999833,
+     "calls": 125.0
+    },
+    {
+     "name": "void implicit_convolve_sgemm<__nv_bfloat16, __nv_bfloat16, 1024, 5, 5, 3, 3, 3, 1, false, false, false>(int, int, int, _",
+     "ms": 2.7391313333333382,
+     "calls": 2.0
+    },
+    {
+     "name": "Command Buffer Full",
+     "ms": 2.6575526666666702,
+     "calls": 21.666666666666668
+    },
+    {
+     "name": "void implicit_convolve_sgemm<__nv_bfloat16, __nv_bfloat16, 1024, 5, 5, 3, 3, 3, 1, false, false, true>(int, int, int, __",
+     "ms": 1.7891700000000055,
+     "calls": 2.0
+    },
+    {
+     "name": "aten::copy_",
+     "ms": 1.5332226666666755,
+     "calls": 89.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16",
+     "ms": 1.4903193333333282,
+     "calls": 52.0
+    },
+    {
+     "name": "aten::add_",
+     "ms": 1.4506066666666617,
+     "calls": 37.0
+    },
+    {
+     "name": "aten::cudnn_convolution_transpose",
+     "ms": 1.3180706666666884,
+     "calls": 6.0
+    }
+   ]
+  },
+  "fast": {
+   "kernel_ms": 24.91536833333336,
+   "launches": 1149.3333333333333,
+   "top": [
+    {
+     "name": "_cconv_kernel",
+     "ms": 21.89371066666667,
+     "calls": 30.0
+    },
+    {
+     "name": "aten::mm",
+     "ms": 0.34605066666667533,
+     "calls": 57.0
+    },
+    {
+     "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>(cutlass_80_wmma_tensorop_bf16",
+     "ms": 0.24542033333333862,
+     "calls": 40.0
+    },
+    {
+     "name": "aten::mul",
+     "ms": 0.179276333333332,
+     "calls": 94.0
+    },
+    {
+     "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, ",
+     "ms": 0.14247633333334306,
+     "calls": 67.0
+    },
+    {
+     "name": "aten::addmm",
+     "ms": 0.13656666666666875,
+     "calls": 5.0
+    },
+    {
+     "name": "aten::cudnn_convolution_transpose",
+     "ms": 0.11520133333333676,
+     "calls": 2.0
+    },
+    {
+     "name": "aten::copy_",
+     "ms": 0.11168233333332325,
+     "calls": 60.0
+    },
+    {
+     "name": "aten::add",
+     "ms": 0.09938233333333968,
+     "calls": 67.0
+    },
+    {
+     "name": "void cudnn::engines_precompiled::nchwToNhwcKernel<__nv_bfloat16, __nv_bfloat16, float, false, true, (cudnnKernelDataType",
+     "ms": 0.09900900000000336,
+     "calls": 6.0
+    },
+    {
+     "name": "aten::_efficient_attention_forward",
+     "ms": 0.08637999999999676,
+     "calls": 8.0
+    },
+    {
+     "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm8",
+     "ms": 0.08637999999999676,
+     "calls": 8.0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,32 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+decoder torch.bfloat16 sdpa
+frames {'short': 33, 'medium': 151, 'long': 235}
+short {'eager_bf16_vs_fp32': 32.021, 'fast_bf16_vs_fp32': 32.107, 'fast_vs_eager': 37.942, 'graph_bf16_vs_fp32': 33.02, 'graph_vs_eager': 35.996, 'max_abs_fast_vs_eager': 0.01}
+medium {'eager_bf16_vs_fp32': 32.122, 'fast_bf16_vs_fp32': 33.553, 'fast_vs_eager': 37.818, 'graph_bf16_vs_fp32': 34.269, 'graph_vs_eager': 34.186, 'max_abs_fast_vs_eager': 0.02}
+long {'eager_bf16_vs_fp32': 35.179, 'fast_bf16_vs_fp32': 36.303, 'fast_vs_eager': 40.135, 'graph_bf16_vs_fp32': 36.571, 'graph_vs_eager': 38.282, 'max_abs_fast_vs_eager': 0.011}
+short      frames   33  eager   11.17 ms  fast(eager front)    8.81 ms x1.27  graph    3.31 ms x3.38
+medium     frames  151  eager   28.27 ms  fast(eager front)   13.96 ms x2.03  graph    8.46 ms x3.34
+long       frames  235  eager   43.84 ms  fast(eager front)   17.65 ms x2.48  graph   12.54 ms x3.50
+medium_B4  frames  604  eager  108.62 ms  fast(eager front)   33.63 ms x3.23  graph   33.55 ms x3.24
+profile eager: kernels 47.72 ms/call, 1992 launches/call
+      9.073 ms  x   29  aten::cudnn_convolution
+      3.021 ms  x  137  aten::add
+      2.925 ms  x   72  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat1
+      2.837 ms  x  181  aten::mul
+      2.769 ms  x  125  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+      2.743 ms  x    2  void implicit_convolve_sgemm<__nv_bfloat16, __nv_bfloat16, 1024, 5, 5, 3, 3, 3, 1, false, 
+profile fast: kernels 9.66 ms/call, 1148 launches/call
+      6.646 ms  x   30  _cconv_kernel
+      0.345 ms  x   57  aten::mm
+      0.244 ms  x   40  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>
+      0.179 ms  x   94  aten::mul
+      0.143 ms  x   67  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+      0.136 ms  x    5  aten::addmm
+profile graph: kernels 8.45 ms/call, 577 launches/call
+      7.028 ms  x   30  _cconv_kernel
+      0.239 ms  x   40  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>
+      0.131 ms  x   67  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+      0.099 ms  x    6  void cudnn::engines_precompiled::nchwToNhwcKernel<__nv_bfloat16, __nv_bfloat16, float, fal
+      0.084 ms  x    8  fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::
+      0.070 ms  x   16  ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+-> results/bench_fast_c2w.json

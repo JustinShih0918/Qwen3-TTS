@@ -1,0 +1,47 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+  SNR eager_full_bf16_vs_fp32                    32.12 dB
+  SNR eager_stream[1]_vs_fp32                    33.15 dB
+  SNR fused_stream[1]_vs_fp32                    34.39 dB
+  SNR fused_stream[1]_vs_eager_stream            37.93 dB
+  SNR eager_stream[4]_vs_fp32                    32.73 dB
+  SNR fused_stream[4]_vs_fp32                    34.28 dB
+  SNR fused_stream[4]_vs_eager_stream            38.25 dB
+  SNR eager_stream[16]_vs_fp32                   33.35 dB
+  SNR fused_stream[16]_vs_fp32                   34.16 dB
+  SNR fused_stream[16]_vs_eager_stream           37.91 dB
+  SNR eager_stream[1, 16]_vs_fp32                33.15 dB
+  SNR fused_stream[1, 16]_vs_fp32                34.26 dB
+  SNR fused_stream[1, 16]_vs_eager_stream        38.17 dB
+graph_compile  B=1 N= 1:   1.786 ms/step  1.7859 ms/frame
+graph_compile  B=1 N= 2:   2.211 ms/step  1.1054 ms/frame
+graph_compile  B=1 N= 4:   2.364 ms/step  0.5910 ms/frame
+graph_compile  B=1 N= 8:   2.780 ms/step  0.3475 ms/frame
+graph_compile  B=1 N=16:   3.175 ms/step  0.1984 ms/frame
+graph_fused    B=1 N= 1:   1.383 ms/step  1.3834 ms/frame
+graph_fused    B=1 N= 2:   1.686 ms/step  0.8428 ms/frame
+graph_fused    B=1 N= 4:   1.744 ms/step  0.4361 ms/frame
+graph_fused    B=1 N= 8:   1.889 ms/step  0.2362 ms/frame
+graph_fused    B=1 N=16:   2.235 ms/step  0.1397 ms/frame
+graph_compile  B=4 N= 1:   2.298 ms/step  0.5745 ms/frame
+graph_compile  B=4 N= 2:   2.825 ms/step  0.3531 ms/frame
+graph_compile  B=4 N= 4:   3.466 ms/step  0.2166 ms/frame
+graph_compile  B=4 N= 8:   4.696 ms/step  0.1468 ms/frame
+graph_compile  B=4 N=16:   7.044 ms/step  0.1101 ms/frame
+graph_fused    B=4 N= 1:   1.759 ms/step  0.4398 ms/frame
+graph_fused    B=4 N= 2:   1.974 ms/step  0.2468 ms/frame
+graph_fused    B=4 N= 4:   2.315 ms/step  0.1447 ms/frame
+graph_fused    B=4 N= 8:   2.819 ms/step  0.0881 ms/frame
+graph_fused    B=4 N=16:   4.021 ms/step  0.0628 ms/frame
+graph_compile  B=8 N= 1:   2.817 ms/step  0.3522 ms/frame
+graph_compile  B=8 N= 2:   3.526 ms/step  0.2204 ms/frame
+graph_compile  B=8 N= 4:   4.735 ms/step  0.1480 ms/frame
+graph_compile  B=8 N= 8:   7.457 ms/step  0.1165 ms/frame
+graph_compile  B=8 N=16:  13.201 ms/step  0.1031 ms/frame
+graph_fused    B=8 N= 1:   2.061 ms/step  0.2576 ms/frame
+graph_fused    B=8 N= 2:   2.408 ms/step  0.1505 ms/frame
+graph_fused    B=8 N= 4:   2.931 ms/step  0.0916 ms/frame
+graph_fused    B=8 N= 8:   4.114 ms/step  0.0643 ms/frame
+graph_fused    B=8 N=16:   6.788 ms/step  0.0530 ms/frame
+profile N=4 graph_compile_eagerpath: 754 kernels, 2.404 ms kernel time
+profile N=4 fused_eagerpath: 635 kernels, 1.883 ms kernel time
+-> results/bench_stream_fused.json

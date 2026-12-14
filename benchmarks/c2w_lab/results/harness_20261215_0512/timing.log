@@ -1,0 +1,24 @@
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16+c2w                     amortized 5.810  marginal 5.773 ms/frame  fixed 7.4 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 5.812  marginal 5.774 ms/frame  fixed 7.6 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+koptT           amortized 2.199  marginal 2.178 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+koptT+c2w       amortized 2.203  marginal 2.178 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16+c2w                     amortized 5.812  marginal 5.774 ms/frame  fixed 7.6 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8+koptT           amortized 2.200  marginal 2.178 ms/frame  fixed 4.5 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8+koptT+c2w       amortized 2.200  marginal 2.177 ms/frame  fixed 4.7 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2854']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16                         amortized 5.811  marginal 5.771 ms/frame  fixed 8.1 ms  SM 2730 MHz  throttle 0%

@@ -1,0 +1,126 @@
+{
+ "_doc": "c2w_lab suite: same harness, configs with / without the fused Code2Wav vocoder (fast_c2w:install, post-install hook). Generation timing is unaffected by Code2Wav; the e2e block (decode_ms, RTF, TTFA proxy) is what changes.",
+ "baseline": "bf16",
+ "repos": {
+  "base": "${REPO_BASE}"
+ },
+ "pythonpath": [
+  "${BENCH}/quant_lab",
+  "${BENCH}/cp_reuse_lab",
+  "${BENCH}/kopt_lab",
+  "${BENCH}/repro",
+  "${BENCH}/arch_lab",
+  "${BENCH}/c2w_lab"
+ ],
+ "cache_dir": "${BENCH}/repro/cache",
+ "timing": {
+  "rounds": 2,
+  "trials": 5,
+  "warmup": 3,
+  "frames_short": 50,
+  "frames_long": 200,
+  "text": "medium",
+  "seed0": 100,
+  "order_seed": 1,
+  "cooldown_s": 5,
+  "gap_s": 0,
+  "telemetry_interval_s": 0.2,
+  "block_timeout_s": 1200,
+  "quarantine_after_failures": 1
+ },
+ "e2e": {
+  "enabled": true,
+  "texts": [
+   "short",
+   "medium",
+   "long"
+  ],
+  "trials": 7,
+  "seed0": 100,
+  "chunk_frames": 4
+ },
+ "quality": {
+  "seedsets": [
+   "A",
+   "B",
+   "C"
+  ],
+  "utmos": false,
+  "score_args": [
+   "--offline",
+   "--asr-model",
+   "${HF_HOME}/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "--speaker-model",
+   "${HF_HOME}/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+  ]
+ },
+ "report": {
+  "min_effect_pct": 1.0,
+  "pairs": [
+   [
+    "bf16+c2w",
+    "bf16"
+   ],
+   [
+    "cp4qad+h8+T8+koptT+c2w",
+    "cp4qad+h8+T8+koptT"
+   ],
+   [
+    "cp4qad+h8+T8+koptT",
+    "bf16"
+   ],
+   [
+    "cp4qad+h8+T8+koptT+c2w",
+    "bf16"
+   ]
+  ]
+ },
+ "configs": [
+  {
+   "name": "bf16",
+   "lab": "bf16",
+   "note": "team fast path (CUDA Graph + Triton), BF16 weights through cuBLAS"
+  },
+  {
+   "name": "bf16+c2w",
+   "lab": "bf16",
+   "note": "bf16 + fused Code2Wav vocoder",
+   "post_install": [
+    "fast_c2w:install"
+   ]
+  },
+  {
+   "name": "cp4qad+h8+T8+koptT",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1"
+   },
+   "post_install": [
+    "kopt_cp:install"
+   ],
+   "note": "kopt_lab P1-P6 all on (kopt_lab README: 2.350 ms/frame with RTN codes). kopt_cp.install(tts) = koptT (CP + Talker). KOPT_ATTN / KOPT_CH are negative results, keep off"
+  },
+  {
+   "name": "cp4qad+h8+T8+koptT+c2w",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "fast_c2w:install"
+   ],
+   "note": "koptT + fused Code2Wav vocoder"
+  }
+ ]
+}

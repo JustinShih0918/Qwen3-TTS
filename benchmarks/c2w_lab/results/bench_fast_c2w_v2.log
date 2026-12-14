@@ -1,0 +1,1273 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+decoder torch.bfloat16 sdpa
+frames {'short': 33, 'medium': 151, 'long': 235}
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (256, 1024, 1536, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.36s,
+best config selected: BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (256, 1536, 6144, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.33s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 768, 768, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.35s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 768, 768, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 768, 768, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.35s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 768, 768, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.35s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 768, 768, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.27s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 768, 1920, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.32s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 384, 384, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.33s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 384, 384, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.27s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 384, 384, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.33s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 384, 384, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.33s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 384, 384, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.27s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 384, 768, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.30s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 192, 192, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.34s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 192, 192, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 192, 192, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.34s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 192, 192, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.34s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 192, 192, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 192, 288, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.30s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 96, 96, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.34s,
+best config selected: BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 96, 96, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 96, 96, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.34s,
+best config selected: BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 96, 96, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.34s,
+best config selected: BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 96, 96, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 96, 1, 7, 1, False, True, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.30s,
+best config selected: BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None;
+short {'eager_bf16_vs_fp32': 32.021, 'fast_bf16_vs_fp32': 32.107, 'fast_vs_eager': 37.942, 'max_abs_fast_vs_eager': 0.01}
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1024, 1024, 1536, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.35s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1024, 1536, 6144, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.37s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 768, 768, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.41s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 768, 768, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 768, 768, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.40s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 768, 768, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.41s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 768, 768, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.28s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (16384, 768, 1920, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.38s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 384, 384, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.42s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 384, 384, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.30s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 384, 384, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.42s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 384, 384, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.42s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 384, 384, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.29s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 384, 768, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.38s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 192, 192, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.44s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 192, 192, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.37s,
+best config selected: BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 192, 192, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.44s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 192, 192, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.44s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 192, 192, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.33s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 192, 288, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.39s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 96, 96, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.45s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 96, 96, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.41s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 96, 96, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.45s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 96, 96, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.45s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 96, 96, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.38s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 96, 1, 7, 1, False, True, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.38s,
+best config selected: BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None;
+medium {'eager_bf16_vs_fp32': 32.122, 'fast_bf16_vs_fp32': 33.553, 'fast_vs_eager': 37.818, 'max_abs_fast_vs_eager': 0.02}
+long {'eager_bf16_vs_fp32': 35.179, 'fast_bf16_vs_fp32': 36.303, 'fast_vs_eager': 40.135, 'max_abs_fast_vs_eager': 0.011}
+short      frames   33  eager   11.18 ms  fast    8.69 ms  x1.29
+medium     frames  151  eager   28.25 ms  fast   13.82 ms  x2.04
+long       frames  235  eager   43.82 ms  fast   17.48 ms  x2.51
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 1024, 1536, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.52s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4096, 1536, 6144, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.49s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 768, 768, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.54s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 768, 768, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.37s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 768, 768, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.54s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 768, 768, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.54s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 768, 768, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.37s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (65536, 768, 1920, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.50s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 384, 384, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.58s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 384, 384, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.43s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 384, 384, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.57s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 384, 384, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.58s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 384, 384, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.41s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (262144, 384, 768, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.52s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 192, 192, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.61s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 192, 192, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.51s,
+best config selected: BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 192, 192, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.60s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 192, 192, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.61s,
+best config selected: BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 192, 192, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.46s,
+best config selected: BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (1048576, 192, 288, 2, 1, False, True, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.55s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4194304, 96, 96, 7, 1, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.60s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4194304, 96, 96, 1, 1, False, True, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.55s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4194304, 96, 96, 7, 3, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.59s,
+best config selected: BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4194304, 96, 96, 7, 9, False, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.60s,
+best config selected: BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4194304, 96, 96, 1, 1, False, False, True, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.51s,
+best config selected: BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 128, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 128, BLOCK_K: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 64, BLOCK_K: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 128, BLOCK_N: 32, BLOCK_K: 32, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 64, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 256, BLOCK_N: 128, BLOCK_K: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _cconv_kernel with config BLOCK_M: 32, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _cconv_kernel,
+with key as (4194304, 96, 1, 7, 1, False, True, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.float32', 'torch.float32', 'torch.float32'),
+finished after 1.51s,
+best config selected: BLOCK_M: 64, BLOCK_N: 32, BLOCK_K: 32, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None;
+medium_B4  frames  604  eager  108.56 ms  fast   33.31 ms  x3.26
+profile eager: kernels 47.79 ms/call, 1992 launches/call
+      9.077 ms  x   29  aten::cudnn_convolution
+      3.009 ms  x  137  aten::add
+      2.913 ms  x   72  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat1
+      2.861 ms  x  181  aten::mul
+      2.794 ms  x  125  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+      2.745 ms  x    2  void implicit_convolve_sgemm<__nv_bfloat16, __nv_bfloat16, 1024, 5, 5, 3, 3, 3, 1, false, 
+profile fast: kernels 9.67 ms/call, 1148 launches/call
+      6.648 ms  x   30  _cconv_kernel
+      0.347 ms  x   57  aten::mm
+      0.246 ms  x   40  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>
+      0.179 ms  x   94  aten::mul
+      0.143 ms  x   67  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+      0.136 ms  x    5  aten::addmm
+-> results/bench_fast_c2w_v2.json

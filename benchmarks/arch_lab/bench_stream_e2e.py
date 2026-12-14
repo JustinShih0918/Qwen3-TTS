@@ -16,7 +16,7 @@ usage: python bench_stream_e2e.py <out.json> [path modes...]
   path mode = base | fusedT | koptT:KOPT_...   (kopt_lab/kopt_common.install_mode; needs kopt_lab + cp_reuse_lab on
   PYTHONPATH). With no mode: plain fast path + the quant config named by ARCH_CFG (default: none = BF16).
 env: ARCH_TRIALS (7), ARCH_ROUNDS (2), ARCH_TEXTS (medium,long), ARCH_VARIANTS (comma list), ARCH_LAG (2),
-     ARCH_SNAKE (precompute|module|compile), ARCH_NONSTREAM (1 = non_streaming_mode=True as in e2e_lab; 0 = the
+     ARCH_SNAKE (precompute|module|compile|fused = c2w_lab fused vocoder), ARCH_NONSTREAM (1 = non_streaming_mode=True as in e2e_lab; 0 = the
      model's simulated streaming-text input, shorter prefill)
 """
 import json, os, statistics, sys, time

@@ -1,0 +1,80 @@
+==========
+== CUDA ==
+==========
+CUDA Version 12.8.1
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.368 TTFA=30.8ms last_audio=391ms codes==ref 0/7
+[r0] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.437 TTFA=30.2ms last_audio=839ms codes==ref 0/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_item   medium frames=145 ms/frame=2.319 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_item   long   frames=306 ms/frame=2.412 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_lag    medium frames=145 ms/frame=2.298 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP gen_lag    long   frames=306 ms/frame=2.393 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.367 TTFA=29.2ms last_audio=388ms codes==ref 0/7
+[r1] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.435 TTFA=29.5ms last_audio=837ms codes==ref 0/7
+[r1] koptT:KOPT_GEMV=v128;KOP gen_item   medium frames=145 ms/frame=2.324 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP gen_item   long   frames=306 ms/frame=2.417 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP gen_lag    medium frames=145 ms/frame=2.305 TTFA=nanms last_audio=nanms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP gen_lag    long   frames=306 ms/frame=2.395 TTFA=nanms last_audio=nanms codes==ref 7/7
+{
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|ref|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.368052542560755,
+  "ttfa_ms": 29.311419499975955,
+  "last_audio_ms": 390.118251500013,
+  "wall_ms": 343.1476324999778,
+  "decode_ms": 44.59304849999057,
+  "ttfa_gen_ms": 15.895265000011705,
+  "ttfa_dec_ms": 13.231240999971305
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|ref|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.4359829711040017,
+  "ttfa_ms": 29.724855000011985,
+  "last_audio_ms": 837.9499914999826,
+  "wall_ms": 745.2484574999971,
+  "decode_ms": 92.59842099999105,
+  "ttfa_gen_ms": 16.386270500021283,
+  "ttfa_dec_ms": 13.190694999991592
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|gen_item|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.320766494387672,
+  "wall_ms": 344.34115050001424,
+  "prefill_ms": 4.9683837890625,
+  "host_pre_ms": 1.556366999977854,
+  "frames_computed": 145.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|gen_item|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.413159110744134,
+  "wall_ms": 745.6832559999782,
+  "prefill_ms": 5.112335920333862,
+  "host_pre_ms": 1.633529000002909,
+  "frames_computed": 306.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|gen_lag|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.3022707348115166,
+  "wall_ms": 345.9708565000028,
+  "prefill_ms": 4.959488153457642,
+  "host_pre_ms": 1.5541825000013887,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|gen_lag|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.3935796201618667,
+  "wall_ms": 745.531936500015,
+  "prefill_ms": 5.374927997589111,
+  "host_pre_ms": 1.571276999982274,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ }
+}

@@ -1,0 +1,85 @@
+==========
+== CUDA ==
+==========
+CUDA Version 12.8.1
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+sample|zeros {'passes_to_correct_mean': 10.06, 'passes_to_correct_p50': 10.0, 'passes_to_correct_p90': 12.0, 'passes_with_verification_mean': 11.06, 'spec_accepted_prefix_mean': 0.0, 'hist': [0, 0, 0, 0, 0, 0, 13, 63, 118, 209, 225, 195, 131, 63, 19, 5, 0]}
+sample|prev_frame {'passes_to_correct_mean': 9.98, 'passes_to_correct_p50': 10.0, 'passes_to_correct_p90': 12.0, 'passes_with_verification_mean': 10.98, 'spec_accepted_prefix_mean': 0.05, 'hist': [0, 0, 0, 1, 1, 9, 20, 73, 118, 175, 231, 193, 132, 66, 15, 7, 0]}
+sample|true_minus_last {'passes_to_correct_mean': 1.0, 'passes_to_correct_p50': 1.0, 'passes_to_correct_p90': 1.0, 'passes_with_verification_mean': 1.0, 'spec_accepted_prefix_mean': 15.0, 'hist': [0, 1041, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+greedy|zeros {'passes_to_correct_mean': 11.34, 'passes_to_correct_p50': 11.0, 'passes_to_correct_p90': 14.0, 'passes_with_verification_mean': 12.34, 'spec_accepted_prefix_mean': 0.0, 'hist': [0, 0, 0, 0, 0, 0, 0, 5, 38, 95, 198, 214, 229, 152, 92, 18, 0]}
+greedy|prev_frame {'passes_to_correct_mean': 11.32, 'passes_to_correct_p50': 11.0, 'passes_to_correct_p90': 13.0, 'passes_with_verification_mean': 12.32, 'spec_accepted_prefix_mean': 0.07, 'hist': [0, 0, 0, 0, 0, 0, 4, 14, 36, 98, 179, 217, 222, 167, 85, 19, 0]}
+greedy|true_minus_last {'passes_to_correct_mean': 1.0, 'passes_to_correct_p50': 1.0, 'passes_to_correct_p90': 1.0, 'passes_with_verification_mean': 1.0, 'spec_accepted_prefix_mean': 15.0, 'hist': [0, 1041, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+Traceback (most recent call last):
+  File "/home/dev/arch_lab/cp_parallel_probe.py", line 106, in time_parallel_pass
+    talker.forward_sub_talker_finetune(ids, hid)
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/modeling_qwen3_tts.py", line 1628, in forward_sub_talker_finetune
+    sub_talker_outputs = self.code_predictor.forward_finetune(inputs_embeds=sub_talker_inputs_embeds,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/modeling_qwen3_tts.py", line 1220, in forward_finetune
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/modeling_qwen3_tts.py", line 1125, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/modeling_qwen3_tts.py", line 989, in forward
+    hidden_states, self_attn_weights = self.self_attn(
+                                       ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/modeling_qwen3_tts.py", line 944, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/integrations/flash_attention.py", line 66, in flash_attention_forward
+    attn_output = _flash_attention_forward(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/modeling_flash_attention_utils.py", line 632, in _flash_attention_forward
+    elif is_fa_with_varlen_kwargs or is_fa_with_position_ids:
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: operation not permitted when stream is capturing
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/home/dev/arch_lab/cp_parallel_probe.py", line 164, in <module>
+    main()
+  File "/home/dev/arch_lab/cp_parallel_probe.py", line 153, in main
+    res["parallel_pass_ms_bf16_graph"] = time_parallel_pass(talker, H, p.device, p.dtype)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/arch_lab/cp_parallel_probe.py", line 105, in time_parallel_pass
+    with torch.cuda.graph(g):
+  File "/opt/venv/lib/python3.12/site-packages/torch/cuda/graphs.py", line 222, in __exit__
+    self.cuda_graph.capture_end()
+  File "/opt/venv/lib/python3.12/site-packages/torch/cuda/graphs.py", line 104, in capture_end
+    super().capture_end()
+torch.AcceleratorError: CUDA error: operation failed due to a previous error during capture
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.

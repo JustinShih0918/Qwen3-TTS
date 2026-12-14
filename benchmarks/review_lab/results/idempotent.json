@@ -1,0 +1,59 @@
+{
+ "koptT x2|greedy": {
+  "identical": true,
+  "first_diff_frame": null,
+  "chained_forward": false,
+  "frames": [
+   120,
+   120
+  ]
+ },
+ "fusedT -> koptT|greedy": {
+  "identical": true,
+  "first_diff_frame": null,
+  "chained_forward": false,
+  "frames": [
+   120,
+   120
+  ]
+ },
+ "koptT x3|greedy": {
+  "identical": true,
+  "first_diff_frame": null,
+  "chained_forward": false,
+  "frames": [
+   120,
+   120
+  ]
+ },
+ "koptT x2|sampled": {
+  "identical": true,
+  "first_diff_frame": null,
+  "chained_forward": false,
+  "frames": [
+   120,
+   120
+  ]
+ },
+ "fusedT -> koptT|sampled": {
+  "identical": true,
+  "first_diff_frame": null,
+  "chained_forward": false,
+  "frames": [
+   120,
+   120
+  ]
+ },
+ "koptT x3|sampled": {
+  "identical": true,
+  "first_diff_frame": null,
+  "chained_forward": false,
+  "frames": [
+   120,
+   120
+  ]
+ },
+ "time": "2026-12-15 05:27:27",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "torch": "2.8.0+cu128"
+}

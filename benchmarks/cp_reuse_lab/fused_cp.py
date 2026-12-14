@@ -93,7 +93,8 @@ def install_fused(tts):
             attn_k[key] = Launch(adrv, afn, 16, [qkv[i], L.qn, L.kn, st.cos, st.sin, None, None, g._cp_seqlens[step], ao[i], eps, scale])
         return attn_k[key]
 
-    orig = g._code_predictor
+    # idempotent (review F13): always wrap the ORIGINAL code predictor, never a previously installed fused one
+    orig = getattr(g, "_orig_code_predictor", None) or g._code_predictor
 
     def fused_step(x, j, cp_k, cp_v):
         """x: [1,1,1024] residual input (bf16, contiguous); decode step j>=1 -> logits [1,2048]."""
@@ -172,7 +173,9 @@ def install_fused_talker(tts, nsplit=8, maxch=512):
         k_gu = gl(ops[id(L.w_gu)], 1, xres, od[i], L.ln2, xb[i], gu[i])
         k_dn = gl(ops[id(L.w_down)], 2, gu[i], None, None, None, dn[i])
         layer_k.append((k_qkv, k_at, k_o, k_gu, k_dn))
-    orig = st.forward
+    # idempotent (review F13): wrap the ORIGINAL forward; a re-install replaces (not chains) the fused one, and the
+    # previous install's buffers stay referenced by its (now unreachable) Launch objects only until they are dropped
+    orig = getattr(st, "_orig_forward", None) or st.forward
 
     def forward(x, k_caches, v_caches, cache_seqlens, positions):
         if x.shape[0] != 1 or x.shape[1] != 1 or not x.is_contiguous() or k_caches[0].shape[1] > nsplit * maxch - 1:

@@ -56,7 +56,7 @@
 - **batch engine 還沒接 Code2Wav**：含 Code2Wav 的服務數字是用實測表的模擬；prefill 仍是每列 eager BF16，會擋住其他列。
 - **品質樣本有限**：96 句 × 3 seed，Whisper／WavLM 自動評分；沒有 UTMOS、沒有人耳聽測。BF16 本身也有罕見 runaway（一句 38.7 s），異常率在這個樣本量下分不出差異。
 - **sanitizer**：Windows 上全 workload 的 racecheck 會讓 Docker VM OOM、initcheck 會觸發 TDR，所以用 per-kernel windowed 版（每個 kernel 只 instrument 前 30 次 launch）；koptT 與 fusedT 都已 0 errors，見 [04](04-correctness-review.md)。
-- **install 不是冪等**：同一個 process 先裝 fused 再裝 kopt 會互相覆寫 buffer（F13）；正常用法（每個 process 裝一次）不會遇到。
+- ~~**install 不是冪等**（F13）~~ 12/15 已修：`install_fused`／`install_fused_talker`（fused_cp 與 kopt_cp）一律包原始的 `_orig_code_predictor`／`_orig_forward`，重複安裝是取代而不是串接；`review_lab/check_idempotent.py` 檢查（沒修時 FAIL、修後 PASS）。
 - **quant_lab 的舊腳本寫死原作者路徑**：`quant_lab/run.sh`、`gpulock.sh`、`qad_*_runs.sh`，請用 `REPO_HOST`、`GPU_LOCK` 覆寫；新的 lab 都用相對路徑。
 - **SIM 的 centroid 預設改成 `loto`**：和 12/13 以前的 SIM 數字比較要用 `--sim-centroid loo` 重算（[pitfalls](pitfalls.md)）。
 - 換行：`cp_reuse_lab`／`kopt_lab` 的 `.py`／`.cu`、top `README.md`、`quant_lab/README.md` 等約 36 個檔案是 CRLF（另有 3 個混合），改檔請保留 `\r\n`。

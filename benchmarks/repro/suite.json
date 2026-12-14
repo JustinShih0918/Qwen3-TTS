@@ -46,8 +46,11 @@
       ["cp4qad+h8+T8", "cp4+h8+T8"],
       ["cp4qad+h8+T4qad", "cp4+h8+T4g64"],
       ["bf16+gemv16", "bf16"],
+      ["cp4qad+h8+T8+fused", "cp4qad+h8+T8"],
+      ["cp4qad+h8+T8+fusedT", "cp4qad+h8+T8+fused"],
       ["cp4qad+h8+T8+fusedT", "cp4qad+h8+T8"],
-      ["cp4qad+h8+T8+koptT", "cp4qad+h8+T8+fusedT"]
+      ["cp4qad+h8+T8+koptT", "cp4qad+h8+T8+fusedT"],
+      ["cp4qad+h8+T8+koptT", "cp4qad+h8+T8"]
     ]
   },
   "configs": [

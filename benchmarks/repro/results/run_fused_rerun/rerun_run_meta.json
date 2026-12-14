@@ -1,0 +1,255 @@
+{
+ "suite": {
+  "_doc": "Default suite. Paths are inside the bench container (run_all.sh mounts them). A config = quant_lab spec ('lab' name from quant_lab/configs.py, or explicit 'cfg') + mode + optional env switches + post_install hooks 'module:function'(tts) + repo key. Disabled configs are skipped unless named with --only.",
+  "baseline": "bf16",
+  "repos": {
+   "base": "${REPO_BASE}"
+  },
+  "pythonpath": [
+   "${BENCH}/quant_lab",
+   "${BENCH}/cp_reuse_lab",
+   "${BENCH}/kopt_lab",
+   "${BENCH}/repro"
+  ],
+  "cache_dir": "${BENCH}/repro/cache",
+  "timing": {
+   "rounds": 5,
+   "trials": 7,
+   "warmup": 3,
+   "frames_short": 50,
+   "frames_long": 200,
+   "text": "medium",
+   "seed0": 100,
+   "order_seed": 1,
+   "cooldown_s": 5,
+   "gap_s": 0,
+   "telemetry_interval_s": 0.2,
+   "block_timeout_s": 1200,
+   "quarantine_after_failures": 1
+  },
+  "e2e": {
+   "enabled": true,
+   "texts": [
+    "short",
+    "medium",
+    "long"
+   ],
+   "trials": 5,
+   "seed0": 100,
+   "chunk_frames": 4
+  },
+  "quality": {
+   "seedsets": [
+    "A",
+    "B",
+    "C"
+   ],
+   "utmos": false,
+   "score_args": [
+    "--offline",
+    "--asr-model",
+    "/home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "--speaker-model",
+    "/home/dev/.cache/huggingface/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+   ]
+  },
+  "report": {
+   "min_effect_pct": 1.0,
+   "pairs": [
+    [
+     "cp4qad+h8+T8",
+     "cp4+h8+T8"
+    ],
+    [
+     "cp4qad+h8+T4qad",
+     "cp4+h8+T4g64"
+    ],
+    [
+     "bf16+gemv16",
+     "bf16"
+    ],
+    [
+     "cp4qad+h8+T8+fusedT",
+     "cp4qad+h8+T8"
+    ],
+    [
+     "cp4qad+h8+T8+koptT",
+     "cp4qad+h8+T8+fusedT"
+    ]
+   ]
+  },
+  "configs": [
+   {
+    "name": "bf16",
+    "lab": "bf16",
+    "note": "team fast path (CUDA Graph + Triton), BF16 weights through cuBLAS",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "bf16+gemv16",
+    "lab": "bf16",
+    "post_install": [
+     "gemv16:install_all"
+    ],
+    "note": "ablation: BF16 weights through a custom batch-1 GEMV of the same structure as the W4/W8 kernel (incl. 2-token CP prefill) -> separates 'custom kernel' from 'fewer bits'",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4+h8",
+    "lab": "cp4+h8",
+    "note": "CP stack W4 g64 clip-GPTQ + prefill GEMV + CP heads W8",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4+h8+T8",
+    "lab": "cp4+h8+T8",
+    "note": "previous recommendation (clip-GPTQ)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4qad+h8+T8",
+    "lab": "cp4qad+h8+T8",
+    "note": "current recommendation (CP QAD); needs quant_lab/results/qad_cp_a_qstore.pt",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4+h8+T4g64",
+    "lab": "cp4+h8+T4g64",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4qad+h8+T4qad",
+    "lab": "cp4qad+h8+T4qad",
+    "note": "aggressive; needs qad_cp_a + qad_t_c qstores",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4qad+h8+T8+fused",
+    "lab": "cp4qad+h8+T8",
+    "post_install": [
+     "fused_cp:install_fused"
+    ],
+    "note": "cp_reuse_lab fused CP decode (same switch as FUSED_CP=1)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4qad+h8+T8+fusedT",
+    "lab": "cp4qad+h8+T8",
+    "post_install": [
+     "fused_cp:install_fused",
+     "fused_cp:install_fused_talker"
+    ],
+    "note": "fused CP + fused Talker (FUSED_CP=1 FUSED_TALKER=1)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "extra_pythonpath": []
+   },
+   {
+    "name": "cp4qad+h8+T8+koptT",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1"
+    },
+    "post_install": [
+     "kopt_cp:install"
+    ],
+    "note": "kopt_lab P1-P6 all on (kopt_lab README: 2.350 ms/frame with RTN codes). kopt_cp.install(tts) = koptT (CP + Talker). KOPT_ATTN / KOPT_CH are negative results, keep off",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   }
+  ]
+ },
+ "configs": [
+  "bf16",
+  "cp4qad+h8+T8",
+  "cp4qad+h8+T8+fused",
+  "cp4qad+h8+T8+fusedT",
+  "cp4qad+h8+T8+koptT"
+ ],
+ "rounds": 5,
+ "started": "2026-12-14 13:47:14",
+ "env": {
+  "time": "2026-12-14 13:47:14",
+  "host": "8bf6b5b38a19",
+  "python": "3.12.3",
+  "harness_rev": "ba6dbb57b34849a06cb60e437ae6b184a942c108",
+  "harness_fp": "dcac0beb2aad3352",
+  "repo_dir": null,
+  "repo_rev": "ba6dbb57b34849a06cb60e437ae6b184a942c108",
+  "repo_fp": null,
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P5",
+   "temperature.gpu": "34",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ }
+}

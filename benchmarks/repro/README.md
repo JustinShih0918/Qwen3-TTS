@@ -10,7 +10,7 @@
 benchmarks/repro/run_all.sh                                   # prepare + timing（含 e2e）+ summarize
 benchmarks/repro/run_all.sh --only cp4+h8+T8 --rounds 1      # 試跑（自動加上 baseline）
 benchmarks/repro/run_all.sh tv      --out benchmarks/repro/results/run_X   # teacher-forced TV（真實 kernel、CI）
-benchmarks/repro/run_all.sh quality --out benchmarks/repro/results/run_X   # 品質（自產 BF16 參考；數小時）
+benchmarks/repro/run_all.sh quality --out benchmarks/repro/results/run_X   # 品質（自產 BF16 參考；估計 30–60 分鐘）
 benchmarks/repro/run_all.sh summarize --out benchmarks/repro/results/run_X # 只重做表格
 ```
 
@@ -88,7 +88,7 @@ python benchmarks/repro/leakage_check.py                       # 各資料集之
 
 ## 6　限制
 
-- 本機試跑（`--only cp4+h8+T8 --rounds 1`）已通過 `prepare` 與 `timing`（含 e2e）。`tv_eval.py`、`quality_gen.py`、`gemv16.py` 以及 fused／kopt hook 還沒有在 GPU 上執行過。
+- 已在本機 GPU 上執行過：`prepare`、`timing`（含 e2e）、`tv`，以及 fused／kopt hook。`bf16+gemv16` 只跑過 TV，計時尚未跑。尚未執行過：`quality`（`quality_gen.py` 與其後的評分）、`utmos_score.py`。
 - `utmos_score.py` 依賴 torch.hub（`tarepan/SpeechMOS`），雲端不允許執行下載的程式碼，所以尚未驗證。
 - 不支援 `mode: hf` 的計時（HF 路徑不經過 `FastTalkerGenerator`，`FrameControl` 無法固定長度）。
 - 鎖頻需要 admin 權限，harness 只記錄 clock，不會鎖頻。

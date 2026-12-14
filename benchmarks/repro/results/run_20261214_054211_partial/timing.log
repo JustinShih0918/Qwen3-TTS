@@ -1,0 +1,38 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4+h8+T4g64                 amortized 3.083  marginal 3.041 ms/frame  fixed 8.9 ms  SM 2901 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8                 amortized 3.283  marginal 3.242 ms/frame  fixed 8.4 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+fused           amortized 3.024  marginal 2.983 ms/frame  fixed 8.3 ms  SM 2902 MHz  throttle 0%
+Traceback (most recent call last):
+  File "/home/dev/Qwen3-TTS/benchmarks/repro/block.py", line 158, in <module>
+    main()
+  File "/home/dev/Qwen3-TTS/benchmarks/repro/block.py", line 114, in main
+    res["e2e"] = run_e2e(tts, fc, suite["e2e"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/benchmarks/repro/block.py", line 134, in run_e2e
+    H.generate(tts, ids, lang, spk, 2048, 0)          # warm: graph (re)capture for the natural-EOS cfg
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/benchmarks/repro/harness_common.py", line 318, in generate
+    return tts.model.generate(input_ids=ids, instruct_ids=[None], languages=[lang], speakers=[spk],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/modeling_qwen3_tts.py", line 2288, in generate
+    talker_codes, talker_hidden_states = self.fast_generator.generate(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/benchmarks/repro/harness_common.py", line 299, in generate
+    codes, hid = ctl.orig(gen_self, *a, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/Qwen3-TTS/qwen_tts/core/models/fast_generate.py", line 443, in generate
+    if st["finished"].all().item():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

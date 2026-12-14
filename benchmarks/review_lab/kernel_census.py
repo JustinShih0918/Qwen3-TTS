@@ -7,7 +7,7 @@ import torch
 from torch.profiler import profile, ProfilerActivity
 from common import load, install_mode, gen_args, run, save, ALL_KOPT
 
-FILTERS = ["kv_gemv", "kv_gemv2", "tc_gemv", "cp_attn", "cp_attn_pre", "attn_split", "k_sample", "k_add_rmsnorm", "cp_gemv"]
+FILTERS = ["kv_gemv", "kv_gemv2", "tc_gemv", "cp_attn", "cp_attn_pre", "attn_split", "k_sample", "k_add_rmsnorm", "cp_gemv", "cp_gemv_p"]
 mode = sys.argv[1] if len(sys.argv) > 1 else f"koptT:{ALL_KOPT}"
 FR = int(os.environ.get("SAN_FRAMES", 3))
 tts = load(os.environ["MODEL_DIR"])

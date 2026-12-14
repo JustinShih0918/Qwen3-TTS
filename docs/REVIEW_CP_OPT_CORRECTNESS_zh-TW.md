@@ -19,7 +19,7 @@
 | F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 實證：修正後的重建測試 6/6 逐 frame 相同**；修正前在 GPU 上出現符合症狀的 crash，Windows 事件紀錄的 MMU NACK（global 位址錯誤）時間吻合（因果仍差一個修正前對照，§3 F1） |
 | F2 | 「早先全面不吻合 = bf16 敏感度」的結論不成立 | 高（文件／判斷） | README 已更正 | 推論（依既有數據） |
 | F3 | PDL 只在 eager 驗證 bit-exact，CUDA Graph 下沒有對照；sanitizer 都在 PDL 關閉時跑 | 中 | **已解決：無 race** | **GPU 實證**：graph 下 PDL on/off 12/12 case codes 完全相同，graph 與 eager 也相同；PDL=1 的 memcheck／synccheck 0 errors |
-| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator，PDL 0／1／fusedT）、synccheck 已補且 0 errors；**racecheck、initcheck 兩次都沒有跑完**，改用 poison 檢查（`check_poison.py`）與分段 sanitizer（`sanitizer_windowed.sh`）補 | **GPU 實證**（memcheck、synccheck）；racecheck、initcheck **待 GPU**（第二輪仍被中斷；initcheck 已證實為 TDR，racecheck 原因未知，見 F4） |
+| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator，PDL 0／1／fusedT）、synccheck 已補且 0 errors；**racecheck、initcheck 兩次都沒有跑完**，改用 poison 檢查（`check_poison.py`）與分段 sanitizer（`sanitizer_windowed.sh`）補 | **GPU 實證**（memcheck、synccheck）；racecheck、initcheck **待 GPU**（第二輪仍被中斷；initcheck 已證實為 TDR，racecheck 為 Docker VM OOM，見 F4） |
 | F5 | 「TV vs BF16」無法偵測 fused／kopt 的小 bug，需要直接比對 fused vs unfused | 中（方法） | **已完成：fused／kopt 與 unfused 等價（都在 noise floor 內）** | **GPU 實證**：CP TV 0.029–0.037、Talker 0.010，floor 為 0.037／0.011 |
 | F6 | Talker `attn_split` 在長輸出（KV ≥ 約 900）比 flash-attn 慢，e2e 只量 150 frames | — | **不成立**，維持 NSPLIT = 8 | **已否證**：200→1400 frames 的邊際 ms/frame 與短輸出相同（koptT 2.355、fusedT 2.912、base 3.286） |
 | F7 | `qk_norm_rope` 遇到 broadcast 的 cos/sin（`[1,S,D]`、B>1）會讀越界 | 低（潛在，現有呼叫端不觸發） | 已修正 | 已實證（CPU interpreter：修前 NaN、修後 bit-exact） |
@@ -82,6 +82,8 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 **限制**：(1) MMU NACK 對任何 global 越界或懸空存取都會出現，不是 F1 專屬的簽名；(2) crash 時刻本身沒有時間戳，對應只到「benchmark 開始後約 95 秒、同一個窗口」；(3) 同一天還有兩段類似的 Event 13 群：03:15:18–03:17:22（192 + 4×24 筆）與 04:22:09（192 筆），來源尚未對應到任何 run，不能算進 F1；(4) 更正先前說法：報告與上一則訊息寫的「同一秒約 500 筆」是把整份 2 天紀錄的 528 筆全算進來，**05:45:15 這一秒實際是 48 筆**。
 **狀態：修正有效已在 GPU 實證；「當時的 crash 由 F1 造成」仍屬推論，證據明顯變強（global 位址錯誤的硬體層簽名、時間窗口吻合），但不是證明**，要完全確認需在修正前的 `509f9d3` 跑同一個 `check_state_rebuild.py`（預期 FAIL 或 illegal access），以及用修正版重跑出錯的那個 benchmark。
 
+**併入狀況（本機回報）**：F1 的兩行修正已併進 `cp-opt`（commit `22f2863`），修正前後 `kopt_test` 的數值完全相同，符合「只改指標綁定、不改 state 未重建時的輸出」。
+
 **修正**：`fused_step()` 每次呼叫時同步更新 `a.args[7] = g._cp_seqlens[step].data_ptr()`（兩個模組各一行）。CUDA Graph capture 時會複製參數值，所以每次重建後的新 graph 都會拿到新指標。
 
 **同類檢查（無問題）**：Talker fused 路徑每次呼叫都更新 KV、`cache_seqlens`、輸入 x 指標；`k_sample` 每次讀 `g._seed.data_ptr()`；`st.cos/sin`、權重、`_fb`／`_fused_keep` 的 buffer 生命週期與 generator 相同。
@@ -140,7 +142,7 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 |---|---|---|---|
 | memcheck（`PYTORCH_NO_CUDA_MEMORY_CACHING=1`，含 state 重建） | 0 errors | 0 errors | **是**（兩輪一致；fusedT 也 0 errors） |
 | synccheck | 0 errors | 0 errors | **是** |
-| racecheck（第 2 輪） | 摘要 0 hazards | 摘要 0 hazards | **否**：兩個 log 都是 `Error: process didn't terminate successfully` 加 `Target application returned an error`，沒有 `san_driver done`，也沒有 Python traceback |
+| racecheck（第 2 輪） | 摘要 0 hazards | 摘要 0 hazards | **否**：兩個 log 都是 `Error: process didn't terminate successfully` 加 `Target application returned an error`，沒有 `san_driver done`，也沒有 Python traceback；原因是 **Docker VM 的 OOM kill**（下方），不是 TDR |
 | initcheck（第 2 輪，已排除 host API） | 摘要 0 errors | 摘要 0 errors | **否**：兩個 log 都以 `CUDA error: the launch timed out and was terminated` 中止，traceback 在 `generate()` 的 decode 迴圈（`fast_generate.py:436`，`_talker_sample` 的同步點） |
 
 **不能當作通過的原因**：`sanitizer.sh` 結尾的 `grep` 會把中止的 run 也印成 `0 hazards`／`0 errors`，但腳本自己列的「completed runs」只有 memcheck 與 synccheck 的 5 個 log，racecheck 與 initcheck 的 4 個 log 不在其中。摘要行只代表「中止前沒看到問題」，不代表整個 workload 被檢查過。
@@ -151,8 +153,10 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 
 **中止原因（Windows 事件紀錄，`review2_tdr_events.txt`，時間為本機 UTC+8）**：
 - 每一輪 sanitizer 都有 **2 次 TDR**：第 1 輪在 06:24 與 06:26（`WATCHDOG-20261214-0624.dmp`、`-0626.dmp`），第 2 輪在 14:14 與 14:16（`-1414.dmp`、`-1416.dmp`）；每次都伴隨兩筆 `nvlddmkm` Event 153 與一筆 WER `LKD_0x141_Tdr:6_IMAGE_nvlddmkm.sys_Blackwell`（LiveKernelEvent 0x141）。沒有 Event 4101。
-- **已證實**：initcheck 的中止是 WDDM TDR。兩輪各 2 次 initcheck（PDL 0／1）、各 2 次 TDR，log 也明寫 `launch timed out`。
-- **不能歸給 TDR**：racecheck 每輪也中止 2 次（PDL 0／1），所以每輪共有 4 次中止，卻只有 2 次 TDR；racecheck 的 log 沒有 `launch timed out` 或任何 traceback。目前的事件紀錄沒有 racecheck 對應的 TDR，**racecheck 的中止原因仍然未知**（log 沒有時間戳，無法逐筆對應事件，這是 2 vs 4 的推論，不是逐筆證明）。要釐清需要 racecheck 的 stderr 與 exit code，`sanitizer_windowed.sh` 已經會記錄。
+- **已證實**：initcheck 的中止是 WDDM TDR（見下一項：racecheck 的中止則是 host OOM）。兩輪各 2 次 initcheck（PDL 0／1）、各 2 次 TDR，log 也明寫 `launch timed out`。
+- **racecheck 的中止不是 TDR，是 Docker VM 的 host OOM**（本機 `docker-desktop` 的 dmesg，`batch12_docker_vm_oom_dmesg.txt`）：3 次 `Out of memory: Killed process (python)`，`anon-rss` 約 14.8 GB，VM `MemTotal` 約 15.5 GB。開機時間推回本機 UTC+8，三次分別是 14:14:10、14:15:56、14:30:29，對上第 2 輪 racecheck PDL 0、PDL 1，以及另一條 batch 線的 racecheck 結束時間，這幾個時間點附近沒有 `nvlddmkm` 事件。第 2 輪的時間順序也吻合腳本順序（racecheck → initcheck）：OOM 後約 28 秒各出現一次 TDR（14:14:38、14:16:23），就是隨後的 initcheck。這解釋了先前的 2 對 4 缺口，也解釋了為什麼 racecheck 的 log 沒有 Python traceback（process 被 SIGKILL）。
+- **仍未知的部分**：(1) python 為什麼長到 14.8 GB——racecheck 的 instrumentation 會在 host 端追蹤記憶體存取，這是合理的推論，但沒有量測；(2) VM 這次開機在 13:46，dmesg 不涵蓋第 1 輪（06:2x）的 racecheck，所以第 1 輪的 racecheck 中止原因**無法驗證**，只能說與第 2 輪症狀相同。
+- 對策：把 Docker VM 的記憶體調高（Docker Desktop 的 WSL2 backend 在 `%UserProfile%\.wslconfig` 的 `[wsl2]` 設 `memory=`，之後 `wsl --shutdown` 再重啟 Docker Desktop，不必重開機；上限取決於實體記憶體，數值要依本機調整）；`sanitizer_windowed.sh` 只 instrument 單一 kernel 的前 `COUNT` 次 launch，host 端追蹤量應遠小於全 workload（推論，要看 `anon-rss` 才知道），OOM 時把 `COUNT` 調小。
 - 把 2 frames 再縮成 1 frame 只減少 launch 數量，不會讓**單一**過慢的 instrumented launch 變快；只有知道是哪個 kernel 太慢才有辦法對症下藥，這正是下面分段腳本的目的。
 
 #### F4 的替代方案評估（依建議順序）
@@ -162,6 +166,7 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 | A　`check_poison.py`（新增，**不需要 sanitizer、沒有 watchdog 問題**） | 把所有未初始化的 buffer 與 KV cache 填成 NaN／極大值，再跑同一個請求，codes 必須與乾淨 run 逐 frame 相同。三種機制：ATen 層級 `fill_uninitialized_memory`、Python 層的 `torch.empty*` 與 `new_empty`、`alloc_cache` 的 KV 填毒 | 比 initcheck **更強**的一點：KV cache 來自 `torch.zeros`，initcheck 視為「已初始化」，看不到 kernel 是否讀了 `position >= seqlen` 的 slot；poison 看得到。整個流程是毫秒級額外成本 | 只偵測「讀到的值影響輸出」；讀了但被遮罩掉的不會報。NaN 版 KV 填毒可能被「權重 0 × NaN」誤報，所以通過條件用有限值的 `0x5A`（NaN 版僅供參考）。CPU 上已自測 patch 邏輯（`tests/review/test_poison_patch.py`），GPU 未跑 |
 | B　`sanitizer_windowed.sh`（新增） | 每個 kernel 一次獨立的 initcheck／racecheck，只 instrument 前 `COUNT`（預設 30）次 launch，1 frame，記錄 exit code、是否完成、是否 watchdog | 逾時時**指名是哪個 kernel**；其他 kernel 仍可完成；`COUNT`、`SKIP` 可環境變數調整以取樣不同階段 | 只檢查窗口內的 launch，不是整個 workload；某個 kernel 單次 launch 就超時的話，只能靠方案 C |
 | C　提高 Windows 的 TDR（按 Microsoft／NVIDIA 文件，**本機未驗證**） | 登錄檔 `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` 新增 DWORD：`TdrDelay` = 60、`TdrDdiDelay` = 60（秒，預設分別為 2 與 5），重開機生效；跑完請刪除或還原。不建議 `TdrLevel = 0`（關閉偵測，卡死時畫面無法恢復） | 一次解決所有 instrumented kernel 過慢的問題 | 要系統管理員與重開機；若經 Docker／WSL2 跑，GPU 仍由 Windows host 的 WDDM 管理，所以調的是 **host** 的設定（推論）；跑的當下請不要用這張 GPU 顯示畫面 |
+| C2　調高 Docker VM 記憶體（針對 racecheck 的 OOM） | `.wslconfig` 設 `memory=`，`wsl --shutdown`，重啟 Docker Desktop | racecheck 完整跑一次的前提；不必重開機 | 設定值要看本機實體記憶體；與 TDR 無關，兩個都要處理才能同時跑完 racecheck 與 initcheck |
 | D　只跑 CP kernel（把 `--kernel-name` 縮到 `kv_gemv`、`kv_gemv2`、`tc_gemv`、`cp_attn`、`cp_attn_pre`、`k_sample`） | 排除 Talker 的大 GEMV／`attn_split` | Talker kernel 的 K、N 大很多，最可能是超時來源（推論） | 失去對 Talker 路徑的檢查；先用方案 B 找出真正慢的 kernel 才知道需不需要 |
 | E　不接顯示器的 GPU（Linux 或雲端 GPU） | 同一個 `sanitizer.sh` 直接跑 | 沒有 TDR | 目前雲端環境沒有 GPU |
 

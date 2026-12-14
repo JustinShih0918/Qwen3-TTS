@@ -4,6 +4,7 @@
 # launch trips the ~2 s TDR and the whole run is lost without telling which kernel was responsible. Here each (tool, kernel) pair
 # is its own run, so (a) a timeout names the kernel, (b) the other kernels still complete, (c) the exit code is logged.
 # usage (inside the container): ./run.sh bash sanitizer_windowed.sh      env: TOOLS="initcheck racecheck" COUNT=30 SKIP=0 PDL=1
+# NOTE: racecheck on the whole workload was OOM-killed (host python anon-rss ~14.8 GB in a 15.5 GB Docker VM); lower COUNT if it happens again.
 set -u
 TOOLS="${TOOLS:-initcheck racecheck}"; COUNT="${COUNT:-30}"; SKIP="${SKIP:-0}"; PDL="${PDL:-1}"
 M="koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1;KOPT_PDL=$PDL"

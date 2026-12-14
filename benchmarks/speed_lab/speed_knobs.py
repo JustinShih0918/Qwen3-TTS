@@ -72,12 +72,19 @@ def find_split_rvq(tts):
 
 
 def usage_prior(srvq):
-    """p[q] = normalized cluster usage of acoustic RVQ layer q (= CP codebook q+1), shape [15, 2048] fp32."""
+    """p[q] = normalized cluster usage of acoustic RVQ layer q (= CP codebook q+1), shape [15, 2048] fp32.
+    Always returned on the CPU (the tokenizer and the generator may live on different devices); every consumer moves it
+    explicitly (mean_codeword -> codebook device, tail_constants -> generator device)."""
     ps = []
     for layer in srvq.rvq_rest.vq.layers:
-        u = layer._codebook.cluster_usage.detach().float().clamp(min=0)
+        u = layer._codebook.cluster_usage.detach().float().cpu().clamp(min=0)
         ps.append(u / u.sum())
     return torch.stack(ps)
+
+
+def prior_tail_codes(srvq, K):
+    """CPU long tensor [15-K]: the codes SPEED_TAIL=prior|zero writes for codebooks K+1..15 (argmax of the usage prior)."""
+    return usage_prior(srvq).argmax(-1)[K:].cpu()
 
 
 def mean_codeword(layer, p):
@@ -111,7 +118,7 @@ def patch_decoder(tts, s):
     def decode(codes):                       # codes [n_q, B, T] (ResidualVectorQuantizer.decode transposed it)
         out = orig(codes[:K])                # [B, dim, T]
         if tail is not None:
-            out = out + tail.to(out.dtype).view(1, -1, 1)
+            out = out + tail.to(device=out.device, dtype=out.dtype).view(1, -1, 1)
         return out
 
     rvq._speed_orig_decode = orig

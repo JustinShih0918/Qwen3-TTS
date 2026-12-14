@@ -63,10 +63,9 @@ def main():
             r["deterministic"] = bool(torch.equal(a, b))
             r["in_range"] = bool((a >= 0).all() and (a[:, 1:] < 2048).all())
             if SK.active(s) and s["K"] < 15 and s["tail"] != "heads":
-                p = SK.usage_prior(SK.find_split_rvq(tts))
-                want = p.argmax(-1)[s["K"]:]
-                r["tail_is_prior_argmax"] = bool((a[:, 1 + s["K"]:] == want.view(1, -1)).all())
-            wavs, sr = tts.model.speech_tokenizer.decode([{"audio_codes": a.cuda()}])
+                want = SK.prior_tail_codes(SK.find_split_rvq(tts), s["K"])
+                r["tail_is_prior_argmax"] = bool((a.cpu()[:, 1 + s["K"]:] == want.view(1, -1)).all())
+            wavs, sr = tts.model.speech_tokenizer.decode([{"audio_codes": a.to("cuda")}])
             r["wav_finite"] = bool(np.isfinite(wavs[0]).all())
             r["wav_rms"] = float(np.sqrt(np.mean(wavs[0] ** 2)))
             # state rebuild: a larger bucket re-allocates graph state + _cp_seqlens

@@ -262,3 +262,20 @@ def test_decoder_patch(K, mode):
     assert torch.allclose(got, want, atol=1e-4)
     S.patch_decoder(tts, dict(K=15, dec="none"))                # restore
     assert torch.allclose(q.decode(codes), full, atol=1e-6)
+
+
+def test_prior_helpers_are_cpu_and_consistent():
+    """smoke.py compared CPU generated codes with a CUDA prior (device mismatch on the GPU host): the prior helpers
+    always return CPU tensors and the argmax agrees with the tail constants used by the generator."""
+    tts, q = tiny_tts()
+    p = S.usage_prior(q)
+    assert p.device.type == "cpu" and p.dtype == torch.float32 and tuple(p.shape) == (15, V)
+    assert torch.allclose(p.sum(-1), torch.ones(15), atol=1e-5)
+    for K in (1, 8, 14):
+        want = S.prior_tail_codes(q, K)
+        assert want.device.type == "cpu" and want.dtype == torch.long and tuple(want.shape) == (15 - K,)
+        assert torch.equal(want, p.argmax(-1)[K:])
+    g = fake_generator([])
+    emb_tail, codes_tail, logp = S.tail_constants(g, p[:, :V], dict(K=10, tail="prior"))
+    assert torch.equal(codes_tail.cpu(), S.prior_tail_codes(q, 10))
+    assert emb_tail.device == codes_tail.device == logp.device

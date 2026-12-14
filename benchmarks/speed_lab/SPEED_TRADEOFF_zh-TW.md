@@ -86,6 +86,13 @@ python benchmarks/speed_lab/tables.py frontier <timing_dir> <tv_speed.json> [qua
 ```
 上傳 `benchmarks/speed_lab/results/*`（wav 不用）。若 smoke 在 `T4tc` 失敗，先退回 `kopt+T4`（FMA）再比。
 
+## 6.1　更新（本機 smoke 第一輪）
+
+- 800f576 在本機 smoke：bf16、kopt、T4、T4tc、T4tc_qg 等通過；`K12p／K10p／K8p／K10z／T4tc+K12p／T4tc+K10p` 失敗，訊息為 `Expected all tensors to be on the same device, cuda:0 and cpu`。
+- **原因在 `smoke.py` 的檢查，不是在 `speed_knobs`**：smoke 把 CPU 上的生成 codes 與 tokenizer 所在 GPU 上的 usage prior argmax 相比。失敗發生在 prior/zero 的「tail code 檢查」那一行，之後的 wav 有限性、state rebuild、teacher forcing 檢查沒有執行，所以這 6 個 config 的那幾項仍待驗證。生成本身（兩次 CUDA graph 重放）已跑完。
+- 修正：`usage_prior` 一律回傳 CPU tensor，新增 `prior_tail_codes()`；各消費者（`mean_codeword`、`tail_constants`、decoder patch 的 `tail.to(device, dtype)`）都明確搬 device。其他 tensor 逐一檢查過，無同類問題。新增 1 個 CPU 測試（共 33 個）。
+- 請重跑 `run_speed.sh test`（只需要重跑 smoke）。
+
 ## 7　誠實的限制與下一步
 
 - 所有收益／風險為估算；若 K10p 實測速度低於估算（例如 PDL 重疊使每 pass 實際成本 <90 µs），優先序可能改變。

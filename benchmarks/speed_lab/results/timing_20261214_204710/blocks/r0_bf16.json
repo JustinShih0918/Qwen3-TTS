@@ -1,0 +1,164 @@
+{
+ "config": {
+  "name": "bf16",
+  "lab": "bf16",
+  "note": "team fast path BF16 (quality / TV reference)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "env": {},
+  "post_install": [],
+  "extra_pythonpath": []
+ },
+ "round": 0,
+ "env": {
+  "time": "2026-12-14 20:50:26",
+  "host": "50b277cd0a94",
+  "python": "3.12.3",
+  "harness_rev": "6a0c44e4733ea56a8e1fb36dba96f63aa0e22741-dirty",
+  "harness_fp": "5374e986fc04d5ab",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "6a0c44e4733ea56a8e1fb36dba96f63aa0e22741-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "38",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 0,
+  "hooks": []
+ },
+ "load_s": 3.3679622509989713,
+ "warmup_s": 4.951639317001536,
+ "qstore": null,
+ "qstore_sha256": null,
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.33392818399988755,
+   "t200": 1.2983261059998767
+  },
+  {
+   "seed": 101,
+   "t200": 1.3003189640003256,
+   "t50": 0.33131848700031696
+  },
+  {
+   "seed": 102,
+   "t50": 0.33225996300097904,
+   "t200": 1.2994257769987598
+  },
+  {
+   "seed": 103,
+   "t200": 1.2994063530004496,
+   "t50": 0.3311673829994106
+  },
+  {
+   "seed": 104,
+   "t50": 0.33216311300020607,
+   "t200": 1.3132296950007003
+  },
+  {
+   "seed": 105,
+   "t200": 1.2982547430001432,
+   "t50": 0.33101074200021685
+  },
+  {
+   "seed": 106,
+   "t50": 0.332186459998411,
+   "t200": 1.299129096998513
+  }
+ ],
+ "amortized_ms_per_frame": [
+  6.491630529999384,
+  6.501594820001628,
+  6.497128884993799,
+  6.497031765002248,
+  6.5661484750035015,
+  6.491273715000716,
+  6.495645484992565
+ ],
+ "marginal_ms_per_frame": [
+  6.429319479999928,
+  6.460003180000058,
+  6.447772093318538,
+  6.4549264666735935,
+  6.540443880003295,
+  6.448293339999509,
+  6.4462842466673465
+ ],
+ "fixed_overhead_ms": [
+  12.462209999891115,
+  8.318328000314068,
+  9.87135833505215,
+  8.421059665730922,
+  5.140919000041322,
+  8.596075000241399,
+  9.872247665043687
+ ],
+ "median": {
+  "amortized": 6.497031765002248,
+  "marginal": 6.448293339999509,
+  "fixed": 8.596075000241399
+ },
+ "peak_GiB": 2.0782155990600586,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 51,
+  "sm": {
+   "mean": 2903.294117647059,
+   "min": 2895.0,
+   "max": 2910.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 50.94117647058823,
+   "min": 49.0,
+   "max": 52.0
+  },
+  "power": {
+   "mean": 197.94843137254904,
+   "min": 194.84,
+   "max": 201.94
+  },
+  "util": {
+   "mean": 97.13725490196079,
+   "min": 93.0,
+   "max": 98.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

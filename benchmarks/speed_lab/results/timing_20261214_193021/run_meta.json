@@ -1,0 +1,507 @@
+{
+ "suite": {
+  "_doc": "speed_lab suite: speed-for-quality knobs on top of the kopt path (benchmarks/speed_lab/README / SPEED_TRADEOFF_zh-TW.md). Same harness as benchmarks/repro (run_suite.py --suite this file). Every config except bf16 = kopt_cp:install + speed_knobs:install; with no SPEED_* set speed_knobs is a no-op, so 'kopt' is identical to repro's cp4qad+h8+T8+koptT.",
+  "baseline": "bf16",
+  "repos": {
+   "base": "${REPO_BASE}"
+  },
+  "pythonpath": [
+   "${BENCH}/quant_lab",
+   "${BENCH}/cp_reuse_lab",
+   "${BENCH}/kopt_lab",
+   "${BENCH}/repro",
+   "${BENCH}/speed_lab"
+  ],
+  "cache_dir": "${BENCH}/repro/cache",
+  "timing": {
+   "rounds": 3,
+   "trials": 7,
+   "warmup": 3,
+   "frames_short": 50,
+   "frames_long": 200,
+   "text": "medium",
+   "seed0": 100,
+   "order_seed": 1,
+   "cooldown_s": 5,
+   "gap_s": 0,
+   "telemetry_interval_s": 0.2,
+   "block_timeout_s": 1200,
+   "quarantine_after_failures": 1
+  },
+  "e2e": {
+   "enabled": false,
+   "texts": [
+    "short",
+    "medium",
+    "long"
+   ],
+   "trials": 5,
+   "seed0": 100,
+   "chunk_frames": 4
+  },
+  "quality": {
+   "seedsets": [
+    "A",
+    "B",
+    "C"
+   ],
+   "utmos": false,
+   "score_args": [
+    "--offline",
+    "--asr-model",
+    "/home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "--speaker-model",
+    "/home/dev/.cache/huggingface/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+   ]
+  },
+  "report": {
+   "min_effect_pct": 1.5,
+   "pairs": [
+    [
+     "kopt+T4",
+     "kopt"
+    ],
+    [
+     "kopt+T4tc",
+     "kopt"
+    ],
+    [
+     "kopt+T4tc_qg",
+     "kopt"
+    ],
+    [
+     "kopt+K12p",
+     "kopt"
+    ],
+    [
+     "kopt+K10p",
+     "kopt"
+    ],
+    [
+     "kopt+K8p",
+     "kopt"
+    ],
+    [
+     "kopt+K10z",
+     "kopt"
+    ],
+    [
+     "kopt+K12h",
+     "kopt"
+    ],
+    [
+     "kopt+K10h",
+     "kopt"
+    ],
+    [
+     "kopt+X3@8",
+     "kopt"
+    ],
+    [
+     "kopt+X4@4",
+     "kopt"
+    ],
+    [
+     "kopt+T4tc+K12p",
+     "kopt"
+    ],
+    [
+     "kopt+T4tc+K10p",
+     "kopt"
+    ],
+    [
+     "kopt",
+     "bf16"
+    ]
+   ]
+  },
+  "configs": [
+   {
+    "name": "bf16",
+    "lab": "bf16",
+    "note": "team fast path BF16 (quality / TV reference)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "env": {},
+    "post_install": [],
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "current recommendation: CP QAD W4 + heads W8 + Talker W8, kopt P1-P6 (speed reference)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+T4",
+    "lab": "cp4qad+h8+T4qad",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "Talker W4 QAD through kv_gemv (FMA)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+T4tc",
+    "lab": "cp4qad+h8+T4qad",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "KOPT_TTC": "1"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "Talker W4 QAD, qkv/gu/down on the Tensor Core GEMV",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+T4tc_qg",
+    "lab": "cp4qad+h8+T4qad",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "KOPT_TTC": "1",
+     "KOPT_TTC_MATS": "qkv,gu"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "Talker W4 QAD, TC only qkv/gu (down FMA; NF4 thread hint)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+K12p",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_CP_PASSES": "12",
+     "SPEED_TAIL": "prior"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "CP codebooks 1..12, tail 13..15 = usage prior",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+K10p",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_CP_PASSES": "10",
+     "SPEED_TAIL": "prior"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+K8p",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_CP_PASSES": "8",
+     "SPEED_TAIL": "prior"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+K10z",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_CP_PASSES": "10",
+     "SPEED_TAIL": "zero"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "plain RVQ truncation (tail = 0 in feedback and decoder)",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+K12h",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_CP_PASSES": "12",
+     "SPEED_TAIL": "heads"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "tail heads on the hidden of pass 11",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+K10h",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_CP_PASSES": "10",
+     "SPEED_TAIL": "heads"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+X3@8",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_EXIT_LAYERS": "3",
+     "SPEED_EXIT_FROM": "8"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "early exit: passes 8..14 run layers 0..2",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+X4@4",
+    "lab": "cp4qad+h8+T8",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "SPEED_EXIT_LAYERS": "4",
+     "SPEED_EXIT_FROM": "4"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "early exit: passes 4..14 run layers 0..3",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+T4tc+K12p",
+    "lab": "cp4qad+h8+T4qad",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "KOPT_TTC": "1",
+     "SPEED_CP_PASSES": "12",
+     "SPEED_TAIL": "prior"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   },
+   {
+    "name": "kopt+T4tc+K10p",
+    "lab": "cp4qad+h8+T4qad",
+    "env": {
+     "KOPT_GEMV": "v128",
+     "KOPT_NW": "8",
+     "KOPT_PDL": "1",
+     "KOPT_SAMPLE": "cuda",
+     "KOPT_STEP0": "1",
+     "KOPT_TC": "1",
+     "KOPT_TTC": "1",
+     "SPEED_CP_PASSES": "10",
+     "SPEED_TAIL": "prior"
+    },
+    "post_install": [
+     "kopt_cp:install",
+     "speed_knobs:install"
+    ],
+    "note": "",
+    "enabled": true,
+    "mode": "fast",
+    "repo": "base",
+    "extra_pythonpath": []
+   }
+  ]
+ },
+ "configs": [
+  "bf16",
+  "kopt",
+  "kopt+T4",
+  "kopt+T4tc",
+  "kopt+T4tc_qg",
+  "kopt+K12p",
+  "kopt+K10p",
+  "kopt+K8p",
+  "kopt+K10z",
+  "kopt+K12h",
+  "kopt+K10h",
+  "kopt+X3@8",
+  "kopt+X4@4",
+  "kopt+T4tc+K12p",
+  "kopt+T4tc+K10p"
+ ],
+ "rounds": 3,
+ "started": "2026-12-14 19:31:07",
+ "env": {
+  "time": "2026-12-14 19:31:07",
+  "host": "db8152c828f3",
+  "python": "3.12.3",
+  "harness_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "harness_fp": "56541f63ff6e904b",
+  "repo_dir": null,
+  "repo_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "repo_fp": null,
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "37",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ }
+}

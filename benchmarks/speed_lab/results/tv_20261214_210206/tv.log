@@ -1,0 +1,24 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kopt                               test12/sampled  talker 0.0143 [0.0132,0.0153]  CP all 0.1567 gen 0.1567
+kopt                               test12/greedy   talker 0.0130 [0.0113,0.0147]  CP all 0.1589 gen 0.1589
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+T4tc_qg+K12h                  test12/sampled  talker 0.0626 [0.0566,0.0693]  CP all 0.2569 gen 0.2021 tail 0.4759
+kopt+T4tc_qg+K12h                  test12/greedy   talker 0.0599 [0.0555,0.0646]  CP all 0.2697 gen 0.2081 tail 0.5159
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+T4tc_qg+K10h                  test12/sampled  talker 0.0626 [0.0566,0.0693]  CP all 0.3115 gen 0.1944 tail 0.5458
+kopt+T4tc_qg+K10h                  test12/greedy   talker 0.0599 [0.0555,0.0646]  CP all 0.3273 gen 0.1984 tail 0.5851

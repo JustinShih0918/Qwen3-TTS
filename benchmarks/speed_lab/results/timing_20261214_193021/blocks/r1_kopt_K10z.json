@@ -1,0 +1,187 @@
+{
+ "config": {
+  "name": "kopt+K10z",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "10",
+   "SPEED_TAIL": "zero"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "plain RVQ truncation (tail = 0 in feedback and decoder)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 1,
+ "env": {
+  "time": "2026-12-14 19:44:37",
+  "host": "db8152c828f3",
+  "python": "3.12.3",
+  "harness_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "harness_fp": "56541f63ff6e904b",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "10",
+   "SPEED_TAIL": "zero"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "38",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 17.87950833799914,
+ "warmup_s": 1.85103585700017,
+ "qstore": "/home/dev/Qwen3-TTS/benchmarks/repro/cache/qstore_9dc6fb90da7c97d6.pt",
+ "qstore_sha256": "294b1f7f688120e8d96b5593907e04509e274fb0a3ad62aefc688f04ba56c306",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.10379648199887015,
+   "t200": 0.4007140100002289
+  },
+  {
+   "seed": 101,
+   "t200": 0.4004457139999431,
+   "t50": 0.10605073199985782
+  },
+  {
+   "seed": 102,
+   "t50": 0.10291686700111313,
+   "t200": 0.39888991199950397
+  },
+  {
+   "seed": 103,
+   "t200": 0.40006687700042676,
+   "t50": 0.10279037800137303
+  },
+  {
+   "seed": 104,
+   "t50": 0.10301307599911524,
+   "t200": 0.400917049999407
+  },
+  {
+   "seed": 105,
+   "t200": 0.39844229799928144,
+   "t50": 0.11043614099980914
+  },
+  {
+   "seed": 106,
+   "t50": 0.10278368999934173,
+   "t200": 0.39977198900123767
+  }
+ ],
+ "amortized_ms_per_frame": [
+  2.0035700500011444,
+  2.0022285699997155,
+  1.9944495599975198,
+  2.000334385002134,
+  2.004585249997035,
+  1.992211489996407,
+  1.9988599450061884
+ ],
+ "marginal_ms_per_frame": [
+  1.979450186675725,
+  1.962633213333902,
+  1.9731536333226054,
+  1.9818433266603581,
+  1.9860264933352785,
+  1.9200410466631486,
+  1.979921993345973
+ ],
+ "fixed_overhead_ms": [
+  4.8239726650839,
+  7.919071333162719,
+  4.25918533498286,
+  3.6982116683551283,
+  3.7117513323513265,
+  14.434088666651718,
+  3.787590332043081
+ ],
+ "median": {
+  "amortized": 2.000334385002134,
+  "marginal": 1.979450186675725,
+  "fixed": 4.25918533498286
+ },
+ "peak_GiB": 2.5542407035827637,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 16,
+  "sm": {
+   "mean": 2910.0,
+   "min": 2910.0,
+   "max": 2910.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 45.5625,
+   "min": 44.0,
+   "max": 46.0
+  },
+  "power": {
+   "mean": 162.408125,
+   "min": 144.47,
+   "max": 164.56
+  },
+  "util": {
+   "mean": 92.3125,
+   "min": 87.0,
+   "max": 96.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

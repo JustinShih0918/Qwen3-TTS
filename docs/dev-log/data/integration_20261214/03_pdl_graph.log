@@ -1,0 +1,19 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+done pdl0_graph
+done pdl1_graph
+done pdl1_eager
+short   greedy   seed 0: PDL on vs off first diff frame = None, graph vs eager = None
+short   greedy   seed 1: PDL on vs off first diff frame = None, graph vs eager = None
+short   greedy   seed 2: PDL on vs off first diff frame = None, graph vs eager = None
+short   sampled  seed 0: PDL on vs off first diff frame = None, graph vs eager = None
+short   sampled  seed 1: PDL on vs off first diff frame = None, graph vs eager = None
+short   sampled  seed 2: PDL on vs off first diff frame = None, graph vs eager = None
+medium  greedy   seed 0: PDL on vs off first diff frame = None, graph vs eager = None
+medium  greedy   seed 1: PDL on vs off first diff frame = None, graph vs eager = None
+medium  greedy   seed 2: PDL on vs off first diff frame = None, graph vs eager = None
+medium  sampled  seed 0: PDL on vs off first diff frame = None, graph vs eager = None
+medium  sampled  seed 1: PDL on vs off first diff frame = None, graph vs eager = None
+medium  sampled  seed 2: PDL on vs off first diff frame = None, graph vs eager = None
+-> results/pdl_graph.json
+PASS (PDL on == off, bit-identical codes)
+note: graph vs eager may legitimately differ only if a kernel's math differs between paths; it should be identical here.

@@ -1,0 +1,18 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8+koptT           amortized 2.382  marginal 2.355 ms/frame  fixed 5.5 ms  SM 2908 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 6.488  marginal 6.443 ms/frame  fixed 8.3 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] cp4qad+h8+T8                 amortized 3.240  marginal 3.195 ms/frame  fixed 8.8 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8                 amortized 3.233  marginal 3.192 ms/frame  fixed 9.1 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] cp4qad+h8+T8+koptT           amortized 2.388  marginal 2.358 ms/frame  fixed 4.6 ms  SM 2908 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16                         amortized 6.494  marginal 6.454 ms/frame  fixed 7.9 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] bf16                         amortized 6.488  marginal 6.445 ms/frame  fixed 8.6 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] cp4qad+h8+T8                 amortized 3.233  marginal 3.181 ms/frame  fixed 10.4 ms  SM 2902 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] cp4qad+h8+T8+koptT           amortized 2.380  marginal 2.360 ms/frame  fixed 4.1 ms  SM 2908 MHz  throttle 0%

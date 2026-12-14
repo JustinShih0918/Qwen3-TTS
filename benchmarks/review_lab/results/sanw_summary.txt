@@ -1,0 +1,8 @@
+fusedT initcheck cp_gemv_p pdl=1 exit=0 completed=yes watchdog=no | ========= ERROR SUMMARY: 0 errors
+fusedT initcheck cp_attn pdl=1 exit=0 completed=yes watchdog=no | ========= ERROR SUMMARY: 0 errors
+fusedT initcheck k_sample pdl=1 exit=0 completed=yes watchdog=no | ========= ERROR SUMMARY: 0 errors
+fusedT initcheck attn_split pdl=1 exit=0 completed=yes watchdog=no | ========= ERROR SUMMARY: 0 errors
+fusedT racecheck cp_gemv_p pdl=1 exit=0 completed=yes watchdog=no | ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+fusedT racecheck cp_attn pdl=1 exit=0 completed=yes watchdog=no | ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+fusedT racecheck k_sample pdl=1 exit=0 completed=yes watchdog=no | ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+fusedT racecheck attn_split pdl=1 exit=0 completed=yes watchdog=no | ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

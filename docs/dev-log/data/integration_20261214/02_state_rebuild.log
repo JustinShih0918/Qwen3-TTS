@@ -1,0 +1,9 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+base                                                         greedy   rebuilt=True identical=True first_diff=None
+base                                                         sampled  rebuilt=True identical=True first_diff=None
+fusedT                                                       greedy   rebuilt=True identical=True first_diff=None
+fusedT                                                       sampled  rebuilt=True identical=True first_diff=None
+koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 greedy   rebuilt=True identical=True first_diff=None
+koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1 sampled  rebuilt=True identical=True first_diff=None
+-> results/state_rebuild.json
+PASS

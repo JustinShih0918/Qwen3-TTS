@@ -1,0 +1,29 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+generated 96 code sequences in 45s
+codec_K14_prior      log-mel L1 1.00 dB  MR-STFT 2.81 dB
+codec_K14_zero       log-mel L1 1.00 dB  MR-STFT 2.81 dB
+codec_K12_prior      log-mel L1 1.43 dB  MR-STFT 3.50 dB
+codec_K12_zero       log-mel L1 1.43 dB  MR-STFT 3.50 dB
+codec_K10_prior      log-mel L1 1.84 dB  MR-STFT 4.05 dB
+codec_K10_zero       log-mel L1 1.84 dB  MR-STFT 4.05 dB
+codec_K8_prior       log-mel L1 2.34 dB  MR-STFT 4.66 dB
+codec_K8_zero        log-mel L1 2.34 dB  MR-STFT 4.66 dB
+codec_K6_prior       log-mel L1 3.13 dB  MR-STFT 5.54 dB
+codec_K6_zero        log-mel L1 3.13 dB  MR-STFT 5.54 dB
+codec_K4_prior       log-mel L1 4.36 dB  MR-STFT 6.53 dB
+codec_K4_zero        log-mel L1 4.36 dB  MR-STFT 6.53 dB

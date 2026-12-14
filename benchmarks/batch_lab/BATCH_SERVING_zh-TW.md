@@ -243,7 +243,7 @@ arch_lab 在 5070 Ti 上量了 graphed streaming Code2Wav（B = 1，`stream_grap
 
 ## 7　本機 GPU 執行計畫
 
-一鍵：`cd benchmarks/batch_lab && ./run_all.sh`（每個步驟透過 `run.sh` 取得共用的 `D:/Projects/PP/final/.gpu_lock`，owner 寫 `batch-thread`）。**時間是雲端估計，未量測。**
+一鍵：`cd benchmarks/batch_lab && ./run_all.sh`（每個步驟透過 `run.sh` 取得共用的 `../.gpu_lock`（repo 上一層），owner 寫 `batch-thread`）。**時間是雲端估計，未量測。**
 
 | 步驟 | 指令（`run_all.sh` 內） | 估計時間 | 通過標準 | 產出 |
 |---|---|---|---|---|

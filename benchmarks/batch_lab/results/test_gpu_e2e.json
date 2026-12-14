@@ -1,0 +1,51 @@
+{
+ "what": "e2e",
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "e2e": {
+  "row0_B2_vs_B1": {
+   "identical": true,
+   "first_mismatch_frame": null,
+   "frames": 60
+  },
+  "row0_B4_vs_B1": {
+   "identical": true,
+   "first_mismatch_frame": null,
+   "frames": 60
+  },
+  "row0_B8_vs_B1": {
+   "identical": true,
+   "first_mismatch_frame": null,
+   "frames": 60
+  },
+  "control_kopt_seed123_vs_seed124": {
+   "identical": false,
+   "first_mismatch_frame": 0,
+   "frames": 60,
+   "code_agreement": 0.02604166604578495,
+   "first_frame_code_agreement": 0.1875
+  },
+  "bs_B1_vs_kopt_B1_code_agreement": 0.2750000059604645,
+  "bs_tc_B1_vs_kopt": {
+   "identical": false,
+   "first_mismatch_frame": 6,
+   "frames": 60,
+   "code_agreement": 0.2750000059604645,
+   "first_frame_code_agreement": 1.0
+  },
+  "bs_W8kv_B1_vs_kopt": {
+   "identical": true,
+   "first_mismatch_frame": null,
+   "frames": 60,
+   "code_agreement": 1.0,
+   "first_frame_code_agreement": 1.0
+  },
+  "bs_W4kv_W8kv_B1_vs_kopt": {
+   "identical": false,
+   "first_mismatch_frame": 0,
+   "frames": 60,
+   "code_agreement": 0.12916666269302368,
+   "first_frame_code_agreement": 0.9375
+  }
+ }
+}

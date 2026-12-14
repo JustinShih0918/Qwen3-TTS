@@ -1,0 +1,54 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] kopt+T4tc_qg                 amortized 2.066  marginal 2.040 ms/frame  fixed 4.4 ms  SM 2906 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+K10h                    amortized 2.027  marginal 1.994 ms/frame  fixed 6.3 ms  SM 2910 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] kopt                         amortized 2.383  marginal 2.354 ms/frame  fixed 5.7 ms  SM 2907 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+T4tc_qg+K12h            amortized 1.833  marginal 1.809 ms/frame  fixed 4.6 ms  SM 2906 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 6.497  marginal 6.448 ms/frame  fixed 8.6 ms  SM 2903 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+K12h                    amortized 2.184  marginal 2.150 ms/frame  fixed 6.9 ms  SM 2910 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+T4tc_qg+K10h            amortized 1.694  marginal 1.671 ms/frame  fixed 5.5 ms  SM 2907 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+K12h                    amortized 2.192  marginal 2.170 ms/frame  fixed 4.6 ms  SM 2910 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+K10h                    amortized 2.031  marginal 2.000 ms/frame  fixed 5.2 ms  SM 2910 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] kopt+T4tc_qg                 amortized 2.065  marginal 2.029 ms/frame  fixed 5.6 ms  SM 2905 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+T4tc_qg+K12h            amortized 1.833  marginal 1.806 ms/frame  fixed 5.0 ms  SM 2906 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] kopt                         amortized 2.401  marginal 2.361 ms/frame  fixed 6.6 ms  SM 2909 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16                         amortized 6.489  marginal 6.440 ms/frame  fixed 11.7 ms  SM 2901 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+T4tc_qg+K10h            amortized 1.691  marginal 1.660 ms/frame  fixed 5.5 ms  SM 2906 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r2] kopt+T4tc_qg+K12h            amortized 1.833  marginal 1.798 ms/frame  fixed 5.9 ms  SM 2905 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] kopt+T4tc_qg                 amortized 2.062  marginal 2.032 ms/frame  fixed 6.0 ms  SM 2909 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] bf16                         amortized 6.489  marginal 6.438 ms/frame  fixed 9.1 ms  SM 2904 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r2] kopt                         amortized 2.396  marginal 2.360 ms/frame  fixed 7.6 ms  SM 2909 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r2] kopt+K12h                    amortized 2.191  marginal 2.155 ms/frame  fixed 7.5 ms  SM 2910 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r2] kopt+T4tc_qg+K10h            amortized 1.693  marginal 1.667 ms/frame  fixed 5.3 ms  SM 2909 MHz  throttle 0%
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r2] kopt+K10h                    amortized 2.027  marginal 1.998 ms/frame  fixed 5.7 ms  SM 2910 MHz  throttle 0%

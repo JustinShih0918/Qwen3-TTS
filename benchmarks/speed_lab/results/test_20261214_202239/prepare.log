@@ -1,0 +1,21 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+$ /opt/venv/bin/python /home/dev/Qwen3-TTS/benchmarks/repro/prepare.py --suite /home/dev/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --cache /home/dev/Qwen3-TTS/benchmarks/repro/cache --only bf16,kopt,kopt+T4,kopt+T4tc,kopt+T4tc_qg,kopt+K12p,kopt+K10p,kopt+K8p,kopt+K10z,kopt+K12h,kopt+K10h,kopt+X3@8,kopt+X4@4,kopt+T4tc+K12p,kopt+T4tc+K10p,kopt+T4tc_qg+K12h,kopt+T4tc_qg+K10h
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+calibration Grams: 148 matrices, 21s
+kopt: 148 matrices -> qstore_9dc6fb90da7c97d6.pt (17s)
+kopt+T4: 148 matrices -> qstore_83337805842fded4.pt (5s)
+index: /home/dev/Qwen3-TTS/benchmarks/repro/cache/index.json

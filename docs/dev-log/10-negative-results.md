@@ -1,13 +1,13 @@
 # 負面結果與不採用的方向（避免重做）
 
 > [← 回到總覽](README.md) · 指標與 benchmark 定義見 [00-metrics.md](00-metrics.md) · 圖例：**↓** 越低越好、**↑** 越高越好；▼／▲ 為相對基準的變化；🟢／🔴 僅在 95% CI 不含 0 且 |變化| ≥ 1% 時標示，否則 **≈**。證據等級：【實測】【重析】【估算】【推論】【待 GPU】。
-> 研究分支（`review/*`、`exp/*`）已從 origin 刪除並存於備份 bundle，還原方式見 [branches-and-backups.md](branches-and-backups.md)。
+> 12/14 起所有研究線（除 NF4）都已併入 `cp-opt`，程式在 `benchmarks/<lab>/`；分支對照見 [branches-and-backups.md](branches-and-backups.md)。
 
-**狀態**：✅ 負面結果（不採用）｜NF4 程式在備份分支 `exp/nf4-lut-gemv` `279e171`
+**狀態**：✅ 負面結果（不採用）｜NF4 程式**不併入 `cp-opt`**，只在備份 bundle 的 `exp/nf4-lut-gemv` `279e171`
 
 ## NF4 LUT GEMV（G 線，不採用）
 
-**報告**：`benchmarks/quant_lab/docs/NF4_LUT_GEMV_zh-TW.md` §11。已刪除的分支 `63b8d0d`（實作）、`279e171`（結果與報告）。
+**報告**：`benchmarks/quant_lab/docs/NF4_LUT_GEMV_zh-TW.md` §11。報告與程式只在備份 bundle（`63b8d0d` 實作、`279e171` 結果與報告），還原見 [branches-and-backups](branches-and-backups.md)。
 
 | 項目 | 結果【實測】 |
 |---|---|

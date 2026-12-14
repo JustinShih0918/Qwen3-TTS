@@ -1,0 +1,18 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+bs {"cp_tv": 0.415375828945331, "cp_argmax": 0.4243164658546448, "talker_tv": 0.014952433863696848, "talker_argmax": 0.9965457916259766, "cp_tv_p99_max": 0.736021220401243} {"cp_tv": 0.41544058051022886, "cp_argmax": 0.4236183790636312, "talker_tv": 0.015783402828681212, "talker_argmax": 0.996556140573445}
+bs-kv:BS_W8=kv {"cp_tv": 0.4151807865292065, "cp_argmax": 0.4251309037208557, "talker_tv": 0.014734119431354598, "talker_argmax": 0.9896373152732849, "cp_tv_p99_max": 0.7379520478594987} {"cp_tv": 0.4152834530778964, "cp_argmax": 0.42454915848702035, "talker_tv": 0.015557303721009129, "talker_argmax": 0.9896504540926083}

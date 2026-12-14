@@ -16,7 +16,7 @@ benchmarks/repro/run_all.sh summarize --out benchmarks/repro/results/run_X # 只
 
 - 需要：Docker（GPU）、image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（含 checkpoint `85e237c…`，品質評分另需 Whisper-large-v3-turbo 與 WavLM-base-plus-sv）。
 - `run_all.sh` 會取得共用 GPU 鎖（預設在 repo 上一層的 `.gpu_lock`，可用 `GPU_LOCK` 覆寫），把整個 repo 掛到容器的 `/home/dev/Qwen3-TTS`，被測程式就是這個 checkout（`qwen_tts/` 自 `100ee98` 起未改動）。
-- QAD 權重不在 git：預設從 `../quant_lab/results`（相對 repo 上一層，也就是 `D:/Projects/PP/final/quant_lab/results`）掛載，可用 `QAD_QSTORE_DIR` 覆寫；沒有就跑 `quant_lab/qad_repro.sh`。
+- QAD 權重不在 git：預設從 `../quant_lab/results`（相對 repo 上一層）掛載，可用 `QAD_QSTORE_DIR` 覆寫；沒有就跑 `quant_lab/qad_repro.sh`。
 - `--out`、`--suite` 的相對路徑一律相對於 **repo root** 解析（與上面的範例一致），與從哪個目錄執行無關。
 - 輸出：`results/run_*/`，包含 `blocks/r{round}_{config}.json`（原始 trials、telemetry、環境）、`summary.md`、`summary.json`、`run_meta.json`、`timing.log`、`tv/`、`quality/`。
 

@@ -1,0 +1,53 @@
+{
+ "short/greedy/seed0": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "short/greedy/seed1": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "short/greedy/seed2": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "short/sampled/seed0": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "short/sampled/seed1": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "short/sampled/seed2": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "medium/greedy/seed0": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "medium/greedy/seed1": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "medium/greedy/seed2": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "medium/sampled/seed0": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "medium/sampled/seed1": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "medium/sampled/seed2": {
+  "pdl_on_vs_off": null,
+  "graph_vs_eager": null
+ },
+ "time": "2026-12-14 20:18:38",
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128"
+}

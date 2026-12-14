@@ -1,0 +1,6 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kernels {'failures': 0, 'worst_rel_err': {"('tc', 'W4')": 0.0032251339871436357, "('kv', 'W4')": 0.0030339527875185013, "('tc', 'W8')": 0.0031221266835927963, "('kv', 'W8')": 0.0033885128796100616}, 'rows': [{'w': 'cp.qkv', 'kind': 'tc', 'bm': 1, 'pro': 1, 'rel_err': 0.0018602311611175537, 'cos': 0.9999986886978149, 'xout_exact': True}, {'w': 'cp.qkv', 'kind': 'tc', 'bm': 2, 'pro': 1, 'rel_err': 0 …(truncated)
+attn {'cpb_attn_exact': True, 'cpb_attn_pre_exact': True, 'talkb_attn_exact': True, 'counters_reset': True}
+sample {'trials': 2000, 'rows': 8, 'token_mismatches': 0, 'emb_or_xout_mismatches': 0}
+e2e {'row0_B2_vs_B1': {'identical': True, 'first_mismatch_frame': None, 'frames': 60}, 'row0_B4_vs_B1': {'identical': True, 'first_mismatch_frame': None, 'frames': 60}, 'row0_B8_vs_B1': {'identical': True, 'first_mismatch_frame': None, 'frames': 60}, 'control_kopt_seed123_vs_seed124': {'identical': False, 'first_mismatch_frame': 0, 'frames': 60, 'code_agreement': 0.02604166604578495, 'first_frame_ …(truncated)
+graph_equals_eager {'B1': True, 'B2': True, 'B4': True, 'B8': True}

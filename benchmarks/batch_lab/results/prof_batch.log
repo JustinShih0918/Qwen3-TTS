@@ -1,0 +1,20 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+1 {"gpu_ms_per_step": 5.3154, "wall_ms_per_frame_incl_prefill": 2.3342, "ms_per_step": {"gemv_cuda_core": 2.5703, "gemv_tc": 1.5397, "attention": 0.9466, "sampler": 0.1765, "other": 0.0418, "cublas": 0.0382, "norm": 0.0024}, "kernels_per_step": {"other": 37.5, "cublas": 2.9, "norm": 2.0, "gemv_cuda_core": 203.0, "sampler": 16.0, "gemv_tc": 225.0, "attention": 103.0}}
+2 {"gpu_ms_per_step": 6.1734, "wall_ms_per_frame_incl_prefill": 2.6198, "ms_per_step": {"gemv_tc": 4.7209, "attention": 1.127, "sampler": 0.1959, "cublas": 0.0753, "other": 0.046, "norm": 0.0083}, "kernels_per_step": {"other": 39.1, "cublas": 5.9, "norm": 2.9, "gemv_tc": 428.0, "sampler": 16.0, "attention": 103.0}}
+4 {"gpu_ms_per_step": 7.2151, "wall_ms_per_frame_incl_prefill": 3.3133, "ms_per_step": {"gemv_tc": 5.47, "attention": 1.3088, "sampler": 0.2231, "cublas": 0.1502, "other": 0.0502, "norm": 0.0129}, "kernels_per_step": {"other": 42.2, "cublas": 11.7, "norm": 4.8, "gemv_tc": 428.0, "sampler": 16.0, "attention": 103.0}}
+8 {"gpu_ms_per_step": 8.3924, "wall_ms_per_frame_incl_prefill": 4.5187, "ms_per_step": {"gemv_tc": 6.5201, "attention": 1.2083, "cublas": 0.2995, "sampler": 0.2828, "other": 0.0585, "norm": 0.0231}, "kernels_per_step": {"other": 48.6, "cublas": 23.5, "norm": 8.6, "gemv_tc": 428.0, "sampler": 16.0, "attention": 103.0}}

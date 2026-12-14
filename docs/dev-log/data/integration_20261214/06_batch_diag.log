@@ -1,0 +1,5 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+control kopt again {"cp": {"total": 600, "exact": 600, "len_ref": 600, "len_got": 600}, "talker": {"total": 41, "exact": 41, "len_ref": 41, "len_got": 41}}
+bs W8=kv {"cp": {"total": 600, "exact": 600, "len_ref": 600, "len_got": 600}, "talker": {"total": 41, "exact": 41, "len_ref": 41, "len_got": 41}}
+bs default (tc8b) {"cp": {"total": 600, "exact": 15, "len_ref": 600, "len_got": 600, "first_diff": {"index": 15, "frame": 1, "step": 0, "max_abs_diff": 0.25, "max_abs_diff_overall": 0.75}, "differing_per_step": {"0": 39, "1": 39, "2": 39, "3": 39, "4": 39, "5": 39, "6": 39, "7": 39, "8": 39, "9": 39, "10": 39, "11": 39, "12": 39, "13": 39, "14": 39}, "differing_per_frame": {"1": 15, "2": 15, "3":  …(truncated)
+bs W8=kv again {"cp": {"total": 600, "exact": 600, "len_ref": 600, "len_got": 600}, "talker": {"total": 41, "exact": 41, "len_ref": 41, "len_got": 41}}

@@ -1,0 +1,187 @@
+{
+ "config": {
+  "name": "kopt+K8p",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "8",
+   "SPEED_TAIL": "prior"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 2,
+ "env": {
+  "time": "2026-12-14 19:51:40",
+  "host": "db8152c828f3",
+  "python": "3.12.3",
+  "harness_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "harness_fp": "56541f63ff6e904b",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "8",
+   "SPEED_TAIL": "prior"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "36",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 17.866461068000717,
+ "warmup_s": 1.8095081319988822,
+ "qstore": "/home/dev/Qwen3-TTS/benchmarks/repro/cache/qstore_9dc6fb90da7c97d6.pt",
+ "qstore_sha256": "294b1f7f688120e8d96b5593907e04509e274fb0a3ad62aefc688f04ba56c306",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.10678879999977653,
+   "t200": 0.3640841010001168
+  },
+  {
+   "seed": 101,
+   "t200": 0.36411267099902034,
+   "t50": 0.0941248250001081
+  },
+  {
+   "seed": 102,
+   "t50": 0.09678199000154564,
+   "t200": 0.3626750970015564
+  },
+  {
+   "seed": 103,
+   "t200": 0.3649429039996903,
+   "t50": 0.09422991199971875
+  },
+  {
+   "seed": 104,
+   "t50": 0.09806535899951996,
+   "t200": 0.36365551900053106
+  },
+  {
+   "seed": 105,
+   "t200": 0.36312112499945215,
+   "t50": 0.0951643120006338
+  },
+  {
+   "seed": 106,
+   "t50": 0.09389030600141268,
+   "t200": 0.36270122499990975
+  }
+ ],
+ "amortized_ms_per_frame": [
+  1.820420505000584,
+  1.8205633549951017,
+  1.8133754850077821,
+  1.8247145199984516,
+  1.8182775950026553,
+  1.8156056249972607,
+  1.8135061249995488
+ ],
+ "marginal_ms_per_frame": [
+  1.715302006668935,
+  1.7999189733260816,
+  1.7726207133334053,
+  1.8047532799998105,
+  1.7706010666734073,
+  1.7863787533254558,
+  1.7920727933233138
+ ],
+ "fixed_overhead_ms": [
+  21.023699666329776,
+  4.1288763338040155,
+  8.150954334875365,
+  3.992247999728221,
+  9.535305665849592,
+  5.845374334361011,
+  4.286666335246991
+ ],
+ "median": {
+  "amortized": 1.8182775950026553,
+  "marginal": 1.7863787533254558,
+  "fixed": 5.845374334361011
+ },
+ "peak_GiB": 2.5542454719543457,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 15,
+  "sm": {
+   "mean": 2910.9333333333334,
+   "min": 2910.0,
+   "max": 2917.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 44.86666666666667,
+   "min": 44.0,
+   "max": 46.0
+  },
+  "power": {
+   "mean": 160.05733333333333,
+   "min": 143.48,
+   "max": 163.63
+  },
+  "util": {
+   "mean": 91.8,
+   "min": 86.0,
+   "max": 95.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

@@ -1,0 +1,4 @@
+========= COMPUTE-SANITIZER
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+san_driver done fusedT
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

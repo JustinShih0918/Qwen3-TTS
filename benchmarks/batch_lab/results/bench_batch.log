@@ -1,0 +1,67 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+round 0 bf16                     B=1  step 5.747 ms    174.0 frames/s  fixed 36.3 ms  peak 2.08 GiB
+round 0 bf16                     B=2  step 7.012 ms    285.2 frames/s  fixed 33.5 ms  peak 2.11 GiB
+round 0 bf16                     B=4  step 7.346 ms    544.5 frames/s  fixed 29.7 ms  peak 2.18 GiB
+round 0 bf16                     B=8  step 7.681 ms   1041.5 frames/s  fixed 37.2 ms  peak 2.31 GiB
+round 0 q                        B=1  step 2.725 ms    366.9 frames/s  fixed 26.0 ms  peak 2.59 GiB
+round 0 q                        B=2  step 5.363 ms    373.0 frames/s  fixed 10.9 ms  peak 2.63 GiB
+round 0 q                        B=4  step 7.356 ms    543.8 frames/s  fixed 28.4 ms  peak 2.70 GiB
+round 0 q                        B=8  step 7.683 ms   1041.3 frames/s  fixed 39.7 ms  peak 2.82 GiB
+round 0 bsk                      B=1  step 1.998 ms    500.4 frames/s  fixed 16.9 ms  peak 3.15 GiB
+round 0 bsk                      B=2  step 2.284 ms    875.5 frames/s  fixed 14.1 ms  peak 3.18 GiB
+round 0 bsk                      B=4  step 2.789 ms   1434.1 frames/s  fixed 22.9 ms  peak 3.24 GiB
+round 0 bsk                      B=8  step 3.792 ms   2109.7 frames/s  fixed 38.6 ms  peak 3.36 GiB
+round 0 bsk-kv:BS_W8=kv          B=1  step 1.978 ms    505.6 frames/s  fixed 16.8 ms  peak 4.54 GiB
+round 0 bsk-kv:BS_W8=kv          B=2  step 2.338 ms    855.5 frames/s  fixed 12.1 ms  peak 3.16 GiB
+round 0 bsk-kv:BS_W8=kv          B=4  step 2.819 ms   1419.1 frames/s  fixed 22.7 ms  peak 3.22 GiB
+round 0 bsk-kv:BS_W8=kv          B=8  step 4.256 ms   1879.9 frames/s  fixed 34.7 ms  peak 3.34 GiB
+round 1 bf16                     B=1  step 5.666 ms    176.5 frames/s  fixed 36.6 ms  peak 3.99 GiB
+round 1 bf16                     B=2  step 6.923 ms    288.9 frames/s  fixed 35.3 ms  peak 2.64 GiB
+round 1 bf16                     B=4  step 7.338 ms    545.1 frames/s  fixed 28.5 ms  peak 2.71 GiB
+round 1 bf16                     B=8  step 7.675 ms   1042.4 frames/s  fixed 38.6 ms  peak 2.83 GiB
+round 1 q                        B=1  step 2.726 ms    366.9 frames/s  fixed 26.3 ms  peak 3.13 GiB
+round 1 q                        B=2  step 5.377 ms    371.9 frames/s  fixed 12.0 ms  peak 3.17 GiB
+round 1 q                        B=4  step 7.348 ms    544.3 frames/s  fixed 29.8 ms  peak 3.23 GiB
+round 1 q                        B=8  step 7.692 ms   1040.0 frames/s  fixed 38.4 ms  peak 3.36 GiB
+round 1 bsk                      B=1  step 2.011 ms    497.3 frames/s  fixed 17.1 ms  peak 3.20 GiB
+round 1 bsk                      B=2  step 2.268 ms    881.9 frames/s  fixed 13.9 ms  peak 3.23 GiB
+round 1 bsk                      B=4  step 2.732 ms   1464.0 frames/s  fixed 24.2 ms  peak 3.29 GiB
+round 1 bsk                      B=8  step 3.734 ms   2142.6 frames/s  fixed 39.0 ms  peak 3.41 GiB
+round 1 bsk-kv:BS_W8=kv          B=1  step 1.956 ms    511.3 frames/s  fixed 16.8 ms  peak 4.59 GiB
+round 1 bsk-kv:BS_W8=kv          B=2  step 2.325 ms    860.4 frames/s  fixed 13.4 ms  peak 3.21 GiB
+round 1 bsk-kv:BS_W8=kv          B=4  step 2.866 ms   1395.7 frames/s  fixed 22.6 ms  peak 3.27 GiB
+round 1 bsk-kv:BS_W8=kv          B=8  step 4.302 ms   1859.6 frames/s  fixed 34.6 ms  peak 3.38 GiB
+
+| mode | B | ms/step ↓ | frames/s ↑ | RTF/req ↓ | fixed ms ↓ | peak GiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| bf16 | 1 | 5.706 | 175 | 0.0713 | 36.5 | 3.99 |
+| bf16 | 2 | 6.968 | 287 | 0.0871 | 34.4 | 2.64 |
+| bf16 | 4 | 7.342 | 545 | 0.0918 | 29.1 | 2.71 |
+| bf16 | 8 | 7.678 | 1042 | 0.0960 | 37.9 | 2.83 |
+| q | 1 | 2.726 | 367 | 0.0341 | 26.1 | 3.13 |
+| q | 2 | 5.370 | 372 | 0.0671 | 11.4 | 3.17 |
+| q | 4 | 7.352 | 544 | 0.0919 | 29.1 | 3.23 |
+| q | 8 | 7.687 | 1041 | 0.0961 | 39.0 | 3.36 |
+| bsk | 1 | 2.005 | 499 | 0.0251 | 17.0 | 3.20 |
+| bsk | 2 | 2.276 | 879 | 0.0285 | 14.0 | 3.23 |
+| bsk | 4 | 2.761 | 1449 | 0.0345 | 23.5 | 3.29 |
+| bsk | 8 | 3.763 | 2126 | 0.0470 | 38.8 | 3.41 |
+| bsk-kv:BS_W8=kv | 1 | 1.967 | 508 | 0.0246 | 16.8 | 4.59 |
+| bsk-kv:BS_W8=kv | 2 | 2.331 | 858 | 0.0291 | 12.7 | 3.21 |
+| bsk-kv:BS_W8=kv | 4 | 2.842 | 1407 | 0.0355 | 22.6 | 3.27 |
+| bsk-kv:BS_W8=kv | 8 | 4.279 | 1870 | 0.0535 | 34.7 | 3.38 |

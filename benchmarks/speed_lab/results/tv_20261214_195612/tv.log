@@ -1,0 +1,54 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kopt                               test12/sampled  talker 0.0143 [0.0132,0.0153]  CP all 0.1567 gen 0.1567
+kopt                               test12/greedy   talker 0.0130 [0.0113,0.0147]  CP all 0.1589 gen 0.1589
+kopt+T4                            test12/sampled  talker 0.0618 [0.0560,0.0680]  CP all 0.2134 gen 0.2134
+kopt+T4                            test12/greedy   talker 0.0602 [0.0557,0.0650]  CP all 0.2223 gen 0.2223
+kopt+T4tc                          test12/sampled  talker 0.0626 [0.0566,0.0690]  CP all 0.2134 gen 0.2134
+kopt+T4tc                          test12/greedy   talker 0.0596 [0.0551,0.0648]  CP all 0.2222 gen 0.2222
+kopt+T4tc_qg                       test12/sampled  talker 0.0626 [0.0566,0.0693]  CP all 0.2133 gen 0.2133
+kopt+T4tc_qg                       test12/greedy   talker 0.0599 [0.0555,0.0646]  CP all 0.2221 gen 0.2221
+[speed_knobs] {'K': 12, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+K12p                          test12/sampled  talker 0.0451 [0.0411,0.0498]  CP all 0.3359 gen 0.1865 tail 0.9335
+kopt+K12p                          test12/greedy   talker 0.0392 [0.0348,0.0431]  CP all 0.3388 gen 0.1910 tail 0.9304
+[speed_knobs] {'K': 10, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+K10p                          test12/sampled  talker 0.0635 [0.0594,0.0675]  CP all 0.4604 gen 0.2223 tail 0.9368
+kopt+K10p                          test12/greedy   talker 0.0556 [0.0494,0.0610]  CP all 0.4615 gen 0.2254 tail 0.9335
+[speed_knobs] {'K': 8, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+K8p                           test12/sampled  talker 0.0897 [0.0845,0.0959]  CP all 0.5888 gen 0.2829 tail 0.9385
+kopt+K8p                           test12/greedy   talker 0.0756 [0.0670,0.0833]  CP all 0.5840 gen 0.2767 tail 0.9352
+[speed_knobs] {'K': 10, 'tail': 'zero', 'dec': 'zero', 'L': 5, 'j0': 15}
+kopt+K10z                          test12/sampled  talker 0.0834 [0.0768,0.0903]  CP all 0.4844 gen 0.2581 tail 0.9368
+kopt+K10z                          test12/greedy   talker 0.0716 [0.0647,0.0779]  CP all 0.4874 gen 0.2644 tail 0.9335
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+K12h                          test12/sampled  talker 0.0143 [0.0132,0.0153]  CP all 0.2061 gen 0.1442 tail 0.4536
+kopt+K12h                          test12/greedy   talker 0.0130 [0.0113,0.0147]  CP all 0.2139 gen 0.1438 tail 0.4943
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+K10h                          test12/sampled  talker 0.0143 [0.0132,0.0153]  CP all 0.2669 gen 0.1357 tail 0.5293
+kopt+K10h                          test12/greedy   talker 0.0130 [0.0113,0.0147]  CP all 0.2790 gen 0.1336 tail 0.5698
+[speed_knobs] {'K': 15, 'tail': 'prior', 'dec': 'none', 'L': 3, 'j0': 8}
+kopt+X3@8                          test12/sampled  talker 0.0143 [0.0132,0.0153]  CP all 0.5204 gen 0.5204
+kopt+X3@8                          test12/greedy   talker 0.0130 [0.0113,0.0147]  CP all 0.5180 gen 0.5180
+[speed_knobs] {'K': 15, 'tail': 'prior', 'dec': 'none', 'L': 4, 'j0': 4}
+kopt+X4@4                          test12/sampled  talker 0.0143 [0.0132,0.0153]  CP all 0.7108 gen 0.7108
+kopt+X4@4                          test12/greedy   talker 0.0130 [0.0113,0.0147]  CP all 0.7064 gen 0.7064
+[speed_knobs] {'K': 12, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+T4tc+K12p                     test12/sampled  talker 0.0761 [0.0685,0.0848]  CP all 0.3716 gen 0.2311 tail 0.9335
+kopt+T4tc+K12p                     test12/greedy   talker 0.0721 [0.0656,0.0782]  CP all 0.3777 gen 0.2395 tail 0.9304
+[speed_knobs] {'K': 10, 'tail': 'prior', 'dec': 'prior', 'L': 5, 'j0': 15}
+kopt+T4tc+K10p                     test12/sampled  talker 0.0863 [0.0797,0.0941]  CP all 0.4827 gen 0.2556 tail 0.9368
+kopt+T4tc+K10p                     test12/greedy   talker 0.0805 [0.0733,0.0876]  CP all 0.4857 gen 0.2619 tail 0.9335

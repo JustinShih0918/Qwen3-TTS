@@ -1,0 +1,18 @@
+== benchmarks/speed_lab/tests
+.................................                                        [100%]
+33 passed in 7.54s
+== benchmarks/batch_lab/tests
+...............................                                          [100%]
+31 passed in 120.74s (0:02:00)
+== benchmarks/prefill_lab/tests
+...................                                                      [100%]
+19 passed in 14.65s
+== benchmarks/arch_lab/tests
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 3.83s
+== benchmarks/repro/tests
+.........                                                                [100%]
+9 passed in 4.00s
+== tests/review
+FAILED tests/review/test_fast_kernels_review.py::test_sample_topk_rows_and_calls_independent
+4 failed, 53 passed in 2.58s

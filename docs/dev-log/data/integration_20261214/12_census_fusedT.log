@@ -1,0 +1,25 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kv_gemv          launches=     0 names=  0 <-- NEVER LAUNCHED: its sanitizer 0 errors is vacuous
+kv_gemv2         launches=     0 names=  0 <-- NEVER LAUNCHED: its sanitizer 0 errors is vacuous
+tc_gemv          launches=     0 names=  0 <-- NEVER LAUNCHED: its sanitizer 0 errors is vacuous
+cp_attn          launches=   210 names=  1 
+cp_attn_pre      launches=     0 names=  0 <-- NEVER LAUNCHED: its sanitizer 0 errors is vacuous
+attn_split       launches=    84 names=  1 
+k_sample         launches=     0 names=  0 <-- NEVER LAUNCHED: its sanitizer 0 errors is vacuous
+k_add_rmsnorm    launches=     3 names=  1 
+cp_gemv          launches=  1345 names=  2 
+cp_gemv_p        launches=  1218 names=  1 
+most frequent kernels:
+    1218 cp_gemv_p
+     210 cp_attn
+     127 cp_gemv
+      86 _add_rmsnorm_kernel
+      84 void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8>(cutlass_80_wmma_te
+      84 attn_split
+      65 Memcpy DtoD (Device -> Device)
+      60 void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, -2>(at:
+      60 void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace):
+      56 void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __n
+      49 _sample_topk_kernel
+      43 _qk_norm_rope_kernel
+-> results/kernel_census.json

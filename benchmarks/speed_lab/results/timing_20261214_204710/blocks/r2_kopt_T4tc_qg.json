@@ -1,0 +1,187 @@
+{
+ "config": {
+  "name": "kopt+T4tc_qg",
+  "lab": "cp4qad+h8+T4qad",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "KOPT_TTC": "1",
+   "KOPT_TTC_MATS": "qkv,gu"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "Talker W4 QAD, TC only qkv/gu (down FMA; NF4 thread hint)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 2,
+ "env": {
+  "time": "2026-12-14 20:56:36",
+  "host": "50b277cd0a94",
+  "python": "3.12.3",
+  "harness_rev": "6a0c44e4733ea56a8e1fb36dba96f63aa0e22741-dirty",
+  "harness_fp": "5374e986fc04d5ab",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "6a0c44e4733ea56a8e1fb36dba96f63aa0e22741-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "KOPT_TTC": "1",
+   "KOPT_TTC_MATS": "qkv,gu"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P5",
+   "temperature.gpu": "36",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 16.317121091000445,
+ "warmup_s": 2.3620641990000877,
+ "qstore": "/home/dev/Qwen3-TTS/benchmarks/repro/cache/qstore_83337805842fded4.pt",
+ "qstore_sha256": "f1602e020ad14d9fbda303e83ad2909d8bb9cdc2da7dcb9dee80746d46b2e18a",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.10758711700145795,
+   "t200": 0.41234022400021786
+  },
+  {
+   "seed": 101,
+   "t200": 0.41185773799952585,
+   "t50": 0.11207613600163313
+  },
+  {
+   "seed": 102,
+   "t50": 0.10700429600001371,
+   "t200": 0.4136417989993788
+  },
+  {
+   "seed": 103,
+   "t200": 0.4110950379999849,
+   "t50": 0.1076012819994503
+  },
+  {
+   "seed": 104,
+   "t50": 0.10647878000054334,
+   "t200": 0.4143655359985132
+  },
+  {
+   "seed": 105,
+   "t200": 0.41237521000039123,
+   "t50": 0.10960145700119028
+  },
+  {
+   "seed": 106,
+   "t50": 0.10595341699990968,
+   "t200": 0.41177454000171565
+  }
+ ],
+ "amortized_ms_per_frame": [
+  2.0617011200010893,
+  2.0592886899976293,
+  2.068208994996894,
+  2.0554751899999246,
+  2.071827679992566,
+  2.061876050001956,
+  2.0588727000085782
+ ],
+ "marginal_ms_per_frame": [
+  2.031687379991733,
+  1.998544013319285,
+  2.044250019995767,
+  2.023291706670231,
+  2.0525783733197995,
+  2.01849168666134,
+  2.0388074866787065
+ ],
+ "fixed_overhead_ms": [
+  6.002748001871311,
+  12.148935335668881,
+  4.791795000225349,
+  6.43669666593874,
+  3.849861334553367,
+  8.676872668123295,
+  4.013042665974353
+ ],
+ "median": {
+  "amortized": 2.0617011200010893,
+  "marginal": 2.031687379991733,
+  "fixed": 6.002748001871311
+ },
+ "peak_GiB": 2.3992700576782227,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 17,
+  "sm": {
+   "mean": 2909.4117647058824,
+   "min": 2902.0,
+   "max": 2917.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 44.588235294117645,
+   "min": 44.0,
+   "max": 45.0
+  },
+  "power": {
+   "mean": 160.01529411764707,
+   "min": 146.14,
+   "max": 161.93
+  },
+  "util": {
+   "mean": 93.0,
+   "min": 89.0,
+   "max": 96.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

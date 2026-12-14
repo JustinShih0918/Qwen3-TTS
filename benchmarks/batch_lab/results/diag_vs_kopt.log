@@ -1,0 +1,20 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+control kopt again {"cp": {"total": 600, "exact": 600, "len_ref": 600, "len_got": 600}, "talker": {"total": 41, "exact": 41, "len_ref": 41, "len_got": 41}}
+bs W8=kv {"cp": {"total": 600, "exact": 600, "len_ref": 600, "len_got": 600}, "talker": {"total": 41, "exact": 41, "len_ref": 41, "len_got": 41}}
+bs default (tc8b) {"cp": {"total": 600, "exact": 15, "len_ref": 600, "len_got": 600, "first_diff": {"index": 15, "frame": 1, "step": 0, "max_abs_diff": 0.25, "max_abs_diff_overall": 0.75}, "differing_per_step": {"0": 39, "1": 39, "2": 39, "3": 39, "4": 39, "5": 39, "6": 39, "7": 39, "8": 39, "9": 39, "10": 39, "11": 39, "12": 39, "13": 39, "14": 39}, "differing_per_frame": {"1": 15, "2": 15, "3": 15, "4": 15, "5": 15, "6": 15, "7": 15, "8": 15, "9": 15, "10": 15, "11": 15, "12": 15, "13": 15, "14": 15, "15": 15, "16": 15, "17": 15, "18": 15, "19": 15, "20": 15, "21": 15, "22": 15, "23": 15, "24": 15, "25": 15, "26": 15, "27": 15, "28": 15, "29": 15, "30": 15, "31": 15, "32": 15, "33": 15, "34": 15, "35": 15, "36": 15, "37": 15, "38": 15, "39": 15}}, "talker": {"total": 41, "exact": 1, "len_ref": 41, "len_got": 41, "first_diff": {"index": 1, "frame": 1, "step": null, "max_abs_diff": 0.1875, "max_abs_diff_overall": 0.375}, "differing_steps": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]}}
+bs W8=kv again {"cp": {"total": 600, "exact": 600, "len_ref": 600, "len_got": 600}, "talker": {"total": 41, "exact": 41, "len_ref": 41, "len_got": 41}}

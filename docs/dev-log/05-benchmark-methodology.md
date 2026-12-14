@@ -1,11 +1,11 @@
 # E 線：Benchmark 方法審查與 repro harness
 
 > [← 回到總覽](README.md) · 指標與 benchmark 定義見 [00-metrics.md](00-metrics.md) · 圖例：**↓** 越低越好、**↑** 越高越好；▼／▲ 為相對基準的變化；🟢／🔴 僅在 95% CI 不含 0 且 |變化| ≥ 1% 時標示，否則 **≈**。證據等級：【實測】【重析】【估算】【推論】【待 GPU】。
-> 研究分支（`review/*`、`exp/*`）已從 origin 刪除並存於備份 bundle，還原方式見 [branches-and-backups.md](branches-and-backups.md)。
+> 12/14 起所有研究線（除 NF4）都已併入 `cp-opt`，程式在 `benchmarks/<lab>/`；分支對照見 [branches-and-backups.md](branches-and-backups.md)。
 
-**狀態**：✅ 已實測｜程式：`benchmarks/repro/`（備份分支 `review/benchmark-methodology` `23647f5`）
+**狀態**：✅ 已實測｜程式：`benchmarks/repro/`（已併入 `cp-opt`；原分支 `review/benchmark-methodology` `82b1108`）
 
-**報告**：`benchmarks/BENCHMARK_METHODOLOGY_REVIEW_zh-TW.md`（鏡像 `/mnt/project-files/benchmark-review/`）。已刪除的分支頭 `23647f5`。
+**報告**：`benchmarks/BENCHMARK_METHODOLOGY_REVIEW_zh-TW.md`（鏡像 `/mnt/project-files/benchmark-review/`）。原分支頭 `82b1108`（已併入）。
 
 **會改變結論的問題**（嚴重度高）：
 

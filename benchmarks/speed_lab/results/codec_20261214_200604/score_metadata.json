@@ -1,0 +1,6460 @@
+{
+ "implementations": [
+  "codec_K10_prior",
+  "codec_K10_zero",
+  "codec_K12_prior",
+  "codec_K12_zero",
+  "codec_K14_prior",
+  "codec_K14_zero",
+  "codec_K4_prior",
+  "codec_K4_zero",
+  "codec_K6_prior",
+  "codec_K6_zero",
+  "codec_K8_prior",
+  "codec_K8_zero",
+  "codec_full"
+ ],
+ "asr_model": "/home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+ "speaker_model": "/home/dev/.cache/huggingface/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+ "offline": true,
+ "generation": {
+  "schema_version": 1,
+  "implementations": {
+   "codec_full": {
+    "mode": "codec_trunc:K=15:none",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K14_prior": {
+    "mode": "codec_trunc:K=14:prior",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K14_zero": {
+    "mode": "codec_trunc:K=14:zero",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K12_prior": {
+    "mode": "codec_trunc:K=12:prior",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K12_zero": {
+    "mode": "codec_trunc:K=12:zero",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K10_prior": {
+    "mode": "codec_trunc:K=10:prior",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K10_zero": {
+    "mode": "codec_trunc:K=10:zero",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K8_prior": {
+    "mode": "codec_trunc:K=8:prior",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K8_zero": {
+    "mode": "codec_trunc:K=8:zero",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K6_prior": {
+    "mode": "codec_trunc:K=6:prior",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K6_zero": {
+    "mode": "codec_trunc:K=6:zero",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K4_prior": {
+    "mode": "codec_trunc:K=4:prior",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   },
+   "codec_K4_zero": {
+    "mode": "codec_trunc:K=4:zero",
+    "seeds": [
+     11,
+     22
+    ],
+    "batch": 1,
+    "max_new_tokens": 1024,
+    "natural_eos": true,
+    "model": "/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5",
+    "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+    "complete": true,
+    "files": [
+     {
+      "name": "en00_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 72960
+     },
+     {
+      "name": "en00_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en01_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "en02_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 192000
+     },
+     {
+      "name": "en02_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en03_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "en03_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 126720
+     },
+     {
+      "name": "en04_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en05_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en05_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en06_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "en06_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 80640
+     },
+     {
+      "name": "en07_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en07_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en08_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "en08_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en09_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "en09_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en10_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en10_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en11_ryan_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en11_aiden_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch00_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 145920
+     },
+     {
+      "name": "ch00_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch01_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch01_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch02_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 138240
+     },
+     {
+      "name": "ch02_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch03_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch04_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch05_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "ch05_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch06_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "ch06_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 111360
+     },
+     {
+      "name": "ch07_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 144000
+     },
+     {
+      "name": "ch07_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch08_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 115200
+     },
+     {
+      "name": "ch08_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 97920
+     },
+     {
+      "name": "ch09_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 149760
+     },
+     {
+      "name": "ch09_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch10_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch10_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_vivian_s0.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "ch11_serena_s0.wav",
+      "sample_rate": 24000,
+      "samples": 84480
+     },
+     {
+      "name": "en00_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 67200
+     },
+     {
+      "name": "en00_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 55680
+     },
+     {
+      "name": "en01_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 155520
+     },
+     {
+      "name": "en01_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "en02_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 140160
+     },
+     {
+      "name": "en02_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "en03_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 117120
+     },
+     {
+      "name": "en03_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "en04_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 136320
+     },
+     {
+      "name": "en04_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "en05_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en05_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "en06_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "en06_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 88320
+     },
+     {
+      "name": "en07_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 172800
+     },
+     {
+      "name": "en07_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "en08_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 132480
+     },
+     {
+      "name": "en08_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 103680
+     },
+     {
+      "name": "en09_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en09_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 90240
+     },
+     {
+      "name": "en10_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 929280
+     },
+     {
+      "name": "en10_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 119040
+     },
+     {
+      "name": "en11_ryan_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "en11_aiden_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch00_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch00_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 147840
+     },
+     {
+      "name": "ch01_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch01_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch02_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch02_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch03_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch03_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 107520
+     },
+     {
+      "name": "ch04_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 122880
+     },
+     {
+      "name": "ch04_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 109440
+     },
+     {
+      "name": "ch05_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 124800
+     },
+     {
+      "name": "ch05_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 128640
+     },
+     {
+      "name": "ch06_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch06_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch07_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 134400
+     },
+     {
+      "name": "ch07_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 101760
+     },
+     {
+      "name": "ch08_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 120960
+     },
+     {
+      "name": "ch08_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 94080
+     },
+     {
+      "name": "ch09_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch09_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch10_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 130560
+     },
+     {
+      "name": "ch10_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 99840
+     },
+     {
+      "name": "ch11_vivian_s1.wav",
+      "sample_rate": 24000,
+      "samples": 105600
+     },
+     {
+      "name": "ch11_serena_s1.wav",
+      "sample_rate": 24000,
+      "samples": 82560
+     }
+    ]
+   }
+  }
+ }
+}

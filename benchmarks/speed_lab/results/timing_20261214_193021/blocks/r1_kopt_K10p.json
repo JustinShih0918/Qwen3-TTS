@@ -1,0 +1,187 @@
+{
+ "config": {
+  "name": "kopt+K10p",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "10",
+   "SPEED_TAIL": "prior"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 1,
+ "env": {
+  "time": "2026-12-14 19:44:03",
+  "host": "db8152c828f3",
+  "python": "3.12.3",
+  "harness_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "harness_fp": "56541f63ff6e904b",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "10",
+   "SPEED_TAIL": "prior"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "42",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 17.96126545900006,
+ "warmup_s": 1.7535480429996824,
+ "qstore": "/home/dev/Qwen3-TTS/benchmarks/repro/cache/qstore_9dc6fb90da7c97d6.pt",
+ "qstore_sha256": "294b1f7f688120e8d96b5593907e04509e274fb0a3ad62aefc688f04ba56c306",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.1041206890004105,
+   "t200": 0.3986708960001124
+  },
+  {
+   "seed": 101,
+   "t200": 0.3986168669998733,
+   "t50": 0.10499451299983775
+  },
+  {
+   "seed": 102,
+   "t50": 0.10403112600033637,
+   "t200": 0.39784455099834304
+  },
+  {
+   "seed": 103,
+   "t200": 0.39888508199874195,
+   "t50": 0.10334124099972541
+  },
+  {
+   "seed": 104,
+   "t50": 0.10322598999846377,
+   "t200": 0.3990510699986771
+  },
+  {
+   "seed": 105,
+   "t200": 0.39898413800074195,
+   "t50": 0.10451505400124006
+  },
+  {
+   "seed": 106,
+   "t50": 0.1028943099991011,
+   "t200": 0.3989760339991335
+  }
+ ],
+ "amortized_ms_per_frame": [
+  1.993354480000562,
+  1.9930843349993663,
+  1.9892227549917152,
+  1.9944254099937098,
+  1.9952553499933854,
+  1.9949206900037098,
+  1.9948801699956673
+ ],
+ "marginal_ms_per_frame": [
+  1.9636680466646794,
+  1.9574823600002371,
+  1.9587561666533775,
+  1.9702922733267767,
+  1.9721672000014225,
+  1.963127226663346,
+  1.9738781600002158
+ ],
+ "fixed_overhead_ms": [
+  5.937286667176522,
+  7.120394999825891,
+  6.093317667667492,
+  4.826627333386583,
+  4.617629998392644,
+  6.358692668072763,
+  4.200401999090303
+ ],
+ "median": {
+  "amortized": 1.9944254099937098,
+  "marginal": 1.9636680466646794,
+  "fixed": 5.937286667176522
+ },
+ "peak_GiB": 2.55424165725708,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 16,
+  "sm": {
+   "mean": 2909.5,
+   "min": 2902.0,
+   "max": 2910.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 48.4375,
+   "min": 47.0,
+   "max": 49.0
+  },
+  "power": {
+   "mean": 163.4625,
+   "min": 143.19,
+   "max": 165.84
+  },
+  "util": {
+   "mean": 92.75,
+   "min": 89.0,
+   "max": 96.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

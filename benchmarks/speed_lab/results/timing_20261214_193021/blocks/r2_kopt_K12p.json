@@ -1,0 +1,187 @@
+{
+ "config": {
+  "name": "kopt+K12p",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "prior"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "CP codebooks 1..12, tail 13..15 = usage prior",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 2,
+ "env": {
+  "time": "2026-12-14 19:50:31",
+  "host": "db8152c828f3",
+  "python": "3.12.3",
+  "harness_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "harness_fp": "56541f63ff6e904b",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "f44b8067091fcc534ceebd7cad021ce5bb9f275e",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "prior"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "36",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 18.063660698000604,
+ "warmup_s": 1.851831272999334,
+ "qstore": "/home/dev/Qwen3-TTS/benchmarks/repro/cache/qstore_9dc6fb90da7c97d6.pt",
+ "qstore_sha256": "294b1f7f688120e8d96b5593907e04509e274fb0a3ad62aefc688f04ba56c306",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.12494604099993012,
+   "t200": 0.43676557800063165
+  },
+  {
+   "seed": 101,
+   "t200": 0.43505715599894756,
+   "t50": 0.112701066000227
+  },
+  {
+   "seed": 102,
+   "t50": 0.11186325199923886,
+   "t200": 0.4325657110002794
+  },
+  {
+   "seed": 103,
+   "t200": 0.433831733000261,
+   "t50": 0.11364756100010709
+  },
+  {
+   "seed": 104,
+   "t50": 0.11238061999938509,
+   "t200": 0.4340706359998876
+  },
+  {
+   "seed": 105,
+   "t200": 0.43355589599923405,
+   "t50": 0.11176433599939628
+  },
+  {
+   "seed": 106,
+   "t50": 0.11343031400065229,
+   "t200": 0.43294896199950017
+  }
+ ],
+ "amortized_ms_per_frame": [
+  2.1838278900031582,
+  2.175285779994738,
+  2.162828555001397,
+  2.169158665001305,
+  2.170353179999438,
+  2.1677794799961703,
+  2.164744809997501
+ ],
+ "marginal_ms_per_frame": [
+  2.07879691333801,
+  2.1490405999914706,
+  2.1380163933402705,
+  2.134561146667693,
+  2.1446001066700164,
+  2.145277066665585,
+  2.130124319992319
+ ],
+ "fixed_overhead_ms": [
+  21.00619533302961,
+  5.249036000653476,
+  4.962432332225333,
+  6.9195036667224485,
+  5.150614665884262,
+  4.500482666117023,
+  6.924098001036327
+ ],
+ "median": {
+  "amortized": 2.169158665001305,
+  "marginal": 2.1380163933402705,
+  "fixed": 5.249036000653476
+ },
+ "peak_GiB": 2.5542378425598145,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 18,
+  "sm": {
+   "mean": 2911.9444444444443,
+   "min": 2910.0,
+   "max": 2917.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 43.22222222222222,
+   "min": 41.0,
+   "max": 45.0
+  },
+  "power": {
+   "mean": 162.78777777777776,
+   "min": 158.43,
+   "max": 164.29
+  },
+  "util": {
+   "mean": 92.72222222222223,
+   "min": 85.0,
+   "max": 96.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

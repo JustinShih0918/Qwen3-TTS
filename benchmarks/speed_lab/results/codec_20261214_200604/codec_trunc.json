@@ -1,0 +1,126 @@
+{
+ "env": {
+  "time": "2026-12-14 20:07:53",
+  "host": "a265ea64cee0",
+  "python": "3.12.3",
+  "harness_rev": null,
+  "harness_fp": "56541f63ff6e904b",
+  "repo_dir": null,
+  "repo_rev": "dd36c007793243bf9d4813a9cc4a80b3e0eb49b7",
+  "repo_fp": null,
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P3",
+   "temperature.gpu": "38",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "variants": {
+  "codec_K14_prior": {
+   "K": 14,
+   "mode": "prior",
+   "logmel_l1_db": 1.00207425840199,
+   "mrstft_l1_db": 2.8123722092972865,
+   "logmel_l1_db_p90": 1.1492653489112854
+  },
+  "codec_K14_zero": {
+   "K": 14,
+   "mode": "zero",
+   "logmel_l1_db": 1.000102350488305,
+   "mrstft_l1_db": 2.811792931622929,
+   "logmel_l1_db_p90": 1.1442870497703552
+  },
+  "codec_K12_prior": {
+   "K": 12,
+   "mode": "prior",
+   "logmel_l1_db": 1.4345765113830566,
+   "mrstft_l1_db": 3.5012922055191464,
+   "logmel_l1_db_p90": 1.5824253559112549
+  },
+  "codec_K12_zero": {
+   "K": 12,
+   "mode": "zero",
+   "logmel_l1_db": 1.4344406835734844,
+   "mrstft_l1_db": 3.5014110704263053,
+   "logmel_l1_db_p90": 1.5810981392860413
+  },
+  "codec_K10_prior": {
+   "K": 10,
+   "mode": "prior",
+   "logmel_l1_db": 1.8360463889936607,
+   "mrstft_l1_db": 4.05429672367043,
+   "logmel_l1_db_p90": 2.0157278776168823
+  },
+  "codec_K10_zero": {
+   "K": 10,
+   "mode": "zero",
+   "logmel_l1_db": 1.8362014417846997,
+   "mrstft_l1_db": 4.0542385677496595,
+   "logmel_l1_db_p90": 2.012895107269287
+  },
+  "codec_K8_prior": {
+   "K": 8,
+   "mode": "prior",
+   "logmel_l1_db": 2.341229903201262,
+   "mrstft_l1_db": 4.66051889790429,
+   "logmel_l1_db_p90": 2.575637102127075
+  },
+  "codec_K8_zero": {
+   "K": 8,
+   "mode": "zero",
+   "logmel_l1_db": 2.338131919503212,
+   "mrstft_l1_db": 4.659848416845004,
+   "logmel_l1_db_p90": 2.5713913440704346
+  },
+  "codec_K6_prior": {
+   "K": 6,
+   "mode": "prior",
+   "logmel_l1_db": 3.131126510600249,
+   "mrstft_l1_db": 5.542103611760669,
+   "logmel_l1_db_p90": 3.454510450363159
+  },
+  "codec_K6_zero": {
+   "K": 6,
+   "mode": "zero",
+   "logmel_l1_db": 3.12877606600523,
+   "mrstft_l1_db": 5.544139451450771,
+   "logmel_l1_db_p90": 3.4481449127197266
+  },
+  "codec_K4_prior": {
+   "K": 4,
+   "mode": "prior",
+   "logmel_l1_db": 4.362367734313011,
+   "mrstft_l1_db": 6.529074503315819,
+   "logmel_l1_db_p90": 5.03827977180481
+  },
+  "codec_K4_zero": {
+   "K": 4,
+   "mode": "zero",
+   "logmel_l1_db": 4.359786078333855,
+   "mrstft_l1_db": 6.532213313712014,
+   "logmel_l1_db_p90": 5.041681289672852
+  }
+ }
+}

@@ -1,7 +1,7 @@
 # 架構層級優化機會分析（Qwen3-TTS-12Hz-0.6B，`cp-opt` @ `509f9d3` 之上）
 
 > 日期：2026-12-14 · 硬體目標：RTX 5070 Ti（sm_120）· 基準：kopt_lab 全開（`koptT`，**2.350 ms/frame**，batch 1，CUDA Graph）
-> 本文件由雲端 thread 產出（雲端沒有 GPU）。**本機 GPU 實測（2026-12-14，RTX 5070 Ti）已回填兩輪**，原始輸出在 `results/`（`bench_c2w.json`、`sync.json`、`stream.json`、`cp_parallel_probe_timing.json`、`run*_*.log`）。§3.2 的改良版待第 3 輪實測。
+> 本文件由雲端 thread 產出（雲端沒有 GPU）。**本機 GPU 實測（2026-12-14，RTX 5070 Ti）已回填三輪**，原始輸出在 `results/`（`bench_c2w.json`、`sync.json`、`stream.json`、`stream_r3.json`、`cp_parallel_probe_timing.json`、`run*_*.log`）。
 > 圖例：**↓** = 越低越好、**↑** = 越高越好；▼/▲ = 相對基準的降／升；🟢 = 變好、🔴 = 變差。
 
 ## 證據等級（全文標注）
@@ -21,13 +21,13 @@
 |---|---|---|---|---|
 | 1 | **Code2Wav 是首包延遲（TTFA）的最大單項** | 【實測】kopt 下 TTFA proxy 29.3–29.7 ms，其中 Code2Wav 解 4 個 frame 就花 13.2 ms（45%），幾乎全是 eager 約 1000 個 op 的固定開銷 | 【實測】解 4 frame：12.5 → **3.0 ms（▼76%🟢）**；解 1 frame：12.7 → 2.2 ms（▼82%🟢）。SNR 與 bf16 完整 forward 相同（33.4–33.9 vs 33.5 dB）。【估算】TTFA 29.3 → 18.8 ms（首包 4 frame，▼36%🟢）或 → 11.1 ms（首包 1 frame，▼62%🟢） | ✅ decoder 與 e2e 都已實測：同 stream 的 TTFA **11.2 ms**（▼61%🟢，與估算 11.1 吻合） |
 | 2 | 每 frame 的 host 同步（`finished.all().item()`） | 【實測】lagged EOS 只讓生成快 **0.8%**（2.321 → 2.302 ms/frame），真實 host gap 約 **20 µs/frame**。kopt profile 的「0.47 ms host gap」是 profiler 造成的假象 | 可忽略；codes 14/14 與原 loop 相同 | ❌ 負面結果（已修正先前的估算） |
-| 3 | Streaming 生成 + Code2Wav 放 side stream | 【實測】codes 14/14 與 ref 相同。同 stream：TTFA 11.2 ms，但生成慢 29%。side stream、chunk 16：TTFA 14.5 ms（▼49%），最後音訊比 ref 早 4%，生成只慢 4%（Code2Wav 約 70% 被藏起來） | 首包不受干擾的版本（`first_serial` + priority stream）預期 TTFA 約 11 ms，且最後音訊不變慢 | ✅ 實測；改良版待第 3 輪 |
+| 3 | Streaming 生成 + Code2Wav 放 side stream | 【實測】**`s1x16_fsp`（首包在生成 stream 上解碼、之後 chunk 16 放 side stream、生成用高 priority stream）同時拿到兩者**：TTFA 28.8 → **11.1 ms（▼61%🟢）**，整句最後音訊早 3–4%（🟢），代價是生成每 frame 慢 4–5%（🔴）；codes 14/14 與 ref 相同 | 推薦作為 streaming 預設（§3.3） | ✅ 三輪實測 |
 | 4 | Batch > 1 服務的瓶頸會轉移到 Code2Wav | 【實測，4090 BF16】Code2Wav 佔 e2e 的比例從 bs1 的 3.7% 升到 bs16 的 24.0% | 【推論】kopt 的 TC W4 GEMV 一個 mma 有 8 個 token 欄位，batch ≤ 8 幾乎免費；屆時 Code2Wav 約佔 35–40% | 📝 只有分析 |
 | 5 | CP 的 Jacobi／speculative 平行解碼 | 【實測】固定 noise 的 Jacobi 平均要 **10.06 個 pass**（p90 12；greedy 11.3）才收斂，而序列解碼是 15 步；以前一個 frame 當 draft，接受前綴只有 0.05 | 【估算】即使一個 M = 16 pass 和一步一樣便宜，CP 最多也只省約 27–33%；實際約 5–25%，而且需要改寫 GEMV、attention 與 heads → **no-go（暫不投資）** | ✅ 實測：HF BF16 的 M = 16 pass 要 0.866 ms（約 9.6 個 CP 步驟） |
 | 6 | CP 第 0 層 qkv 查表（LUT） | 【推論】第 0 層的 q／k／v 只由（step j、code c）決定，可以預先算好 | 【估算】約 60–75 µs/frame（約 3%），多用約 252 MB 顯存，精度反而比 W4 好 | 📝 只有分析 |
 | 7 | Talker／CP 跨 frame pipeline | 【推論】**不可行**：Talker 第 k+1 步的輸入是 frame k 全部 16 個 code 的 embedding 總和，再經過 RMSNorm | — | ❌ 負面 |
 
-**更新後的優先序**：（1）用 streaming Code2Wav 做首包與串流：首包 1 frame 在生成 stream 上解碼，之後用 chunk 16 放到 side stream（§3）；（2）TTFA 剩下的大頭是 **Talker prefill 4.97 ms 與 host 準備 1.56 ms**【實測】，下一步做 prefill 的 CUDA Graph 或前綴 KV 快取；（3）若要服務多人，做 batch（MT = 8）並同時把 Code2Wav 的計算效率提上來。Host sync 與 CP Jacobi 不再投資。
+**更新後的優先序**：（1）採用 `s1x16_fsp`（§3.3）：首包 1 frame 在生成 stream 上解碼，之後用 chunk 16 放到 side stream，生成用高 priority stream；（2）TTFA 剩下的大頭是 **Talker prefill 4.97 ms 與 host 準備 1.56 ms**【實測】，下一步做 prefill 的 CUDA Graph 或前綴 KV 快取；（3）若要服務多人，做 batch（MT = 8）並同時把 Code2Wav 的計算效率提上來。Host sync 與 CP Jacobi 不再投資。
 
 ---
 
@@ -176,13 +176,34 @@
 - **chunk 越大越好**：chunk 16 的「最後音訊」比 ref 早約 4%（整句做完的時間也變短），同時保有 14.5 ms 的 TTFA。
 - **codes 全部與 ref 相同**：streaming 與 overlap 不改變生成結果。
 
-### 3.2　下一步：讓首包不被干擾（已實作，待第 3 輪實測）
+### 3.2　讓首包不被干擾的兩個開關
 
-兩個開關，可以組合：
-- `first_serial`（`_fs`）：首包在生成 stream 上解碼，沒有東西和它搶；之後的 chunk 才放到 side stream。預期 TTFA 約 11.2 ms，最後音訊接近 `s1x16_ov`。
-- `priority`（`_ovp`）：整個生成跑在最高 priority 的 stream，Code2Wav 的 side stream 維持預設（最低）priority，讓 block scheduler 優先排 Talker／CP 的 kernel。預期可以降低 overlap 對生成的干擾【假說】。
+- `first_serial`（`_fs`）：首包在生成 stream 上解碼，沒有東西和它搶；之後的 chunk 才放到 side stream。
+- `priority`（`_ovp`／`_fsp`）：整個生成跑在最高 priority 的 stream，Code2Wav 的 side stream 維持預設（最低）priority，讓 block scheduler 優先排 Talker／CP 的 kernel。
 
-CPU mock 測試已涵蓋 `ov`、`ser`、`fsp` 三種模式（126 項通過，codes 與 reference 逐 bit 相同）。
+### 3.3　第 3 輪實測（`results/stream_r3.json`，kopt 全開，Snake compile，lag 2，7 trials × 2 rounds，medium／long）
+
+| 變體 | TTFA ms ↓ | 生成 ms/frame ↓ | 最後音訊 ms ↓ | codes == ref |
+|---|---:|---:|---:|---|
+| ref | 28.8／29.8 — | 2.33／2.40 — | 379／814 — | — |
+| `s1x16_ov`（side stream） | 14.7／15.3 ▼49%🟢 | 2.45／2.54 ▲5%🔴 | 369／792 ▼3%🟢 | 14/14 |
+| `s1x16_ovp`（side stream + 高 priority） | 20.3／20.7 ▼30%🟢 | 2.41／2.50 ▲3%🔴 | 366／779 ▼4%🟢 | 14/14 |
+| `s1x16_fs`（首包 serial） | 11.2／11.4 ▼61%🟢 | 2.45／2.53 ▲5%🔴 | 370／788 ▼2.5%🟢 | 14/14 |
+| **`s1x16_fsp`（首包 serial + 高 priority）** | **11.1／11.4 ▼61%🟢** | 2.42／2.51 ▲4%🔴 | 368／782 ▼3%🟢 | 14/14 |
+| `s2x16_fsp`（首包 2 frame） | 13.9／14.3 ▼52%🟢 | 2.43／2.52 ▲4%🔴 | 370／783 ▼2.5%🟢 | 14/14 |
+
+（百分比為相對 ref 的 median；兩輪 round 之間約 ±1–2%，所以 `_fs`、`_fsp`、`_ovp` 的「最後音訊」差在 ±2 ms 內，**不能區分**。）
+
+可以下的結論：
+1. **`_fsp` 是兩者兼得的版本**：TTFA 和同 stream 版（11.2 ms）一樣，最後音訊也比 ref 早 3–4%，且生成速度是所有 streaming 變體中最接近 ref 的（但仍慢 4–5%）。相較 `_ov`，首包省下 3.5 ms（14.7 → 11.1）；相較 `_fs`，priority 只帶來約 1% 的生成速度與 0.6% 的最後音訊，屬小幅改善（【實測】但在噪音邊緣）。
+2. **單用 priority（`_ovp`）反而更糟**：TTFA 從 14.7 退到 20.3 ms（▲38%🔴）。高 priority 的生成 stream 會餓死低 priority 的 side stream，首包要等到生成的空檔才有機會執行。所以 priority 一定要和 `first_serial` 一起用。
+3. 首包用 2 frame（`s2x16_fsp`）沒有好處（TTFA 多 2.8 ms，後段音訊不變），維持首包 1 frame。
+4. **生成 ms/frame 慢 4–5% 的成本仍在**：這是 Code2Wav 與 Talker／CP 共用 GPU 的代價，priority 只能降低、不能消除。對「單人低延遲」是划算的（整句反而早完成）；若是離線大量生成、只在乎總吞吐，保持原本的 non-streaming 路徑即可。
+
+**需要注意的限制**
+- 「TTFA」在這裡是 **GPU 時間軸上第一個 chunk 完成的時間**（host 準備 + event 時間），**不是**音訊被 host 取走的時間。目前 `StreamingRunner` 只在整句結束後才把 wav 還給呼叫者，沒有逐 chunk 的 callback／queue；要在真實服務中拿到 11 ms 的首包，還要補上 host 端的取用路徑（event 輪詢或 callback），這部分還沒做，也沒量測。
+- 對照組的首包是 4 frame（320 ms 音訊），streaming 的首包是 1 frame（80 ms 音訊），**兩者的音訊長度不同**。同樣是 1 frame 的 ref 估算約 1.56 + 4.97 + 2.33 + 12.7 ≈ 21.6 ms【估算，ref decode 1 frame 取 §1.4 的 api 12.7 ms】，所以「同等音訊長度」的改善約為 **▼49%**，而不是 ▼61%。
+- 生成速度（2.3 ms/frame）遠快於即時播放（80 ms/frame），所以首包 1 frame 之後，後續 chunk 一定趕得上播放，不會斷音；chunk 大小只影響效率，不影響不斷音。
 
 ---
 
@@ -272,14 +293,12 @@ CP 第 j 步輸入的新 token 是 `proj(embedding_j(c))`，position 固定為 j
 | 2 | `ARCH_VARIANTS=ref,gen_item,gen_lag ./run.sh python bench_stream_e2e.py results/sync.json "$KOPT"` | ✅ §2.3（負面結果） |
 | 3 | `ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x4_ov,s1x4_ser,s2x8_ov,s1x16_ov ./run.sh python bench_stream_e2e.py results/stream.json "$KOPT"` | ✅ §3.1（第 2 輪） |
 | 4 | `JAC_SKIP_STATS=1 ./run.sh python cp_parallel_probe.py results/cp_parallel_probe_timing.json` | ✅ §5.5（第 2 輪） |
-| 5 | `ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x16_ov,s1x16_ovp,s1x16_fs,s1x16_fsp,s2x16_fsp ./run.sh python bench_stream_e2e.py results/stream_r3.json "$KOPT"` | ⏳ 第 3 輪（§3.2） |
+| 5 | `ARCH_SNAKE=compile ARCH_VARIANTS=ref,s1x16_ov,s1x16_ovp,s1x16_fs,s1x16_fsp,s2x16_fsp ./run.sh python bench_stream_e2e.py results/stream_r3.json "$KOPT"` | ✅ §3.3（第 3 輪） |
 
 `KOPT='koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1'`。所有 run 都經過 `run.sh` 取得同一把 GPU 鎖（`../.gpu_lock`）。
 
-第 5 步的判斷標準：`_fs`／`_fsp` 的 TTFA 應約 11 ms，「最後音訊」與 `gen_ms_per_frame` 不應比 `s1x16_ov` 差；`_ovp` 若讓 `gen_ms_per_frame` 更接近 ref（2.34），表示 stream priority 有效。
-
 **後續建議（依價值）**：
-1. 把 streaming runner 的最佳組合併入 demo／serving 路徑（目前是 wrapper，不改 repo 檔案）。
+1. **補上 host 端的逐 chunk 取用路徑**（event 輪詢或 callback），並把 `s1x16_fsp` 併入 demo／serving；目前只量到 GPU 時間軸，沒有量到真正交給 client 的時間。
 2. TTFA 下一個大頭是 Talker prefill 4.9–5.3 ms【實測】：用 CUDA Graph 包 prefill（固定長度 bucket）或快取 role／speaker 前綴 KV【假說】。
 3. Code2Wav 每個 graph node 約 4 µs，N = 1 時一步 2.2 ms：再減少 node 數（compile 整個 step、pad／cat 融合）可以同時降低 TTFA 與 streaming 成本【假說】。
 4. 服務多人：kopt TC GEMV 的 MT 擴到 8 做 batch，並優先提高 Code2Wav 的計算效率（§4）。

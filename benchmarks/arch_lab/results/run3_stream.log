@@ -1,0 +1,166 @@
+==========
+== CUDA ==
+==========
+CUDA Version 12.8.1
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.281 TTFA=28.6ms last_audio=377ms (reference)
+[r0] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.346 TTFA=29.8ms last_audio=808ms (reference)
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_ov   medium frames=145 ms/frame=2.424 TTFA=14.6ms last_audio=364ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_ov   long   frames=306 ms/frame=2.521 TTFA=15.4ms last_audio=790ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_ovp  medium frames=145 ms/frame=2.383 TTFA=20.4ms last_audio=358ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_ovp  long   frames=306 ms/frame=2.478 TTFA=20.4ms last_audio=775ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_fs   medium frames=145 ms/frame=2.424 TTFA=11.2ms last_audio=364ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_fs   long   frames=306 ms/frame=2.510 TTFA=11.4ms last_audio=786ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_fsp  medium frames=145 ms/frame=2.393 TTFA=11.1ms last_audio=360ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s1x16_fsp  long   frames=306 ms/frame=2.484 TTFA=11.3ms last_audio=777ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s2x16_fsp  medium frames=145 ms/frame=2.396 TTFA=13.7ms last_audio=361ms codes==ref 7/7
+[r0] koptT:KOPT_GEMV=v128;KOP s2x16_fsp  long   frames=306 ms/frame=2.481 TTFA=14.1ms last_audio=773ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP ref        medium frames=145 ms/frame=2.356 TTFA=28.8ms last_audio=384ms (reference)
+[r1] koptT:KOPT_GEMV=v128;KOP ref        long   frames=306 ms/frame=2.421 TTFA=29.9ms last_audio=833ms (reference)
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_ov   medium frames=145 ms/frame=2.461 TTFA=14.8ms last_audio=370ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_ov   long   frames=306 ms/frame=2.555 TTFA=15.1ms last_audio=800ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_ovp  medium frames=145 ms/frame=2.439 TTFA=20.2ms last_audio=367ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_ovp  long   frames=306 ms/frame=2.532 TTFA=21.1ms last_audio=793ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_fs   medium frames=145 ms/frame=2.472 TTFA=11.2ms last_audio=371ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_fs   long   frames=306 ms/frame=2.558 TTFA=11.5ms last_audio=801ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_fsp  medium frames=145 ms/frame=2.449 TTFA=11.2ms last_audio=369ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s1x16_fsp  long   frames=306 ms/frame=2.540 TTFA=11.5ms last_audio=794ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s2x16_fsp  medium frames=145 ms/frame=2.462 TTFA=14.0ms last_audio=373ms codes==ref 7/7
+[r1] koptT:KOPT_GEMV=v128;KOP s2x16_fsp  long   frames=306 ms/frame=2.552 TTFA=14.5ms last_audio=793ms codes==ref 7/7
+{
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|ref|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.3253905938209476,
+  "ttfa_ms": 28.829493999978695,
+  "last_audio_ms": 379.2920764999508,
+  "wall_ms": 337.8473784999869,
+  "decode_ms": 42.9095370000141,
+  "ttfa_gen_ms": 15.606242499984546,
+  "ttfa_dec_ms": 12.980212499996924
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|ref|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.396256908341914,
+  "ttfa_ms": 29.8200805000306,
+  "last_audio_ms": 814.3377115001158,
+  "wall_ms": 725.7641975000979,
+  "decode_ms": 91.0907605000375,
+  "ttfa_gen_ms": 16.231196000035197,
+  "ttfa_dec_ms": 13.650510000047689
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_ov|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.447231816929697,
+  "ttfa_ms": 14.68169997489349,
+  "last_audio_ms": 368.98529052734375,
+  "wall_ms": 371.78260450002654,
+  "prefill_ms": 5.165408134460449,
+  "host_pre_ms": 1.5022004999991623,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_ov|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.537330642684952,
+  "ttfa_ms": 15.265866964771703,
+  "last_audio_ms": 791.8014831542969,
+  "wall_ms": 793.9571964999459,
+  "prefill_ms": 5.39681601524353,
+  "host_pre_ms": 1.5107765000266227,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_ovp|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.411559643388605,
+  "ttfa_ms": 20.289304936432927,
+  "last_audio_ms": 365.7327423095703,
+  "wall_ms": 367.84691599984853,
+  "prefill_ms": 4.95905613899231,
+  "host_pre_ms": 1.5182879999429133,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_ovp|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.502629534466998,
+  "ttfa_ms": 20.69351056522646,
+  "last_audio_ms": 779.1259155273438,
+  "wall_ms": 781.2198930000704,
+  "prefill_ms": 5.183455944061279,
+  "host_pre_ms": 1.4753399999563044,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_fs|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.447820746258307,
+  "ttfa_ms": 11.21998309283299,
+  "last_audio_ms": 369.8544158935547,
+  "wall_ms": 371.99855400001525,
+  "prefill_ms": 4.957247972488403,
+  "host_pre_ms": 1.4935455000113507,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_fs|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.5343081143709805,
+  "ttfa_ms": 11.436028748918943,
+  "last_audio_ms": 787.5401611328125,
+  "wall_ms": 789.8577050000313,
+  "prefill_ms": 5.229600191116333,
+  "host_pre_ms": 1.4667699998653916,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_fsp|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.4208312226507775,
+  "ttfa_ms": 11.141844826268425,
+  "last_audio_ms": 367.6232604980469,
+  "wall_ms": 369.6680404999597,
+  "prefill_ms": 4.889071941375732,
+  "host_pre_ms": 1.4926244999742266,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s1x16_fsp|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.507746524609477,
+  "ttfa_ms": 11.44187597330074,
+  "last_audio_ms": 781.6753845214844,
+  "wall_ms": 783.9880405000486,
+  "prefill_ms": 5.242063999176025,
+  "host_pre_ms": 1.4890270000478267,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s2x16_fsp|medium": {
+  "frames": 145.0,
+  "gen_ms_per_frame": 2.426251710766423,
+  "ttfa_ms": 13.87573370809514,
+  "last_audio_ms": 369.8122863769531,
+  "wall_ms": 371.9833130001007,
+  "prefill_ms": 4.991760015487671,
+  "host_pre_ms": 1.5381409998553863,
+  "frames_computed": 147.0,
+  "codes_equal_ref": "14/14"
+ },
+ "koptT:KOPT_GEMV=v128;KOPT_NW=8;KOPT_PDL=1;KOPT_SAMPLE=cuda;KOPT_STEP0=1;KOPT_TC=1|s2x16_fsp|long": {
+  "frames": 306.0,
+  "gen_ms_per_frame": 2.518521081154152,
+  "ttfa_ms": 14.299708446599652,
+  "last_audio_ms": 783.45361328125,
+  "wall_ms": 785.6504154999584,
+  "prefill_ms": 5.253807783126831,
+  "host_pre_ms": 1.5441369998825394,
+  "frames_computed": 308.0,
+  "codes_equal_ref": "14/14"
+ }
+}

@@ -301,7 +301,7 @@ GEMV 參數（kopt 的 `KOPT_NW=8`、`KOPT_SK=1`，Talker 同；`kvb` NW = 8）�
 | `bs` 預設（tc8b） | 13 / 600 | 41 / 41 | 預期：W8 加總順序不同 |
 
 【推論，已修】Talker 完全相同、對照組決定性成立，差異只在 CP。原因是矩陣的 kernel 種類不一致：kopt 的 `KOPT_TC_MATS` 預設只有 `qkv,gu,down` 走 Tensor Core，CP 的 attention 輸出 `o` 留在 CUDA-core `kv_gemv`；bserve 卻把所有 W4 都走 `tcb_gemv`。`tcb` 與 `kv_gemv` 單獨都對過 kopt（`o` 的 `tc` 列對的是 `tc_gemv`，不是 kopt 實際用的 `kv_gemv`），所以孤立測試看不出來。step 0 之後 KV cache 帶著差異，所以逐 step 擴大。
-修正：`bserve.install` 依 `BS_TC_MATS`（預設沿用 `KOPT_TC_MATS`，`qkv,gu,down`）決定 W4 哪些走 `tc`，其餘走 `kv`。【假說，待驗證】修正後 `bs W8=kv` 的 CP logits 應全部逐 bit 相同，e2e codes 也應完全相同；請重跑 `diag_vs_kopt.py` 與 `test_bserve_gpu.py e2e`。若仍有差異，next suspect：kopt `tc_gemv` MT = 2（step 0）對 `tcb` BM = 2，與 kopt `k_sample` 對 `kb_sample`。
+修正：`bserve.install` 依 `BS_TC_MATS`（預設沿用 `KOPT_TC_MATS`，`qkv,gu,down`）決定 W4 哪些走 `tc`，其餘走 `kv`。【實測，本機，commit 925bbe4，`batch_fix_diag_vs_kopt.json`／`batch_fix_test_gpu_e2e.json`】修正後 `bs W8=kv` 的 CP logits **600 / 600**、Talker logits **41 / 41** 逐 bit 與 kopt 相同（`bs W8=kv` 再跑一次也相同）；e2e `bs_W8kv_B1_vs_kopt` **codes 60 frames 完全相同**（一致率 1.0）。預設 `tc8b`（W8 走 Tensor Core）仍在 frame 6 分岔（一致率 0.275），這是 W8 加總順序不同造成的預期差異，分布層級等價由 §7.3 的 TV 判斷。結論：B = 1 經 batched kernel 與 kopt 的唯一差異就是 W8 的捨入順序，沒有剩下的 bug。
 
 ---|---|---|
 | `bs_W8kv_B1_vs_kopt`（`BS_B1=1;BS_W8=kv`） | **codes 完全相同**（`identical: true`） | 這個變體的所有 GEMV、attention、sampler 都已逐 bit 對過 kopt；若不相同，代表 GEMV 以外還有差異（RMSNorm／embedding 加總／step 0 chain），那才是需要修的 bug |
@@ -351,7 +351,16 @@ GEMV 參數（kopt 的 `KOPT_NW=8`、`KOPT_SK=1`，Talker 同；`kvb` NW = 8）�
 
 Bmax = 8、每秒 10 個請求時 TTFA p50 1.2 s、p95 3.9 s（已超出容量）；Bmax = 8 在 5 req/s（58× realtime）仍是 18 ms／27 ms。underrun 全為 0。
 
-**真實 engine 負載測試**（`bench_serve.py`，只算生成）：Bmax = 1：428 frames/s；Bmax = 4：1167 frames/s（93× realtime，每請求 inter-frame 3.08 ms，prefill 約 5.8–9.6 ms，TTFF p50 在 5 req/s 以下 13.6 ms）。Bmax = 8 **crash**（illegal memory access）。原因【推論，已修】：`bench_serve` 的三個 engine 共用同一個 generator，kopt 的 CP attention launch 第一次建立時快取了 `g._cp_seqlens[step]` 的裸指標（正確性審查 F1），而每個 engine 都重新配置這些 tensor；第三個 engine（bmax = 8）建立時，第一個 engine 的 tensor 已被釋放。修正：`engine.py` 改成 process-wide 常數 tensor，各 engine 只拿 prefix view（同一個 base pointer）；CPU 測試 `test_cp_constants_keep_their_address_across_engines` 檢查指標不變。【假說，待驗證】重跑 `bench_serve.py` 後 Bmax = 8 應可通過；本 branch 基底仍沒有 F1 的 kopt 修正，bench_serve 以外在同一 process 重建 FastTalkerGenerator state 仍會碰到。
+**真實 engine 負載測試**（`bench_serve.py`，只算生成，不含 Code2Wav；第一次 Bmax = 8 crash，原因是每個 engine 重配 `g._cp_seqlens`、kopt 快取的裸指標懸空，已改成 process-wide 常數，925bbe4 重跑通過）與總表：
+
+| Bmax | 靜態 batch step ms ↓ | 靜態 frames/s ↑ | engine 飽和 frames/s ↑（40 req/s） | 飽和 audio×realtime ↑ | 低負載 TTFF p50 ms ↓（5 req/s） | 模擬含 Code2Wav 飽和 frames/s ↑（對齊每 4 步，實測表） | 品質 |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | 2.01 | 499 | 425 | 34× | 570（已排隊） | 351 | 基準（kopt） |
+| 4 | 2.76 | 1449 | 1145 | 92× | 13 | 943 | 與 B = 1 逐 bit 相同* |
+| 8 | 3.76 | 2126 | **1581** | **126×** | 13 | 1310 | 與 B = 1 逐 bit 相同* |
+
+\* 【實測】row 0 在 B = 2／4／8 與 B = 1 的 60 frames 完全相同；6 個 EVAL prompt 的 batch B = 6 與 6 × B = 1 的 TV 一致（CP TV 0.4154 vs 0.4154，Talker TV 0.0150 vs 0.0158），CP TV 與 kopt 參考 0.4176 同級。品質不隨 Bmax 改變。
+engine 飽和值是靜態 batch 的 74–80%（Bmax = 4：1145／1449；Bmax = 8：1581／2126）：bucket 不是每步都滿（Bmax = 8 在 40 req/s 有 574／712 步跑滿 8 列），加上每個請求約 6–9 ms 的 BF16 prefill 會擋住 decode。engine 的 Bmax = 8 inter-frame 時間 4.3 ms（靜態 3.76 ms）。
 
 ## 8　已知限制與開放問題
 
@@ -361,7 +370,7 @@ Bmax = 8、每秒 10 個請求時 TTFA p50 1.2 s、p95 3.9 s（已超出容量�
 | 2 | Code2Wav 尚未接進 engine（engine 只輸出 codes） | e2e 數字目前只有模擬 | 依 §5 做「對齊每 K 步」的 batched Code2Wav，再評估 side stream |
 | 3 | 和 kopt 一起安裝時，CP 權重有兩份打包格式（kopt 用於 B = 1，bserve 用於 B > 1） | 顯存多一份（W4 CP 約 42 MiB），L2 會互相擠 | 若實測 bserve BM = 1 與 kopt 同速，直接用 bserve 處理 B = 1（`BS_B1=1`） |
 | 4 | 取樣 codes 依 slot index 而定 | 同一請求不同 slot 結果不同（分佈相同） | 若需要可重現，把 Philox offset 改用 request id |
-| 5 | §4.1 的 B > 1 step ms 是估算 | 所有曲線的絕對值都依賴它 | 步驟 3 量完後重跑步驟 8 |
+| 5 | §4、§5 的估算表已被 §7.3 的實測取代（B = 8 為 3.76 ms，不是 3.30 ms） | 只剩 §7.3 的服務曲線仍是用實測表的模擬 | 接上 Code2Wav 後做真實 e2e 負載測試 |
 | 6 | kopt 懸空指標（§6） | 本 branch 基底的 kopt 尚未含 F1 修正 | 合併時以 `review/cp-opt-correctness` 的修正為準 |
 
 ---

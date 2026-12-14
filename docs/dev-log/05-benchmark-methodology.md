@@ -24,6 +24,22 @@
 1. 跨 session 漂移約 2%（同一 BF16 配置試跑與補跑差 +2.1%），<2% 不寫成顯著；
 2. koptT 的 5 輪為 2.359／2.358／2.349／2.349／2.468，第 5 輪整個 process 慢約 5%，但 clock、溫度、功率都看不出差異（process 層級原因，【推論，待驗證】）；
 3. TV 只在 eager 路徑量測，沒有涵蓋 CUDA Graph replay 與 PDL（由 [04-correctness-review](04-correctness-review.md) 覆蓋）；
-4. **fused／kopt 的 WER／CER／SIM 還沒用同 seed 配對重驗**（唯一缺口，指令見 [reproduce](reproduce.md)）；
+4. fused／kopt 的 WER／CER／SIM 已用同 seed 配對重驗（見下方〈同 seed 品質評測〉），結論是「差異小於可偵測下限」，**不是「相同」**；`fusedT／koptT vs cp4qad` 的直接配對尚未做；
 5. TV 與聽感的關係未量過（UTMOS 缺）；
 6. 固定開銷在 Talker fused 後減半（8.9 → 4.8 ms），原因未查明。
+
+## 同 seed 品質評測（`run_quality`，2026-12-14）【實測】
+
+BF16、推薦配置（`cp4qad_h8_T8`）、`+fusedT`、`+koptT` 各 3 組 seed × 96 句（英文 48／中文 48），每配置 288 clips；Δ ＝ 配置 − **同 seed** 的 BF16；CI 為以句子為 cluster 的 bootstrap；p 已對全部配置 × 指標做 Holm 校正。原始統計：[data/run_quality/](data/run_quality/quality_stats.md)。
+
+| 配置 | WER 截斷 Δ pp ↓（MDE80） | CER 截斷 Δ pp ↓（MDE80） | 異常率 Δ pp ↓ | SIM Δ ↑（MDE80） | 判定 |
+|---|---|---|---|---|---|
+| cp4qad+h8+T8（推薦） | −0.22 [−2.58, +2.14]（3.36） | −0.17 [−0.35, +0.01]（0.26） | −0.35 [−1.39, +0.69] | −0.001 [−0.004, +0.002]（0.004） | ≈ |
+| +fusedT | −1.31 [−3.22, +0.24]（2.47） | −0.10 [−0.28, +0.10]（0.28） | −0.69 [−1.74, +0.00] | +0.002 [−0.000, +0.004]（0.003） | ≈ |
+| +koptT | −1.35 [−3.27, +0.10]（2.39） | −0.10 [−0.32, +0.15]（0.35） | −0.35 [−1.39, +0.69] | +0.000 [−0.002, +0.003]（0.004） | ≈ |
+
+- 15 個配置 × 指標組合在 Holm 校正後全部 p = 1.000。能寫的是「差異小於可偵測下限」：WER 約 2.4–3.4 pp、CER 約 0.26–0.35 pp、SIM 約 0.003–0.004。
+- fusedT／koptT 的 WER 點估計比 BF16 低約 1.3 pp 不代表「變好」：CI 含 0，且 BF16 在 seed A 有一句 runaway（單句 WER 約 110%，未截斷平均 15.01% vs 截斷 3.25%）；數值等價的 kernel 沒有改善 WER 的機制。**WER 一律用截斷版。**
+- 取樣生成下，不同 kernel 的浮點差異會讓軌跡分歧，所以這是分佈層級的檢驗；逐 token 的一致性由 TV 與 [04-correctness-review](04-correctness-review.md) 覆蓋。
+- 噪音底：BF16 只換 seed，WER Δ −0.32 [−6.57, +5.93]、CER +0.12 [−0.17, +0.52]、SIM −0.000 [−0.005, +0.006]。
+- 沒有 UTMOS；`quality_stats.py --refs A=cp4qad_h8_T8,B=cp4qad_h8_T8-seedB,C=cp4qad_h8_T8-seedC` 可做 fused／kopt 對推薦配置的直接配對（未跑）。

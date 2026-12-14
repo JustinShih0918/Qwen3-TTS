@@ -20,7 +20,7 @@
 
 - 峰值顯存 ↑ 2.08 → 2.55 GiB（▲23%🔴）：量化配置為了 prefill 仍保留 BF16 權重。
 - 首包：streaming + side stream + `first_serial` + priority（`s1x16_fsp`）TTFA 28.8 → **11.1 ms**（▼61%🟢，但對照組首包是 4 frames；同樣 1 frame 比約 ▼49%）。
-- 品質：CP TV 0.2694（clip-GPTQ）→ **0.1568**（QAD），配對差異 −0.115 [−0.124, −0.107]；96 句 × 3 seed 的 WER／CER／SIM 無可偵測差異（附 MDE）。
+- 品質：CP TV 0.2694（clip-GPTQ）→ **0.1568**（QAD），配對差異 −0.115 [−0.124, −0.107]；96 句 × 3 seed 的 WER／CER／SIM 相對同 seed BF16 無可偵測差異（推薦、fusedT、koptT 皆是，Holm p = 1.000；MDE：WER 約 2.4–3.4 pp、CER 約 0.3 pp、SIM 約 0.003），詳見 [05](05-benchmark-methodology.md)。
 - 單位提醒：舊文件的 2.350（kopt）與 harness 的 2.377 差 1.1%，屬跨 session 漂移（約 2%），標 ≈。**引用請用同一個 run 內的比值。**
 
 ## 2　各工作線一覽
@@ -78,7 +78,8 @@
 | # | 項目 | 狀態 | 指令／位置 | 預估 |
 |---:|---|---|---|---|
 | 1 | **把 F1 修正併進 `cp-opt`**（12/14 決策） | ✅ 已完成：`cp-opt` `22f2863`（現為 `2834974`） | 先從備份 bundle 還原 `review/cp-opt-correctness`（`7c379f4`，見 [branches-and-backups](branches-and-backups.md)），再取 F1／F7–F9 commits | 無 GPU |
-| 2 | **同 seed 品質評測**（fused／kopt 唯一缺口）＋ attribution | ⏳ 已排入本機佇列 | `benchmarks/repro/run_all.sh quality --only cp4qad+h8+T8,cp4qad+h8+T8+fusedT,cp4qad+h8+T8+koptT --out benchmarks/repro/results/run_quality` | 數小時 |
+| 2a | ~~同 seed 品質評測（fused／kopt 唯一缺口）~~ | ✅ 已完成：BF16、推薦、fusedT、koptT 相對同 seed BF16 皆 ≈（Holm p = 1.000），見 [05](05-benchmark-methodology.md) 末節 | `repro/run_all.sh quality …`；原始統計 [data/run_quality](data/run_quality/quality_stats.md) | 已跑 |
+| 2b | attribution（`cp4+h8`、`cp4+h8+T8`、`T4g64`、`T4qad`、`bf16+gemv16` 的 harness 計時） | ⏳ 本機進行中 | `benchmarks/repro/run_all.sh --only cp4qad+h8+T8,cp4+h8,cp4+h8+T8,cp4+h8+T4g64,cp4qad+h8+T4qad,bf16+gemv16 --out benchmarks/repro/results/run_attrib` | 30–40 min |
 | 3 | Batch ≤ 8 | ⏳ 待 GPU | `benchmarks/batch_lab/run_all.sh` | 1–1.5 h |
 | 4 | Prefill TTFA | ⏳ 待 GPU | `benchmarks/prefill_lab/run_all.sh` | 20–30 min |
 | 5 | 偏速度 trade-off | ⏳ 待 GPU | `benchmarks/speed_lab/run_speed.sh test｜timing｜tv｜codec｜quality` | 約 3 h |

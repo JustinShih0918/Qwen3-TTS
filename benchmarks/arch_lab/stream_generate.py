@@ -134,35 +134,41 @@ class StreamingRunner:
         B, L, _ = inputs_embeds.shape
         assert B == 1, "streaming runner: batch 1"
         dev = g.device
-        lengths = attention_mask.sum(-1).tolist()
+        engine = getattr(g, "engine", None)          # prefill_lab.PrefillGenerator: graph / prefix-KV prefill
+        lengths = [L] if engine is not None else attention_mask.sum(-1).tolist()   # B = 1: no padding, skip the sync
         max_frames = max(max_new_tokens - 1, 1)
         need_len = max(lengths) + max_frames + 1
         trailing_len = trailing_text_hidden.shape[1] + 1
         st = g._get_state(B, need_len, max_frames, trailing_len, cfg)
-        trailing_len = st["trailing_len"]
-        st["seqlens"].zero_(); st["step"].zero_(); st["n_gen"].zero_()
-        st["seen"].zero_(); st["finished"].zero_()
-        st["suppress"].zero_(); st["suppress"][0, suppress_tokens] = True
-        st["eos_onehot"].zero_(); st["eos_onehot"][0, eos_token_id] = True
-        st["eos_t"].fill_(eos_token_id)
-        st["trailing"].copy_(tts_pad_embed.expand(B, trailing_len, -1))
-        T = trailing_text_hidden.shape[1]
-        st["trailing"][:, :T] = trailing_text_hidden
-        g._seed.fill_(int(torch.randint(0, 2**40, (1,)).item()))
-        last_h = []
-        for b in range(B):
-            n = int(lengths[b])
-            x = inputs_embeds[b : b + 1, L - n :]
-            pos = torch.arange(n, device=dev).view(1, n)
-            ks = [c[b : b + 1] for c in st["t_k"]]
-            vs = [c[b : b + 1] for c in st["t_v"]]
-            h = g.talker_stack.forward(x, ks, vs, st["seqlens"][b : b + 1], pos)
-            last_h.append(h[:, -1:])
-        st["seqlens"].copy_(torch.tensor(lengths, dtype=torch.int32, device=dev))
-        h = torch.cat(last_h, dim=0)
-        logits = F.linear(h[:, -1], g.codec_head).float()
-        st["tok"].copy_(g._talker_sample(logits, st, cfg))
-        st["past_hidden"].copy_(h)
+        if engine is not None:
+            g._seed.fill_(int(torch.randint(0, 2**40, (1,)).item()))
+            engine.prefill(st, inputs_embeds, attention_mask, trailing_text_hidden, tts_pad_embed, eos_token_id,
+                           suppress_tokens, cfg)
+        else:
+            trailing_len = st["trailing_len"]
+            st["seqlens"].zero_(); st["step"].zero_(); st["n_gen"].zero_()
+            st["seen"].zero_(); st["finished"].zero_()
+            st["suppress"].zero_(); st["suppress"][0, suppress_tokens] = True
+            st["eos_onehot"].zero_(); st["eos_onehot"][0, eos_token_id] = True
+            st["eos_t"].fill_(eos_token_id)
+            st["trailing"].copy_(tts_pad_embed.expand(B, trailing_len, -1))
+            T = trailing_text_hidden.shape[1]
+            st["trailing"][:, :T] = trailing_text_hidden
+            g._seed.fill_(int(torch.randint(0, 2**40, (1,)).item()))
+            last_h = []
+            for b in range(B):
+                n = int(lengths[b])
+                x = inputs_embeds[b : b + 1, L - n :]
+                pos = torch.arange(n, device=dev).view(1, n)
+                ks = [c[b : b + 1] for c in st["t_k"]]
+                vs = [c[b : b + 1] for c in st["t_v"]]
+                h = g.talker_stack.forward(x, ks, vs, st["seqlens"][b : b + 1], pos)
+                last_h.append(h[:, -1:])
+            st["seqlens"].copy_(torch.tensor(lengths, dtype=torch.int32, device=dev))
+            h = torch.cat(last_h, dim=0)
+            logits = F.linear(h[:, -1], g.codec_head).float()
+            st["tok"].copy_(g._talker_sample(logits, st, cfg))
+            st["past_hidden"].copy_(h)
         ev_prefill = torch.cuda.Event(enable_timing=True)
         ev_prefill.record(main)
 

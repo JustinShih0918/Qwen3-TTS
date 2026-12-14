@@ -16,10 +16,10 @@
 
 | ID | 項目 | 嚴重度 | 狀態 | 證據等級 |
 |---|---|---|---|---|
-| F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 實證：修正後的重建測試 6/6 逐 frame 相同**；修正前在 GPU 上出現符合症狀的 crash（因果仍差一個修正前對照，§3 F1） |
+| F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 實證：修正後的重建測試 6/6 逐 frame 相同**；修正前在 GPU 上出現符合症狀的 crash，Windows 事件紀錄的 graphics exception 時間吻合（因果仍差一個修正前對照，§3 F1） |
 | F2 | 「早先全面不吻合 = bf16 敏感度」的結論不成立 | 高（文件／判斷） | README 已更正 | 推論（依既有數據） |
 | F3 | PDL 只在 eager 驗證 bit-exact，CUDA Graph 下沒有對照；sanitizer 都在 PDL 關閉時跑 | 中 | **已解決：無 race** | **GPU 實證**：graph 下 PDL on/off 12/12 case codes 完全相同，graph 與 eager 也相同；PDL=1 的 memcheck／synccheck 0 errors |
-| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator，PDL 0／1／fusedT）、synccheck 已補且 0 errors；**racecheck、initcheck 兩次都沒有跑完**，改用 poison 檢查（`check_poison.py`）與分段 sanitizer（`sanitizer_windowed.sh`）補 | **GPU 實證**（memcheck、synccheck）；racecheck、initcheck **待 GPU**（第二輪 2 frames 仍被中斷，見 F4） |
+| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator，PDL 0／1／fusedT）、synccheck 已補且 0 errors；**racecheck、initcheck 兩次都沒有跑完**，改用 poison 檢查（`check_poison.py`）與分段 sanitizer（`sanitizer_windowed.sh`）補 | **GPU 實證**（memcheck、synccheck）；racecheck、initcheck **待 GPU**（第二輪仍被中斷；initcheck 已證實為 TDR，racecheck 原因未知，見 F4） |
 | F5 | 「TV vs BF16」無法偵測 fused／kopt 的小 bug，需要直接比對 fused vs unfused | 中（方法） | **已完成：fused／kopt 與 unfused 等價（都在 noise floor 內）** | **GPU 實證**：CP TV 0.029–0.037、Talker 0.010，floor 為 0.037／0.011 |
 | F6 | Talker `attn_split` 在長輸出（KV ≥ 約 900）比 flash-attn 慢，e2e 只量 150 frames | — | **不成立**，維持 NSPLIT = 8 | **已否證**：200→1400 frames 的邊際 ms/frame 與短輸出相同（koptT 2.355、fusedT 2.912、base 3.286） |
 | F7 | `qk_norm_rope` 遇到 broadcast 的 cos/sin（`[1,S,D]`、B>1）會讀越界 | 低（潛在，現有呼叫端不觸發） | 已修正 | 已實證（CPU interpreter：修前 NaN、修後 bit-exact） |
@@ -78,7 +78,7 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 
 **證據**：`tests/review/test_launch_pointer_lifetime.py`（mock，CPU）——修正前兩個模組都 FAIL（`cp_attn still reads seqlen from the previous graph state's tensor`），修正後 PASS。**已實證**的是「指標確實沒有跟上」；修正有效已在 GPU 實證（下方「修正後 GPU 結果」）；修正前在實機上造成多少錯誤仍待修正前對照。
 
-**GPU 線索（2026-12-14，未修正版本）**：本機 benchmark 全量（`run_20261214_054211`，commit `ead78e0`）在 `cp4qad+h8+T8+fused` 的 round 0 出現 illegal memory access，位置是 `fast_generate.py:443` 的 `st["finished"].all().item()`（第一個 host 同步點，代表錯誤發生在之前 replay 的某個 kernel）。該 harness 每個 block 交替使用 F = 50／200 frames，會觸發 graph state 重建，正好是 F1 的觸發條件；`n` 讀到垃圾值時 `cosT[n*128]` 越界讀、`sc[n]` 寫爆 shared memory，都會造成 illegal access。**修正後 GPU 結果（2026-12-14 06:19）**：`check_state_rebuild.py` 在 base／fusedT／koptT（全開，含 PDL）× greedy／sampled 共 6 個 case 都確實觸發重建（KV 容量 256 → 512），並在填入 2 萬個垃圾 tensor 後與全新 install 逐 frame 相同（PASS）；`PYTORCH_NO_CUDA_MEMORY_CACHING=1` 下含重建的 memcheck 為 0 errors。**狀態：修正有效已在 GPU 實證；「當時的 crash 由 F1 造成」仍屬推論**，要完全確認需在修正前的 `509f9d3` 跑同一個 `check_state_rebuild.py`（預期 FAIL 或 illegal access），以及用修正版重跑出錯的那個 benchmark。
+**GPU 線索（2026-12-14，未修正版本）**：本機 benchmark 全量（`run_20261214_054211`，commit `ead78e0`）在 `cp4qad+h8+T8+fused` 的 round 0 出現 illegal memory access，位置是 `fast_generate.py:443` 的 `st["finished"].all().item()`（第一個 host 同步點，代表錯誤發生在之前 replay 的某個 kernel）。該 harness 每個 block 交替使用 F = 50／200 frames，會觸發 graph state 重建，正好是 F1 的觸發條件；`n` 讀到垃圾值時 `cosT[n*128]` 越界讀、`sc[n]` 寫爆 shared memory，都會造成 illegal access。**修正後 GPU 結果（2026-12-14 06:19）**：`check_state_rebuild.py` 在 base／fusedT／koptT（全開，含 PDL）× greedy／sampled 共 6 個 case 都確實觸發重建（KV 容量 256 → 512），並在填入 2 萬個垃圾 tensor 後與全新 install 逐 frame 相同（PASS）；`PYTORCH_NO_CUDA_MEMORY_CACHING=1` 下含重建的 memcheck 為 0 errors。**Windows 事件紀錄（`review2_tdr_events.txt`）的旁證**：benchmark 開始於 05:43:40，E2E warm-up 的 traceback 就是 illegal memory access；同一個本機時間 **05:45:15** 有大量 `nvlddmkm` Event 13（graphics exception），同一秒內共約 500 筆（多個 SM／warp 同時出錯，與「許多 block 讀到垃圾 `n`」一致）。該 harness 的 crash 時刻本身沒有時間戳，所以對應只到「同一個 2 分鐘窗口內」；Event 13 的 `Msg` 欄在匯出時是空的，**看不到例外類型**（是否為 out-of-range address 未確認，建議用 `Get-WinEvent` 的 `ToXml()` 取出 EventData）。**狀態：修正有效已在 GPU 實證；「當時的 crash 由 F1 造成」仍屬推論，證據比之前強（症狀與時間吻合），但不是證明**，要完全確認需在修正前的 `509f9d3` 跑同一個 `check_state_rebuild.py`（預期 FAIL 或 illegal access），以及用修正版重跑出錯的那個 benchmark。
 
 **修正**：`fused_step()` 每次呼叫時同步更新 `a.args[7] = g._cp_seqlens[step].data_ptr()`（兩個模組各一行）。CUDA Graph capture 時會複製參數值，所以每次重建後的新 graph 都會拿到新指標。
 
@@ -147,7 +147,11 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 
 **racecheck 能保證的範圍本來就有限**：racecheck 只偵測 **shared memory** 的 hazard，不看 global memory。PDL 的跨 kernel 風險（前一個 kernel 的 global 寫入與下一個 kernel 的讀取之間的順序）它本來就看不到；這一塊的證據是 §F3 的 12/12 bit-exact（PDL on/off，graph 與 eager）加 synccheck，而不是 racecheck。就算 racecheck 跑完，也只能補充 `tc_gemv`／`attn_split`／`k_sample` 的 shared memory 使用。
 
-**中止原因（推論，未證實）**：本機 GPU 同時驅動顯示器（Windows／WSL，WDDM），instrumented kernel 超過約 2 秒的 watchdog（TDR）就被終止。initcheck 的 log 明確是 `launch timed out`。racecheck 的 log 沒有任何錯誤訊息，**不能確定是同一個原因**（也可能是 process 被 driver reset 一併殺掉）。把 2 frames 再縮成 1 frame 只減少 launch 數量，不會讓**單一**過慢的 instrumented launch 變快；只有知道是哪個 kernel 太慢才有辦法對症下藥，這正是下面分段腳本的目的。
+**中止原因（Windows 事件紀錄，`review2_tdr_events.txt`，時間為本機 UTC+8）**：
+- 每一輪 sanitizer 都有 **2 次 TDR**：第 1 輪在 06:24 與 06:26（`WATCHDOG-20261214-0624.dmp`、`-0626.dmp`），第 2 輪在 14:14 與 14:16（`-1414.dmp`、`-1416.dmp`）；每次都伴隨兩筆 `nvlddmkm` Event 153 與一筆 WER `LKD_0x141_Tdr:6_IMAGE_nvlddmkm.sys_Blackwell`（LiveKernelEvent 0x141）。沒有 Event 4101。
+- **已證實**：initcheck 的中止是 WDDM TDR。兩輪各 2 次 initcheck（PDL 0／1）、各 2 次 TDR，log 也明寫 `launch timed out`。
+- **不能歸給 TDR**：racecheck 每輪也中止 2 次（PDL 0／1），所以每輪共有 4 次中止，卻只有 2 次 TDR；racecheck 的 log 沒有 `launch timed out` 或任何 traceback。目前的事件紀錄沒有 racecheck 對應的 TDR，**racecheck 的中止原因仍然未知**（log 沒有時間戳，無法逐筆對應事件，這是 2 vs 4 的推論，不是逐筆證明）。要釐清需要 racecheck 的 stderr 與 exit code，`sanitizer_windowed.sh` 已經會記錄。
+- 把 2 frames 再縮成 1 frame 只減少 launch 數量，不會讓**單一**過慢的 instrumented launch 變快；只有知道是哪個 kernel 太慢才有辦法對症下藥，這正是下面分段腳本的目的。
 
 #### F4 的替代方案評估（依建議順序）
 

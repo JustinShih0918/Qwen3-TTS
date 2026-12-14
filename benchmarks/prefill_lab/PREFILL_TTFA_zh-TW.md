@@ -117,6 +117,11 @@ CPU 測試現在是 19 項（新增：eager prefix 與 exact-length graph prefix
 
 ### 3.2　GPU 驗證（`test_prefill_gpu.py`）
 
+**第二次 GPU 執行（5ee6311，log：`/mnt/project-files/prefill2_test_gpu.log`）【實測】**：1a 為 7 passed／1 failed。失敗的是 kopt 路徑的 state 重建：交錯請求都正確，但用更大的 KV 容量（`n=700`）觸發 `_get_state` 重建之後，同一個 prompt 從第 3 個 frame 開始與重建前不同；fast 路徑通過。
+**原因（【推論】，與 F1 吻合）**：不是 prefill engine 的問題，而是本分支所基於的 `509f9d3` 還沒有 F1 修正：kopt 的 `cp_attn` launch 在 install 時綁了 `g._cp_seqlens[step]` 的位置，`_get_state` 重建會重新配置 `_cp_seqlens`，舊指標懸空。engine 的 buffer 都掛在各自的 state 底下（`st["_pf"]`），重建時隨 state 一起換掉，沒有抓舊指標。
+**處置**：把 review/cp-opt-correctness 的 F1 修正（`fused_cp.py` 與 `kopt_cp.py` 各一行，每次呼叫重新綁定 seqlens 指標，字句與 review patch 相同，合併時不會衝突）放進本分支；測試新增「不裝 engine 的 baseline 重建」檢查，之後若再失敗可以直接歸因。
+
+
 **第一次 GPU 執行（本機 RTX 5070 Ti，log：`/mnt/project-files/prefill_test_gpu.log`）【實測】**：
 
 | 測試 | 路徑 | 結果 |
@@ -137,7 +142,7 @@ CPU 測試現在是 19 項（新增：eager prefix 與 exact-length graph prefix
 |---|---|---|---|
 | 1 | exact graph／eager engine vs 原 generator，fast 與 kopt | K/V（真實列）、`past_hidden`、codes 逐 bit 相同 | ✅ 【實測】 |
 | 2 | bucket 16（無 prefix） | K/V 相對誤差 < 3e-2，前 8 個 frame 相同 | ✅ 【實測】（誤差 0） |
-| 3 | state 重建、交錯不同 speaker／language 的請求 | 每個請求與各自的 reference 相同 | 【待測】 |
+| 3 | state 重建、交錯不同 speaker／language 的請求 | 每個請求與各自的 reference 相同 | fast ✅；kopt ❌ → 見下（F1，已修，【待重測】） |
 | 4 | `StreamingRunner` + engine | codes 與不含 engine 相同 | 【待測】 |
 | 5 | prefix 邏輯 exact（eager prefix == graph prefix）與 per-layer 誤差 | bit-identical；layer 0 誤差 < 2e-2 | 【待測】 |
 | 6 | prefix vs 完整 prefill | K/V 誤差 < 6e-2、第一個 code 相同（codes 可分歧） | 【待測】（第一次：2.72e-2、第一個 code 相同） |

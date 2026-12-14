@@ -165,20 +165,30 @@ def test_prefix_reuse_close(tts, mode, v):
             undo()
 
 
+def rebuild_big(tts, n=700):
+    """A request that needs a bigger KV capacity makes FastTalkerGenerator._get_state build (and capture) a new state."""
+    kw = gen_kwargs(tts, ITEMS[0], n=n, greedy=True)
+    kw["min_new_tokens"] = 40
+    torch.manual_seed(0)
+    tts.model.generate(**kw)
+
+
 @pytest.mark.parametrize("mode", MODES)
 def test_state_rebuild_and_interleave(tts, mode):
     install_path(tts, mode)
     refs = {i: run(tts, it)[0] for i, it in enumerate(ITEMS)}
+    # baseline (no engine): a graph-state rebuild must not change the result. Regression for F1 (kopt cp_attn kept the
+    # pre-rebuild _cp_seqlens pointer; fixed in this branch with the same one-line change as review/cp-opt-correctness)
+    rebuild_big(tts)
+    c, _ = run(tts, ITEMS[0])
+    assert (c[:8] == refs[0][:8]).all(), "state rebuild changes the output WITHOUT the prefill engine (F1: stale kopt pointer)"
     undo = apply_variant(tts, "fp+g16")
     try:
         for i in (0, 1, 0, 2, 1, 0):
             c, _ = run(tts, ITEMS[i])
             assert (c[:8] == refs[i][:8]).all(), i
         # a request that needs a bigger KV capacity rebuilds the generator state (new buffers, new graphs)
-        kw = gen_kwargs(tts, ITEMS[0], n=700, greedy=True)
-        kw["min_new_tokens"] = 40
-        torch.manual_seed(0)
-        tts.model.generate(**kw)
+        rebuild_big(tts, 1500)
         c, _ = run(tts, ITEMS[0])
         assert (c[:8] == refs[0][:8]).all()
     finally:

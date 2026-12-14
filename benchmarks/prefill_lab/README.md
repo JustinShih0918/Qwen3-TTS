@@ -12,14 +12,14 @@ Nothing in `qwen_tts/` is modified; everything wraps the installed path (base / 
 | `bench_prefill_micro.py` | prefill alone per prompt length, eager vs graph, with the weight-read floor |
 | `bench_prefill.py` | end-to-end TTFA on top of arch_lab's `StreamingRunner` (+ 12-sentence length sweep, cold / warm) |
 | `run.sh`, `run_all.sh` | docker wrapper with the shared GPU lock; one command for the three GPU steps |
-| `tests/` | CPU tests (18): `PYTHONPATH=<repo>:<repo>/benchmarks/arch_lab pytest benchmarks/prefill_lab/tests` (conftest sets the paths) |
+| `tests/` | CPU tests (19): `PYTHONPATH=<repo>:<repo>/benchmarks/arch_lab pytest benchmarks/prefill_lab/tests` (conftest sets the paths) |
 
 Use (after any path install, before the first request):
 
 ```python
 import fast_prompt as FP, prefill_graph as PG
 FP.install(tts, tok_cache=0)                       # host prompt cache
-PG.install(tts, mode="graph", bucket=16)           # prefill graph; bucket=0 exact, prefix=True for prefix K/V reuse
+PG.install(tts, mode="graph", bucket=16)           # prefill graph; bucket=0 exact, prefix=True for opt-in prefix K/V reuse: NOT bit-identical, see report §3.2
 # arch_lab StreamingRunner(tts, ...).install() goes on top and picks the engine up automatically
 ```
 

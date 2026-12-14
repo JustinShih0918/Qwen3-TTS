@@ -150,3 +150,31 @@ def test_invalidate_on_foreign_prefill(env):
         assert gen.engine.stats["prefix_hits"] == 0
     finally:
         PG.uninstall(tts); FP.uninstall(tts)
+
+
+def test_prefix_eager_equals_graph_and_layer0(env):
+    """Mirror of test_prefill_gpu.test_prefix_logic_exact: eager prefix engine == exact-length graph with the same prefix,
+    bit for bit; and vs a full prefill the layer-0 K/V (depends only on the input rows) is already round-off close."""
+    m, tts = env
+    g = m.fast_generator
+    args = kw(11, **GREEDY, frames=2)
+    run(m, args)
+    L = int(g._graph_state["seqlens"][0]) - 1
+    full = [(k[0, :L].clone(), v[0, :L].clone()) for k, v in zip(g._graph_state["t_k"], g._graph_state["t_v"])]
+    res = {}
+    for name, mode in (("e", "eager"), ("g", "graph")):
+        FP.install(tts); PG.install(tts, mode=mode, bucket=0, prefix=True)
+        try:
+            for rep in range(2):
+                c = run(m, args)
+                st = g._graph_state
+                res[(name, rep)] = (c, [(k[0, :L].clone(), v[0, :L].clone()) for k, v in zip(st["t_k"], st["t_v"])])
+        finally:
+            PG.uninstall(tts); FP.uninstall(tts)
+    for rep in range(2):
+        assert torch.equal(res[("e", rep)][0], res[("g", rep)][0])
+        for (ka, va), (kb, vb) in zip(res[("e", rep)][1], res[("g", rep)][1]):
+            assert torch.equal(ka, kb) and torch.equal(va, vb)
+    for (k, v), (fk, fv) in zip(res[("g", 1)][1], full):
+        torch.testing.assert_close(k, fk, rtol=0, atol=1e-10)
+        torch.testing.assert_close(v, fv, rtol=0, atol=1e-10)

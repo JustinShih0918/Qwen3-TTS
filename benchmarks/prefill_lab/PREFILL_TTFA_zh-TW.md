@@ -1,7 +1,7 @@
 # 降低 TTFA：Talker prefill 與 host 準備（`exp/prefill-ttfa`，基於 `exp/arch-opportunities` @ `cc15340`）
 
 > 日期：2026-12-14 · 硬體目標：RTX 5070 Ti（sm_120）· 路徑：kopt 全開（`koptT`，2.35 ms/frame），batch 1，arch_lab 的 streaming Code2Wav + side stream
-> 本文件由雲端 thread 產出（雲端沒有 GPU）。**所有 GPU 數字都還沒有量過**；已量的部分引用 arch_lab 的實測並標明出處，其餘是【估算】或【推論】，等 `run_all.sh` 回填。
+> 本文件由雲端 thread 產出（雲端沒有 GPU）。**GPU 只跑過第一次正確性測試（見 §3.2）；效能數字都還沒有量過**，已量的部分引用 arch_lab 的實測並標明出處，其餘是【估算】或【推論】，等 `run_all.sh` 回填。
 > 圖例：**↓** = 越低越好、**↑** = 越高越好；▼／▲ = 相對基準下降／上升；🟢 = 變好、🔴 = 變差。
 
 ## 證據等級
@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | 1 | **Talker prefill 進 CUDA Graph**（exact length 或 length bucket） | 【推論】目前 prefill 是 **host-bound**：約 260 個 kernel 由 Python 逐個 launch，每層約 175 µs，28 層剛好是實測的約 5 ms；GPU 真正需要的時間受 weight 讀取限制，下限約 1 ms | 【估算】prefill 4.9–5.2 → **2.0–2.6 ms**（▼50–60% 🟢） | ✅ 已實作，CPU 邏輯測試通過，【待測】GPU |
 | 2 | **host 準備 cache**（prompt builder） | 【推論】generate 進入點到 Talker 之間的 1.47–1.58 ms 全是 Python 與約 60 個小 op（4 次 `text_projection`、5 次 `torch.tensor(..., device=cuda)` 同步 H2D、`nonzero` 同步、1023 個元素的 suppress list）；其中與文字無關的部分全部可以 cache | 【估算】1.5 → **0.4–0.6 ms**（▼60–70% 🟢） | ✅ 已實作；與原版 **逐 bit 相同**（CPU 實測） |
-| 3 | prefix K/V 重用（role + instruct + language + speaker 這段） | 【推論】custom voice 的前綴只有約 9 列，總 prompt 約 45–100 列；prefill 受 weight 讀取限制，少算 9 列幾乎省不到時間 | 【估算】≤ 0.1 ms；只有帶很長 instruct 時才有意義 | ✅ 已實作（預設關），GPU 量測決定是否保留 |
+| 3 | prefix K/V 重用（role + instruct + language + speaker 這段） | 【推論】custom voice 的前綴只有約 9 列，總 prompt 約 45–100 列；prefill 受 weight 讀取限制，少算 9 列幾乎省不到時間。**【實測】GPU 第一次驗證：它不是 bit-identical**（見 §3.2）：剩餘列的 GEMM 變成不同的 M，K/V 最大相對誤差 2.7e-2，greedy codes 在 8 個 frame 內分歧 | 【估算】≤ 0.1 ms；只有帶很長 instruct 時才有意義 | ⚠️ 預設關閉，維持選用；不建議在要求 codes 相同的情境使用 |
 | 4 | tokenizer cache | 【推論】HF tokenizer 在 `generate` 之前、不在 TTFA 的既有定義內；只有重複文字才命中 | 【待測】`tokenize_ms`；首次看到的文字無效 | ✅ 已實作（選用） |
 | 5 | 量化 kernel 在 prefill（M > 1）走慢路徑？ | 【推論】**沒有**：quant_lab 的 shim 與 kopt 的 Talker fused forward 都只攔截單 row，prefill 一直走 BF16 cuBLAS GEMM（沒有慢路徑）。用 batch_lab 的 TC GEMV（BM ≤ 16）做 prefill 反而更慢：L = 64 要讀 4 遍 W8 權重（4 × 440 MB）> 讀 1 遍 BF16（881 MB） | — | ❌ 不做 |
 | 6 | prefill 與第一個 frame 的 CP 合併成一張 graph | 【推論】runner 在 `lag` 模式下 host 不會在兩者之間等 GPU，兩張 graph 只差一次 graph-to-graph launch（數 µs 等級） | 【估算】< 0.05 ms | ❌ 不做 |
@@ -81,7 +81,7 @@ prefill 只隨長度變動約 0.3 ms：long 的 prompt 比 medium 長得多（�
 | `fast_prompt.py` | `PromptBuilder`：batch 1、custom voice／voice design 的 prompt 建構，常數部分（special tokens、codec 列、role、instruct、前綴）全部 cache；`install(tts, tok_cache=N)` 取代 `tts.model.generate`（不支援的情況——batch > 1、voice clone——直接呼叫原函式）。選用的 tokenizer LRU |
 | `prefill_graph.py` | `PrefillEngine`：把 `FastTalkerGenerator.generate` 在 `_get_state` 與 decode loop 之間的區塊（reset、prefill、第一個 token 取樣）換成 CUDA Graph；`PrefillGenerator` 包住 generator 並轉發其他屬性 |
 | `../arch_lab/stream_generate.py` | 小改：`StreamingRunner` 偵測到 `engine` 就改走 `engine.prefill`，並略過 batch 1 的 `.tolist()` 同步 |
-| `tests/` | 18 項 CPU 測試（tiny 隨機模型 + torch 版 flash-attn 參考） |
+| `tests/` | 19 項 CPU 測試（tiny 隨機模型 + torch 版 flash-attn 參考） |
 | `test_prefill_gpu.py`、`bench_prefill_micro.py`、`bench_prefill.py`、`run.sh`、`run_all.sh` | GPU 驗證與量測（未執行） |
 
 ### 2.1　Prefill graph 的設計
@@ -90,7 +90,7 @@ prefill 只隨長度變動約 0.3 ms：long 的 prompt 比 medium 長得多（�
 - **exact（`bucket=0`）**：rows = prompt 長度，kernel 與 shape 都與 eager 相同，結果應**逐 bit 相同**。代價：每個新的 prompt 長度第一次要 capture（【待測】`capture_ms`，每張約數十到上百 ms）——所以 `bench_prefill.py` 的 sweep 有 cold／warm 兩段。
 - **bucket（`bucket=16`）**：rows 補到 16 的倍數（256 以上補到 2 的冪），graph 數量降到約 6–8 張。補的列放在**真實列之後**；Talker 是 causal、每個 op 都是逐列的，所以真實列的計算不受影響；只有 GEMM 的演算法選擇會隨 M 變，產生 bf16 等級的差異。多寫進 K/V cache 的列位置 ≥ L，decode 的第一步會先覆寫位置 L，attention 只讀 `[0, seqlen + 1)`，**不會讀到**。
 - **最後一列**用 `index_select(1, last)` 取，`last` 是 device tensor（每次 replay 前改值），所以同一張 graph 可服務同 bucket 的不同長度。
-- **prefix 重用**：同一個 generator state 裡，前一次 prefill 寫入的位置 `[0, L)` 只會被 prefill 本身改寫（decode 只寫 ≥ L），所以只要 key（role ids + instruct + language + speaker）相同，前 P 列的 K/V 仍然有效。key 在 state 重建、engine 重裝、經過非 engine 的 prefill 時失效（有測試）。
+- **prefix 重用（選用，預設關）**：同一個 generator state 裡，前一次 prefill 寫入的位置 `[0, L)` 只會被 prefill 本身改寫（decode 只寫 ≥ L），所以只要 key（role ids + instruct + language + speaker）相同，前 P 列的 K/V 仍然有效。key 在 state 重建、engine 重裝、經過非 engine 的 prefill 時失效（有測試）。
 
 ### 2.2　被 graph 化的 host 工作
 
@@ -112,18 +112,35 @@ reset 的 zero_ 系列被捕進 graph；suppress／EOS one-hot 只在 token list
 | `StreamingRunner`（`item`／`lag` 兩種 sync）疊在 engine 上 | codes 與原版相同，prefix hit 次數符合預期 |
 | arch_lab 原有 126 項測試 | 全部通過（含改動後的 runner） |
 
-**限制**：CUDA Graph capture 與 replay 在 CPU 上以「重跑函式」代替；所以 CPU 測試驗證的是邏輯（static buffer、補列、最後一列取法、prefix、reset 的 cache），不是 capture 本身。capture 的正確性由 `test_prefill_gpu.py` 驗證（【待測】）。
+**限制**：CUDA Graph capture 與 replay 在 CPU 上以「重跑函式」代替；所以 CPU 測試驗證的是邏輯（static buffer、補列、最後一列取法、prefix、reset 的 cache），不是 capture 本身。capture 的正確性由 `test_prefill_gpu.py` 驗證（§3.2）。
+CPU 測試現在是 19 項（新增：eager prefix 與 exact-length graph prefix 逐 bit 相同、prefix 與完整 prefill 的 layer-0 K/V 只差 round-off）。
 
-### 3.2　GPU 驗證（`test_prefill_gpu.py`，【待測】）
+### 3.2　GPU 驗證（`test_prefill_gpu.py`）
 
-| # | 檢查 | 通過條件 |
+**第一次 GPU 執行（本機 RTX 5070 Ti，log：`/mnt/project-files/prefill_test_gpu.log`）【實測】**：
+
+| 測試 | 路徑 | 結果 |
 |---|---|---|
-| 1 | exact graph／eager engine vs 原 generator，fast 與 kopt 兩種路徑 | K/V（真實列）、`past_hidden`、codes **逐 bit 相同** |
-| 2 | bucket 16、bucket 16 + prefix、exact + prefix | K/V 相對誤差 < 3e-2（bf16），第一個 code 與前 8 個 frame 相同；每次會印出實際的最大相對誤差 |
-| 3 | state 重建（要求更大的 KV 容量）、交錯不同 speaker／language 的請求 | 每個請求與各自的 reference 相同 |
-| 4 | `StreamingRunner` + engine | codes 與不含 engine 相同 |
+| exact graph／eager engine vs 原 generator（3 個 prompt，L = 40／20／27） | fast、kopt | ✅ K/V、`past_hidden`、codes **逐 bit 相同** |
+| bucket 16（無 prefix），3 個 prompt × 3 次請求 | fast、kopt | ✅ K/V 相對誤差 **0**、codes 相同（cuBLAS 在 M 與補列後的 M 選到同一個 kernel） |
+| bucket 16 + prefix，L = 40，第 2 次請求（prefix 命中） | fast | ❌ K/V 最大相對誤差 **2.72e-2**（低於 3e-2 門檻），但 greedy codes 在前 8 個 frame 內分歧；第 1 個 code 相同 |
 
-若第 1 項不是 bit-identical，先檢查 graph 內 cuBLAS／Triton 的 split-K 選擇，再決定要不要退到 eager。
+最後一項停止了整個 `-x` 執行，所以 state 重建、交錯請求、streaming runner 三項**還沒有結果**。
+
+**判讀與處置**：
+
+- prefix 命中時，剩餘 31 列以 M = 32（bucket）計算，而完整 prefill 是 M = 40（bucket 48）。bucket 16 單獨使用時 40 與 48 得到同一個 kernel（誤差 0），但 M = 32 與 M = 40 顯然不是，所以誤差是 GEMM 對不同 M 的累加順序不同，不是邏輯錯誤；greedy 解碼對 bf16 等級的擾動本來就會在幾個 frame 內分歧。【推論，尚未由 per-layer 誤差證實，下一輪 `test_prefix_logic_exact` 會印出】
+- **處置**：prefix 重用維持選用、預設關閉（`PG.install(prefix=False)` 本來就是預設）；它的預期收益本來就 ≤ 0.1 ms，不值得為它放寬「codes 相同」的保證。測試也改成：邏輯必須 exact（eager prefix 與 exact-length graph prefix 逐 bit 相同、layer-0 誤差 ≈ 0），與完整 prefill 比只要求 bf16 接近 + 第一個 code 相同，品質要用分布指標（TV）而不是 codes 相等來判斷。
+- `run_all.sh` 拆成 1a（阻擋：exact、bucket、state 重建、runner）與 1b（prefix，不阻擋）。
+
+| # | 檢查 | 通過條件 | 狀態 |
+|---|---|---|---|
+| 1 | exact graph／eager engine vs 原 generator，fast 與 kopt | K/V（真實列）、`past_hidden`、codes 逐 bit 相同 | ✅ 【實測】 |
+| 2 | bucket 16（無 prefix） | K/V 相對誤差 < 3e-2，前 8 個 frame 相同 | ✅ 【實測】（誤差 0） |
+| 3 | state 重建、交錯不同 speaker／language 的請求 | 每個請求與各自的 reference 相同 | 【待測】 |
+| 4 | `StreamingRunner` + engine | codes 與不含 engine 相同 | 【待測】 |
+| 5 | prefix 邏輯 exact（eager prefix == graph prefix）與 per-layer 誤差 | bit-identical；layer 0 誤差 < 2e-2 | 【待測】 |
+| 6 | prefix vs 完整 prefill | K/V 誤差 < 6e-2、第一個 code 相同（codes 可分歧） | 【待測】（第一次：2.72e-2、第一個 code 相同） |
 
 ---
 
@@ -146,18 +163,20 @@ reset 的 zero_ 系列被捕進 graph；suppress／EOS one-hot 只在 token list
 
 ## 5　GPU 實測交接（給本機）
 
-前提：已把 `exp/prefill-ttfa` 推到 origin（見 `README_push.md`）；`exp/arch-opportunities`（cc15340）要已在 origin，因為本分支的 `StreamingRunner` 依賴它。
+前提：本機 repo 有 `exp/arch-opportunities`（cc15340，本分支的 `StreamingRunner` 依賴它）並已 fetch 本分支 bundle（不必推到 origin，見 `README_push.md`）。
 
 ```bash
 cd benchmarks/prefill_lab
-./run_all.sh            # 三步：正確性 → micro → e2e；約 20–30 分鐘；遵守 .gpu_lock
+./run_all.sh            # 正確性（1a 阻擋、1b prefix）→ micro → e2e；約 20–30 分鐘；遵守 .gpu_lock
 ```
 
 | 步驟 | 指令 | 輸出 | 回傳 |
 |---|---|---|---|
-| 1 | `./run.sh python -m pytest -q -x -s test_prefill_gpu.py` | `results/test_gpu.log` | 失敗就停；把 log 傳回來（若出現 capture 相關錯誤，先懷疑 inference mode 與 graph capture 的順序） |
+| 1a／1b | `-k "not prefix"`（阻擋）與 `-k prefix`（不阻擋） | `results/test_gpu.log`、`results/test_gpu_prefix.log` | 1a 失敗就停；把 log 傳回來（若出現 capture 相關錯誤，先懷疑 inference mode 與 graph capture 的順序） |
 | 2 | `./run.sh python bench_prefill_micro.py results/micro.json` | `results/micro.json`、`micro.log` | 每個長度的 eager vs graph（span、host launch），含 weight 讀取下限 |
 | 3 | `./run.sh python bench_prefill.py results/e2e.json` | `results/e2e.json`、`e2e.log` | 7 個變體 × medium／long ×（7 trials × 2 rounds）+ 12 句 sweep（cold／warm） |
+
+e2e 的 `fp+g16+pre` 變體預期 `codes_equal_ref` 不是全部相同（prefix 不是 bit-identical）；其餘 graph 變體 `fp+g0`、`fp+g16` 應為全部相同。
 
 回傳：`results/` 整個資料夾放到 `/mnt/project-files/prefill_ttfa/results/`。環境變數：`PF_TRIALS`、`PF_ROUNDS`、`PF_VARIANTS`（逗號分隔，如 `base,fp+g0`）、`PF_SWEEP=0`、`PF_NONSTREAM=0`（模擬 streaming 文字輸入，prompt 更短）。
 
@@ -170,8 +189,8 @@ cd benchmarks/prefill_lab
 ## 6　風險與限制
 
 1. **exact graph 的 capture 成本**：prompt 長度每變一次就多一張 graph（每張約 28 層 × 9 個 kernel node）。服務端應該用 bucket；`bucket_rows` 在 256 列以內是 16 的倍數、以上是 2 的冪。
-2. **bucket 不是 bit-identical**：真實列的 GEMM 會因 M 不同而選到不同的 cuBLAS kernel，K/V 有 bf16 等級的差異。是否影響品質要用 `tv_eval.py` 的 TV 檢查（本 thread 沒有跑）；若只要 TTFA 不要任何數值差異，用 `fp+g0`。
-3. **prefix 重用**依賴「decode 只寫 ≥ L 的位置」這個不變量；若日後有人在 prefill 之後改寫前段 cache（例如 prompt 內插入），必須呼叫 `prefill_graph.invalidate(st)`。
+2. **bucket 理論上不保證 bit-identical**：GEMM 的 M 不同可能選到不同的 cuBLAS kernel。第一次 GPU 執行（fast 與 kopt，L = 20／27／40）誤差為 0，但這取決於 M 與 cuBLAS 版本；若換了 prompt 長度範圍或函式庫版本，要重跑 `test_prefill_gpu.py`。要保證相同就用 `fp+g0`。
+3. **prefix 重用不是 bit-identical**（§3.2），預設關閉；它還依賴「decode 只寫 ≥ L 的位置」這個不變量；若日後有人在 prefill 之後改寫前段 cache（例如 prompt 內插入），必須呼叫 `prefill_graph.invalidate(st)`。
 4. 目前只支援 batch 1、custom voice／voice design。batch > 1 與 voice clone 走原路徑（有測試）。batch 服務的 prefill 要用 batch_lab 的 engine，另外處理。
 5. 與 `StreamingRunner` 的 `priority` 模式一起用：graph capture 會在非預設 stream 上呼叫；`graph_factory` 內部自己開 stream，理論上沒問題，但 **沒有實測**。
 6. 沒有改動 sampling、kernel 或權重，所以品質路徑與 kopt 完全相同（exact 模式）。

@@ -24,7 +24,7 @@
 - 品質（96 句，seed set C，`results/quality_kopt/quality_report.txt`）：WER／CER／SIM／duration 相對 hf 的 paired CI 都與 fusedT 重疊，zh CER −0.42。
 - compute-sanitizer memcheck／racecheck／synccheck（PDL 關閉）：0 errors（`results/sanitizer_*.log`）。
 - 所有 kernel 設定以 NVRTC 編譯 sm_89（4090）與 sm_120 皆通過（`compile_check.py`，43 種）。sm_89 無 PDL，未在 4090 實測。
-- Profile（`results/prof_final.json`）：每 frame 586 個 kernel，約 0.47 ms 大 gap（主要是 host 同步與 Talker／CP 交界）。
+- Profile（`results/prof_final.json`）：每 frame 586 個 kernel。kineto 顯示約 0.47 ms 的大 gap，但 arch_lab 線實測這是 profiler 本身造成的假象，不開 profiler 時真實 host gap 約 20 µs／frame。
 
 ## 使用
 
@@ -51,4 +51,4 @@
 - P7（attention + o-proj split-K）未做：P3 顯示 attention 不是瓶頸。
 - 完整 persistent megakernel：spike 顯示比 PDL chain 慢，不做。
 - Tensor Core 在 1024×2048（o-proj）較慢，故不用；W8 head 也尚未改 TC。
-- 剩下的 gap 主要在 host 端同步，下一步可考慮把 Talker→CP 交界與 EOS 判斷移到 device。
+- 不建議投資「把 EOS 判斷移到 device」：真實 host gap 只有約 20 µs／frame（見上）。

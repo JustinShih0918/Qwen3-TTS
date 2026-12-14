@@ -19,7 +19,7 @@
 | F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 實證：修正後的重建測試 6/6 逐 frame 相同**；修正前在 GPU 上出現符合症狀的 crash（因果仍差一個修正前對照，§3 F1） |
 | F2 | 「早先全面不吻合 = bf16 敏感度」的結論不成立 | 高（文件／判斷） | README 已更正 | 推論（依既有數據） |
 | F3 | PDL 只在 eager 驗證 bit-exact，CUDA Graph 下沒有對照；sanitizer 都在 PDL 關閉時跑 | 中 | **已解決：無 race** | **GPU 實證**：graph 下 PDL on/off 12/12 case codes 完全相同，graph 與 eager 也相同；PDL=1 的 memcheck／synccheck 0 errors |
-| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator）、synccheck 已補；racecheck／initcheck 仍不完整 | **GPU 實證**（memcheck、synccheck 0 errors）；racecheck、initcheck 被 display watchdog 中斷，**待 GPU 重跑**（腳本已調整） |
+| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator，PDL 0／1／fusedT）、synccheck 已補且 0 errors；**racecheck、initcheck 兩次都沒有跑完**，改用 poison 檢查（`check_poison.py`）與分段 sanitizer（`sanitizer_windowed.sh`）補 | **GPU 實證**（memcheck、synccheck）；racecheck、initcheck **待 GPU**（第二輪 2 frames 仍被中斷，見 F4） |
 | F5 | 「TV vs BF16」無法偵測 fused／kopt 的小 bug，需要直接比對 fused vs unfused | 中（方法） | **已完成：fused／kopt 與 unfused 等價（都在 noise floor 內）** | **GPU 實證**：CP TV 0.029–0.037、Talker 0.010，floor 為 0.037／0.011 |
 | F6 | Talker `attn_split` 在長輸出（KV ≥ 約 900）比 flash-attn 慢，e2e 只量 150 frames | — | **不成立**，維持 NSPLIT = 8 | **已否證**：200→1400 frames 的邊際 ms/frame 與短輸出相同（koptT 2.355、fusedT 2.912、base 3.286） |
 | F7 | `qk_norm_rope` 遇到 broadcast 的 cos/sin（`[1,S,D]`、B>1）會讀越界 | 低（潛在，現有呼叫端不觸發） | 已修正 | 已實證（CPU interpreter：修前 NaN、修後 bit-exact） |
@@ -27,7 +27,7 @@
 | F9 | `tc_gemv` 要求 K % 512 == 0 但未檢查 | 低（潛在） | 已加 `static_assert` | 已實證（編譯矩陣） |
 | F10–F14 | 量化 shim B>1、fake-quant 與實際 GEMV 差異、L2 hint 實驗的 SASS 差異、重複 install、fallback 條件 | 低／方法 | 文件化 | 見 §3 |
 
-**整體判斷**：fused／kopt 的 kernel 本體（GEMV layout、Tensor Core fragment、attention、sampler、PDL 放置、`__syncthreads`／shuffle）審查後**未發現會在目前測試條件下出錯的 bug**；真正的缺陷在 **host 端指標生命週期（F1）**。F1 在「同一個 process 內處理長度變化的多個請求」時才會觸發，正好是原本所有正確性測試都沒有覆蓋的情境。本機 GPU 驗證（§7.1）補上了原本的盲區：修正後 state 重建、PDL + CUDA Graph、直接 TV 等價性、長輸出都通過；只剩 racecheck／initcheck 因 watchdog 中斷需要重跑。
+**整體判斷**：fused／kopt 的 kernel 本體（GEMV layout、Tensor Core fragment、attention、sampler、PDL 放置、`__syncthreads`／shuffle）審查後**未發現會在目前測試條件下出錯的 bug**；真正的缺陷在 **host 端指標生命週期（F1）**。F1 在「同一個 process 內處理長度變化的多個請求」時才會觸發，正好是原本所有正確性測試都沒有覆蓋的情境。本機 GPU 驗證（§7.1）補上了原本的盲區：修正後 state 重建、PDL + CUDA Graph、直接 TV 等價性、長輸出都通過；只剩 racecheck／initcheck 兩輪都沒有跑完（見 F4），已提供不受 watchdog 影響的替代檢查，待本機執行。
 
 ---
 
@@ -132,17 +132,34 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 2. **initcheck 從未成功跑完**（HANDOFF 第 1 點：torch memcpy 雜訊 + timeout）。用 `--kernel-name` 只監看我們的 kernel 可以避開雜訊。
 3. racecheck／synccheck 沒有在 PDL 開啟時跑。
 
-**GPU 結果**：
+**GPU 結果（兩輪）**：第 1 輪用 6 frames、第 2 輪（`41f7300`）用 2 frames 並加 `--check-api-memory-access no`。log 在 project files 的 `review_san_*.log` 與 `review2_san_*.log`。
+
 | 工具 | PDL 0 | PDL 1 | 完整跑完？ |
 |---|---|---|---|
-| memcheck（`PYTORCH_NO_CUDA_MEMORY_CACHING=1`，含 state 重建） | 0 errors | 0 errors | 是（fusedT 也 0 errors） |
-| synccheck | 0 errors | 0 errors | 是 |
-| racecheck | 回報 0 hazards | 回報 0 hazards | **否**：PDL 1 的 log 有 `process didn't terminate successfully`，0 hazards 不能當作結論 |
-| initcheck | 2690 errors | 2690 errors | **否**：最後以 `CUDA error: the launch timed out and was terminated` 中止 |
+| memcheck（`PYTORCH_NO_CUDA_MEMORY_CACHING=1`，含 state 重建） | 0 errors | 0 errors | **是**（兩輪一致；fusedT 也 0 errors） |
+| synccheck | 0 errors | 0 errors | **是** |
+| racecheck（第 2 輪） | 摘要 0 hazards | 摘要 0 hazards | **否**：兩個 log 都是 `Error: process didn't terminate successfully` 加 `Target application returned an error`，沒有 `san_driver done`，也沒有 Python traceback |
+| initcheck（第 2 輪，已排除 host API） | 摘要 0 errors | 摘要 0 errors | **否**：兩個 log 都以 `CUDA error: the launch timed out and was terminated` 中止，traceback 在 `generate()` 的 decode 迴圈（`fast_generate.py:436`，`_talker_sample` 的同步點） |
 
-**initcheck 2690 筆的判讀**：印出的 20 筆全部是同一類 **host API** 錯誤——`cudaMemcpyAsync` 的來源（`torch.cat` → `copy_device_to_device`，固定位址、40960 bytes）含有未初始化的位元組，沒有任何一筆是我們的 kernel 讀到未初始化記憶體。這是 PyTorch 在模型輸入準備階段 `cat` 一個部分未寫入的 `torch.empty` buffer，對結果沒有影響（未初始化的部分不會被讀進計算，否則 memcheck／TV 會異常）。其餘 2670 筆沒有印出，**無法逐筆確認**；PDL 0/1 的 log 位元組完全相同，也支持它們來自與 PDL 無關的 host 端複製。結論：**不是 kernel 問題的機率很高，但 initcheck 對 device kernel 的檢查還沒有完整跑完**。
+**不能當作通過的原因**：`sanitizer.sh` 結尾的 `grep` 會把中止的 run 也印成 `0 hazards`／`0 errors`，但腳本自己列的「completed runs」只有 memcheck 與 synccheck 的 5 個 log，racecheck 與 initcheck 的 4 個 log 不在其中。摘要行只代表「中止前沒看到問題」，不代表整個 workload 被檢查過。
 
-**中止原因**（推論）：本機 GPU 同時驅動顯示器（Windows／WSL，WDDM），racecheck／initcheck 的 instrumented kernel 超過約 2 秒的 watchdog（TDR）就被終止。`sanitizer.sh` 已改為：racecheck／initcheck 只跑 2 frames（`SAN_FRAMES=2`），initcheck 加 `--check-api-memory-access no` 排除 host API 複製、`--print-limit 200`，最後列出哪些 log 真正跑完（含 `san_driver done`）。若仍被 watchdog 中斷，需要調高 Windows 的 `TdrDelay` 或在不接顯示器的 GPU 上跑。
+**能說的部分（推論）**：initcheck 第 1 輪印出的 20 筆 2690 errors 全是同一類 **host API** 錯誤（`cudaMemcpyAsync` 來源：`torch.cat` → `copy_device_to_device`，40960 bytes，含未初始化位元組），沒有任何一筆來自我們的 kernel；第 2 輪排除 host API 後，中止前是 0 errors，而且中止點已在 decode 迴圈內（prefill 與至少一部分 decode 的 kernel launch 已被檢查）。所以「kernel 讀到未初始化記憶體」目前沒有證據，但**沒有被完整排除**。
+
+**racecheck 能保證的範圍本來就有限**：racecheck 只偵測 **shared memory** 的 hazard，不看 global memory。PDL 的跨 kernel 風險（前一個 kernel 的 global 寫入與下一個 kernel 的讀取之間的順序）它本來就看不到；這一塊的證據是 §F3 的 12/12 bit-exact（PDL on/off，graph 與 eager）加 synccheck，而不是 racecheck。就算 racecheck 跑完，也只能補充 `tc_gemv`／`attn_split`／`k_sample` 的 shared memory 使用。
+
+**中止原因（推論，未證實）**：本機 GPU 同時驅動顯示器（Windows／WSL，WDDM），instrumented kernel 超過約 2 秒的 watchdog（TDR）就被終止。initcheck 的 log 明確是 `launch timed out`。racecheck 的 log 沒有任何錯誤訊息，**不能確定是同一個原因**（也可能是 process 被 driver reset 一併殺掉）。把 2 frames 再縮成 1 frame 只減少 launch 數量，不會讓**單一**過慢的 instrumented launch 變快；只有知道是哪個 kernel 太慢才有辦法對症下藥，這正是下面分段腳本的目的。
+
+#### F4 的替代方案評估（依建議順序）
+
+| 方案 | 做什麼 | 優點 | 限制 |
+|---|---|---|---|
+| A　`check_poison.py`（新增，**不需要 sanitizer、沒有 watchdog 問題**） | 把所有未初始化的 buffer 與 KV cache 填成 NaN／極大值，再跑同一個請求，codes 必須與乾淨 run 逐 frame 相同。三種機制：ATen 層級 `fill_uninitialized_memory`、Python 層的 `torch.empty*` 與 `new_empty`、`alloc_cache` 的 KV 填毒 | 比 initcheck **更強**的一點：KV cache 來自 `torch.zeros`，initcheck 視為「已初始化」，看不到 kernel 是否讀了 `position >= seqlen` 的 slot；poison 看得到。整個流程是毫秒級額外成本 | 只偵測「讀到的值影響輸出」；讀了但被遮罩掉的不會報。NaN 版 KV 填毒可能被「權重 0 × NaN」誤報，所以通過條件用有限值的 `0x5A`（NaN 版僅供參考）。CPU 上已自測 patch 邏輯（`tests/review/test_poison_patch.py`），GPU 未跑 |
+| B　`sanitizer_windowed.sh`（新增） | 每個 kernel 一次獨立的 initcheck／racecheck，只 instrument 前 `COUNT`（預設 30）次 launch，1 frame，記錄 exit code、是否完成、是否 watchdog | 逾時時**指名是哪個 kernel**；其他 kernel 仍可完成；`COUNT`、`SKIP` 可環境變數調整以取樣不同階段 | 只檢查窗口內的 launch，不是整個 workload；某個 kernel 單次 launch 就超時的話，只能靠方案 C |
+| C　提高 Windows 的 TDR（按 Microsoft／NVIDIA 文件，**本機未驗證**） | 登錄檔 `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` 新增 DWORD：`TdrDelay` = 60、`TdrDdiDelay` = 60（秒，預設分別為 2 與 5），重開機生效；跑完請刪除或還原。不建議 `TdrLevel = 0`（關閉偵測，卡死時畫面無法恢復） | 一次解決所有 instrumented kernel 過慢的問題 | 要系統管理員與重開機；若經 Docker／WSL2 跑，GPU 仍由 Windows host 的 WDDM 管理，所以調的是 **host** 的設定（推論）；跑的當下請不要用這張 GPU 顯示畫面 |
+| D　只跑 CP kernel（把 `--kernel-name` 縮到 `kv_gemv`、`kv_gemv2`、`tc_gemv`、`cp_attn`、`cp_attn_pre`、`k_sample`） | 排除 Talker 的大 GEMV／`attn_split` | Talker kernel 的 K、N 大很多，最可能是超時來源（推論） | 失去對 Talker 路徑的檢查；先用方案 B 找出真正慢的 kernel 才知道需不需要 |
+| E　不接顯示器的 GPU（Linux 或雲端 GPU） | 同一個 `sanitizer.sh` 直接跑 | 沒有 TDR | 目前雲端環境沒有 GPU |
+
+**建議**：先跑 A（幾分鐘、最有資訊量），再跑 B 看哪些 kernel 在 initcheck／racecheck 下完整通過；B 中被 watchdog 打斷的 kernel 才需要 C。1 frame 單獨使用不建議，因為它不能對症。
 
 ### F5　「TV vs BF16」無法驗證 fused／kopt 的等價性（中，方法）
 
@@ -260,7 +277,9 @@ cd benchmarks/review_lab
 | 1 | `check_state_rebuild.py` | base／fusedT／koptT 在「重建 + 填垃圾」後的 codes 與全新 install 逐 frame 相同，且確實發生重建 | F1、F2 |
 | 2 | `check_pdl_graph.py 200` | PDL on/off codes 完全相同（graph，greedy 與 sampled，6 個 case）；graph vs eager 也應相同 | F3 |
 | 3 | `check_equivalence_tv.py` | 列出 `TV(candidate, base)` 與 floor；FLAG 表示要檢查離群值 | F5 |
-| 4 | `sanitizer.sh` | 所有 log 的 `ERROR SUMMARY: 0 errors` | F4 |
+| 4 | `sanitizer.sh` | **只有**含 `san_driver done` 的 log 才算數；其中 `ERROR SUMMARY: 0 errors` | F4 |
+| 4b | `check_poison.py` | 五種 poison 變體（ATen fill、`torch.empty` NaN／有限值、KV 有限值、KV NaN）的 codes 與乾淨 run 逐 frame 相同（KV NaN 僅供參考） | F4（initcheck 替代） |
+| 4c | `sanitizer_windowed.sh` | 每個 kernel 一行 `completed=yes` 且 0 errors／hazards；`completed=no` 不算通過 | F4 |
 | 5 | `check_long_context.py 200 1400` | fusedT/koptT 的邊際 ms/frame 不高於 base；若高於，看 NSPLIT 16/32 是否修正 | F6 |
 | 6 | `kopt_lab/kopt_test.py all` | 與原報告相同（回歸） | — |
 
@@ -273,11 +292,11 @@ cd benchmarks/review_lab
 | 1 state 重建 | 6/6 case 觸發重建（256 → 512）且與全新 install 逐 frame 相同 | ✅ PASS |
 | 2 PDL + CUDA Graph | 12/12 case PDL on／off codes 相同；graph 與 eager 相同 | ✅ PASS |
 | 3 直接 TV | fused／fusedT／koptT（PDL 0／1）都在 noise floor 內（見 F5 表） | ✅ 等價 |
-| 4 sanitizer | memcheck（無 caching allocator）、synccheck 0 errors；racecheck、initcheck 被 watchdog 中斷 | ⚠️ 部分完成（F4） |
+| 4 sanitizer | memcheck（無 caching allocator）、synccheck 0 errors；racecheck、initcheck 被中斷（第 2 輪仍然，見 F4） | ⚠️ 部分完成（F4） |
 | 5 長輸出 | 無退化；NSPLIT 8 最佳（見 F6 表） | ✅ F6 否證 |
 | 6 `kopt_test.py all` | CP exact 14/14、KV exact 14/14、Talker exact 60/60（vs fused）；min cos vs unfused CP 0.9978、Talker 0.99984 | ✅ 與原報告一致 |
 
-原始輸出：project files 的 `review_SUMMARY.txt`、`review_*.json`、`review_san_*.log`。
+原始輸出：project files 的 `review_SUMMARY.txt`、`review_*.json`、`review_san_*.log`；sanitizer 第 2 輪（`41f7300`、2 frames）為 `review2_san_*.log` 與 `review2_sanitizer_stdout.txt`。
 
 ---
 
@@ -290,8 +309,8 @@ cd benchmarks/review_lab
 | `qwen_tts/core/models/fast_kernels.py` | F7：`qk_norm_rope` 先把 cos/sin expand 到 `[B, S, D]` |
 | `benchmarks/quant_lab/gemv.py` | F8：W4 code 範圍與權重對齊 guard |
 | `benchmarks/quant_lab/README.md` | F2：更正「不吻合 = bf16 敏感度」 |
-| `tests/review/` | CPU 測試（51 個）、Triton RNE patch、NVRTC／SASS 工具、編譯矩陣、Triton AOT |
-| `benchmarks/review_lab/` | GPU 一鍵驗證腳本 |
+| `tests/review/` | CPU 測試（56 個，含 poison patch 自測）、Triton RNE patch、NVRTC／SASS 工具、編譯矩陣、Triton AOT |
+| `benchmarks/review_lab/` | GPU 一鍵驗證腳本（含 `check_poison.py`、`poison.py`、`sanitizer_windowed.sh`） |
 
 kernel 數學與預設開關都沒有改；F1 修正只影響指標綁定，不改變 state 未重建時的任何輸出。
 
@@ -299,7 +318,7 @@ kernel 數學與預設開關都沒有改；F1 修正只影響指標綁定，不�
 
 ## 9　後續建議（依優先順序）
 
-1. 用調整後的 `sanitizer.sh` 重跑 racecheck／initcheck（2 frames；仍被 watchdog 中斷就調高 `TdrDelay`），確認每個 log 都有 `san_driver done`。
+1. 在本機 GPU 跑 `./run.sh python check_poison.py`（方案 A），再跑 `./run.sh bash sanitizer_windowed.sh`（方案 B）；B 裡仍被 watchdog 打斷的 kernel，才考慮調高 `TdrDelay`（方案 C）。每個 log 都要有 `san_driver done` 才算跑完。
 2. 在修正前的 `509f9d3` 跑一次 `check_state_rebuild.py`，並用修正版重跑出現 illegal memory access 的 benchmark（`run_20261214_054211` 設定），把 F1 與該 crash 的因果從推論升級為實證。
 3. install 函式改為冪等（重複 install 時拒絕或先還原），並在 benchmark JSON 記錄實際走的路徑（fused／fallback）。
 4. 正確性測試加入「同一 process 內不同長度的請求」與「graph 模式」兩個維度，作為之後 Tensor Core／megakernel 等改動的回歸測試基線。

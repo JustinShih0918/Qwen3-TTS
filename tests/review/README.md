@@ -4,7 +4,7 @@
 
 ```bash
 python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyPI torch 會帶 triton 與 nvidia-cuda-nvrtc
-/tmp/venv/bin/python -m pytest -q tests/review/          # 51 個測試；沒有 CUDA 時自動用 Triton interpreter
+/tmp/venv/bin/python -m pytest -q tests/review/          # 56 個測試；沒有 CUDA 時自動用 Triton interpreter
 /tmp/venv/bin/python tests/review/compile_matrix.py      # NVRTC 編譯 395 個 kernel 設定 × sm_80/86/89/90/120，列暫存器 / spill / griddepcontrol
 cd tests/review && /tmp/venv/bin/python triton_aot.py    # Triton kernel 離線編譯 sm_89/sm_120，檢查 enable_fp_fusion 對 FFMA 的影響
 ```

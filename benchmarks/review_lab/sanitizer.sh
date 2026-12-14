@@ -21,4 +21,6 @@ for PDL in 0 1; do
 done
 PYTORCH_NO_CUDA_MEMORY_CACHING=1 compute-sanitizer --tool memcheck $K --print-limit 20 python san_driver.py fusedT > results/san_memcheck_nocache_fusedT.log 2>&1
 grep -H "ERROR SUMMARY\|RACECHECK SUMMARY" results/san_*.log
-echo "completed runs (must list every log):"; grep -l "san_driver done" results/san_*.log
+echo "completed runs (a log without \"san_driver done\" is NOT a pass even if its summary says 0 errors / 0 hazards):"; grep -l "san_driver done" results/san_*.log
+echo "incomplete runs:"; grep -L "san_driver done" results/san_*.log
+echo "next: ./run.sh bash sanitizer_windowed.sh (per-kernel, bounded window) and ./run.sh python check_poison.py"

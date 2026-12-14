@@ -24,7 +24,7 @@
 1. 跨 session 漂移約 2%（同一 BF16 配置試跑與補跑差 +2.1%），<2% 不寫成顯著；
 2. koptT 的 5 輪為 2.359／2.358／2.349／2.349／2.468，第 5 輪整個 process 慢約 5%，但 clock、溫度、功率都看不出差異（process 層級原因，【推論，待驗證】）；
 3. TV 只在 eager 路徑量測，沒有涵蓋 CUDA Graph replay 與 PDL（由 [04-correctness-review](04-correctness-review.md) 覆蓋）；
-4. fused／kopt 的 WER／CER／SIM 已用同 seed 配對重驗（見下方〈同 seed 品質評測〉），結論是「差異小於可偵測下限」，**不是「相同」**；`fusedT／koptT vs cp4qad` 的直接配對尚未做；
+4. fused／kopt 的 WER／CER／SIM 已用同 seed 配對重驗（見下方〈同 seed 品質評測〉），結論是「差異小於可偵測下限」，**不是「相同」**；`fusedT／koptT vs cp4qad` 的直接配對見〈同 seed 品質評測〉末段（≈）；
 5. TV 與聽感的關係未量過（UTMOS 缺）；
 6. 固定開銷在 Talker fused 後減半（8.9 → 4.8 ms），原因未查明。
 
@@ -42,4 +42,16 @@ BF16、推薦配置（`cp4qad_h8_T8`）、`+fusedT`、`+koptT` 各 3 組 seed ×
 - fusedT／koptT 的 WER 點估計比 BF16 低約 1.3 pp 不代表「變好」：CI 含 0，且 BF16 在 seed A 有一句 runaway（單句 WER 約 110%，未截斷平均 15.01% vs 截斷 3.25%）；數值等價的 kernel 沒有改善 WER 的機制。**WER 一律用截斷版。**
 - 取樣生成下，不同 kernel 的浮點差異會讓軌跡分歧，所以這是分佈層級的檢驗；逐 token 的一致性由 TV 與 [04-correctness-review](04-correctness-review.md) 覆蓋。
 - 噪音底：BF16 只換 seed，WER Δ −0.32 [−6.57, +5.93]、CER +0.12 [−0.17, +0.52]、SIM −0.000 [−0.005, +0.006]。
-- 沒有 UTMOS；`quality_stats.py --refs A=cp4qad_h8_T8,B=cp4qad_h8_T8-seedB,C=cp4qad_h8_T8-seedC` 可做 fused／kopt 對推薦配置的直接配對（未跑）。
+- 沒有 UTMOS。
+
+**fusedT／koptT 對推薦配置（cp4qad）的直接同 seed 配對**【重析，用同一份 transcripts，`quality_stats.py --refs A=cp4qad_h8_T8,B=cp4qad_h8_T8-seedB,C=cp4qad_h8_T8-seedC`；完整表 [data/run_quality/quality_stats_vs_cp4qad.md](data/run_quality/quality_stats_vs_cp4qad.md)】：這是「fused／kopt 是否改變量化模型輸出」的更直接問題，因為兩邊的量化權重相同，只有 kernel 不同。
+
+| 配置 − cp4qad | WER 截斷 Δ pp ↓（MDE80） | CER 截斷 Δ pp ↓（MDE80） | 異常率 Δ pp ↓ | SIM Δ ↑（MDE80） | 判定（Holm） |
+|---|---|---|---|---|---|
+| +fusedT | −1.09 [−2.61, −0.05]（1.92） | +0.07 [−0.08, +0.24]（0.23） | −0.35 [−1.04, +0.00] | +0.003 [+0.001, +0.006]（0.004） | ≈（p_holm 全 ≥ 0.488） |
+| +koptT | −1.13 [−2.78, +0.05]（2.10） | +0.07 [+0.00, +0.21]（0.19） | +0.00 [−1.04, +1.04] | +0.002 [−0.000, +0.003]（0.002） | ≈（p_holm 全 ≥ 0.896） |
+
+- 10 個組合（2 配置 × 5 指標）加上 BF16 − cp4qad 的 5 個，共 15 個一起做 Holm，**全部不顯著**（最小 p_holm 0.488，是 fusedT 的 SIM，原始 p = 0.033）。
+- 兩點要誠實：（1）fusedT 的 WER 百分位 CI 上界 −0.05 剛好不含 0，但中心化 bootstrap 的 p = 0.099，兩種算法對邊界不一致，Holm 後 1.000，所以仍是 ≈；（2）fusedT 的 SIM 相對 BF16 與相對 cp4qad 都是 +0.002～+0.003（未校正 p = 0.033），方向一致但幅度只有 MDE 附近，沒有機制可解釋，**不能寫成「更好」，也不能排除小幅真實差異**；CP TV 與推薦配置差 ≤ 0.0003，所以不預期有可見的品質差。
+- 推薦配置自己換 seed 的噪音底：WER −0.01 [−0.48, +0.45]、CER −0.10 [−0.31, +0.00]、SIM −0.002 [−0.007, +0.003]。
+

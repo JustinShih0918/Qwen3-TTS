@@ -9,6 +9,7 @@
 - 量化實驗室（程式、重現、交接）：[`benchmarks/quant_lab/README.md`](benchmarks/quant_lab/README.md)
 - 完整優化日誌（所有表格與出處）：[`benchmarks/QUANT_OPTLOG_zh-TW.md`](benchmarks/QUANT_OPTLOG_zh-TW.md)
 - CP 瓶頸分析：[`benchmarks/quant_lab/docs/CP_BOTTLENECK_PROFILING_zh-TW.md`](benchmarks/quant_lab/docs/CP_BOTTLENECK_PROFILING_zh-TW.md) · 權重分布分析：[`benchmarks/quant_lab/docs/WEIGHT_DISTRIBUTION_zh-TW.md`](benchmarks/quant_lab/docs/WEIGHT_DISTRIBUTION_zh-TW.md)
+- **開發與實驗紀錄（按工作線分檔，含指標說明、正確性審查、streaming／TTFA、陷阱、重現、備份還原）**：[`docs/dev-log/README.md`](docs/dev-log/README.md)
 - CP + Talker fused decode kernels（`FUSED_*` 開關，預設關閉）：[`benchmarks/cp_reuse_lab/README.md`](benchmarks/cp_reuse_lab/README.md)
 
 ---
@@ -27,6 +28,20 @@
 - **誤差（teacher-forced TV vs BF16，↓）**：CP INT4 clip-GPTQ **0.265 → QAD 0.158（▼40%🟢）**；Talker W4 0.075 → 0.060（▼20%🟢）。
 - **品質**（96 句雙語 × 3 組 seed，Whisper-large-v3-turbo + WavLM-sv）：推薦配置的 WER/CER 與 HF/BF16 無可偵測差異，SIM 差異 ≤ ±0.005。
 - 數字出處：乾淨的 `100ee98` 副本；DRAM 為 Nsight Compute graph 模式 12 frames 中位數。
+
+### 指標與 benchmark 說明
+
+**frame**：模型名稱的「12Hz」是 codec token 速率（`decode_upsample_rate = 1920`、輸出 24 kHz），**1 frame = 1920 samples = 80 ms 音訊（12.5 frames/s）**，由 16 個 codebook 組成：Talker 跑 1 步產生第 0 個，Code Predictor（CP）依序跑 15 個 pass 產生第 1–15 個，再由 Code2Wav 解成波形。生成成本幾乎與 frame 數成正比，所以主要指標用「每 frame 的時間」；即時合成的上限是每 frame 80 ms。
+
+- **ms/frame ↓**（marginal）：(t(200 frames) − t(50 frames)) ÷ 150，扣掉 prefill 與每次呼叫的固定開銷；EOS 被封鎖以固定 frame 數，不含 Code2Wav。
+- **RTF ↓**（real-time factor）：（Talker 生成 + Code2Wav 解碼）÷ 音訊秒數，自然 EOS，取 7 trials 中位數；RTF < 1 才能即時。
+- **TTFA ↓**（time to first audio）有兩種，不可混用：`e2e_lab` 的 **TTFA@4f** 是生成前 4 frames 加解碼的 proxy（非串流 API）；`arch_lab` 的 **streaming TTFA** 是 GPU 時間軸上到首包音訊就緒，不含 tokenizer 與 API 層，需同時註明首包 frame 數。**last_audio ↓** 是串流下最後一段音訊就緒的時間。
+- **TV ↓**（teacher-forced total variation）：同一條 token 軌跡餵給 BF16 與被測模型，比較每個位置的下一 token 分佈差（temperature 0.9、top-k 50）；0 = 相同、1 = 不重疊，是數值誤差而非實際聽感。noise floor（只換 kernel 的 BF16 差異）：CP 0.037、Talker 0.010，低於它視為等價。`dev6` 曾用來選 QAD 超參數，`test12`（4 位 speaker）從未參與決策，優先看後者。
+- **WER ↓／CER ↓／SIM ↑**：Whisper-large-v3-turbo 轉寫後的錯誤率（英文 WER、中文 CER），以及 WavLM-sv 的 speaker cosine（centroid 用 `loto`，排除同一句話的所有參考 clip）；品質集為 48 項 × 2 seeds × 3 組 seed set，同 seed 配對比較。
+- **peak memory ↓**：`torch.cuda.max_memory_allocated()`（GiB）。
+
+**統計與標示規則**：重複單位是 round（每個 round 開新 process、順序隨機），不是 trial；差異用同 round 配對的 log ratio 與 95% CI。**跨 session 約有 2% 漂移**，所以小於 2% 的差異不視為顯著；🟢／🔴 只在 95% CI 不含 0 且 |變化| ≥ 1% 時標示，否則標 ≈（量不出差異）。主要 benchmark：`benchmarks/quant_lab/`（`real_bench.py` 的 ms/frame、`e2e_lab.py` 的 RTF／TTFA proxy、品質評分）與 `benchmarks/kopt_lab/`、`benchmarks/cp_reuse_lab/`（kernel 正確性）；固定 frame 數 marginal timing 的 harness（`repro/`）、TV `dev6`／`test12` 與 streaming（`arch_lab/`）位於已刪除的研究分支，存於 `backup/*` 備份 bundle，還原方式見 [`docs/dev-log/branches-and-backups.md`](docs/dev-log/branches-and-backups.md)。完整定義與數據見 [`docs/dev-log/00-metrics.md`](docs/dev-log/00-metrics.md)。
+
 
 ---
 

@@ -1,0 +1,36 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+..fast fp+g16 rep0 L=40: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep1 L=40: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep2 L=40: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep0 L=20: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep1 L=20: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep2 L=20: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep0 L=27: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep1 L=27: worst K/V rel err 0.00e+00, codes equal True
+fast fp+g16 rep2 L=27: worst K/V rel err 0.00e+00, codes equal True
+.koptT:KOPT_G fp+g16 rep0 L=40: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep1 L=40: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep2 L=40: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep0 L=20: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep1 L=20: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep2 L=20: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep0 L=27: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep1 L=27: worst K/V rel err 0.00e+00, codes equal True
+koptT:KOPT_G fp+g16 rep2 L=27: worst K/V rel err 0.00e+00, codes equal True
+.....
+8 passed, 6 deselected in 49.29s

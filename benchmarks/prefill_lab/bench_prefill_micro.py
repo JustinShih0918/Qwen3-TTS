@@ -45,7 +45,7 @@ def main():
     wbytes = sum(w.numel() * w.element_size() for L in g.talker_stack.layers for w in (L.w_qkv, L.w_o, L.w_gu, L.w_down)) \
         + g.codec_head.numel() * g.codec_head.element_size()
     bw = copy_bw()
-    floor = wbytes / (bw * 1e9 / 2) * 1000
+    floor = wbytes / (bw * 1e9) * 1000                          # copy bw counts read + write traffic on the same bus
     print(f"talker weights {wbytes / 1e6:.0f} MB, copy bw {bw:.0f} GB/s (r+w) -> read floor {floor:.2f} ms", flush=True)
     cfg = SamplingCfg()
     res = dict(weights_mb=wbytes / 1e6, copy_bw_gbs=bw, read_floor_ms=floor, rows={})

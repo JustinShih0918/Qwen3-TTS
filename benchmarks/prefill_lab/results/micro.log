@@ -1,0 +1,47 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+talker weights 887 MB, copy bw 776 GB/s (r+w) -> read floor 2.29 ms
+eager      L=  24  span 4.804 ms (iqr 0.420)  host-launch 4.789 ms
+eager      L=  48  span 4.475 ms (iqr 0.448)  host-launch 4.434 ms
+eager      L=  64  span 4.747 ms (iqr 0.606)  host-launch 4.708 ms
+eager      L=  96  span 4.804 ms (iqr 0.610)  host-launch 4.788 ms
+eager      L= 128  span 4.534 ms (iqr 0.402)  host-launch 4.521 ms
+eager      L= 192  span 5.650 ms (iqr 0.158)  host-launch 5.637 ms
+g0         L=  24  span 1.956 ms (iqr 0.144)  host-launch 0.114 ms
+g0         L=  48  span 2.304 ms (iqr 0.156)  host-launch 0.106 ms
+g0         L=  64  span 2.570 ms (iqr 0.172)  host-launch 0.107 ms
+g0         L=  96  span 2.901 ms (iqr 0.173)  host-launch 0.115 ms
+g0         L= 128  span 2.712 ms (iqr 0.188)  host-launch 0.110 ms
+g0         L= 192  span 4.472 ms (iqr 0.196)  host-launch 0.108 ms
+g16        L=  24  span 1.987 ms (iqr 0.179)  host-launch 0.118 ms
+g16        L=  48  span 2.334 ms (iqr 0.147)  host-launch 0.117 ms
+g16        L=  64  span 2.570 ms (iqr 0.182)  host-launch 0.108 ms
+g16        L=  96  span 2.902 ms (iqr 0.189)  host-launch 0.115 ms
+g16        L= 128  span 2.710 ms (iqr 0.180)  host-launch 0.111 ms
+g16        L= 192  span 4.468 ms (iqr 0.194)  host-launch 0.109 ms
+g0+pre9    L=  24  span 2.143 ms (iqr 0.163)  host-launch 0.107 ms
+g0+pre9    L=  48  span 2.505 ms (iqr 0.149)  host-launch 0.106 ms
+g0+pre9    L=  64  span 2.359 ms (iqr 0.174)  host-launch 0.106 ms
+g0+pre9    L=  96  span 2.879 ms (iqr 0.186)  host-launch 0.113 ms
+g0+pre9    L= 128  span 2.682 ms (iqr 0.183)  host-launch 0.109 ms
+g0+pre9    L= 192  span 5.637 ms (iqr 0.212)  host-launch 0.112 ms
+g16+pre9   L=  24  span 2.167 ms (iqr 0.138)  host-launch 0.108 ms
+g16+pre9   L=  48  span 2.322 ms (iqr 0.138)  host-launch 0.109 ms
+g16+pre9   L=  64  span 2.589 ms (iqr 0.164)  host-launch 0.109 ms
+g16+pre9   L=  96  span 2.911 ms (iqr 0.175)  host-launch 0.112 ms
+g16+pre9   L= 128  span 2.780 ms (iqr 0.173)  host-launch 0.109 ms
+g16+pre9   L= 192  span 4.526 ms (iqr 0.182)  host-launch 0.112 ms

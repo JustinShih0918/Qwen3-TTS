@@ -23,4 +23,4 @@ PG.install(tts, mode="graph", bucket=16)           # prefill graph; bucket=0 exa
 # arch_lab StreamingRunner(tts, ...).install() goes on top and picks the engine up automatically
 ```
 
-Status: CPU logic tests pass; **no GPU number exists yet** (cloud session has no GPU). `./run_all.sh` produces them.
+Status: GPU-validated on the RTX 5070 Ti (results/). Recommended: `FP.install(tts)` + `PG.install(tts, mode="graph", bucket=16)`, prefix off, warm up each bucket at startup. Measured TTFA (kopt, first packet 1 frame): medium 10.99 -> 7.39 ms, long 11.58 -> 7.92 ms (report §4).

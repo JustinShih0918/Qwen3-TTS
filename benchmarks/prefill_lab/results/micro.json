@@ -1,0 +1,247 @@
+{
+ "weights_mb": 887.095296,
+ "copy_bw_gbs": 775.5166146080396,
+ "read_floor_ms": 2.28775316812098,
+ "rows": {
+  "eager|24": {
+   "span_ms": 4.803807973861694,
+   "span_iqr": 0.4200962781906128,
+   "host_launch_ms": 4.788736500358937,
+   "graphs": 0,
+   "capture_ms": 0.0,
+   "prefix_hits": 0
+  },
+  "eager|48": {
+   "span_ms": 4.47542405128479,
+   "span_iqr": 0.4483600854873657,
+   "host_launch_ms": 4.434209000010014,
+   "graphs": 0,
+   "capture_ms": 0.0,
+   "prefix_hits": 0
+  },
+  "eager|64": {
+   "span_ms": 4.747407913208008,
+   "span_iqr": 0.6059678792953491,
+   "host_launch_ms": 4.708492000190745,
+   "graphs": 0,
+   "capture_ms": 0.0,
+   "prefix_hits": 0
+  },
+  "eager|96": {
+   "span_ms": 4.803727865219116,
+   "span_iqr": 0.6101679801940918,
+   "host_launch_ms": 4.78788650025308,
+   "graphs": 0,
+   "capture_ms": 0.0,
+   "prefix_hits": 0
+  },
+  "eager|128": {
+   "span_ms": 4.534192085266113,
+   "span_iqr": 0.4020240306854248,
+   "host_launch_ms": 4.521007000221289,
+   "graphs": 0,
+   "capture_ms": 0.0,
+   "prefix_hits": 0
+  },
+  "eager|192": {
+   "span_ms": 5.65015983581543,
+   "span_iqr": 0.15817606449127197,
+   "host_launch_ms": 5.637384000237944,
+   "graphs": 0,
+   "capture_ms": 0.0,
+   "prefix_hits": 0
+  },
+  "g0|24": {
+   "span_ms": 1.9555840492248535,
+   "span_iqr": 0.14405599236488342,
+   "host_launch_ms": 0.11372300014045322,
+   "graphs": 1,
+   "capture_ms": 129.8148449996006,
+   "prefix_hits": 0
+  },
+  "g0|48": {
+   "span_ms": 2.3044960498809814,
+   "span_iqr": 0.15594398975372314,
+   "host_launch_ms": 0.10628250038280385,
+   "graphs": 2,
+   "capture_ms": 279.8831339996468,
+   "prefix_hits": 0
+  },
+  "g0|64": {
+   "span_ms": 2.569983959197998,
+   "span_iqr": 0.17202389240264893,
+   "host_launch_ms": 0.10723800005507655,
+   "graphs": 3,
+   "capture_ms": 405.8818249995966,
+   "prefix_hits": 0
+  },
+  "g0|96": {
+   "span_ms": 2.9009439945220947,
+   "span_iqr": 0.17323189973831177,
+   "host_launch_ms": 0.11490299948491156,
+   "graphs": 4,
+   "capture_ms": 540.3737489996274,
+   "prefix_hits": 0
+  },
+  "g0|128": {
+   "span_ms": 2.7117279767990112,
+   "span_iqr": 0.18835186958312988,
+   "host_launch_ms": 0.10990799955834518,
+   "graphs": 5,
+   "capture_ms": 666.3493239993841,
+   "prefix_hits": 0
+  },
+  "g0|192": {
+   "span_ms": 4.472271919250488,
+   "span_iqr": 0.19570410251617432,
+   "host_launch_ms": 0.10762800002339645,
+   "graphs": 6,
+   "capture_ms": 792.8130629989028,
+   "prefix_hits": 0
+  },
+  "g16|24": {
+   "span_ms": 1.987343966960907,
+   "span_iqr": 0.17859196662902832,
+   "host_launch_ms": 0.11826899981315364,
+   "graphs": 1,
+   "capture_ms": 124.26807199972245,
+   "prefix_hits": 0
+  },
+  "g16|48": {
+   "span_ms": 2.3343039751052856,
+   "span_iqr": 0.1472880244255066,
+   "host_launch_ms": 0.11744800031010527,
+   "graphs": 2,
+   "capture_ms": 255.46254199980467,
+   "prefix_hits": 0
+  },
+  "g16|64": {
+   "span_ms": 2.5697439908981323,
+   "span_iqr": 0.1820480227470398,
+   "host_launch_ms": 0.1084030004676606,
+   "graphs": 3,
+   "capture_ms": 379.01390200022433,
+   "prefix_hits": 0
+  },
+  "g16|96": {
+   "span_ms": 2.9024479389190674,
+   "span_iqr": 0.1886640191078186,
+   "host_launch_ms": 0.11537799991856446,
+   "graphs": 4,
+   "capture_ms": 508.17404900044494,
+   "prefix_hits": 0
+  },
+  "g16|128": {
+   "span_ms": 2.7104640007019043,
+   "span_iqr": 0.17985600233078003,
+   "host_launch_ms": 0.11095300033048261,
+   "graphs": 5,
+   "capture_ms": 634.9597220005307,
+   "prefix_hits": 0
+  },
+  "g16|192": {
+   "span_ms": 4.467872142791748,
+   "span_iqr": 0.19393599033355713,
+   "host_launch_ms": 0.10930799999187002,
+   "graphs": 6,
+   "capture_ms": 759.241337000276,
+   "prefix_hits": 0
+  },
+  "g0+pre9|24": {
+   "span_ms": 2.1431679725646973,
+   "span_iqr": 0.16279202699661255,
+   "host_launch_ms": 0.10692799969547195,
+   "graphs": 2,
+   "capture_ms": 246.887119999883,
+   "prefix_hits": 54
+  },
+  "g0+pre9|48": {
+   "span_ms": 2.504879951477051,
+   "span_iqr": 0.14900797605514526,
+   "host_launch_ms": 0.10614799975883216,
+   "graphs": 3,
+   "capture_ms": 382.01292699977785,
+   "prefix_hits": 109
+  },
+  "g0+pre9|64": {
+   "span_ms": 2.3594400882720947,
+   "span_iqr": 0.1735440492630005,
+   "host_launch_ms": 0.10640299979058909,
+   "graphs": 4,
+   "capture_ms": 509.88317299925257,
+   "prefix_hits": 164
+  },
+  "g0+pre9|96": {
+   "span_ms": 2.879248023033142,
+   "span_iqr": 0.1856398582458496,
+   "host_launch_ms": 0.11315799974909169,
+   "graphs": 5,
+   "capture_ms": 632.536318998973,
+   "prefix_hits": 219
+  },
+  "g0+pre9|128": {
+   "span_ms": 2.6819679737091064,
+   "span_iqr": 0.1826239824295044,
+   "host_launch_ms": 0.10879799992835615,
+   "graphs": 6,
+   "capture_ms": 756.0287329988569,
+   "prefix_hits": 274
+  },
+  "g0+pre9|192": {
+   "span_ms": 5.636623859405518,
+   "span_iqr": 0.21222400665283203,
+   "host_launch_ms": 0.11207799980184063,
+   "graphs": 7,
+   "capture_ms": 886.3999379982488,
+   "prefix_hits": 329
+  },
+  "g16+pre9|24": {
+   "span_ms": 2.1673439741134644,
+   "span_iqr": 0.13822412490844727,
+   "host_launch_ms": 0.10825799972735695,
+   "graphs": 2,
+   "capture_ms": 248.6993539996547,
+   "prefix_hits": 54
+  },
+  "g16+pre9|48": {
+   "span_ms": 2.321568012237549,
+   "span_iqr": 0.13812804222106934,
+   "host_launch_ms": 0.10852300010810723,
+   "graphs": 3,
+   "capture_ms": 373.9033339998059,
+   "prefix_hits": 109
+  },
+  "g16+pre9|64": {
+   "span_ms": 2.5890239477157593,
+   "span_iqr": 0.16435211896896362,
+   "host_launch_ms": 0.10904299961111974,
+   "graphs": 4,
+   "capture_ms": 495.1624069999525,
+   "prefix_hits": 164
+  },
+  "g16+pre9|96": {
+   "span_ms": 2.9109280109405518,
+   "span_iqr": 0.17468011379241943,
+   "host_launch_ms": 0.1123580000239599,
+   "graphs": 5,
+   "capture_ms": 617.3520900001677,
+   "prefix_hits": 219
+  },
+  "g16+pre9|128": {
+   "span_ms": 2.7804319858551025,
+   "span_iqr": 0.17285597324371338,
+   "host_launch_ms": 0.10865800004467019,
+   "graphs": 6,
+   "capture_ms": 739.2243450003662,
+   "prefix_hits": 274
+  },
+  "g16+pre9|192": {
+   "span_ms": 4.525887966156006,
+   "span_iqr": 0.1818242073059082,
+   "host_launch_ms": 0.11224799982301192,
+   "graphs": 7,
+   "capture_ms": 866.7698930003098,
+   "prefix_hits": 329
+  }
+ }
+}

@@ -269,14 +269,39 @@ arch_lab 在 5070 Ti 上量了 graphed streaming Code2Wav（B = 1，`stream_grap
 【實測，本機，`/mnt/project-files/batch12_*`】`test_bserve_gpu.py all` 全部通過：kernels 0 failures（worst rel_err 0.0034；每個 BM 的 batch invariance 逐 bit 成立；`tcb` BM=1 == kopt `tc_gemv` MT1、`kvb` BM=1／2 == kopt `kv_gemv`／`kv_gemv2` 逐 bit）；attention 三個 kernel 與 kopt 逐 bit 相同；sampler 2000 trials 0 mismatch；e2e 的 row 0 在 B = 2／4／8 與 B = 1 的 60 frames 完全相同；graph replay == eager（B = 1／2／4／8）。memcheck、synccheck 0 errors；racecheck 被 Docker VM OOM 中斷（未完成，待重跑）。
 
 **`bs_B1_vs_kopt_B1_code_agreement = 0.27` 是否符合預期？**
-- 【推論】符合預期，不是 Philox 定址的問題。sampler 本身已逐 bit 對過：CP 的 `kb_sample` == Triton `sample_topk`（V = 2048，BLOCK = 2048，offset `(call_id·4096 + row)·BLOCK + col`），kopt 的 `k_sample` 用同一個定址；Talker 的取樣兩條路徑都是同一個 Triton `sample_topk`。所以相同 seed 下，兩邊抽到的是**同一串隨機數**。
+- 【推論，後續被 §7.2 部分否證】不是 Philox 定址的問題（這點仍成立）；但「完全由 W8 捨入造成」不成立，見 §7.2。sampler 本身已逐 bit 對過：CP 的 `kb_sample` == Triton `sample_topk`（V = 2048，BLOCK = 2048，offset `(call_id·4096 + row)·BLOCK + col`），kopt 的 `k_sample` 用同一個定址；Talker 的取樣兩條路徑都是同一個 Triton `sample_topk`。所以相同 seed 下，兩邊抽到的是**同一串隨機數**。
 - 那個比較的是 `bs`（預設 `BS_W8=tc`，W8 走 `tc8b_gemv`）對 kopt（W8 走 CUDA-core `kv_gemv`）。兩者的 fp32 加總順序不同（tc8b 是兩個 nibble plane 的 mma 後 `16·hi + lo`），輸出 logits 在 bf16 捨入後會有 1 ulp 的差。取樣是 top-k + Gumbel-max，只要有一個 near-tie 被翻轉，之後的自回歸 context 不同，整段後續 codes 就是另一次抽樣，所以 frame 級一致率會掉到很低。這和 §3.2 的 CPU 測試是同一個現象（B = 4 的 free-running 測試 2 列在 4 個 frame 內因 margin 0.0002–0.003 的 near-tie 分岔）。
-- 【假說，待驗證】0.27 只是「第一次 near-tie 翻轉」之後的一致率；翻轉不是系統性地很早發生。舊的 e2e 沒有記錄 `first_mismatch_frame`，所以沒法直接區分。
+- 【已被 §7.2 的實測部分否證】原假說：`BS_W8=kv` 變體應 codes 完全相同。實測在 frame 10 分岔。
 
-**驗證方法（已寫進 `test_bserve_gpu.py e2e`，不需重跑其他部分）**：`./run.sh python test_bserve_gpu.py e2e results/test_gpu_e2e.json`（約 5 min）。現在會輸出：
+### 7.2　e2e 驗證結果：假說被否證，GEMV 以外還有未解釋的差異
 
-| 比較 | 預期 | 意義 |
-|---|---|---|
+【實測，本機，`/mnt/project-files/batch12_test_gpu_e2e.json`】相同 seed、60 frames、B = 1：
+
+| 比較（對 kopt） | 第一個 mismatch frame | codes 一致率 | frame 0 一致率 |
+|---|---:|---:|---:|
+| 對照：kopt 換 seed | 0 | 0.026 | 0.19 |
+| `bs`（W8 = tc8b，預設） | 6 | 0.272 | 1.00 |
+| `bs`，`BS_W8=kv`（GEMV 逐 bit 對過 kopt） | **10** | 0.250 | 1.00 |
+| `bs`，W4 = kv、W8 = kv | 0 | 0.129 | 0.94 |
+
+- 原本的假說（「`BS_W8=kv` 變體所有 kernel 都逐 bit 對過 kopt，所以 codes 必須完全相同」）**被否證**：它在 frame 10 才分岔，不是 exact。所以「0.27 只是 W8 捨入差」不是完整解釋；`tc8b` 與 `kv` 的差異（frame 6 vs 10）和 GEMV 以外的差異同時存在。
+- 同樣的 `W4 = kv` 在 frame 0 就分岔（16 個 code 中 1 個不同）是預期的：kopt 的 CP W4 走 Tensor Core，`kv` 的加總順序不同。
+- 不是粗糙的 wiring 錯誤：若 row／stride／step 接錯，frame 0 就會分岔；而 `BS_W8=kv` 的前 10 frames（160 個 CP code 與 10 個 Talker code）完全相同。較可能是罕見條件下的差異（例如某個 seqlen 邊界、sampler 的 tie 處理、PDL 時序、kopt 或 bserve 的非決定性），一次取樣的 near-tie 就足以放大。
+
+【推論，靜態閱讀】我逐項比對了 `bs`（`BS_B1=1`）與 kopt 在 B = 1 的路徑，以下項目都**沒有找到差異**（所以不能靠讀程式碼指出 bug）：
+GEMV 參數（kopt 的 `KOPT_NW=8`、`KOPT_SK=1`，Talker 同；`kvb` NW = 8）；Talker 的 qkv／gu 的 prologue 與殘差串接；`attn_split` 與 `talkb_attn` 的 NSPLIT = 8、MAXCH = 512；CP step 0 的 token layout、`head0` 讀第二個 token；Philox offset `(call_id·4096 + row)·V + col`、`inv_temp`、`top_k`、seed 指標；`emb.sum(1)` 的形狀；Talker 的取樣走同一個 Triton `sample_topk`。
+**沒有被逐 bit 比過的地方**：kopt 的 `tc_gemv` MT = 2（CP step 0）對 `tcb` BM = 2、PRO = 1／2 的 prologue（只對過 MT = 1）；kopt `k_sample` 對 `kb_sample`（兩者各自只對過 Triton）；兩條路徑各自的 run-to-run 決定性。
+
+**下一步（已寫好腳本，約 3–5 min）**：`./run.sh python diag_vs_kopt.py results/diag_vs_kopt.json`。兩條路徑被強制吃**同一串 codes**（取自 kopt 的 free run），所以沒有取樣分岔的連鎖效應；逐 bit 比對每個 CP step（frame f、step j）與每個 Talker step 的 logits，並含對照組（kopt 跑兩次、`bs W8=kv` 跑兩次）。
+- 只有 CP step 0 的 logits 不同 → step 0 鏈（`tc_gemv` MT = 2 對 `tcb` BM = 2、`cp_attn_pre`、`head0`）。
+- 只有 j ≥ 1 不同 → decode 鏈。
+- Talker logits 不同 → `talkb_attn`／最後的 `k_add_rmsnorm`／codec head。
+- logits 全部相同，但 e2e codes 仍不同 → sampler 或 host 端（`kb_sample` 對 `k_sample` 的 tie 處理）。
+- 對照組自己就不同 → 非決定性（race／PDL），這比取樣差異嚴重得多，優先處理。
+
+是否需要修，要等這個結果：若 logits 差異只有 bf16 ulp 級且不系統性偏向某處，視為可接受的數值差異（分布層級由 `batched_tv.py` 判斷）；若有某個 step／kernel 系統性不同，才是 bug。
+
+---|---|---|
 | `bs_W8kv_B1_vs_kopt`（`BS_B1=1;BS_W8=kv`） | **codes 完全相同**（`identical: true`） | 這個變體的所有 GEMV、attention、sampler 都已逐 bit 對過 kopt；若不相同，代表 GEMV 以外還有差異（RMSNorm／embedding 加總／step 0 chain），那才是需要修的 bug |
 | `bs_W4kv_W8kv_B1_vs_kopt` | 可能不同（W4 的 kv 與 kopt 的 tc 加總順序不同） | 對照 |
 | `bs_tc_B1_vs_kopt`（預設） | 不完全相同；看 `first_mismatch_frame`、`first_frame_code_agreement` | 一致率 0.27 的細節 |

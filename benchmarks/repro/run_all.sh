@@ -4,6 +4,7 @@
 #   e.g.  ./run_all.sh --with-tv                 # + teacher-forced TV with CIs
 #         ./run_all.sh --only cp4qad+h8+T8,cp4qad+h8+T8+koptT --rounds 3
 #         ./run_all.sh summarize --out benchmarks/repro/results/run_X   (re-make tables, no GPU)
+# Relative --out / --suite paths are relative to the REPO ROOT (the container also starts there).
 # Host requirements: Docker with GPU, image qwen3-tts-bench-bench:latest, HF cache volume qwen3-tts-bench_hf-cache.
 # Overrides: GPU_LOCK, QAD_QSTORE_DIR (host dir with qad_cp_a_qstore.pt / qad_t_c_qstore.pt), IMAGE, HF_VOLUME.
 set -euo pipefail
@@ -35,4 +36,4 @@ MSYS_NO_PATHCONV=1 docker run --rm --gpus all --shm-size 4g "${QMOUNT[@]}" \
   -e QUANT_LAB=/home/dev/Qwen3-TTS/benchmarks/quant_lab -e QWEN_TTS_MEM_CAP_GB=0 \
   -e PYTHONPATH=/home/dev/Qwen3-TTS:/home/dev/Qwen3-TTS/benchmarks/quant_lab:/home/dev/Qwen3-TTS/benchmarks/repro \
   -e MODEL_DIR=/home/dev/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-0.6B-CustomVoice/snapshots/85e237c12c027371202489a0ec509ded67b5e4b5 \
-  -w /home/dev/Qwen3-TTS/benchmarks/repro "$IMAGE" python run_suite.py "$STEP" "$@"
+  -w /home/dev/Qwen3-TTS "$IMAGE" python benchmarks/repro/run_suite.py "$STEP" "$@"

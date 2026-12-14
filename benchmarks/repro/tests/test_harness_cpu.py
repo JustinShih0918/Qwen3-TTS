@@ -200,6 +200,18 @@ def test_timing_isolates_crashing_config():
         R.run = orig
 
 
+def test_out_paths_resolve_against_repo_root():
+    import run_suite as R
+    root = HERE.parents[2]
+    cwd = os.getcwd()
+    try:
+        os.chdir(HERE.parent)                                   # the old container working directory
+        assert R.resolve_repo_path("benchmarks/repro/results/x") == root / "benchmarks/repro/results/x"
+        assert R.resolve_repo_path("/abs/run") == Path("/abs/run")
+    finally:
+        os.chdir(cwd)
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

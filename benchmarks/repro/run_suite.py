@@ -23,6 +23,17 @@ sys.path.insert(0, str(HERE))
 import harness_common as H  # noqa: E402
 
 
+REPO_ROOT = HERE.parents[1]
+
+
+def resolve_repo_path(p):
+    """Relative --out / --suite paths are relative to the repo root (as in every README example), not to the cwd:
+    run_all.sh used to start the container in benchmarks/repro, so `--out benchmarks/repro/results/x` became
+    benchmarks/repro/benchmarks/repro/results/x."""
+    p = Path(os.path.expandvars(os.path.expanduser(p)))
+    return p if p.is_absolute() else (REPO_ROOT / p)
+
+
 def expand(s):
     return os.path.expandvars(os.path.expanduser(s))
 
@@ -213,8 +224,9 @@ def main():
     ap.add_argument("--with-tv", action="store_true")
     ap.add_argument("--with-quality", action="store_true", help="96 clips x seed sets per config (hours)")
     args = ap.parse_args()
+    args.suite = str(resolve_repo_path(args.suite)) if not Path(args.suite).exists() else str(Path(args.suite).resolve())
     suite = H.load_suite(args.suite)
-    args.out = args.out or str(HERE / "results" / time.strftime("run_%Y%m%d_%H%M%S"))
+    args.out = str(resolve_repo_path(args.out)) if args.out else str(HERE / "results" / time.strftime("run_%Y%m%d_%H%M%S"))
     cfgs = H.enabled_configs(suite, args.only.split(",") if args.only else None) if suite else None
     if args.step in ("prepare", "all"):
         cmd_prepare(args, suite, cfgs)

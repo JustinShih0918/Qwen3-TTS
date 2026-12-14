@@ -60,7 +60,7 @@
 ```bash
 # 環境：Docker（GPU）。從 repo 根目錄建 benchmark image 與 HF cache volume（第一次會下載模型）
 docker compose -f docker/compose.benchmark.yaml run --rm --build bench
-# QAD 權重不在 git：放在 repo 上一層的 quant_lab/results/，或跑 benchmarks/quant_lab/qad_repro.sh（約 40 分鐘）
+# QAD 權重不在 git：可從 Google Drive 下載（https://drive.google.com/drive/folders/1dpnexl7-g6VRy8L2n5Jh8SkdYbrGaHxz?usp=sharing），放在 repo 上一層的 quant_lab/results/，或跑 benchmarks/quant_lab/qad_repro.sh（約 40 分鐘）
 
 (cd benchmarks/kopt_lab && ./run.sh python kopt_test.py all)                     # 正確性
 benchmarks/repro/run_all.sh --only cp4qad+h8+T8,cp4qad+h8+T8+koptT --rounds 3 \

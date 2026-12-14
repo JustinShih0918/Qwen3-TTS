@@ -31,6 +31,7 @@ for m in modes:
         with poison.deterministic_no_fill():
             install_mode(tts, m); refs["det"] = run(tts, A, seed=5)
         for name, ctx, rk, required in VARIANTS:
+            s0 = dict(poison.STATS)
             try:
                 with ctx():
                     install_mode(tts, m)                      # state (CUDA Graph, buffers, KV) is built under the poison
@@ -39,9 +40,12 @@ for m in modes:
                 ok, err = fd is None, None
             except Exception as e:                            # illegal address etc. also counts as a detection
                 ok, fd, err = False, None, f"{type(e).__name__}: {str(e)[:160]}"
-            out[f"{kind}/{name}"] = dict(identical=ok, first_diff_frame=fd, required=required, error=err)
-            ok_all &= ok or not required
-            print(f"{m[:28]:28s} {kind:8s} {name:26s} identical={ok} first_diff={fd} {'(informational)' if not required else ''} {err or ''}", flush=True)
+            fills = {k: poison.STATS[k] - s0[k] for k in s0}
+            # positive control: the variant must really have poisoned something (aten_fill has no counter: it is a torch flag)
+            vacuous = (name.startswith("py_empty") and fills["py_empty_filled"] == 0) or (name.startswith("KV") and fills["kv_tensors_filled"] == 0)
+            out[f"{kind}/{name}"] = dict(identical=ok, first_diff_frame=fd, required=required, error=err, fills=fills, vacuous=vacuous)
+            ok_all &= (ok and not vacuous) or not required
+            print(f"{m[:28]:28s} {kind:8s} {name:26s} identical={ok} first_diff={fd} fills={fills} {'VACUOUS(no buffer was poisoned)' if vacuous else ''} {'(informational)' if not required else ''} {err or ''}", flush=True)
             if err:                                           # a CUDA error poisons the context: stop here
                 res[m] = out; save("poison", res); print("FAIL (CUDA error, restart the process)"); sys.exit(1)
     res[m] = out

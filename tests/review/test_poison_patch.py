@@ -50,3 +50,13 @@ def test_kv_cache_poisoned_then_restored():
         assert (ks[0] > 1e15).all() and (vs[0] > 1e15).all()
     ks, vs = Stack().alloc_cache(1, 3)
     assert (ks[0] == 0).all()
+
+
+def test_stats_count_what_was_really_poisoned():
+    s0 = dict(poison.STATS)
+    with poison.py_empty(0x5A, cuda_only=False):
+        torch.empty(3); torch.empty(2)
+    assert poison.STATS["py_empty_filled"] - s0["py_empty_filled"] == 2
+    with poison.py_empty(0x5A):                                       # cuda_only on a CPU tensor: nothing poisoned, nothing counted
+        torch.empty(3)
+    assert poison.STATS["py_empty_filled"] - s0["py_empty_filled"] == 2

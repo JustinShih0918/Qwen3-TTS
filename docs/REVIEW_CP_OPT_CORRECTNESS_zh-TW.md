@@ -19,7 +19,7 @@
 | F1 | CP attention 的 `seqlen` 指標在 graph state 重建後懸空（`fused_cp.py`、`kopt_cp.py` 都有） | **高** | 已修正 | 已實證（CPU 回歸測試修前紅、修後綠）；**GPU 實證：修正後的重建測試 6/6 逐 frame 相同**；修正前在 GPU 上出現符合症狀的 crash，Windows 事件紀錄的 MMU NACK（global 位址錯誤）時間吻合（因果仍差一個修正前對照，§3 F1） |
 | F2 | 「早先全面不吻合 = bf16 敏感度」的結論不成立 | 高（文件／判斷） | README 已更正 | 推論（依既有數據） |
 | F3 | PDL 只在 eager 驗證 bit-exact，CUDA Graph 下沒有對照；sanitizer 都在 PDL 關閉時跑 | 中 | **已解決：無 race** | **GPU 實證**：graph 下 PDL on/off 12/12 case codes 完全相同，graph 與 eager 也相同；PDL=1 的 memcheck／synccheck 0 errors |
-| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | memcheck（無 caching allocator，PDL 0／1／fusedT）、synccheck 已補且 0 errors；**racecheck、initcheck 兩次都沒有跑完**，改用 poison 檢查（`check_poison.py`）與分段 sanitizer（`sanitizer_windowed.sh`）補 | **GPU 實證**（memcheck、synccheck）；racecheck、initcheck **待 GPU**（第二輪仍被中斷；initcheck 已證實為 TDR，racecheck 為 Docker VM OOM，見 F4） |
+| F4 | compute-sanitizer 覆蓋缺口：caching allocator 會遮住 use-after-free；initcheck 從未跑成 | 中 | **已補齊（有一個前提待確認）**：memcheck（無 caching allocator）、synccheck、per-kernel 的 initcheck 與 racecheck（9 個 kernel、PDL 1）、poison 檢查都通過 | **GPU 實證**（見 F4）；前提：各 kernel 在 workload 中確實被 launch 且被 filter 匹配，由 `kernel_census.py` 確認（**待 GPU**） |
 | F5 | 「TV vs BF16」無法偵測 fused／kopt 的小 bug，需要直接比對 fused vs unfused | 中（方法） | **已完成：fused／kopt 與 unfused 等價（都在 noise floor 內）** | **GPU 實證**：CP TV 0.029–0.037、Talker 0.010，floor 為 0.037／0.011 |
 | F6 | Talker `attn_split` 在長輸出（KV ≥ 約 900）比 flash-attn 慢，e2e 只量 150 frames | — | **不成立**，維持 NSPLIT = 8 | **已否證**：200→1400 frames 的邊際 ms/frame 與短輸出相同（koptT 2.355、fusedT 2.912、base 3.286） |
 | F7 | `qk_norm_rope` 遇到 broadcast 的 cos/sin（`[1,S,D]`、B>1）會讀越界 | 低（潛在，現有呼叫端不觸發） | 已修正 | 已實證（CPU interpreter：修前 NaN、修後 bit-exact） |
@@ -27,7 +27,7 @@
 | F9 | `tc_gemv` 要求 K % 512 == 0 但未檢查 | 低（潛在） | 已加 `static_assert` | 已實證（編譯矩陣） |
 | F10–F14 | 量化 shim B>1、fake-quant 與實際 GEMV 差異、L2 hint 實驗的 SASS 差異、重複 install、fallback 條件 | 低／方法 | 文件化 | 見 §3 |
 
-**整體判斷**：fused／kopt 的 kernel 本體（GEMV layout、Tensor Core fragment、attention、sampler、PDL 放置、`__syncthreads`／shuffle）審查後**未發現會在目前測試條件下出錯的 bug**；真正的缺陷在 **host 端指標生命週期（F1）**。F1 在「同一個 process 內處理長度變化的多個請求」時才會觸發，正好是原本所有正確性測試都沒有覆蓋的情境。本機 GPU 驗證（§7.1）補上了原本的盲區：修正後 state 重建、PDL + CUDA Graph、直接 TV 等價性、長輸出都通過；只剩 racecheck／initcheck 兩輪都沒有跑完（見 F4），已提供不受 watchdog 影響的替代檢查，待本機執行。
+**整體判斷**：fused／kopt 的 kernel 本體（GEMV layout、Tensor Core fragment、attention、sampler、PDL 放置、`__syncthreads`／shuffle）審查後**未發現會在目前測試條件下出錯的 bug**；真正的缺陷在 **host 端指標生命週期（F1）**。F1 在「同一個 process 內處理長度變化的多個請求」時才會觸發，正好是原本所有正確性測試都沒有覆蓋的情境。本機 GPU 驗證（§7.1）補上了原本的盲區：修正後 state 重建、PDL + CUDA Graph、直接 TV 等價性、長輸出都通過；sanitizer 的缺口已用 per-kernel 分段與 poison 檢查補齊，全部通過（F4）。
 
 ---
 
@@ -170,7 +170,25 @@ python -m venv /tmp/venv && /tmp/venv/bin/pip install torch numpy pytest   # PyP
 | D　只跑 CP kernel（把 `--kernel-name` 縮到 `kv_gemv`、`kv_gemv2`、`tc_gemv`、`cp_attn`、`cp_attn_pre`、`k_sample`） | 排除 Talker 的大 GEMV／`attn_split` | Talker kernel 的 K、N 大很多，最可能是超時來源（推論） | 失去對 Talker 路徑的檢查；先用方案 B 找出真正慢的 kernel 才知道需不需要 |
 | E　不接顯示器的 GPU（Linux 或雲端 GPU） | 同一個 `sanitizer.sh` 直接跑 | 沒有 TDR | 目前雲端環境沒有 GPU |
 
-**建議**：先跑 A（幾分鐘、最有資訊量），再跑 B 看哪些 kernel 在 initcheck／racecheck 下完整通過；B 中被 watchdog 打斷的 kernel 才需要 C。1 frame 單獨使用不建議，因為它不能對症。
+#### F4 第 3 輪：替代方案的 GPU 結果（RTX 5070 Ti，檔案 `review2_sanw_summary.txt`、`review2_sanw_logs.tgz`、`review2_poison.json`）
+
+**B　`sanitizer_windowed.sh`（PDL = 1，koptT，1 frame，每 kernel 前 30 次 launch）**：18 個 run（initcheck 與 racecheck 各 9 個 kernel）全部 `exit=0`、`completed=yes`、`watchdog=no`。
+
+| kernel | initcheck | racecheck |
+|---|---|---|
+| `kv_gemv`、`kv_gemv2`、`tc_gemv` | 0 errors | 0 hazards |
+| `cp_attn`、`cp_attn_pre`、`attn_split` | 0 errors | 0 hazards |
+| `k_sample`、`k_add_rmsnorm`、`cp_gemv` | 0 errors | 0 hazards |
+
+**A　`check_poison.py`**：`fusedT` 與 `koptT`（全開，PDL 1）× greedy／sampled × 5 種 poison（ATen fill、`torch.empty` 的 NaN 與有限值、KV cache 的有限值與 NaN），共 20 個變體，**codes 全部與乾淨 run 逐 frame 相同**（40 frames）。連 NaN 版 KV 填毒（僅供參考的那一項）也相同，表示沒有 `權重 0 × NaN` 的過讀情形。這代表 kernel 沒有讀取未初始化的 scratch buffer，也沒有消費 `position >= seqlen` 的 KV slot（這點 initcheck 本來就看不到）。
+
+**這些「0 errors」要成立還需要兩個前提，目前都沒有被證明**：
+1. **kernel 真的被 launch 且被 filter 匹配**。`--kernel-name kns=<子字串>` 在沒有任何 kernel 匹配時不會報錯，只會安靜地回報 0 errors，而 18 個 log 的內容完全相同（每個 278 或 316 bytes），看不出各 kernel 被 instrument 了幾次。本機已提醒 `cp_gemv` 在 koptT 下可能根本沒有被 launch，那一行的「0 errors」就是空洞的。**同樣的疑慮也適用於先前 memcheck／synccheck 的 `--kernel-name` filter**。新增的 `kernel_census.py` 用 torch profiler 統計同一個 workload 實際 launch 的每個 kernel 名稱與次數，並用同樣的子字串語意比對；任何 `launches=0` 的 filter 要視為沒有檢查。這支還沒跑（**待 GPU**）。注意 profiler 看到的名稱不一定等於 sanitizer filter 比對的名稱（demangle 與否），所以 census 只能證明 kernel 有 launch，不能完全保證 filter 匹配；最乾淨的做法是對 memcheck 另跑一次**不加 `--kernel-name`** 的完整 workload（memcheck 的 slowdown 比 racecheck 與 initcheck 小，但仍可能受 watchdog 影響，需實測）。
+2. **poison 變體真的有填到東西**。第 3 輪的 `check_poison.py` 沒有計數，無法分辨「填了但沒影響」與「根本沒填」。已加上 `poison.STATS` 計數與 `VACUOUS` 判定（填 0 個 buffer 就算失敗），需要重跑一次（幾分鐘）。ATen fill 是 torch 的全域旗標，沒有計數器，它的有效性由 `tests/review/test_poison_patch.py` 在 CPU 上驗證。
+
+**範圍限制（不是缺陷）**：B 只檢查每個 kernel 的前 30 次 launch，且只跑 PDL = 1；racecheck 只涵蓋 shared memory；`fusedT` 的 Triton kernel 不在 B 的名單內（B 的名單是 kopt 的 CUDA kernel），它們靠 A 與 memcheck 覆蓋。
+
+**建議（已執行，結果見上）**：先跑 A，再跑 B。B 沒有 kernel 被 watchdog 打斷，所以不需要 C；racecheck 的 OOM 也沒有再發生（單一 kernel、30 次 launch 的 host 端追蹤量小）。1 frame 單獨使用不建議，因為它不能對症。
 
 ### F5　「TV vs BF16」無法驗證 fused／kopt 的等價性（中，方法）
 
@@ -290,7 +308,8 @@ cd benchmarks/review_lab
 | 3 | `check_equivalence_tv.py` | 列出 `TV(candidate, base)` 與 floor；FLAG 表示要檢查離群值 | F5 |
 | 4 | `sanitizer.sh` | **只有**含 `san_driver done` 的 log 才算數；其中 `ERROR SUMMARY: 0 errors` | F4 |
 | 4b | `check_poison.py` | 五種 poison 變體（ATen fill、`torch.empty` NaN／有限值、KV 有限值、KV NaN）的 codes 與乾淨 run 逐 frame 相同（KV NaN 僅供參考） | F4（initcheck 替代） |
-| 4c | `sanitizer_windowed.sh` | 每個 kernel 一行 `completed=yes` 且 0 errors／hazards；`completed=no` 不算通過 | F4 |
+| 4c | `sanitizer_windowed.sh` | 每個 kernel 一行 `completed=yes` 且 0 errors／hazards；`completed=no` 不算通過。**需配合 `kernel_census.py`：`launches=0` 的 kernel 不算檢查過** | F4 |
+| 4d | `kernel_census.py` | 每個 filter 的 launches > 0 | F4（前提） |
 | 5 | `check_long_context.py 200 1400` | fusedT/koptT 的邊際 ms/frame 不高於 base；若高於，看 NSPLIT 16/32 是否修正 | F6 |
 | 6 | `kopt_lab/kopt_test.py all` | 與原報告相同（回歸） | — |
 
@@ -320,8 +339,8 @@ cd benchmarks/review_lab
 | `qwen_tts/core/models/fast_kernels.py` | F7：`qk_norm_rope` 先把 cos/sin expand 到 `[B, S, D]` |
 | `benchmarks/quant_lab/gemv.py` | F8：W4 code 範圍與權重對齊 guard |
 | `benchmarks/quant_lab/README.md` | F2：更正「不吻合 = bf16 敏感度」 |
-| `tests/review/` | CPU 測試（56 個，含 poison patch 自測）、Triton RNE patch、NVRTC／SASS 工具、編譯矩陣、Triton AOT |
-| `benchmarks/review_lab/` | GPU 一鍵驗證腳本（含 `check_poison.py`、`poison.py`、`sanitizer_windowed.sh`） |
+| `tests/review/` | CPU 測試（57 個，含 poison patch 自測）、Triton RNE patch、NVRTC／SASS 工具、編譯矩陣、Triton AOT |
+| `benchmarks/review_lab/` | GPU 一鍵驗證腳本（含 `check_poison.py`、`poison.py`、`sanitizer_windowed.sh`、`kernel_census.py`） |
 
 kernel 數學與預設開關都沒有改；F1 修正只影響指標綁定，不改變 state 未重建時的任何輸出。
 
@@ -329,7 +348,7 @@ kernel 數學與預設開關都沒有改；F1 修正只影響指標綁定，不�
 
 ## 9　後續建議（依優先順序）
 
-1. 在本機 GPU 跑 `./run.sh python check_poison.py`（方案 A），再跑 `./run.sh bash sanitizer_windowed.sh`（方案 B）；B 裡仍被 watchdog 打斷的 kernel，才考慮調高 `TdrDelay`（方案 C）。每個 log 都要有 `san_driver done` 才算跑完。
+1. 在本機 GPU 跑 `./run.sh python kernel_census.py`（確認 9 個 filter 都有 launch，特別是 `cp_gemv`）與重跑 `./run.sh python check_poison.py`（帶計數器）；再對 memcheck 跑一次不加 `--kernel-name` 的完整 workload。這三項做完，F4 才能從「通過，有前提」變成「通過」。
 2. 在修正前的 `509f9d3` 跑一次 `check_state_rebuild.py`，並用修正版重跑出現 illegal memory access 的 benchmark（`run_20261214_054211` 設定），把 F1 與該 crash 的因果從推論升級為實證。
 3. install 函式改為冪等（重複 install 時拒絕或先還原），並在 benchmark JSON 記錄實際走的路徑（fused／fallback）。
 4. 正確性測試加入「同一 process 內不同長度的請求」與「graph 模式」兩個維度，作為之後 Tensor Core／megakernel 等改動的回歸測試基線。

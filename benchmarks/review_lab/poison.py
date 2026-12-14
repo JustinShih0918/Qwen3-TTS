@@ -15,10 +15,13 @@ Zeros that kernels rely on (counters, split-KV workspace, seen/finished flags) a
 import contextlib
 import torch
 
+STATS = {"py_empty_filled": 0, "kv_tensors_filled": 0}   # positive control: a variant that poisoned nothing proves nothing
+
 
 def _fill(t, byte, cuda_only):
     if (t.is_cuda or not cuda_only) and t.numel():
         t.untyped_storage().fill_(byte)
+        STATS["py_empty_filled"] += 1
     return t
 
 
@@ -80,6 +83,7 @@ def kv_cache(stack_cls, byte=0x5A):
         ks, vs = orig(self, B, max_len)
         for t in (*ks, *vs):
             t.untyped_storage().fill_(byte)
+            STATS["kv_tensors_filled"] += 1
         return ks, vs
 
     stack_cls.alloc_cache = alloc

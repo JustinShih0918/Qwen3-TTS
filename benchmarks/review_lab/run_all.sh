@@ -8,6 +8,7 @@ step "2 PDL on/off bit-exact under CUDA Graph (F3)" ./run.sh python check_pdl_gr
 step "3 direct teacher-forced TV vs unfused + noise floor (F5)" ./run.sh python check_equivalence_tv.py
 step "4 compute-sanitizer without caching allocator / initcheck / PDL on (F4)" ./run.sh bash sanitizer.sh
 step "4b uninitialized-memory poison check (initcheck substitute, F4)" ./run.sh python check_poison.py
+step "4d kernel launch census (positive control for the sanitizer kernel filters, F4)" ./run.sh python kernel_census.py
 step "4c per-kernel windowed initcheck/racecheck (F4)" ./run.sh bash sanitizer_windowed.sh
 step "5 long-output Talker attention regression (F6)" ./run.sh python check_long_context.py 200 1400
 step "6 original kopt correctness suite" bash -c "cd ../kopt_lab && ./run.sh python kopt_test.py all"

@@ -44,8 +44,8 @@ class AudioStage:
         # overlap: replay on a side stream (the codes come from the host, so there is no dependency on the generation
         # stream); the generation keeps its stream, the Code2Wav kernels fill the gaps between its small kernels
         self.side = torch.cuda.Stream() if overlap else None
-        if impl == "fused":
-            self.sc = fused_class(RowStreamingCode2Wav)(dec, batch=rows, max_chunk=K)
+        if impl in ("fused", "fused_cf"):
+            self.sc = fused_class(RowStreamingCode2Wav)(dec, batch=rows, max_chunk=K, compile_front=impl == "fused_cf")
         else:
             self.sc = RowStreamingCode2Wav(dec, batch=rows, max_chunk=K, snake=impl)
         self.g = GraphedStep(self.sc, K)
@@ -161,11 +161,16 @@ class AudioEngine(E.BatchEngine):
             self.stage.admit(r)
 
     def step(self, now_fn=None):
+        nv = torch.cuda.nvtx
+        nv.range_push("engine_step")
         super().step(now_fn)
+        nv.range_pop()
         if self.stage is not None:
             self.stage.poll(self.clock, self._t0)
             if self.stats["steps"] % self.stage.K == 0:
+                nv.range_push("c2w_boundary")
                 self.stage.boundary(self.clock, self._t0)
+                nv.range_pop()
 
     def serve(self, requests, realtime=True, max_wall=600.0):
         self._t0 = self.clock()
@@ -251,7 +256,14 @@ def main():
                     for k in eng.stage.stats:
                         eng.stage.stats[k] = 0.0 if k == "c2w_ms" else 0
                 torch.manual_seed(int(rate))
+                nsys = os.environ.get("SA_NSYS", "0") == "1"  # nsys --capture-range=cudaProfilerApi: measured serves only
+                if nsys:
+                    torch.cuda.synchronize()
+                    torch.cuda.profiler.start()
                 eng.serve(reqs, realtime=True)
+                if nsys:
+                    torch.cuda.synchronize()
+                    torch.cuda.profiler.stop()
                 frames = sum(len(r.codes) for r in reqs)
                 q = lambda v, p: sorted(v)[min(len(v) - 1, int(p * len(v)))]
                 if eng.stage is None:

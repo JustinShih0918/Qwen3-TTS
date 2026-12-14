@@ -45,7 +45,7 @@
 | H batch ≤ 8 | Bmax 8 生成 1581 frames/s；B = 1 與 kopt 逐 bit 相同 | ✅ 實測；Code2Wav 已接（見 [11](11-code2wav-kernel.md) §5） | `batch_lab/` | [09](09-batch-serving.md) |
 | G NF4 LUT GEMV | 不採用（e2e ▲5.3%🔴） | ✅ 負面結果，未併入 | 備份 bundle | [10](10-negative-results.md) |
 | K 其他負面結果 | L2 駐留、megakernel、Jacobi、host sync、split-K 等 | ✅ 實測 | 多個 | [10](10-negative-results.md) |
-| L Code2Wav kernel（12/15，4090） | fused causal-conv Triton + bucket CUDA Graph：整句 decode 3.3–3.5×；koptT e2e RTF ▼5.6–19.0%；streaming step ▼23–49%；engine 接上音訊 | ✅ 實測 | `c2w_lab/` | [11](11-code2wav-kernel.md) |
+| L Code2Wav kernel（12/15，4090） | fused causal-conv Triton + bucket CUDA Graph：整句 decode 3.3–3.5×；koptT e2e RTF ▼5.6–19.0%；streaming step ▼23–49%（+compile_front 再 ▼8–30%）；TTFA 6.19 → 5.39 ms；engine 帶音訊 1265 → 1513 frames/s | ✅ 實測 | `c2w_lab/` | [11](11-code2wav-kernel.md) |
 | M W8 prefill + install 冪等化（12/15，4090） | W8 Talker prefill：TTFA ▼1.8–4.4%，Talker TV +0.0015 → 選項、不預設；F13 已修 | ✅ 實測 | `prefill_lab/`、`review_lab/` | [12](12-w8-prefill-idempotent.md) |
 
 ## 3　文件導覽

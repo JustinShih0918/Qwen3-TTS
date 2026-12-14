@@ -1,0 +1,160 @@
+{
+ "device": "NVIDIA GeForce RTX 4090",
+ "frames": 151,
+ "rep": 50,
+ "snr_db": {
+  "eager_full_bf16_vs_fp32": 32.121864318847656,
+  "fused_cf_stream[1]_vs_fp32": 38.0247917175293,
+  "eager_stream[1]_vs_fp32": 33.14912414550781,
+  "fused_stream[1]_vs_fp32": 34.39433288574219,
+  "fused_stream[1]_vs_eager_stream": 37.9305419921875,
+  "fused_cf_stream[4]_vs_fp32": 37.10818862915039,
+  "eager_stream[4]_vs_fp32": 32.73274230957031,
+  "fused_stream[4]_vs_fp32": 34.28059005737305,
+  "fused_stream[4]_vs_eager_stream": 38.24885940551758,
+  "fused_cf_stream[16]_vs_fp32": 38.43775939941406,
+  "eager_stream[16]_vs_fp32": 33.345855712890625,
+  "fused_stream[16]_vs_fp32": 34.16233444213867,
+  "fused_stream[16]_vs_eager_stream": 37.91205978393555,
+  "fused_cf_stream[1, 16]_vs_fp32": 38.467620849609375,
+  "eager_stream[1, 16]_vs_fp32": 33.14923095703125,
+  "fused_stream[1, 16]_vs_fp32": 34.26316833496094,
+  "fused_stream[1, 16]_vs_eager_stream": 38.16523742675781
+ },
+ "latency": {
+  "graph_fused|B1|N1": {
+   "ms_step": 1.3803,
+   "ms_per_frame": 1.3803
+  },
+  "graph_fused|B1|N2": {
+   "ms_step": 1.675,
+   "ms_per_frame": 0.8375
+  },
+  "graph_fused|B1|N4": {
+   "ms_step": 1.7377,
+   "ms_per_frame": 0.4344
+  },
+  "graph_fused|B1|N8": {
+   "ms_step": 1.8831,
+   "ms_per_frame": 0.2354
+  },
+  "graph_fused|B1|N16": {
+   "ms_step": 2.2313,
+   "ms_per_frame": 0.1395
+  },
+  "graph_fused_cf|B1|N1": {
+   "ms_step": 0.9615,
+   "ms_per_frame": 0.9615
+  },
+  "graph_fused_cf|B1|N2": {
+   "ms_step": 1.1468,
+   "ms_per_frame": 0.5734
+  },
+  "graph_fused_cf|B1|N4": {
+   "ms_step": 1.2595,
+   "ms_per_frame": 0.3149
+  },
+  "graph_fused_cf|B1|N8": {
+   "ms_step": 1.3179,
+   "ms_per_frame": 0.1647
+  },
+  "graph_fused_cf|B1|N16": {
+   "ms_step": 1.7264,
+   "ms_per_frame": 0.1079
+  },
+  "graph_fused|B4|N1": {
+   "ms_step": 1.7476,
+   "ms_per_frame": 0.4369
+  },
+  "graph_fused|B4|N2": {
+   "ms_step": 1.9599,
+   "ms_per_frame": 0.245
+  },
+  "graph_fused|B4|N4": {
+   "ms_step": 2.3009,
+   "ms_per_frame": 0.1438
+  },
+  "graph_fused|B4|N8": {
+   "ms_step": 2.8465,
+   "ms_per_frame": 0.089
+  },
+  "graph_fused|B4|N16": {
+   "ms_step": 4.0297,
+   "ms_per_frame": 0.063
+  },
+  "graph_fused_cf|B4|N1": {
+   "ms_step": 1.2195,
+   "ms_per_frame": 0.3049
+  },
+  "graph_fused_cf|B4|N2": {
+   "ms_step": 1.4018,
+   "ms_per_frame": 0.1752
+  },
+  "graph_fused_cf|B4|N4": {
+   "ms_step": 1.6998,
+   "ms_per_frame": 0.1062
+  },
+  "graph_fused_cf|B4|N8": {
+   "ms_step": 2.2654,
+   "ms_per_frame": 0.0708
+  },
+  "graph_fused_cf|B4|N16": {
+   "ms_step": 3.4424,
+   "ms_per_frame": 0.0538
+  },
+  "graph_fused|B8|N1": {
+   "ms_step": 2.0582,
+   "ms_per_frame": 0.2573
+  },
+  "graph_fused|B8|N2": {
+   "ms_step": 2.4058,
+   "ms_per_frame": 0.1504
+  },
+  "graph_fused|B8|N4": {
+   "ms_step": 2.9409,
+   "ms_per_frame": 0.0919
+  },
+  "graph_fused|B8|N8": {
+   "ms_step": 4.1093,
+   "ms_per_frame": 0.0642
+  },
+  "graph_fused|B8|N16": {
+   "ms_step": 6.7932,
+   "ms_per_frame": 0.0531
+  },
+  "graph_fused_cf|B8|N1": {
+   "ms_step": 1.4916,
+   "ms_per_frame": 0.1865
+  },
+  "graph_fused_cf|B8|N2": {
+   "ms_step": 1.8176,
+   "ms_per_frame": 0.1136
+  },
+  "graph_fused_cf|B8|N4": {
+   "ms_step": 2.3796,
+   "ms_per_frame": 0.0744
+  },
+  "graph_fused_cf|B8|N8": {
+   "ms_step": 3.5403,
+   "ms_per_frame": 0.0553
+  },
+  "graph_fused_cf|B8|N16": {
+   "ms_step": 6.2181,
+   "ms_per_frame": 0.0486
+  }
+ },
+ "profile_step_N4": {
+  "graph_compile_eagerpath": {
+   "kernels": 754,
+   "kernel_ms": 2.3952549999999992
+  },
+  "fused_eagerpath": {
+   "kernels": 635,
+   "kernel_ms": 1.8836319999999946
+  },
+  "fused_cf_path": {
+   "kernels": 270,
+   "kernel_ms": 1.2395280000000006
+  }
+ }
+}

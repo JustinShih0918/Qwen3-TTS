@@ -400,7 +400,10 @@ def _make_mixin():
                     if hasattr(dc, key):
                         setattr(dc, key, max(getattr(dc, key), 64))
                 self.front = torch.compile(self.front, dynamic=False)
-                self._upsample = torch.compile(self._upsample_eager, dynamic=False)
+                # the ConvNeXt upsamplers stay eager: Inductor's meta stride for their depthwise conv disagrees with
+                # cuDNN at T = 2 (N = 1 chunk) -> assert_size_stride failure (torch 2.8)
+                if compile_front == "all":
+                    self._upsample = torch.compile(self._upsample_eager, dynamic=False)
 
         def _upsample_eager(self, h):
             for blocks in self.dec.upsample:

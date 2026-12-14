@@ -41,7 +41,13 @@ class RowStreamingCode2Wav(StreamingCode2Wav):
         if isinstance(rows, torch.Tensor) and rows.dtype == torch.bool:
             return rows.to(self.device)
         m = torch.zeros(self.B, dtype=torch.bool, device=self.device)
-        m[torch.as_tensor(rows, device=self.device, dtype=torch.long)] = True
+        # pinned + non_blocking: a pageable H2D copy would cudaStreamSynchronize the current stream, i.e. wait for the
+        # Code2Wav replay queued on it (c2w_lab/serve_audio.py side stream: 3-4 ms host stall per reset)
+        idx = torch.as_tensor(rows, dtype=torch.long)
+        if self.device.type == "cuda":
+            idx = idx.pin_memory()
+        idx = idx.to(self.device, non_blocking=True)
+        m.index_fill_(0, idx, True)  # (m[idx] = True would copy the scalar from pageable memory: another sync)
         return m
 
     @torch.inference_mode()

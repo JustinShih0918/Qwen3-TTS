@@ -75,6 +75,20 @@ fused 版本**比 eager bf16 更接近 fp32**（fp32 累加、Snake 用 fp32、�
 
 SNR（對 fp32 整句 forward）：eager streaming 32.7–33.4 dB → fused streaming **34.2–34.4 dB**（chunk 1、4、16、1+16 都一樣）。剩下的固定成本（N = 1 約 1.38 ms）來自前段（quantizer、transformer、ConvNeXt）約 600 個小 kernel。
 
+**+ compile_front**（`fused_cf`）：把前段的 quantizer + pre_conv + sliding-window transformer 交給 `torch.compile`（Inductor 融合；每個 N 一次靜態 shape 的編譯，在 `GraphedStep` warm-up 時完成）。ConvNeXt upsampler 維持 eager，原因是 torch 2.8 的 Inductor 對 T = 2（N = 1）的 depthwise conv，meta stride 和 cuDNN 實際輸出不一致，會觸發 `assert_size_stride`（`compile_front="all"` 可以強制，但 N = 1 會失敗）。`results/bench_stream_fused_cf.json`：
+
+| B | N | fused ms ↓ | **fused_cf ms ↓** | 變化 |
+|---:|---:|---:|---:|---:|
+| 1 | 1（首包） | 1.380 | **0.962** | ▼30% |
+| 1 | 16 | 2.231 | **1.726** | ▼23% |
+| 4 | 4 | 2.301 | **1.700** | ▼26% |
+| 8 | 4（serving 對齊） | 2.941 | **2.380** | ▼19% |
+| 8 | 16 | 6.793 | **6.218** | ▼8% |
+
+- kernel profile（N = 4，B = 1）：compile 754 個 kernel／2.395 ms → fused 635／1.884 ms → **fused_cf 270／1.240 ms**。
+- SNR：fused_cf streaming 對 fp32 為 **38.5 dB**，比 fused（34.3）還高，因為 Inductor 融合後，transformer 內部少了幾次 bf16 rounding。
+- 相對 12/15 早上的現行版本（Snake compile），B = 1、N = 1 從 1.786 降到 0.962 ms（▼46%）。
+
 **TTFA**（`prefill_lab/bench_prefill.py`，koptT + `fp+g16`，`s1x16_fsp`，2 rounds × 7 trials，`ARCH_SNAKE=compile` vs `fused` 兩個 process，`results/ttfa_*.json`）：
 
 | | TTFA medium ms ↓ | TTFA long ms ↓ | 生成 ms/frame（medium）↓ | 最後音訊 medium ms ↓ |
@@ -82,7 +96,10 @@ SNR（對 fp32 整句 forward）：eager streaming 32.7–33.4 dB → fused stre
 | 現行（Snake compile） | 6.19 | 6.49 | 2.284 | 334 |
 | **fused**（`ARCH_SNAKE=fused`） | **5.86（▼5.4%）** | **6.09（▼6.0%）** | 2.240（▼1.9%） | 327（▼2.2%） |
 
-首包 Code2Wav 省下約 0.33–0.40 ms，與上表 N = 1 的差（0.40 ms）一致；side stream 上的 chunk 16 變便宜，對生成的干擾也變小。
+| **fused_cf**（`ARCH_SNAKE=fused_cf`） | **5.39（▼12.9%）** | **5.62（▼13.4%）** | 2.229（▼2.4%） | 325 |
+| **fused_cf + W8 prefill**（[12](12-w8-prefill-idempotent.md)） | **5.13（▼17.1%）** | **5.52（▼14.9%）** | 2.228 | 334 |
+
+首包 Code2Wav 省下的時間與上表 N = 1 的差一致：fused 少 0.40 ms，fused_cf 再少 0.42 ms。side stream 上的 chunk 16 變便宜，對生成的干擾也變小，所以生成 ms/frame 也略降。（5070 Ti 交接時的 TTFA 是 7.4 ms，不同卡，僅供參考。）
 
 ## 5　batch engine 接上音訊（HANDOFF §6 #2）
 
@@ -125,6 +142,26 @@ SNR（對 fp32 整句 forward）：eager streaming 32.7–33.4 dB → fused stre
 - 每組只跑一次；同設定兩次之間的差異約 ±2%（none 在 20 req/s 時兩次分別為 1524 與 1496）。
 - 結果檔：`results/serve_audio.{json,log}`（none／compile／fused × 5／20／40）、`results/serve_audio_ov*.{json,log}`。
 
+**+ compile_front 與移除 host 同步**（`results/serve_audio_nosync.{json,log}`，同一個 process、同一組到達序列）：
+
+| impl | 20 req/s frames/s ↑ | 首包 p50／p95 ↓ | 40 req/s frames/s ↑ | 首包 p50／p95 ↓ | c2w ms／boundary |
+|---|---:|---|---:|---|---:|
+| none（上限） | 1505 | 19／224 | 1755 | 570／1026 | — |
+| fused | 1305 | 167／514 | 1405 | 757／1444 | 3.24 |
+| fused_ov | 1369 | 69／363 | 1490 | 654／1250 | 4.21 |
+| fused_cf | 1346 | 141／421 | 1458 | 782／1451 | 2.67 |
+| **fused_cf_ov** | **1374** | 91／424 | **1513** | 651／1255 | 3.41 |
+
+**Nsight Systems 分析**（`SA_NSYS=1` + `nsys profile --capture-range=cudaProfilerApi`，只錄量測中的 serve；NVTX 範圍 `engine_step`／`c2w_boundary`；報告在 `results/nsys/`，`.nsys-rep` 不進 git）：
+
+- 原本 `c2w_boundary` 的 host 時間平均 1.6 ms（中位數 0.33 ms，最長 5.6 ms）。boundary 理論上只是排 GPU 工作，不該有 ms 等級的停頓。
+- 用 `torch.cuda.set_sync_debug_mode("warn")` 定位到 `batch_lab/c2w_batch.py` 的 `_rows()`，有兩處隱性同步：
+  - `torch.as_tensor(list, device=cuda)`：pageable H2D copy，PyTorch 之後會對 **current stream** 做 `cudaStreamSynchronize`。在 side stream 上，這等於要等已排入的 Code2Wav replay（3–4 ms）跑完。
+  - `m[idx] = True`：Python scalar 也會從 pageable memory 複製一次。
+- 修正：改用 pinned memory + `non_blocking`，以及 `index_fill_`。修正後 boundary 內沒有同步（sync debug 0 次）。
+- 吞吐只小幅上升（1497 → 1513 frames/s）。這表示剩下約 14% 的差距（對 none）是**真正的 GPU 競爭**：Code2Wav kernel 和生成的小 kernel 搶同一批 SM。`engine_step` 平均從 3.18 ms 增加到 3.39–3.49 ms，與 Code2Wav 的 GPU 占比（約 20%）大致相符。要再縮小，只能讓 Code2Wav 本身更便宜（例如 B = 8 時前段的 GEMM）。
+- **總結**（40 req/s，帶音訊的吞吐）：compile 1265 → **fused_cf_ov 1513 frames/s（▲19.6%）**，約 121 倍即時；Code2Wav 的吞吐代價從 ▼26.7% 降到 ▼13.8%。
+
 ## 6　harness e2e（decode_ms、RTF）【實測】
 
 統一 harness（`benchmarks/repro/`，`c2w_lab/suite_c2w.json`，2 rounds、每 round 新 process、config 順序隨機；e2e 7 trials、自然 EOS）。`+c2w` = post-install hook `fast_c2w:install`（graph 模式），走 repo 原本的 `speech_tokenizer.decode`（`chunked_decode`）。結果：`results/harness_20261215_0512/summary.md`。
@@ -160,8 +197,9 @@ autotune：12 個 config 中只有 8 個曾經勝出（`TRITON_PRINT_AUTOTUNING=
 |---|---|---|
 | 非串流（`tokenizer.decode`／`generate_*` 的整句 decode） | `import fast_c2w; fast_c2w.install(tts)`（repro harness：post_install hook `fast_c2w:install`） | 未安裝 |
 | 模式 | `C2W_MODE=graph`（B = 1 走 bucket CUDA Graph，其餘 eager 前段＋fused vocoder）／`eager` | `graph` |
-| 串流 runner（arch_lab） | `StreamingRunner(..., snake="fused")` 或 `ARCH_SNAKE=fused` | `compile`／`precompute` |
-| batch engine 的串流 Code2Wav | `fused_class(RowStreamingCode2Wav)(dec, batch=B, max_chunk=K)`；engine 整合見 `serve_audio.py` 的 `AudioStage`／`AudioEngine` | — |
+| 串流 runner（arch_lab） | `StreamingRunner(..., snake="fused_cf")`（推薦）／`"fused"`，或 `ARCH_SNAKE=fused_cf` | `compile`／`precompute` |
+| batch engine 的串流 Code2Wav | `fused_class(RowStreamingCode2Wav)(dec, batch=B, max_chunk=K, compile_front=True)`；engine 整合見 `serve_audio.py` 的 `AudioStage`／`AudioEngine`（`SA_IMPLS=fused_cf_ov` 推薦：side stream overlap） | — |
+| Nsight | `SA_NSYS=1 nsys profile --capture-range=cudaProfilerApi -t cuda,nvtx ... python serve_audio.py` | — |
 | autotune | `C2W_AUTOTUNE=0` 只用單一 config（測試用，編譯快） | autotune 8 個 config |
 
 **限制**：只支援 bf16／fp32 權重；HF decoder 若設成 `eager` attention，graph 模式會自動退回 eager 模式（HF eager mask 在 capture 時會做 host→device 拷貝）；第一次遇到新的 shape bucket 會花數秒 autotune（Triton 編譯結果有磁碟快取）。

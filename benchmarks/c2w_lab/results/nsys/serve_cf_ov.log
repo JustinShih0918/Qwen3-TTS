@@ -1,0 +1,20 @@
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"impl": "none", "rate": 40.0, "frames": 2254, "frames_per_s": 1452.4897035999163, "audio_x": 116.1991762879933, "ttfa_p50": 185.36700532508632, "ttfa_p95": 508.2836902363326, "steps": 415, "prefill_ms_mean": 9.663105825893581}
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-163d.qdstrm'
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-7e58.qdstrm'
+[1/2] [0%                          ] serve_cf_ov.1.nsys-repProcessing events...
+[1/2] [0%                          ] serve_cf_ov.1.nsys-rep[1/2] [8%                          ] serve_cf_ov.1.nsys-rep[1/2] [=16%                        ] serve_cf_ov.1.nsys-rep[1/2] [============57%             ] serve_cf_ov.1.nsys-rep[1/2] [========================98% ] serve_cf_ov.1.nsys-rep[1/2] [========================99% ] serve_cf_ov.1.nsys-rep[1/2] [0%                          ] serve_cf_ov.1.nsys-rep[1/2] [8%                          ] serve_cf_ov.1.nsys-rep[1/2] [11%                         ] serve_cf_ov.1.nsys-rep[1/2] [=15%                        ] serve_cf_ov.1.nsys-rep[1/2] [==18%                       ] serve_cf_ov.1.nsys-rep[1/2] [===22%                      ] serve_cf_ov.1.nsys-rep[1/2] [====25%                     ] serve_cf_ov.1.nsys-rep[1/2] [====28%                     ] serve_cf_ov.1.nsys-rep[1/2] [=====32%                    ] serve_cf_ov.1.nsys-rep[1/2] [======35%                   ] serve_cf_ov.1.nsys-rep[1/2] [=======38%                  ] serve_cf_ov.1.nsys-rep[1/2] [========42%                 ] serve_cf_ov.1.nsys-rep[1/2] [=========45%                ] serve_cf_ov.1.nsys-rep[1/2] [==========48%               ] serve_cf_ov.1.nsys-rep[1/2] [===========51%              ] serve_cf_ov.1.nsys-rep[1/2] [============54%             ] serve_cf_ov.1.nsys-rep[1/2] [========================100%] serve_cf_ov.1.nsys-rep[1/2] [========================100%] serve_cf_ov.1.nsys-rep
+[2/2] [0%                          ] serve_cf_ov.2.nsys-rep[2/2] [0%                          ] serve_cf_ov.2.nsys-rep[2/2] [==========49%               ] serve_cf_ov.2.nsys-rep[2/2] [========================98% ] serve_cf_ov.2.nsys-rep[2/2] [0%                          ] serve_cf_ov.2.nsys-rep[2/2] [7%                          ] serve_cf_ov.2.nsys-rep[2/2] [10%                         ] serve_cf_ov.2.nsys-rep[2/2] [13%                         ] serve_cf_ov.2.nsys-rep[2/2] [=16%                        ] serve_cf_ov.2.nsys-rep[2/2] [==20%                       ] serve_cf_ov.2.nsys-rep[2/2] [===23%                      ] serve_cf_ov.2.nsys-rep[2/2] [====26%                     ] serve_cf_ov.2.nsys-rep[2/2] [=====29%                    ] serve_cf_ov.2.nsys-rep[2/2] [=====32%                    ] serve_cf_ov.2.nsys-rep[2/2] [======35%                   ] serve_cf_ov.2.nsys-rep[2/2] [=======38%                  ] serve_cf_ov.2.nsys-rep[2/2] [========41%                 ] serve_cf_ov.2.nsys-rep[2/2] [=========44%                ] serve_cf_ov.2.nsys-rep[2/2] [==========47%               ] serve_cf_ov.2.nsys-rep[2/2] [===========50%              ] serve_cf_ov.2.nsys-rep[2/2] [===========53%              ] serve_cf_ov.2.nsys-rep[2/2] [============55%             ] serve_cf_ov.2.nsys-rep[2/2] [========================100%] serve_cf_ov.2.nsys-rep[2/2] [========================100%] serve_cf_ov.2.nsys-rep
+Generated:
+    /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/c2w_lab/results/nsys/serve_cf_ov.1.nsys-rep
+    /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/c2w_lab/results/nsys/serve_cf_ov.2.nsys-rep

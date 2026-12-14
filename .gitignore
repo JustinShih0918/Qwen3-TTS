@@ -32,3 +32,6 @@ benchmarks/results/quality/*/
 # QAD stores symlinked in by benchmarks/ct_env.sh (download from Drive, see docs/dev-log/HANDOFF.md)
 benchmarks/quant_lab/results/*_qstore.pt
 benchmarks/regression_logs/
+*.nsys-rep
+*.ncu-rep
+*.sqlite

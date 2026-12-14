@@ -38,7 +38,7 @@
 | CP prior／zero 截斷、early exit | `SPEED_TAIL=prior|zero`、`SPEED_EXIT_LAYERS`／`SPEED_EXIT_FROM` | 關 | — | **不採用**（TV 大幅變差） | [08](08-speed-tradeoff.md) |
 | NF4 LUT GEMV | 未併入 | — | e2e ▲5.3%🔴 | — | [10](10-negative-results.md) |
 | **Code2Wav fused kernel + bucket graph**（4090） | `c2w_lab/fast_c2w.install(tts)`（`C2W_MODE=graph`／`eager`）；config `…+c2w`（post_install `fast_c2w:install`） | 不裝 | 整句 decode 3.3–3.5×；koptT RTF ▼5.6–19.0% | SNR 對 fp32 高於 eager BF16 | [11](11-code2wav-kernel.md) |
-| streaming Code2Wav fused | `StreamingRunner(..., snake="fused")` 或 `ARCH_SNAKE=fused` | `compile` | step ▼23–49%；TTFA 6.19 → 5.86 ms | 同上 | [11](11-code2wav-kernel.md) |
+| streaming Code2Wav fused | `StreamingRunner(..., snake="fused_cf")` 或 `ARCH_SNAKE=fused_cf`（`fused` = 不 compile 前段） | `compile` | B1N1 step 1.79 → 0.96 ms；TTFA 6.19 → 5.39 ms（+W8 prefill 5.13） | SNR 高於 eager | [11](11-code2wav-kernel.md) |
 | W8 Talker prefill（4090） | `prefill_lab/w8_prefill.install(tts)`（prefill graph 之前）；`PF_VARIANTS=…+w8` | 不裝 | prefill 2.05 → 1.79 ms，TTFA ▼1.8–4.4% | Talker TV +0.0015（選項） | [12](12-w8-prefill-idempotent.md) |
 
 **不要開**：`KOPT_ATTN`（P3，負面）、`SPEED_TAIL=prior|zero`、`SPEED_EXIT_*`、prefill `prefix=True`（不是 bit-identical）、單用 `priority` 不加 `first_serial`。
@@ -66,7 +66,7 @@
 
 ## 6　下一步建議（依預期收益排序）
 
-> **12/15 進度（RTX 4090，容器內 `*_ct.sh`）**：#1 ✅ 完成（[11](11-code2wav-kernel.md)：整句 decode 3.3–3.5×、koptT e2e RTF ▼5.6–19.0%、streaming step ▼23–49%）；#2 ✅ 接上（`c2w_lab/serve_audio.py`，見 [11](11-code2wav-kernel.md) §5）；#3 ✅ 實測（[12](12-w8-prefill-idempotent.md)：TTFA ▼1.8–4.4%，TV 略升 → 選項）；#6 ✅ install 冪等化（F13，[12](12-w8-prefill-idempotent.md) §2）。#4 未做；#5 UTMOS 需要 `torch.hub` 下載第三方 repo，容器內的權限規則不允許，保留。
+> **12/15 進度（RTX 4090，容器內 `*_ct.sh`）**：#1 ✅ 完成（[11](11-code2wav-kernel.md)：整句 decode 3.3–3.5×、koptT e2e RTF ▼5.6–19.0%、streaming step ▼23–49%）；#2 ✅ 接上（`c2w_lab/serve_audio.py`，40 req/s 帶音訊 1265 → 1513 frames/s，見 [11](11-code2wav-kernel.md) §5）；#3 ✅ 實測（[12](12-w8-prefill-idempotent.md)：TTFA ▼1.8–4.4%，TV 略升 → 選項）；#6 ✅ install 冪等化（F13，[12](12-w8-prefill-idempotent.md) §2）。#4 未做；#5 UTMOS 需要 `torch.hub` 下載第三方 repo，容器內的權限規則不允許，保留。
 
 | # | 方向 | 為什麼 | 預期 | 起點 |
 |---:|---|---|---|---|

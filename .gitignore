@@ -35,3 +35,5 @@ benchmarks/regression_logs/
 *.nsys-rep
 *.ncu-rep
 *.sqlite
+benchmarks/speed_lab/results/distill_data.pt
+benchmarks/speed_lab/results/distill_tail.pt

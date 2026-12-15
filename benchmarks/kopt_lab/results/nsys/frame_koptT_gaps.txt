@@ -1,0 +1,24 @@
+
+kernels 35005  wall 160.14 ms  busy 131.64 ms (82.2%)  idle 28.50 ms  gaps 35004 (median 0.03 us)
+per frame: 2.669 ms = busy 2.194 + idle 0.475  (583 kernels)
+  gap      0-1       us  n= 34515  total 1.72 ms
+  gap      1-2       us  n=   106  total 0.11 ms
+  gap      2-4       us  n=     1  total 0.00 ms
+  gap      4-10      us  n=    33  total 0.25 ms
+  gap     10-100     us  n=   285  total 6.65 ms
+  gap    100-1000000000us  n=    64  total 19.76 ms
+     57.10 ms   11881 x    4.81 us  kv_gemv
+     43.90 ms   13500 x    3.25 us  tc_gemv
+     10.31 ms    4200 x    2.46 us  cp_attn
+      8.60 ms    1680 x    5.12 us  attn_split
+      4.30 ms     900 x    4.78 us  k_sample
+      1.51 ms      61 x   24.83 us  _sample_topk_kernel
+      1.07 ms    1054 x    1.02 us  vectorized_elementwise_kernel
+      1.04 ms      90 x   11.56 us  Kernel2
+      0.96 ms     300 x    3.19 us  kv_gemv2
+      0.63 ms     300 x    2.11 us  cp_attn_pre
+      0.28 ms      28 x    9.88 us  flash_fwd_splitkv_kernel
+      0.26 ms      28 x    9.46 us  ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn
+      0.24 ms     127 x    1.89 us  indexSelectSmallIndex
+      0.20 ms     123 x    1.64 us  index_elementwise_kernel
+      0.20 ms      63 x    3.10 us  reduce_kernel

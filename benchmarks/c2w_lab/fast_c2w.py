@@ -36,6 +36,8 @@ from __future__ import annotations
 
 from typing import List, Optional
 
+import os
+
 import torch
 import triton
 import triton.language as tl
@@ -172,6 +174,136 @@ def cconv(x: torch.Tensor, w: torch.Tensor, bias: torch.Tensor, dil: int = 1, x_
     return out if raw else out_act
 
 
+# ----------------------------------------------------------------------------------------------- fused residual unit
+def _unit_configs():
+    if os.environ.get("C2W_AUTOTUNE", "1") == "0":
+        return [triton.Config({"BLOCK_M": 64, "BLOCK_K": 32}, num_warps=4, num_stages=2)]
+    return [triton.Config({"BLOCK_M": bm, "BLOCK_K": 32}, num_warps=w, num_stages=st)
+            for bm, w, st in [(64, 4, 2), (64, 4, 3), (128, 8, 2), (32, 4, 3), (64, 8, 3)]]
+
+
+@triton.autotune(configs=_unit_configs(), key=["T_KEY", "C", "DIL", "WRITE_RAW", "WRITE_ACT"])
+@triton.jit
+def _unit_kernel(X, W1, B1, SA2, SIB2, W2, B2, R, Y, Y2, SA_out, SIB_out,
+                 T_out, T_KEY, x_off, sxb, sxt, srb, srt, syb, syt, sy2b, sy2t,
+                 C: tl.constexpr, CA: tl.constexpr, CB: tl.constexpr, TAPS: tl.constexpr, DIL: tl.constexpr,
+                 WRITE_RAW: tl.constexpr, WRITE_ACT: tl.constexpr, IEEE: tl.constexpr,
+                 BLOCK_M: tl.constexpr, BLOCK_K: tl.constexpr):
+    """One vocoder residual unit in one kernel (back-to-back GEMM, the intermediate never leaves the SM):
+        h   = SnakeBeta_2(conv_k(X) + B1)                 (X = SnakeBeta_1(x), produced upstream; dilated causal conv)
+        y   = h @ W2 + B2 + R                              (1x1 conv + residual)
+        Y = y (WRITE_RAW), Y2 = SnakeBeta_out(y) (WRITE_ACT)
+    The channel dim C (96 / 192: not a power of two) is split into two power-of-two halves CA + CB so tl.dot shapes
+    stay legal; h is rounded to the activation dtype before the second GEMM, exactly like the two-kernel path."""
+    pid_m = tl.program_id(0)
+    pid_b = tl.program_id(1)
+    rm = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)
+    rk = tl.arange(0, BLOCK_K)
+    ca = tl.arange(0, CA)
+    cb = CA + tl.arange(0, CB)
+    m_ok = rm < T_out
+    Xb = X + pid_b.to(tl.int64) * sxb
+    acc_a = tl.zeros((BLOCK_M, CA), dtype=tl.float32)
+    acc_b = tl.zeros((BLOCK_M, CB), dtype=tl.float32)
+    for j in tl.static_range(TAPS):
+        src = x_off + rm - (TAPS - 1 - j) * DIL
+        row_ok = m_ok & (src >= 0)
+        for k0 in tl.static_range(0, C, BLOCK_K):
+            kk = k0 + rk
+            x = tl.load(Xb + src[:, None].to(tl.int64) * sxt + kk[None, :], mask=row_ok[:, None], other=0.0)
+            wrow = (j * C + kk[:, None]).to(tl.int64) * C
+            wa = tl.load(W1 + wrow + ca[None, :])
+            wb = tl.load(W1 + wrow + cb[None, :])
+            if IEEE:
+                acc_a = tl.dot(x, wa, acc_a, input_precision="ieee")
+                acc_b = tl.dot(x, wb, acc_b, input_precision="ieee")
+            else:
+                acc_a = tl.dot(x, wa, acc_a)
+                acc_b = tl.dot(x, wb, acc_b)
+    # SnakeBeta_2 -> h (activation dtype, as the stored hmid of the two-kernel path)
+    acc_a = acc_a + tl.load(B1 + ca)[None, :]
+    acc_b = acc_b + tl.load(B1 + cb)[None, :]
+    sa = tl.sin(acc_a * tl.load(SA2 + ca)[None, :])
+    sb = tl.sin(acc_b * tl.load(SA2 + cb)[None, :])
+    ha = (acc_a + tl.load(SIB2 + ca)[None, :] * (sa * sa)).to(X.dtype.element_ty)
+    hb = (acc_b + tl.load(SIB2 + cb)[None, :] * (sb * sb)).to(X.dtype.element_ty)
+    # 1x1 conv: W2 [C, C] (C_in, C_out) as 2 x 2 power-of-two blocks
+    w_aa = tl.load(W2 + ca[:, None] * C + ca[None, :])
+    w_ba = tl.load(W2 + cb[:, None] * C + ca[None, :])
+    w_ab = tl.load(W2 + ca[:, None] * C + cb[None, :])
+    w_bb = tl.load(W2 + cb[:, None] * C + cb[None, :])
+    if IEEE:
+        oa = tl.dot(hb, w_ba, tl.dot(ha, w_aa, input_precision="ieee"), input_precision="ieee")
+        ob = tl.dot(hb, w_bb, tl.dot(ha, w_ab, input_precision="ieee"), input_precision="ieee")
+    else:
+        oa = tl.dot(hb, w_ba, tl.dot(ha, w_aa))
+        ob = tl.dot(hb, w_bb, tl.dot(ha, w_ab))
+    rows_r = R + pid_b.to(tl.int64) * srb + rm[:, None].to(tl.int64) * srt
+    oa = oa + tl.load(B2 + ca)[None, :] + tl.load(rows_r + ca[None, :], mask=m_ok[:, None], other=0.0).to(tl.float32)
+    ob = ob + tl.load(B2 + cb)[None, :] + tl.load(rows_r + cb[None, :], mask=m_ok[:, None], other=0.0).to(tl.float32)
+    if WRITE_RAW:
+        rows_y = Y + pid_b.to(tl.int64) * syb + rm[:, None].to(tl.int64) * syt
+        tl.store(rows_y + ca[None, :], oa.to(Y.dtype.element_ty), mask=m_ok[:, None])
+        tl.store(rows_y + cb[None, :], ob.to(Y.dtype.element_ty), mask=m_ok[:, None])
+    if WRITE_ACT:
+        rows_y2 = Y2 + pid_b.to(tl.int64) * sy2b + rm[:, None].to(tl.int64) * sy2t
+        sa = tl.sin(oa * tl.load(SA_out + ca)[None, :])
+        sb = tl.sin(ob * tl.load(SA_out + cb)[None, :])
+        tl.store(rows_y2 + ca[None, :], (oa + tl.load(SIB_out + ca)[None, :] * (sa * sa)).to(Y2.dtype.element_ty),
+                 mask=m_ok[:, None])
+        tl.store(rows_y2 + cb[None, :], (ob + tl.load(SIB_out + cb)[None, :] * (sb * sb)).to(Y2.dtype.element_ty),
+                 mask=m_ok[:, None])
+
+
+def _split_pow2(c: int):
+    """C -> (CA, CB) powers of two, CA + CB = C, CB >= 16 (tl.dot minimum); None if impossible."""
+    ca = 1 << (c.bit_length() - 1)
+    cb = c - ca
+    if cb == 0:
+        ca = cb = c // 2
+    return (ca, cb) if cb >= 16 and (cb & (cb - 1)) == 0 else None
+
+
+FUSE_UNIT_C = tuple(int(c) for c in os.environ.get("C2W_FUSE_UNIT", "96").split(",") if c)
+
+
+def cunit(x, u, x_off: int = 0, t_out: Optional[int] = None, res=None, act=None, raw: bool = True,
+          out=None, out_act=None):
+    """Fused residual unit: same result as
+        hm = cconv(x, u["c1"]..., x_off=x_off, act=u["s2"], raw=False)
+        cconv(hm, u["c2"]..., res=res, act=act, raw=raw, out=out, out_act=out_act)
+    (x = SnakeBeta_1 of the unit input, res = the unit input). Returns like cconv."""
+    B, T_in, C = x.shape
+    c1, c2 = u["c1"], u["c2"]
+    taps = c1["w"].shape[0]
+    ca, cb = _split_pow2(C)
+    t_out = T_in - x_off if t_out is None else t_out
+    assert x.stride(2) == 1 and res is not None and res.shape == (B, t_out, C) and res.stride(2) == 1
+    assert raw or act is not None
+    if raw and out is None:
+        out = torch.empty(B, t_out, C, device=x.device, dtype=x.dtype)
+    if act is not None and out_act is None:
+        out_act = torch.empty(B, t_out, C, device=x.device, dtype=x.dtype)
+    y = out if raw else out_act
+    y2 = out_act if act is not None else y
+    sa_o, sib_o = act if act is not None else (c2["b"], c2["b"])
+    w2 = c2["w"].view(C, C)
+    grid = lambda meta: (triton.cdiv(t_out, meta["BLOCK_M"]), B)
+    _unit_kernel[grid](x, c1["w"], c1["b"], u["s2"][0], u["s2"][1], w2, c2["b"], res, y, y2, sa_o, sib_o,
+                       t_out, _tkey(t_out * B), x_off, x.stride(0), x.stride(1), res.stride(0), res.stride(1),
+                       y.stride(0), y.stride(1), y2.stride(0), y2.stride(1),
+                       C=C, CA=ca, CB=cb, TAPS=taps, DIL=c1["dil"], WRITE_RAW=raw, WRITE_ACT=act is not None,
+                       IEEE=c1["w"].dtype == torch.float32, enable_fp_fusion=False)
+    if raw and act is not None:
+        return out, out_act
+    return out if raw else out_act
+
+
+def fusable_unit(C: int, dtype=torch.bfloat16) -> bool:
+    # fp32 (IEEE reference path): W2 alone is 4 C^2 bytes of shared memory -> only C <= 96 fits the 100 KB of sm_89
+    return C in FUSE_UNIT_C and _split_pow2(C) is not None and (dtype != torch.float32 or C <= 96)
+
+
 # ----------------------------------------------------------------------------------------------- packing
 def _snake_consts(mod: "M.SnakeBeta", rep: int = 1):
     a = torch.exp(mod.alpha.detach().float())
@@ -253,9 +385,12 @@ class FastVocoder:
             raw, act = raw.view(B, T * t["s"], t["cout"]), act.view(B, T * t["s"], t["cout"])
             for ui, u in enumerate(blk["units"]):
                 # hmid = snake2(conv1(snake1(x)));  x = conv2(hmid) + x, emitted as (x, snake_next(x))
-                hmid = cconv(act, u["c1"]["w"], u["c1"]["b"], dil=u["c1"]["dil"], act=u["s2"], raw=False)
                 nact, need_raw = self._next_act(bi, ui)
-                o = cconv(hmid, u["c2"]["w"], u["c2"]["b"], res=raw, act=nact, raw=need_raw)
+                if fusable_unit(t["cout"], act.dtype):  # memory-bound 1x1 conv: keep hmid on chip (cunit)
+                    o = cunit(act, u, res=raw, act=nact, raw=need_raw)
+                else:
+                    hmid = cconv(act, u["c1"]["w"], u["c1"]["b"], dil=u["c1"]["dil"], act=u["s2"], raw=False)
+                    o = cconv(hmid, u["c2"]["w"], u["c2"]["b"], res=raw, act=nact, raw=need_raw)
                 raw, act = o if need_raw else (None, o)
         c = self.conv_f
         y = cconv(act, c["w"], c["b"], dil=c["dil"])  # [B, T, 1]
@@ -483,11 +618,15 @@ def _make_mixin():
                 for ui, U in enumerate(units):
                     u = blk["units"][ui]
                     Pu, bu = U["act"]
+                    (Po, bo), raw_dst = self._dst(bi, ui)
+                    nact, need_raw = fv._next_act(bi, ui)
+                    if fusable_unit(C, bu.dtype):
+                        cunit(bu[:, :Pu + n], u, x_off=Pu, res=U["raw"][:, :n], act=nact, raw=need_raw,
+                              out=raw_dst[:, :n] if need_raw else None, out_act=bo[:, Po:Po + n])
+                        continue
                     hm = U["hmid"][:, :n]
                     cconv(bu[:, :Pu + n], u["c1"]["w"], u["c1"]["b"], dil=u["c1"]["dil"], x_off=Pu, act=u["s2"],
                           raw=False, out_act=hm)
-                    (Po, bo), raw_dst = self._dst(bi, ui)
-                    nact, need_raw = fv._next_act(bi, ui)
                     cconv(hm, u["c2"]["w"], u["c2"]["b"], res=U["raw"][:, :n], act=nact, raw=need_raw,
                           out=raw_dst[:, :n] if need_raw else None, out_act=bo[:, Po:Po + n])
             Pf, bf = self._inf

@@ -26,7 +26,7 @@ def main():
     dec = tts.model.speech_tokenizer.model.decoder
     fv = F.FastVocoder(dec)
     rows = 4 * T
-    tot = dict(fused=0.0, nosnake=0.0, flop=0.0)
+    tot = dict(fused=0.0, nosnake=0.0, flop=0.0, unit2=0.0, unitf=0.0)
     print(f"{'layer':28s} {'rows':>7s} {'Cin':>5s} {'N':>5s} {'taps':>4s}  fused ms   plain conv ms  TFLOPS")
     def run(name, x, c, **kw):
         w = c["w"]
@@ -35,6 +35,7 @@ def main():
         flop = 2 * x.shape[1] * w.numel()
         tot["fused"] += f; tot["nosnake"] += g; tot["flop"] += flop
         print(f"{name:28s} {x.shape[1]:7d} {w.shape[1]:5d} {w.shape[2]:5d} {w.shape[0]:4d}  {f:8.3f}  {g:13.3f}  {flop / f / 1e9:6.1f}")
+        return f
     with torch.inference_mode():
         x = torch.randn(1, rows, fv.conv0["w"].shape[1], device="cuda", dtype=torch.bfloat16) * 0.1
         run("conv0", x, fv.conv0, act=fv.blocks[0]["s"], raw=False)
@@ -45,12 +46,20 @@ def main():
             rows *= t["s"]
             x = torch.randn(1, rows, t["cout"], device="cuda", dtype=torch.bfloat16) * 0.1
             for ui, u in enumerate(blk["units"]):
-                run(f"b{bi}.u{ui}.conv1 d={u['c1']['dil']}", x, u["c1"], act=u["s2"], raw=False)
+                t1 = run(f"b{bi}.u{ui}.conv1 d={u['c1']['dil']}", x, u["c1"], act=u["s2"], raw=False)
                 nact, need_raw = fv._next_act(bi, ui)
-                run(f"b{bi}.u{ui}.conv2 1x1", x, u["c2"], res=x, act=nact, raw=need_raw)
+                t2 = run(f"b{bi}.u{ui}.conv2 1x1", x, u["c2"], res=x, act=nact, raw=need_raw)
+                if F.fusable_unit(t["cout"], x.dtype):
+                    tf = ms(lambda: F.cunit(x, u, res=x, act=nact, raw=need_raw))
+                    tot["unit2"] += t1 + t2; tot["unitf"] += tf
+                    print(f"{'  -> fused unit (cunit)':28s} {x.shape[1]:7d} {'':5s} {'':5s} {'':4s}  {tf:8.3f}"
+                          f"  (conv1 + conv2 = {t1 + t2:.3f}, {(t1 + t2) / tf:.2f}x)")
         run("final conv", x, fv.conv_f)
     print(f"TOTAL fused {tot['fused']:.2f} ms  plain conv {tot['nosnake']:.2f} ms  "
           f"({tot['flop'] / tot['fused'] / 1e9:.1f} / {tot['flop'] / tot['nosnake'] / 1e9:.1f} TFLOPS)")
+    if tot["unitf"]:
+        print(f"fused units: {tot['unit2']:.2f} ms (two kernels) -> {tot['unitf']:.2f} ms (cunit); "
+              f"TOTAL fused with cunit {tot['fused'] - tot['unit2'] + tot['unitf']:.2f} ms")
 
 
 if __name__ == "__main__":

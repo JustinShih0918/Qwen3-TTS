@@ -7,6 +7,23 @@
 > 證據等級：【實測】GPU 上量到；【重析】用既有檔案重算；【估算】由實測加算式；【推論】由程式碼推得。
 > **12/14 起所有研究線（除 NF4）都已併入 `cp-opt`**，程式在 `benchmarks/<lab>/`，新功能全部預設關閉；分支對照見 [branches-and-backups.md](branches-and-backups.md)。
 
+## 0　12/15 進度（RTX 4090，sm_89，無 PDL；容器內 `*_ct.sh`）
+
+以下全部在同一張 RTX 4090 上實測。5070 Ti 的數字（§1）不混用。koptT 在 4090 上為 **2.178 ms/frame**，對 BF16 5.773 為 **2.65×**（▼62.3%🟢，harness 2 rounds）。
+
+| 項目 | 前 → 後 | 品質 | 詳見 |
+|---|---|---|---|
+| Code2Wav 整句 decode（medium 151 frames） | 28.3 → **8.5 ms（3.34×）**；short 3.38×、long 3.50× | SNR 對 fp32 高於 eager BF16 | [11](11-code2wav-kernel.md) §3 |
+| e2e RTF（koptT，harness） | short 0.0373 → **0.0302（▼19.0%）**、medium ▼6.9%、long ▼5.6%；對 BF16 ▼62.0–63.4% | 生成不變 | [11](11-code2wav-kernel.md) §6 |
+| 串流 Code2Wav step（B = 1，首包 N = 1） | 1.786 → fused 1.383 → **fused_cf 0.962 ms（▼46%）**；B8N4 4.74 → 2.38 ms | SNR 34 → 38.5 dB | [11](11-code2wav-kernel.md) §4 |
+| 首包 TTFA（koptT + prefill graph，medium） | 6.19 → **5.39 ms**（fused_cf）→ **5.13 ms**（+ W8 prefill） | W8 prefill：Talker TV +0.0015（選項） | [11](11-code2wav-kernel.md) §4、[12](12-w8-prefill-idempotent.md) |
+| batch engine **帶音訊**（Bmax 8，40 req/s） | compile 1265 → **fused_cf_ov 1513 frames/s（▲19.6%，121× realtime）** | exact streaming | [11](11-code2wav-kernel.md) §5 |
+| install 冪等化（F13） | 已修；positive control 驗證 | — | [12](12-w8-prefill-idempotent.md) §2 |
+| Nsight Systems | serving 的 host 隱性同步已找到並修掉；生成每個 frame 的 GPU 時間軸分析 | — | [11](11-code2wav-kernel.md) §5、[13](13-tail-head-distill-and-nsight.md) |
+| Tail heads 蒸餾（速度選項的品質） | 見 [13](13-tail-head-distill-and-nsight.md) | — | [13](13-tail-head-distill-and-nsight.md) |
+
+回歸：`benchmarks/regression_ct.sh all`（CPU 5 項 + GPU 11 項，含今天新增的 c2w／W8／冪等性檢查）。
+
 ## 1　總表（全部實測）
 
 **decode 速度**（統一 harness `benchmarks/repro/`：每 round 新 process、固定 50／200 frames、marginal ms/frame）：
@@ -66,6 +83,7 @@
 | [10-negative-results.md](10-negative-results.md) | NF4、L2 駐留、megakernel、Jacobi、host sync 等 | ✅ |
 | [11-code2wav-kernel.md](11-code2wav-kernel.md) | Code2Wav fused conv kernel、bucket CUDA Graph、streaming、engine 接音訊（4090） | ✅ |
 | [12-w8-prefill-idempotent.md](12-w8-prefill-idempotent.md) | W8 Talker prefill（TTFA）與 install 冪等化（F13）（4090） | ✅ |
+| [13-tail-head-distill-and-nsight.md](13-tail-head-distill-and-nsight.md) | Tail heads 蒸餾、Nsight Compute／Systems 分析（4090） | ✅ |
 | [pitfalls.md](pitfalls.md) | 已知陷阱（CRLF、F1、WDDM／OOM、`--out`、寫死路徑…） | — |
 | [reproduce.md](reproduce.md) | 重現指令（含整合回歸） | — |
 | [branches-and-backups.md](branches-and-backups.md) | 原分支對照、備份 bundle、共享資料夾索引 | — |

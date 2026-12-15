@@ -1,0 +1,156 @@
+{
+ "kernels": 35005,
+ "wall_ms": 160.139438,
+ "busy_ms": 131.640261,
+ "idle_ms": 28.499177,
+ "busy_frac": 0.8220352378156841,
+ "gaps": 35004,
+ "gap_median_us": 0.032,
+ "gap_hist": [
+  {
+   "range_us": [
+    0.0,
+    1.0
+   ],
+   "count": 34515,
+   "total_ms": 1.719715
+  },
+  {
+   "range_us": [
+    1.0,
+    2.0
+   ],
+   "count": 106,
+   "total_ms": 0.114464
+  },
+  {
+   "range_us": [
+    2.0,
+    4.0
+   ],
+   "count": 1,
+   "total_ms": 0.003424
+  },
+  {
+   "range_us": [
+    4.0,
+    10.0
+   ],
+   "count": 33,
+   "total_ms": 0.251587
+  },
+  {
+   "range_us": [
+    10.0,
+    100.0
+   ],
+   "count": 285,
+   "total_ms": 6.654414
+  },
+  {
+   "range_us": [
+    100.0,
+    1000000000.0
+   ],
+   "count": 64,
+   "total_ms": 19.755573
+  }
+ ],
+ "top": [
+  {
+   "name": "kv_gemv",
+   "count": 11881,
+   "total_ms": 57.096884,
+   "avg_us": 4.8057304940661565
+  },
+  {
+   "name": "tc_gemv",
+   "count": 13500,
+   "total_ms": 43.904813,
+   "avg_us": 3.2522083703703704
+  },
+  {
+   "name": "cp_attn",
+   "count": 4200,
+   "total_ms": 10.312296,
+   "avg_us": 2.455308571428571
+  },
+  {
+   "name": "attn_split",
+   "count": 1680,
+   "total_ms": 8.602217,
+   "avg_us": 5.120367261904762
+  },
+  {
+   "name": "k_sample",
+   "count": 900,
+   "total_ms": 4.299771,
+   "avg_us": 4.777523333333334
+  },
+  {
+   "name": "_sample_topk_kernel",
+   "count": 61,
+   "total_ms": 1.514896,
+   "avg_us": 24.834360655737704
+  },
+  {
+   "name": "vectorized_elementwise_kernel",
+   "count": 1054,
+   "total_ms": 1.074572,
+   "avg_us": 1.0195180265654649
+  },
+  {
+   "name": "Kernel2",
+   "count": 90,
+   "total_ms": 1.040621,
+   "avg_us": 11.562455555555557
+  },
+  {
+   "name": "kv_gemv2",
+   "count": 300,
+   "total_ms": 0.956873,
+   "avg_us": 3.189576666666667
+  },
+  {
+   "name": "cp_attn_pre",
+   "count": 300,
+   "total_ms": 0.631596,
+   "avg_us": 2.1053200000000003
+  },
+  {
+   "name": "flash_fwd_splitkv_kernel",
+   "count": 28,
+   "total_ms": 0.276642,
+   "avg_us": 9.88007142857143
+  },
+  {
+   "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+   "count": 28,
+   "total_ms": 0.264867,
+   "avg_us": 9.459535714285714
+  },
+  {
+   "name": "indexSelectSmallIndex",
+   "count": 127,
+   "total_ms": 0.24061,
+   "avg_us": 1.8945669291338583
+  },
+  {
+   "name": "index_elementwise_kernel",
+   "count": 123,
+   "total_ms": 0.202018,
+   "avg_us": 1.6424227642276423
+  },
+  {
+   "name": "reduce_kernel",
+   "count": 63,
+   "total_ms": 0.195427,
+   "avg_us": 3.102015873015873
+  }
+ ],
+ "frames": 60,
+ "ms_per_frame": 2.6689906333333338,
+ "busy_ms_per_frame": 2.19400435,
+ "idle_ms_per_frame": 0.4749862833333333,
+ "kernels_per_frame": 583.4166666666666
+}

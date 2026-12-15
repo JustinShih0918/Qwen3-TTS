@@ -156,3 +156,29 @@ def test_fused_streaming_compile_front_graph():
         g = GraphedStep(sc, 4)
         y = torch.cat([g(codes[..., i:i + 4]).clone() for i in range(0, 12, 4)], -1)
     assert _rel(y, ref) < 1e-4, _rel(y, ref)
+
+
+@pytest.mark.parametrize("C,dil,xoff,raw,dtype", [(96, 1, 0, True, torch.float32), (96, 9, 18, False, torch.float32),
+                                                  (192, 3, 6, True, torch.bfloat16), (192, 9, 0, False, torch.bfloat16),
+                                                  (96, 3, 6, True, torch.bfloat16)])
+def test_cunit_matches_two_kernels(C, dil, xoff, raw, dtype):
+    """fused residual unit (cunit) == conv1 -> SnakeBeta2 -> conv2 + residual -> SnakeBeta_out with two cconv calls."""
+    import fast_c2w as F
+    torch.manual_seed(C + dil)
+    B, T = 2, 300
+    dev = "cuda"
+    mk = lambda *s: (torch.randn(*s, device=dev) * 0.05).to(dtype)
+    snake = lambda: ((torch.rand(C, device=dev) + 0.5).contiguous(), (torch.rand(C, device=dev) * 0.5).contiguous())
+    u = dict(c1=dict(w=mk(7, C, C), b=torch.randn(C, device=dev) * 0.1, dil=dil),
+             c2=dict(w=mk(1, C, C), b=torch.randn(C, device=dev) * 0.1, dil=1), s2=snake())
+    nact = snake()
+    x = mk(B, xoff + T, C)
+    res = mk(B, T, C)
+    hm = F.cconv(x, u["c1"]["w"], u["c1"]["b"], dil=dil, x_off=xoff, act=u["s2"], raw=False)
+    ref = F.cconv(hm, u["c2"]["w"], u["c2"]["b"], res=res, act=nact, raw=raw)
+    got = F.cunit(x, u, x_off=xoff, res=res, act=nact, raw=raw)
+    ref, got = (ref if raw else (ref,)), (got if raw else (got,))
+    for a, b in zip(ref, got):
+        tol = 1e-5 if dtype == torch.float32 else 2e-2
+        err = ((a.float() - b.float()).norm() / a.float().norm()).item()
+        assert err < tol, err

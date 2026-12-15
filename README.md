@@ -123,6 +123,7 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
 | 實測 D2D 頻寬 → 每 frame 下限 | 921 GB/s → 3.6 ms | 559 GB/s → 5.9 ms |
 | roofline 效率 | 61% | **63%** |
 | 端對端 RTF（含語音 decoder） | 0.85 → 0.077 | 1.66 → **0.13** |
+| fast path + 權重量化（預設，見第 5 點） | - | **5.8 ms（19.7×）**，RTF 0.089 |
 
 結論：加速倍率和頻寬利用率都和 4090 相同。絕對時間的差距來自記憶體頻寬差距（640 vs 1008 GB/s 規格），不是實作。
 
@@ -141,10 +142,17 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
    - 多列（bs>1）試過兩種 Triton 寫法（tl.dot、向量單元），在 2–16 列都比 hipBLASLt 慢，所以 batch 仍用 torch。
    - KV append 的另一種融合寫法（每個 key block 都多讀兩次新 key）反而每 frame 慢 1.4 ms，已改成上面的寫法。
 4. **hipGraph 可用**：CUDA Graph capture/replay 在 RX 9070 + WSL 上結果和 eager 完全相同（測試涵蓋）。實測每個 graph node 約 2.2 µs，eager launch 約 9.9 µs，每 frame 約 1,160 個 kernel。
+5. **權重量化（移植 `cp-opt` 的 QAD 權重）**：直接載入宇智波凡在 `cp-opt` 分支訓練好的 QAD qstore（CP W4 g64），格式完全相同。`cp-opt` 是用 F.linear shim 掛 CUDA GEMV，但 AMD 路徑走 `gemv_kernels.linear`，所以改成「依 BF16 權重登記壓縮權重」：`qwen_tts/core/models/quant.py`（`install(generator, config)`，`QAD_QSTORE_DIR` 指向 qstore 資料夾），benchmark 用 `mode%<config>`。
+   - Triton W8（per-row）／W4（group 64）GEMV，SiLU×mul 一樣融合。CP 的 2-token prefill 兩列共用一次權重讀取。
+   - W4 在 RDNA3/4 用 `v_dot2_f32_bf16`（inline asm）：每個 byte 用 3 個整數運算變成 bf16 對（128+lo, 128+hi），一條指令做兩個乘加；128 和 +8 的偏移每個 group 扣一次。CP 的 o projection 從 9.6 降到 3.8 µs。
+   - 結果（閒置 GPU，medium，4 次量測的中位數）：BF16 fast 9.47 → **預設（CP W4 QAD + heads W8 + Talker W8 RTN）5.82 ms**；速度選項（Talker 改 W4 QAD）5.56 ms。同一次量測原版是 114.9 ms，所以分別是 19.7× 和 20.7×。
+   - Talker W8 用 RTN，不是 `cp-opt` 的 GPTQ：RTN 的 teacher-forced TV 已在 noise floor，GPTQ 需要的校準資料在 AMD 路徑上收不到。
+   - 只在 batch 1 生效（和 `cp-opt` 一樣：Talker 1 列、CP 2 列）。batch > 1 讀 BF16 權重；`eval_quality.py` 遇到量化設定會要求 `--batch 1`，generator 在 batch > 1 時會警告一次。
 
 **驗證**
-- 55 個單元測試全過：Triton kernel、attention backend（含 graph replay、ragged batch）、GEMV。
+- 96 個單元測試全過：Triton kernel、attention backend（含 graph replay、ragged batch）、GEMV、量化 GEMV（W8／W4、1–2 列、dot2 與一般路徑）。
 - Teacher-forced logits 比對：所有 AMD 變體都在 noise floor（HF-eager vs HF-SDPA）以內，量級和 4090 相同。
+- 量化（batch 1）：teacher-forced CP TV 0.15（`cp-opt` 報告 0.158），Talker W8 RTN 在 noise floor；96 句品質對 BF16 fast 配對比較，預設設定的 WER／CER／SIM 信賴區間都包含 0；「停不下來」的比例（2 句 × 256 次，超過中位數 2 倍）BF16 7/512、預設 4/512、Talker W4 5/512，沒有變多。
 - 語音品質（96 句）：CER 和 SIM 無差異。WER 多出來的部分來自 1 句「停不下來」的樣本。針對那一句各取樣 256 次：超過中位數 2 倍的比例是原版 2/256、fast 3–4/256，無顯著差異。也就是說原版模型本身就有約 1% 的機率發生這種情況。
 
 **重現（在 RX 9070 上）**
@@ -157,12 +165,15 @@ python benchmarks/bench_e2e.py --mode hf --attn sdpa --iters 3                  
 python benchmarks/bench_e2e.py --mode fast --attn sdpa --iters 3                # ROCm 預設：triton attention + triton GEMV
 python benchmarks/bench_e2e.py --mode fast@sdpa+torch --attn sdpa --iters 3     # 指定 backend：mode@<attn>+<gemv>
 python benchmarks/check_teacher_forced.py --ref-attn sdpa --floor-attn eager --impls fast-eager-triton@triton+triton
+export QAD_QSTORE_DIR=<放 qad_cp_a_qstore.pt / qad_t_c_qstore.pt 的資料夾>                # 權重見 cp-opt 的 HANDOFF
+python benchmarks/bench_e2e.py --mode fast%cp4qad+h8+T8r --attn sdpa --iters 5      # 量化（預設）
+python benchmarks/eval_quality.py generate --impls fast@triton+triton,fast@triton+triton%cp4qad+h8+T8r --batch 1 --attn sdpa
 python benchmarks/perf_summary_amd.py
 ```
 
 **限制**
 - WSL2 下 `torch.profiler` 和 `rocprofv3` 都抓不到 GPU kernel。kernel 時間分析靠 microbenchmark：graph node 成本和 GEMV 頻寬（`benchmarks/results/rx9070/*overhead*`、`*gemv*`）。
-- 只測過 0.6B-CustomVoice。bs>1 的 GEMV 仍是 torch。
+- 只測過 0.6B-CustomVoice。bs>1 的 GEMV 仍是 torch，量化只在 bs=1 生效。
 - 「停不下來」的尾巴（>1.5× 中位數）fast 略多（8 vs 3 / 256，p≈0.2），不顯著，但值得用更多句子確認。
 
 ---

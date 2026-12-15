@@ -101,6 +101,36 @@ def main():
     if a_fast:
         L.append(f"| fast path | {nv_fast['rtf']:.3f} | {a_fast['rtf']:.3f} (decoder {a_fast['decode_s']:.2f} s) |")
 
+    # weight-only quantization (cp-opt's QAD codes, Triton W8/W4 GEMVs), idle GPU, 2026-12-15: every run of a
+    # config (headline_<cfg>_bs1[_repN]_rx9070_20261215.json, 5 iterations each) -> median of the run medians
+    keys = ("hf", "fast", "fast_cp4qad+h8+T8r", "fast_cp4qad+h8+T4qad")
+    runs = {k: [json.load(open(p)) for p in sorted(glob.glob(os.path.join(AMD, f"headline_{k}_bs1_*rx9070_20261215.json")))]
+            for k in keys}
+    if all(runs.values()):
+        import statistics
+        names = {"hf": "original model (HF, sdpa)", "fast": "fast path, BF16",
+                 "fast_cp4qad+h8+T8r": "fast path + CP W4 QAD, heads W8, Talker W8 RTN (default quant)",
+                 "fast_cp4qad+h8+T4qad": "fast path + CP W4 QAD, heads W8, Talker W4 QAD (speed option)"}
+
+        def ms(k, case):
+            v = [d[case]["talker_ms_per_step"] for d in runs[k]]
+            return statistics.median(v), min(v), max(v)
+
+        base = ms("hf", "medium")[0]
+        L += ["", "## Weight-only quantization on RX 9070 (bs=1, idle GPU, 2026-12-15)", "",
+              "ms/frame = median over runs (each run: median of 5 iterations); [min, max] over runs.", "",
+              "| config | runs | ms/frame medium | ms/frame long | vs original (medium) | RTF medium |",
+              "|---|---|---|---|---|---|"]
+        for k in keys:
+            m, lg = ms(k, "medium"), ms(k, "long")
+            rtf = statistics.median(d["medium"]["rtf"] for d in runs[k])
+            L.append(f"| {names[k]} | {len(runs[k])} | {m[0]:.2f} [{m[1]:.2f}, {m[2]:.2f}] | "
+                     f"{lg[0]:.2f} [{lg[1]:.2f}, {lg[2]:.2f}] | {base / m[0]:.1f}x | {rtf:.3f} |")
+        L += ["", "Quality at batch 1 (96 utterances, paired vs the BF16 fast path): "
+              "results/rx9070/quality_quant_dot2_bs1_20261215/quality_report.txt; runaway rate (2 x 256 samples): "
+              "results/rx9070/runaway_rate_bs1_quant_rx9070_20261215.json. "
+              "Quantized GEMVs run at batch 1 only; batch > 1 reads the BF16 weights."]
+
     batch = sorted(glob.glob(os.path.join(AMD, "batch_*_bs*_rx9070_*.json")))
     if batch:
         L += ["", "## Batch scaling on RX 9070 (medium text)", "",

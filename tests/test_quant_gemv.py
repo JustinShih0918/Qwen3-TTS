@@ -38,13 +38,16 @@ def _close(y, ref):
     assert err <= tol, (err, tol)
 
 
+@pytest.mark.parametrize("rows", [1, 2])
 @pytest.mark.parametrize("bits", [8, 4])
 @pytest.mark.parametrize("N,K", SHAPES)
-def test_qgemv_matches_dequant(bits, N, K):
-    w, qw = _qw(N, K, bits)
-    x = torch.randn(1, K, device=DEV).to(torch.bfloat16)
+def test_qgemv_matches_dequant(bits, N, K, rows):
+    w, qw = _qw(N, K, bits, max_rows=2)
+    x = torch.randn(rows, K, device=DEV).to(torch.bfloat16)
     ref = x.float() @ qw.dequant().T
-    _close(GK.qgemv(x, qw), ref)
+    y = GK.qgemv(x, qw)
+    assert y.shape == (rows, N)
+    _close(y, ref)
 
 
 @pytest.mark.parametrize("bits", [8, 4])
@@ -74,14 +77,17 @@ def test_w4_extreme_codes(bits):
     _close(GK.qgemv(x, qw), x.float() @ qw.dequant().T)
 
 
+@pytest.mark.parametrize("rows", [1, 2])
 @pytest.mark.parametrize("bits", [8, 4])
-def test_qgemv_silu_mul(bits):
+def test_qgemv_silu_mul(bits, rows):
     I, K = 3072, 1024
-    w, qw = _qw(2 * I, K, bits)
-    x = torch.randn(1, K, device=DEV).to(torch.bfloat16)
+    w, qw = _qw(2 * I, K, bits, max_rows=2)
+    x = torch.randn(rows, K, device=DEV).to(torch.bfloat16)
     gu = (x.float() @ qw.dequant().T).to(torch.bfloat16).float()
     ref = (F.silu(gu[:, :I]).to(torch.bfloat16).float() * gu[:, I:])
-    _close(GK.qgemv_silu_mul(x, qw), ref)
+    y = GK.qgemv_silu_mul(x, qw)
+    assert y.shape == (rows, I)
+    _close(y, ref)
 
 
 @pytest.mark.parametrize("bits", [8, 4])
@@ -105,3 +111,32 @@ def test_linear_dispatch(bits):
         assert torch.equal(GK.linear(x, w2), GK.linear(x, w2.clone()))
     finally:
         GK.clear_quant()
+
+
+def test_two_rows_match_one_row_launches():
+    """Row r of a 2-row launch equals a 1-row launch on row r up to fp32 accumulation order."""
+    N, K = 4096, 1024
+    for bits in (8, 4):
+        w, qw = _qw(N, K, bits, max_rows=2)
+        x = torch.randn(2, K, device=DEV).to(torch.bfloat16)
+        y2 = GK.qgemv(x, qw)
+        for r in range(2):
+            _close(y2[r : r + 1], GK.qgemv(x[r : r + 1], qw).float())
+
+
+@pytest.mark.parametrize("dot2", [True, False])
+@pytest.mark.parametrize("rows", [1, 2])
+def test_w4_paths(monkeypatch, dot2, rows):
+    """W4 with and without the v_dot2_f32_bf16 path (the fallback is what non-RDNA GPUs run)."""
+    if dot2 and not GK._dot2_arch(torch.cuda.current_device()):
+        pytest.skip("no v_dot2_f32_bf16 on this GPU")
+    monkeypatch.setattr(GK, "_dot2_ok", lambda x: dot2)
+    for N, K in [(1024, 2048), (6144, 1024), (1024, 3072)]:
+        w, qw = _qw(N, K, 4, max_rows=2)
+        x = torch.randn(rows, K, device=DEV).to(torch.bfloat16)
+        deq = qw.dequant()
+        _close(GK.qgemv(x, qw), x.float() @ deq.T)
+        if N == 6144:
+            gu = (x.float() @ deq.T).to(torch.bfloat16).float()
+            ref = F.silu(gu[:, : N // 2]).to(torch.bfloat16).float() * gu[:, N // 2 :]
+            _close(GK.qgemv_silu_mul(x, qw), ref)

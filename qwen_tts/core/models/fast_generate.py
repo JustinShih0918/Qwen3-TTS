@@ -178,8 +178,10 @@ class _Stack:
         return K.qk_norm_rope_ref(q, k, qn, kn, cos, sin, self.eps)
 
     def _gate_up_act(self, h, w_gu):
-        """silu(gate) * up. Batch-1 rows with the Triton GEMV get the fused kernel (one graph node)."""
-        if self.linear is GK.linear and self.use_triton and h.numel() == h.shape[-1] and GK.MAX_ROWS >= 1:
+        """silu(gate) * up. Batch-1 rows with the Triton GEMV get the fused kernel (one graph node), and so
+        do the code predictor's 2 prefill rows when gate_up is quantized (the packed kernel takes 2 rows)."""
+        if self.linear is GK.linear and self.use_triton and (
+                (h.numel() == h.shape[-1] and GK.MAX_ROWS >= 1) or GK.quant_applies(h, w_gu)):
             return GK.gemv_silu_mul(h, w_gu).view(*h.shape[:-1], w_gu.shape[0] // 2)
         return self._silu_mul(self.linear(h, w_gu))
 

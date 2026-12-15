@@ -135,6 +135,175 @@ if HAS_TRITON:
         tl.store(y_ptr + m[:, None] * stride_ym + n[None, :], acc.to(y_ptr.dtype.element_ty),
                  mask=m_ok[:, None] & n_ok[None, :])
 
+    # ---- weight-only quantized GEMV (W8 per-row, W4 grouped), same storage format as cp-opt -----
+    # W8: q int8 [N, K], scale fp32 [N]; w[n, k] = q[n, k] * scale[n].
+    # W4: q uint8 [N, K/2], byte j of row n holds k = 2j in the low nibble and k = 2j + 1 in the high
+    #     nibble, both offset by +8; scale fp32 [N, K/GROUP]; w[n, k] = (nibble - 8) * scale[n, k // GROUP].
+    def _qgemv_configs():
+        return [
+            triton.Config({"BLOCK_N": bn, "BLOCK_K": bk}, num_warps=nw)
+            for bn in (2, 4, 8, 16)
+            for bk in (256, 512, 1024)
+            for nw in (2, 4, 8)
+        ]
+
+    def _qgemv_act_configs():
+        return [
+            triton.Config({"BLOCK_N": bn, "BLOCK_K": bk}, num_warps=nw)
+            for bn in (2, 4, 8)
+            for bk in (256, 512, 1024)
+            for nw in (2, 4, 8)
+        ]
+
+    @triton.jit
+    def _qdot(x_ptr, q_ptr, s_ptr, n, n_ok, K,
+              BITS: tl.constexpr, GROUP: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
+        """fp32 [BLOCK_N]: dequantized rows n of the packed weight, dotted with x [K]."""
+        if BITS == 8:
+            acc = tl.zeros([BLOCK_N, BLOCK_K], tl.float32)
+            for k0 in range(0, K, BLOCK_K):
+                k = k0 + tl.arange(0, BLOCK_K)
+                k_ok = k < K
+                w = tl.load(q_ptr + n[:, None] * K + k[None, :], mask=n_ok[:, None] & k_ok[None, :], other=0)
+                x = tl.load(x_ptr + k, mask=k_ok, other=0.0)
+                acc += w.to(tl.float32) * x.to(tl.float32)[None, :]
+            s = tl.load(s_ptr + n, mask=n_ok, other=0.0)
+            return tl.sum(acc, axis=1) * s
+        else:
+            # tiles of [BLOCK_N rows, NGB groups, GROUP/2 packed bytes]: one scale load per group and row
+            # (broadcast over the group in registers) instead of one per packed byte
+            HG: tl.constexpr = GROUP // 2
+            NGB: tl.constexpr = BLOCK_K // GROUP
+            KP = K // 2
+            NG = K // GROUP
+            gi = tl.arange(0, NGB)
+            jj = tl.arange(0, HG)
+            acc = tl.zeros([BLOCK_N, NGB, HG], tl.float32)
+            for g0 in range(0, NG, NGB):
+                grp = g0 + gi                                            # [NGB]
+                g_ok = grp < NG
+                j = grp[:, None] * HG + jj[None, :]                      # [NGB, HG] packed byte index
+                m = n_ok[:, None, None] & g_ok[None, :, None]
+                p = tl.load(q_ptr + n[:, None, None] * KP + j[None, :, :], mask=m, other=0x88).to(tl.int32)
+                lo = ((p & 15) - 8).to(tl.float32)
+                hi = ((p >> 4) - 8).to(tl.float32)
+                xe = tl.load(x_ptr + 2 * j, mask=g_ok[:, None], other=0.0).to(tl.float32)
+                xo = tl.load(x_ptr + 2 * j + 1, mask=g_ok[:, None], other=0.0).to(tl.float32)
+                s = tl.load(s_ptr + n[:, None] * NG + grp[None, :], mask=n_ok[:, None] & g_ok[None, :], other=0.0)
+                acc += (lo * xe[None, :, :] + hi * xo[None, :, :]) * s[:, :, None]
+            return tl.sum(tl.sum(acc, axis=2), axis=1)
+
+    @_autotune(configs=_qgemv_configs(), key=["N", "K", "BITS", "GROUP"])
+    @triton.jit
+    def _qgemv_kernel(x_ptr, q_ptr, s_ptr, y_ptr, N, K,
+                      BITS: tl.constexpr, GROUP: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
+        pid = tl.program_id(0)
+        n = pid * BLOCK_N + tl.arange(0, BLOCK_N)
+        n_ok = n < N
+        y = _qdot(x_ptr, q_ptr, s_ptr, n, n_ok, K, BITS, GROUP, BLOCK_N, BLOCK_K)
+        tl.store(y_ptr + n, y.to(y_ptr.dtype.element_ty), mask=n_ok)
+
+    @_autotune(configs=_qgemv_act_configs(), key=["I", "K", "BITS", "GROUP"])
+    @triton.jit
+    def _qgemv_silu_mul_kernel(x_ptr, q_ptr, s_ptr, y_ptr, I, K,
+                               BITS: tl.constexpr, GROUP: tl.constexpr, BLOCK_N: tl.constexpr,
+                               BLOCK_K: tl.constexpr):
+        """Quantized [gate; up] ([2I, K]) version of _gemv_silu_mul_kernel, same rounding points."""
+        pid = tl.program_id(0)
+        n = pid * BLOCK_N + tl.arange(0, BLOCK_N)
+        n_ok = n < I
+        dt = y_ptr.dtype.element_ty
+        g = _qdot(x_ptr, q_ptr, s_ptr, n, n_ok, K, BITS, GROUP, BLOCK_N, BLOCK_K).to(dt).to(tl.float32)
+        u = _qdot(x_ptr, q_ptr, s_ptr, n + I, n_ok, K, BITS, GROUP, BLOCK_N, BLOCK_K).to(dt).to(tl.float32)
+        sg = (g / (1.0 + tl.exp(-g))).to(dt).to(tl.float32)
+        tl.store(y_ptr + n, (sg * u).to(dt), mask=n_ok)
+
+
+class QWeight:
+    """Packed weight-only quantized copy of a BF16 weight w [N, K] (symmetric integer codes).
+
+    codes: int8 [N, K], |code| <= 127 (W8) or in [-8, 7] (W4); scales: fp32 [N] or [N, 1] for W8
+    (per row, group 0) and [N, K / group] for W4. ``max_rows`` is how many rows of x may go through
+    the packed GEMV (one launch per row; 2 lets the code predictor's 2-token prefill use it too).
+    Inputs with more rows fall back to F.linear on the BF16 weight, which stays allocated."""
+
+    def __init__(self, w, codes, scales, group, max_rows=1):
+        N, K = codes.shape
+        assert tuple(w.shape) == (N, K), (tuple(w.shape), (N, K))
+        self.w, self.rows, self.k, self.group, self.max_rows = w, N, K, group, max_rows
+        codes = codes.to(device=w.device)
+        if group:
+            self.bits = 4
+            assert K % group == 0 and group % 2 == 0, (K, group)
+            assert int(codes.min()) >= -8 and int(codes.max()) <= 7, "W4 codes must be in [-8, 7]"
+            assert tuple(scales.shape) == (N, K // group), (tuple(scales.shape), (N, K // group))
+            u = (codes.to(torch.int16) + 8).to(torch.uint8)
+            self.q = (u[:, 0::2] | (u[:, 1::2] << 4)).contiguous()
+        else:
+            self.bits = 8
+            assert scales.numel() == N, (tuple(scales.shape), N)
+            self.q = codes.to(torch.int8).contiguous()
+        self.scale = scales.to(device=w.device, dtype=torch.float32).reshape(N, -1).contiguous()
+        if not group:
+            self.scale = self.scale.view(N)
+
+    def dequant(self):
+        """fp32 [N, K] weight that the packed GEMV computes with (for tests and references)."""
+        if self.bits == 8:
+            return self.q.float() * self.scale[:, None]
+        lo = (self.q & 15).to(torch.int8) - 8
+        hi = (self.q >> 4).to(torch.int8) - 8
+        codes = torch.stack([lo, hi], dim=-1).reshape(self.rows, self.k).float()
+        return (codes.view(self.rows, -1, self.group) * self.scale[..., None]).view(self.rows, self.k)
+
+    def nbytes(self):
+        return self.q.numel() * self.q.element_size() + self.scale.numel() * 4
+
+
+_QUANT = {}  # id(bf16 weight) -> QWeight; QWeight.w keeps the weight alive so its id stays unique
+
+
+def register_quant(qw: QWeight):
+    _QUANT[id(qw.w)] = qw
+
+
+def quant_of(w):
+    return _QUANT.get(id(w))
+
+
+def clear_quant():
+    _QUANT.clear()
+
+
+def _x_row(x, K):
+    x2 = x.reshape(-1, K)
+    return x2 if x2.stride(1) == 1 else x2.contiguous()
+
+
+def qgemv(x, qw: QWeight):
+    """Rows of x [..., K] (at most qw.max_rows) -> [rows, N] through the packed weight."""
+    x2 = _x_row(x, qw.k)
+    y = torch.empty(x2.shape[0], qw.rows, device=x.device, dtype=x.dtype)
+    grid = lambda META: (triton.cdiv(qw.rows, META["BLOCK_N"]),)
+    for r in range(x2.shape[0]):
+        _qgemv_kernel[grid](x2[r], qw.q, qw.scale, y[r], qw.rows, qw.k, BITS=qw.bits, GROUP=qw.group or 1)
+    return y
+
+
+def qgemv_silu_mul(x, qw: QWeight):
+    """Rows of x [..., K] -> silu(gate) * up [rows, I] for the packed [gate; up] weight ([2I, K])."""
+    x2 = _x_row(x, qw.k)
+    I = qw.rows // 2
+    y = torch.empty(x2.shape[0], I, device=x.device, dtype=x.dtype)
+    grid = lambda META: (triton.cdiv(I, META["BLOCK_N"]),)
+    for r in range(x2.shape[0]):
+        _qgemv_silu_mul_kernel[grid](x2[r], qw.q, qw.scale, y[r], I, qw.k, BITS=qw.bits, GROUP=qw.group or 1)
+    return y
+
+
+def _quant_ok(x, qw):
+    return qw is not None and x.dtype in (torch.bfloat16, torch.float16) and x.numel() // qw.k <= qw.max_rows
+
 
 def gemv(x, w):
     """One row: x [K] or [1, K] -> [1, N]."""
@@ -150,6 +319,9 @@ def gemv(x, w):
 def gemv_silu_mul(x, w_gu):
     """One row: silu(x @ W_gate.T) * (x @ W_up.T) with W_gu = [W_gate; W_up] ([2I, K]) -> [1, I].
     Fuses the activation into the GEMV epilogue: one kernel (graph node) instead of two."""
+    qw = quant_of(w_gu)
+    if _quant_ok(x, qw):
+        return qgemv_silu_mul(x, qw)
     K = x.shape[-1]
     I = w_gu.shape[0] // 2
     x2 = x.reshape(1, K)
@@ -176,6 +348,9 @@ def linear(x, w):
     K = x.shape[-1]
     N = w.shape[0]
     rows = x.numel() // K
+    qw = quant_of(w) if HAS_TRITON else None
+    if _quant_ok(x, qw):
+        return qgemv(x, qw).view(*x.shape[:-1], N)
     if not HAS_TRITON or rows > min(MAX_ROWS, MAX_SKINNY_ROWS) or w.stride(1) != 1 or x.dtype != w.dtype:
         return F.linear(x, w)
     if rows == 1:

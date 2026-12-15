@@ -26,8 +26,10 @@ def configure(tts, mode: str):
     """mode: hf | fast-eager | fast-eager-triton | fast-graph | fast (graph + triton), optionally
     suffixed with "@<attn>[+<gemv>]" to pick the fast path's attention backend (flash | triton | sdpa)
     and GEMV backend (torch | triton), e.g. "fast@triton" or "fast@triton+triton". Unset parts are
-    automatic (see fast_generate.py)."""
+    automatic (see fast_generate.py). A trailing "%<quant config>" (qwen_tts.core.models.quant.CONFIGS)
+    installs weight-only quantized GEMVs, e.g. "fast@triton+triton%cp4qad+h8+T8r"."""
     m = tts.model
+    mode, _, quant = mode.partition("%")
     mode, _, backends = mode.partition("@")
     attn, _, gemv = backends.partition("+")  # "fast@triton+triton" = triton attention + triton GEMV
     attn, gemv = attn or None, gemv or None
@@ -43,6 +45,13 @@ def configure(tts, mode: str):
         m.enable_fast_generate(use_cuda_graph=True, use_triton=True, attn=attn, gemv=gemv)
     else:
         raise ValueError(mode)
+    from qwen_tts.core.models import quant as Q
+    if quant:
+        if mode == "hf":
+            raise ValueError("quantization applies to the fast path only")
+        print(f"[quant] {quant}: {Q.install(m.fast_generator, quant)}", flush=True)
+    else:
+        Q.uninstall(m.fast_generator)
     return tts
 
 

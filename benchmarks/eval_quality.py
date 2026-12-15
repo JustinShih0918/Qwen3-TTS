@@ -153,12 +153,22 @@ def score(args):
                 w, sr = sf.read(p, dtype="float32")
                 keys.append((x, si, len(w) / sr))
                 wavs16.append(librosa.resample(w, orig_sr=sr, target_sr=16000))
-        # ASR (batched)
+        # ASR (batched). Whisper's window is 30 s; a longer clip (a runaway generation, exactly what this
+        # eval must score) goes through the long-form path, whose features carry an extra key, so the
+        # pipeline cannot batch it with short clips. Long clips are transcribed one at a time instead.
         for lang in ("English", "Chinese"):
+            gk = {"language": lang.lower(), "task": "transcribe"}
             idx = [i for i, (x, _, _) in enumerate(keys) if x["lang"] == lang]
-            outs = asr([{"raw": wavs16[i], "sampling_rate": 16000} for i in idx], batch_size=16,
-                       generate_kwargs={"language": lang.lower(), "task": "transcribe"})
-            for i, o in zip(idx, outs):
+            short = [i for i in idx if len(wavs16[i]) <= 30 * 16000]
+            hyp_of = dict(zip(short, asr([{"raw": wavs16[i], "sampling_rate": 16000} for i in short],
+                                         batch_size=16, generate_kwargs=gk)))
+            for i in idx:
+                if i not in hyp_of:
+                    print(f"[{impl}] {keys[i][0]['id']}_s{keys[i][1]}: {keys[i][2]:.1f} s > 30 s, long-form ASR",
+                          flush=True)
+                    hyp_of[i] = asr({"raw": wavs16[i], "sampling_rate": 16000}, return_timestamps=True,
+                                    generate_kwargs=gk)
+            for i, o in ((i, hyp_of[i]) for i in idx):
                 x, si, dur = keys[i]
                 hyp = o["text"]
                 if lang == "English":

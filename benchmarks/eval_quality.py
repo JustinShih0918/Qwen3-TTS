@@ -83,6 +83,10 @@ def impl_mode_and_seeds(impl):
 def generate(args):
     from common import configure, load
 
+    quant = [i for i in args.impls.split(",") if "%" in i]
+    if quant and args.batch != 1:
+        # batched rows bypass the packed GEMVs (BF16 weights), so this would score the unquantized model
+        raise SystemExit(f"quantized impls {quant} need --batch 1 (got --batch {args.batch})")
     tts = load(attn=args.attn)
     items = test_set()
     for impl in args.impls.split(","):
@@ -176,8 +180,9 @@ def score(args):
                     rows[(impl, x["id"], si)]["emb"] = e
         print(f"[{impl}] scored {len(keys)} wavs", flush=True)
 
-    # SIM vs HF centroid per speaker (leave-one-out for hf itself)
-    ref = "hf"
+    # SIM vs the reference impl's centroid per speaker (leave-one-out for the reference itself)
+    ref = args.ref
+    dkey = "diff_vs_hf" if ref == "hf" else "diff_vs_ref"
     by_spk = {}
     for (impl, id_, si), r in rows.items():
         if impl == ref:
@@ -204,7 +209,7 @@ def score(args):
                 diff = [(rows[(impl, i, s)][field] - rows[(ref, i, s)][field]) * scale
                         for i, s in ids if lang in (None, rows[(impl, i, s)]["lang"])]
                 dm, dlo, dhi = _boot_ci(diff)
-                entry["diff_vs_hf"] = dict(mean=dm, ci95=[dlo, dhi])
+                entry[dkey] = dict(mean=dm, ci95=[dlo, dhi])
             rep[name] = entry
         report[impl] = rep
 
@@ -214,14 +219,14 @@ def score(args):
         lines.append(f"{impl:10s} | {fmt(rep['wer_en']):>22s} | {fmt(rep['cer_zh']):>22s} | "
                      f"{fmt(rep['sim'], 3):>22s} | {fmt(rep['dur_per_char'], 3):>22s}")
     lines.append("")
-    lines.append("paired difference vs hf (mean [95% CI]); an interval containing 0 => no detectable change")
+    lines.append(f"paired difference vs {ref} (mean [95% CI]); an interval containing 0 => no detectable change")
     for impl in impls:
         if impl == ref:
             continue
         r = report[impl]
         lines.append(f"{impl:10s} | " + " | ".join(
-            f"{k}: {r[k]['diff_vs_hf']['mean']:+.3f} [{r[k]['diff_vs_hf']['ci95'][0]:+.3f},"
-            f"{r[k]['diff_vs_hf']['ci95'][1]:+.3f}]" for k in ("wer_en", "cer_zh", "sim", "dur_per_char")))
+            f"{k}: {r[k][dkey]['mean']:+.3f} [{r[k][dkey]['ci95'][0]:+.3f},"
+            f"{r[k][dkey]['ci95'][1]:+.3f}]" for k in ("wer_en", "cer_zh", "sim", "dur_per_char")))
     txt = "\n".join(lines)
     print(txt)
     with open(os.path.join(OUT, "quality_report.txt"), "w") as f:
@@ -238,7 +243,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["generate", "score"])
     ap.add_argument("--impls", default="hf,hf-seedB,fast")
-    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--batch", type=int, default=8,
+                    help="generation batch; the quantized GEMVs (impl suffix %%<config>) only run at batch 1")
+    ap.add_argument("--ref", default="hf", help="impl the paired differences and the SIM centroid use")
     ap.add_argument("--attn", default="flash_attention_2", help="HF attention for loading (AMD: sdpa)")
     ap.add_argument("--out-dir", default=OUT, help="where wavs and reports go (default results/quality)")
     args = ap.parse_args()

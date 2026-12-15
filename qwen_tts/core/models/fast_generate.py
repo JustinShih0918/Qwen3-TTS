@@ -29,6 +29,7 @@ suppress_tokens -> temperature -> top_k -> top_p -> sample.
 from __future__ import annotations
 
 import math
+import warnings
 from dataclasses import dataclass
 from typing import List, Optional
 
@@ -328,6 +329,8 @@ class FastTalkerGenerator:
         self.cp_proj = None if isinstance(proj, torch.nn.Identity) else (proj.weight.data, proj.bias.data)
 
         self._graph_state = None  # cached CUDA graph + static buffers
+        self.quant_config = None  # set by quant.install (weight-only quantized GEMVs)
+        self._warned_quant_batch = False
         # Teacher-forcing debug hooks (eager mode only): see benchmarks/check_teacher_forced.py
         self.debug_force = None  # dict(tok=[B, F+1] long, cp=[B, F, G-1] long)
         self.debug_log = None  # dict(talker=[], cp=[]) of fp32 logits
@@ -464,6 +467,12 @@ class FastTalkerGenerator:
         """Returns (codes [B, F, G] long, hiddens [B, F, H]) where F = number of generated frames,
         matching the reference ``talker_codes`` / ``talker_hidden_states`` tensors."""
         B, L, _ = inputs_embeds.shape
+        if B > 1 and self.quant_config and not self._warned_quant_batch:
+            # the packed GEMVs take 1 row (2 for the code predictor), as in cp-opt; larger batches read the
+            # BF16 weights, so a batched run does not measure the quantized model
+            warnings.warn(f"quantized GEMVs ({self.quant_config}) run at batch 1 only; batch {B} uses the BF16 "
+                          "weights for the Talker and heads (and the code predictor when B > 2)", stacklevel=2)
+            self._warned_quant_batch = True
         dev = self.device
         lengths = attention_mask.sum(-1).tolist()
         max_frames = max(max_new_tokens - 1, 1)

@@ -139,19 +139,22 @@ if HAS_TRITON:
     # W8: q int8 [N, K], scale fp32 [N]; w[n, k] = q[n, k] * scale[n].
     # W4: q uint8 [N, K/2], byte j of row n holds k = 2j in the low nibble and k = 2j + 1 in the high
     #     nibble, both offset by +8; scale fp32 [N, K/GROUP]; w[n, k] = (nibble - 8) * scale[n, k // GROUP].
+    # Packed rows are 2x / 4x shorter in bytes than BF16 ones, so the BF16 tile sizes leave too few bytes
+    # in flight per program; the search therefore extends to wider (BLOCK_K) and taller (BLOCK_N) tiles.
+    # BLOCK_K stays a multiple of the W4 group (64).
     def _qgemv_configs():
         return [
             triton.Config({"BLOCK_N": bn, "BLOCK_K": bk}, num_warps=nw)
-            for bn in (2, 4, 8, 16)
-            for bk in (256, 512, 1024)
+            for bn in (2, 4, 8, 16, 32)
+            for bk in (256, 512, 1024, 2048)
             for nw in (2, 4, 8)
         ]
 
     def _qgemv_act_configs():
         return [
             triton.Config({"BLOCK_N": bn, "BLOCK_K": bk}, num_warps=nw)
-            for bn in (2, 4, 8)
-            for bk in (256, 512, 1024)
+            for bn in (2, 4, 8, 16)
+            for bk in (256, 512, 1024, 2048)
             for nw in (2, 4, 8)
         ]
 

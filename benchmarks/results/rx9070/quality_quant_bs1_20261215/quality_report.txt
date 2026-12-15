@@ -1,0 +1,11 @@
+impl       |              WER(en) % |              CER(zh) % |                    SIM |               sec/char
+--------------------------------------------------------------------------------------------------------------
+fast@triton+triton |       2.05 [0.83,3.55] |       0.54 [0.10,0.99] |    0.970 [0.965,0.974] |    0.167 [0.150,0.183]
+fast@triton+triton-seedB |       2.35 [0.92,3.91] |       0.64 [0.21,1.16] |    0.974 [0.970,0.977] |    0.166 [0.150,0.183]
+fast@triton+triton%cp4qad+h8+T8r |       2.05 [0.83,3.54] |       0.21 [0.00,0.52] |    0.974 [0.972,0.977] |    0.164 [0.147,0.180]
+fast@triton+triton%cp4qad+h8+T4qad |       1.93 [0.67,3.34] |       0.42 [0.10,0.83] |    0.976 [0.974,0.978] |    0.167 [0.151,0.184]
+
+paired difference vs fast@triton+triton (mean [95% CI]); an interval containing 0 => no detectable change
+fast@triton+triton-seedB | wer_en: +0.299 [-0.940,+1.720] | cer_zh: +0.097 [-0.368,+0.567] | sim: +0.004 [-0.002,+0.009] | dur_per_char: -0.000 [-0.007,+0.006]
+fast@triton+triton%cp4qad+h8+T8r | wer_en: -0.002 [-1.122,+1.119] | cer_zh: -0.331 [-0.699,+0.000] | sim: +0.004 [-0.000,+0.009] | dur_per_char: -0.003 [-0.008,+0.002]
+fast@triton+triton%cp4qad+h8+T4qad | wer_en: -0.126 [-1.213,+0.876] | cer_zh: -0.123 [-0.521,+0.208] | sim: +0.006 [+0.002,+0.011] | dur_per_char: +0.001 [-0.005,+0.006]

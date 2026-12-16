@@ -67,7 +67,7 @@ End-to-end, talker ms/frame, median of interleaved runs (5 iterations each), idl
 | BF16, original path | 3 | 10.85 | 9.47 | 9.36 |
 | BF16, CP RoPE rows + attention config | 3 | 10.32 | 8.96 | 8.83 |
 
-The default-quant medium clip did not gain from the attention config in this run, while short and long did. Files: `kernelwork_<quant>_<variant>_*.json`, variants nofusion, normfold-all, qknorm-in-attn, normfold-w4, roperows, attncfg. Teacher-forced TV is unchanged by every variant (`teacher_forced_<variant>_rx9070_20261216.json`).
+Medium medians are inflated by a warm-up transient: the benchmark warms up on the short clip only, so the first medium iteration rebuilds the state and re-captures the graph, and with sampling the next one or two are still slow (results/rx9070/per_iteration_T8r_rx9070_20261216.txt). In steady state (iterations 4-5) the default quant runs medium at 5.2 ms/frame with the attention config and 5.6 without. The method is unchanged to stay comparable with all earlier numbers. Files: `kernelwork_<quant>_<variant>_*.json`, variants nofusion, normfold-all, qknorm-in-attn, normfold-w4, roperows, attncfg. Teacher-forced TV is unchanged by every variant (`teacher_forced_<variant>_rx9070_20261216.json`).
 
 ## Batch scaling on RX 9070 (medium text)
 

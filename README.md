@@ -155,7 +155,7 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
    - attention 原本只有一組 launch 設定（64-key block、4 warps），是照 Talker 的 2304 格 cache 調的，但 CP 每 frame 呼叫 75 次，cache 只有 17 格。依 cache 容量分開設定後（`benchmarks/sweep_attn_config.py`），CP 每次從 16.0 降到 7.3 µs，Talker 從 23.5 降到 18.5 µs（300 個 key）。設定只看靜態容量，所以 captured graph 不受影響（`QWEN_TTS_ATTN_TUNED=0` 可還原）。
    - 結果（3 次交錯量測的中位數，medium / long）：預設量化 5.87 / 5.69 → 5.65 / 5.08 ms，Talker W4 QAD 5.57 / 5.34 → 4.94 / 4.72 ms，BF16 9.47 / 9.36 → 8.96 / 8.83 ms。teacher-forced TV 不變。
    - 閒置 GPU 重新量的 headline（12-16，4 次中位數）：原版 112.4 ms，BF16 9.00 / 8.83 ms（12.5×），預設量化 5.75 / 5.09 ms（19.6×），Talker W4 QAD 4.98 / 4.73 ms（22.6×）。
-   - 還沒解釋的現象：加上 attention 設定後，預設量化在 medium 比 long 慢約 0.6 ms，其他設定只差 0.1–0.2 ms。short 和 long 都有變快，所以設定先保留。
+   - medium 的中位數偏高是量測方式造成的：benchmark 只用 short 暖機，medium 需要比較大的 cache，所以第 1 次 iteration 要重建 state、重新 capture graph，取樣模式下第 2–3 次也還偏慢，5 次的中位數會落在這段。看第 4–5 次（穩定狀態），預設量化 medium 有 attention 設定是 5.2 ms，沒有是 5.6 ms，和 long 一樣快約 0.4 ms（`benchmarks/diag_per_iteration.py`，逐次數據在 `benchmarks/results/rx9070/per_iteration_T8r_rx9070_20261216.txt`）。為了和之前所有數據（含 4090）比較，量測方式沒有改。
 
 **驗證**
 - 133 個單元測試全過：Triton kernel、attention backend（含 graph replay、ragged batch、各組 launch 設定）、GEMV、量化 GEMV（W8／W4、1–2 列、dot2 與一般路徑、併進 norm 的版本）。

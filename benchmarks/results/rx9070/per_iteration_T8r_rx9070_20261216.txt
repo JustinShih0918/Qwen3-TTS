@@ -1,0 +1,11 @@
+# benchmarks/diag_per_iteration.py fast%cp4qad+h8+T8r, RX 9070, 2026-12-16 18:22, talker ms/frame per iteration / frames
+=== ATTN_TUNED=1
+sampled medium 7.48ms/137f 6.09ms/156f 5.76ms/141f 5.22ms/166f 5.18ms/141f
+sampled long   5.12ms/272f 5.32ms/330f 5.38ms/315f 5.07ms/341f 5.08ms/287f
+greedy medium 7.89ms/153f 4.98ms/153f 4.91ms/153f 4.90ms/153f 4.91ms/153f
+greedy long   4.86ms/309f 4.85ms/309f 4.85ms/309f 5.28ms/309f 4.85ms/309f
+=== ATTN_TUNED=0
+sampled medium 8.07ms/138f 6.88ms/152f 6.37ms/141f 5.66ms/142f 5.58ms/149f
+sampled long   5.50ms/280f 5.78ms/322f 5.91ms/308f 5.49ms/316f 5.48ms/303f
+greedy medium 7.79ms/209f 5.93ms/209f 5.29ms/209f 5.22ms/209f 5.20ms/209f
+greedy long   5.19ms/348f 5.20ms/348f 5.20ms/348f 5.19ms/348f 5.19ms/348f

@@ -1,0 +1,60 @@
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/quality_gen.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config bf16 --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/quality_20261216_155234/quality --seedsets A,B,C
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+bf16: 96 wavs, 43s
+bf16-seedB: 96 wavs, 41s
+bf16-seedC: 96 wavs, 41s
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/quality_gen.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/quality_20261216_155234/quality --seedsets A,B,C
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kopt: 96 wavs, 20s
+kopt-seedB: 96 wavs, 19s
+kopt-seedC: 96 wavs, 19s
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/quality_gen.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12hc --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/quality_20261216_155234/quality --seedsets A,B,C
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+kopt_K12hc: 96 wavs, 18s
+kopt_K12hc-seedB: 96 wavs, 18s
+kopt_K12hc-seedC: 96 wavs, 18s
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/quality_gen.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K10hc --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/quality_20261216_155234/quality --seedsets A,B,C
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+kopt_T4tc_qg_K10hc: 96 wavs, 17s
+kopt_T4tc_qg_K10hc-seedB: 96 wavs, 16s
+kopt_T4tc_qg_K10hc-seedC: 96 wavs, 16s
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/eval_score.py score --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/quality_20261216_155234/quality --impls bf16,bf16-seedB,bf16-seedC,kopt,kopt-seedB,kopt-seedC,kopt_K12hc,kopt_K12hc-seedB,kopt_K12hc-seedC,kopt_T4tc_qg_K10hc,kopt_T4tc_qg_K10hc-seedB,kopt_T4tc_qg_K10hc-seedC --ref bf16 --sim-centroid loto --asr-batch-size 1 --offline --asr-model /home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9 --speaker-model /home/dev/.cache/huggingface/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 479, in cached_files
+    hf_hub_download(
+  File "/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/eval_score.py", line 388, in <module>
+    main()
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/eval_score.py", line 384, in main
+    generate(args) if args.stage == "generate" else score(args)
+                                                    ^^^^^^^^^^^
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/eval_score.py", line 224, in score
+    processor = AutoProcessor.from_pretrained(args.asr_model, local_files_only=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/models/auto/processing_auto.py", line 303, in from_pretrained
+    processor_config_file = cached_file(pretrained_model_name_or_path, PROCESSOR_NAME, **cached_file_kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 322, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 532, in cached_files
+    _get_cache_file_to_return(path_or_repo_id, filename, cache_dir, revision, repo_type)
+  File "/opt/venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 143, in _get_cache_file_to_return
+    resolved_file = try_to_load_from_cache(
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9'. Use `repo_type` argument if needed.
+scoring failed

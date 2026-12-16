@@ -1,0 +1,15 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf] warmup 6.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf][short ] frames=40 audio=3.20s  talker 68.98 ms/frame  decode 27.8 ms  RTF 0.8685
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf][medium] frames=152 audio=12.16s  talker 68.60 ms/frame  decode 37.6 ms  RTF 0.8606
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf][long  ] frames=305 audio=24.43s  talker 68.60 ms/frame  decode 66.4 ms  RTF 0.8601

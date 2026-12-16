@@ -1,0 +1,4 @@
+[fast] warmup 1.2s
+[fast][short ] frames=39 audio=3.09s  talker 6.03 ms/frame  decode 27.6 ms  RTF 0.0842
+[fast][medium] frames=157 audio=12.59s  talker 5.90 ms/frame  decode 36.9 ms  RTF 0.0767
+[fast][long  ] frames=331 audio=26.45s  talker 5.88 ms/frame  decode 73.2 ms  RTF 0.0760

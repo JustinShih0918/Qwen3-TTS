@@ -1,0 +1,5 @@
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[kopt+T4tc_qg+K10hc+c2w] warmup 64.8s
+[kopt+T4tc_qg+K10hc+c2w][short ] frames=39 audio=3.09s  talker 1.77 ms/frame  decode 3.5 ms  RTF 0.0233
+[kopt+T4tc_qg+K10hc+c2w][medium] frames=150 audio=12.03s  talker 1.68 ms/frame  decode 8.6 ms  RTF 0.0217
+[kopt+T4tc_qg+K10hc+c2w][long  ] frames=306 audio=24.51s  talker 1.72 ms/frame  decode 19.9 ms  RTF 0.0223

@@ -7,6 +7,8 @@
 > 證據等級：【實測】GPU 上量到；【重析】用既有檔案重算；【估算】由實測加算式；【推論】由程式碼推得。
 > **12/14 起所有研究線（除 NF4）都已併入 `cp-opt`**，程式在 `benchmarks/<lab>/`，新功能全部預設關閉；分支對照見 [branches-and-backups.md](branches-and-backups.md)。
 
+> **報告用統整**：[`docs/REPORT_zh-TW.md`](../REPORT_zh-TW.md)（原生 → 最終版本的完整數字、每項優化的原理、量測方法）。
+
 ## 0　12/15 進度（RTX 4090，sm_89，無 PDL；容器內 `*_ct.sh`）
 
 以下全部在同一張 RTX 4090 上實測。5070 Ti 的數字（§1）不混用。koptT 在 4090 上為 **2.178 ms/frame**，對 BF16 5.773 為 **2.65×**（▼62.3%🟢，harness 2 rounds）。

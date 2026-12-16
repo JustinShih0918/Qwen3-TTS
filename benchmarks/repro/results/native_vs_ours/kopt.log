@@ -1,0 +1,4 @@
+[kopt] warmup 0.7s
+[kopt][short ] frames=41 audio=3.25s  talker 2.30 ms/frame  decode 12.7 ms  RTF 0.0335
+[kopt][medium] frames=154 audio=12.29s  talker 2.22 ms/frame  decode 35.8 ms  RTF 0.0306
+[kopt][long  ] frames=312 audio=24.93s  talker 2.26 ms/frame  decode 63.1 ms  RTF 0.0307

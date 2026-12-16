@@ -1,0 +1,14 @@
+[kopt+c2w] warmup 64.8s
+[kopt+c2w][short ] frames=41 audio=3.25s  talker 2.31 ms/frame  decode 3.5 ms  RTF 0.0300
+[kopt+c2w][medium] frames=154 audio=12.29s  talker 2.22 ms/frame  decode 8.9 ms  RTF 0.0285
+[kopt+c2w][long  ] frames=312 audio=24.93s  talker 2.26 ms/frame  decode 19.9 ms  RTF 0.0290
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[kopt+K12hc+c2w] warmup 64.8s
+[kopt+K12hc+c2w][short ] frames=42 audio=3.33s  talker 2.10 ms/frame  decode 3.5 ms  RTF 0.0273
+[kopt+K12hc+c2w][medium] frames=148 audio=11.87s  talker 2.02 ms/frame  decode 8.6 ms  RTF 0.0260
+[kopt+K12hc+c2w][long  ] frames=305 audio=24.40s  talker 2.06 ms/frame  decode 19.9 ms  RTF 0.0266
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[kopt+T4tc_qg+K10hc+c2w] warmup 64.8s
+[kopt+T4tc_qg+K10hc+c2w][short ] frames=39 audio=3.09s  talker 1.77 ms/frame  decode 3.5 ms  RTF 0.0233
+[kopt+T4tc_qg+K10hc+c2w][medium] frames=150 audio=12.03s  talker 1.68 ms/frame  decode 8.6 ms  RTF 0.0217
+[kopt+T4tc_qg+K10hc+c2w][long  ] frames=306 audio=24.51s  talker 1.72 ms/frame  decode 19.9 ms  RTF 0.0223

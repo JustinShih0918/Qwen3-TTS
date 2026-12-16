@@ -1,0 +1,134 @@
+GPU busy (ct 15:18 speed_lab python speed_tv.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out results/tv_distill/tv_speed_v4.json --configs kopt,kopt+K12h,kopt+K12hd,kopt+K12hc,kopt+K10h,kopt+K10hd,kopt+K10hc,kopt+T4tc_qg+K12h,kopt+T4tc_qg+K12hd,kopt+T4tc_qg+K12hc,kopt+T4tc_qg+K10h,kopt+T4tc_qg+K10hd,kopt+T4tc_qg+K10hc); waiting...
+GPU busy (ct 15:18 speed_lab python speed_tv.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out results/tv_distill/tv_speed_v4.json --configs kopt,kopt+K12h,kopt+K12hd,kopt+K12hc,kopt+K10h,kopt+K10hd,kopt+K10hc,kopt+T4tc_qg+K12h,kopt+T4tc_qg+K12hd,kopt+T4tc_qg+K12hc,kopt+T4tc_qg+K10h,kopt+T4tc_qg+K10hd,kopt+T4tc_qg+K10hc); waiting...
+GPU busy (ct 15:18 speed_lab python speed_tv.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --out results/tv_distill/tv_speed_v4.json --configs kopt,kopt+K12h,kopt+K12hd,kopt+K12hc,kopt+K10h,kopt+K10hd,kopt+K10hc,kopt+T4tc_qg+K12h,kopt+T4tc_qg+K12hd,kopt+T4tc_qg+K12hc,kopt+T4tc_qg+K10h,kopt+T4tc_qg+K10hd,kopt+T4tc_qg+K10hc); waiting...
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/prepare.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --cache /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache --only bf16,kopt,kopt+K12h,kopt+K10h,kopt+T4tc_qg+K12h,kopt+K12hd,kopt+K12hc,kopt+K10hc,kopt+T4tc_qg+K12hc,kopt+T4tc_qg+K10hc
+index: /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/index.json
+=== round 0: ['kopt+K12hd', 'kopt+T4tc_qg+K12h', 'kopt+K10hc', 'kopt+T4tc_qg+K12hc', 'kopt+K10h', 'bf16', 'kopt+K12h', 'kopt+T4tc_qg+K10hc', 'kopt', 'kopt+K12hc']
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12hd --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_K12hd.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+K12hd                   amortized 2.004  marginal 1.979 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K12h --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_T4tc_qg_K12h.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+T4tc_qg+K12h            amortized 1.786  marginal 1.761 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K10hc --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_K10hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+K10hc                   amortized 1.901  marginal 1.876 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K12hc --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_T4tc_qg_K12hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+T4tc_qg+K12hc           amortized 1.804  marginal 1.782 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K10h --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_K10h.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+K10h                    amortized 1.865  marginal 1.841 ms/frame  fixed 4.8 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config bf16 --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_bf16.json
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 5.803  marginal 5.770 ms/frame  fixed 6.7 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12h --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_K12h.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+K12h                    amortized 2.001  marginal 1.979 ms/frame  fixed 4.4 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K10hc --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_T4tc_qg_K10hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+T4tc_qg+K10hc           amortized 1.676  marginal 1.655 ms/frame  fixed 4.2 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] kopt                         amortized 2.214  marginal 2.193 ms/frame  fixed 4.2 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12hc --round 0 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r0_kopt_K12hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+K12hc                   amortized 2.022  marginal 2.000 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+=== round 1: ['kopt+T4tc_qg+K10hc', 'kopt+K12hc', 'kopt+K12h', 'kopt+K12hd', 'kopt+K10hc', 'kopt+T4tc_qg+K12hc', 'kopt+T4tc_qg+K12h', 'kopt', 'kopt+K10h', 'bf16']
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K10hc --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_T4tc_qg_K10hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+T4tc_qg+K10hc           amortized 1.677  marginal 1.655 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12hc --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_K12hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+K12hc                   amortized 2.025  marginal 2.001 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12h --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_K12h.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+K12h                    amortized 2.001  marginal 1.979 ms/frame  fixed 4.3 ms  SM 2731 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K12hd --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_K12hd.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+K12hd                   amortized 2.001  marginal 1.979 ms/frame  fixed 4.3 ms  SM 2731 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K10hc --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_K10hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+K10hc                   amortized 1.898  marginal 1.875 ms/frame  fixed 4.4 ms  SM 2732 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K12hc --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_T4tc_qg_K12hc.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+T4tc_qg+K12hc           amortized 1.805  marginal 1.783 ms/frame  fixed 4.4 ms  SM 2732 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+T4tc_qg+K12h --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_T4tc_qg_K12h.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+T4tc_qg+K12h            amortized 1.783  marginal 1.761 ms/frame  fixed 4.3 ms  SM 2731 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] kopt                         amortized 2.217  marginal 2.193 ms/frame  fixed 4.8 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config kopt+K10h --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_kopt_K10h.json --qstore /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+K10h                    amortized 1.863  marginal 1.841 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+$ /opt/venv/bin/python /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/block.py --suite /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/suite_speed.json --config bf16 --round 1 --out /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/timing_distill/blocks/r1_bf16.json
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16                         amortized 5.799  marginal 5.765 ms/frame  fixed 6.8 ms  SM 2730 MHz  throttle 0%
+> 圖例：**↓** 越低越好、**↑** 越高越好；▼/▲ 為相對基準的變化；🟢/🔴 只在 95% CI 不含 0 且 |變化| ≥ 1.5% 時標示，否則 **≈**（量測不出差異）。
+
+# Benchmark 結果（NVIDIA GeForce RTX 4090，torch 2.8.0+cu128，driver 580.196.07）
+
+- 方法：每個 (round, config) 一個新 process；round 內 config 順序隨機（seed 記錄於 run_meta.json）；固定長度 50 / 200 frames（EOS 封鎖並檢查 frame 數），每 block 7 對 trials、warmup 3；文本 `medium`，batch 1，取樣開啟。
+- **marginal ms/frame** = (t(F_long) − t(F_short)) / (F_long − F_short)，扣掉 prefill 與每次呼叫的固定成本，是穩態 decode 速度；**amortized** = t(F_long) / F_long，與舊 `real_bench.py` 定義相同（但舊數字的 frame 數並不固定）。
+- 被測程式：repo rev `a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty`、fingerprint `b335f0df59bdda0c`；harness `a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty`。
+
+## 1　Decode 速度
+
+| 配置 | marginal ms/frame ↓ | Δ vs bf16（95% CI） | 加速 ↑ | amortized ms/frame ↓ | 固定開銷 ms ↓ | rounds | round 間 CV ↓ | round 內 CV ↓ | SM MHz | 最高溫 °C | throttle |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| bf16 | 5.767 ±0.035 | — | 1.00× | 5.801 | 6.7 | 2 | 0.07% | 0.03% | 2730 | 54 | 0% |
+| kopt | 2.193 ±0.001 | ▼62.0%🟢 [-62.2, -61.7] | 2.63× | 2.215 | 4.5 | 2 | 0.01% | 0.05% | 2730 | 53 | 0% |
+| kopt+K12h | 1.979 ±0.000 | ▼65.7%🟢 [-65.9, -65.5] | 2.91× | 2.001 | 4.3 | 2 | 0.00% | 0.04% | 2730 | 53 | 0% |
+| kopt+K10h | 1.841 ±0.001 | ▼68.1%🟢 [-68.3, -67.9] | 3.13× | 1.864 | 4.6 | 2 | 0.00% | 0.04% | 2730 | 53 | 0% |
+| kopt+T4tc_qg+K12h | 1.761 ±0.000 | ▼69.5%🟢 [-69.6, -69.3] | 3.27× | 1.784 | 4.6 | 2 | 0.00% | 0.05% | 2730 | 54 | 0% |
+| kopt+K12hd | 1.979 ±0.001 | ▼65.7%🟢 [-65.9, -65.5] | 2.91× | 2.002 | 4.6 | 2 | 0.00% | 0.04% | 2730 | 54 | 0% |
+| kopt+K12hc | 2.000 ±0.004 | ▼65.3%🟢 [-65.6, -65.0] | 2.88× | 2.024 | 4.6 | 2 | 0.02% | 0.04% | 2730 | 52 | 0% |
+| kopt+K10hc | 1.876 ±0.004 | ▼67.5%🟢 [-67.6, -67.3] | 3.07× | 1.899 | 4.6 | 2 | 0.02% | 0.07% | 2731 | 53 | 0% |
+| kopt+T4tc_qg+K12hc | 1.782 ±0.002 | ▼69.1%🟢 [-69.3, -68.9] | 3.24× | 1.804 | 4.3 | 2 | 0.01% | 0.07% | 2731 | 53 | 0% |
+| kopt+T4tc_qg+K10hc | 1.655 ±0.001 | ▼71.3%🟢 [-71.5, -71.2] | 3.48× | 1.676 | 4.2 | 2 | 0.01% | 0.07% | 2730 | 53 | 0% |
+
+### 指定配對比較（同 round 配對）
+
+| A | B | Δ marginal A vs B（95% CI） | Δ amortized A vs B（95% CI） | rounds |
+|---|---|---|---|---:|
+| kopt+K12h | kopt | ▼9.7%🟢 [-9.8, -9.7] | ▼9.7%🟢 [-10.5, -8.8] | 2 |
+| kopt+K10h | kopt | ▼16.0%🟢 [-16.1, -16.0] | ▼15.9%🟢 [-17.3, -14.3] | 2 |
+| kopt | bf16 | ▼62.0%🟢 [-62.2, -61.7] | ▼61.8%🟢 [-62.4, -61.3] | 2 |
+

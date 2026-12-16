@@ -60,7 +60,11 @@
 
 - **code 條件項的代價很小、收益明顯**：K12 多 0.021 ms／frame（約 1%），tail TV 卻降 13.5–14.6%；K10 多 0.035 ms，降 11.7–14.0%。結果在 sampled 與 greedy 兩種軌跡、有無 Talker W4 的情況下都一致。
 - 現在 K12hc 的 CP 全部 TV（0.1948）比原本 K12h（0.2070）更接近完整 CP（0.1582）；K10hc 的 tail 誤差也接近原本 K12h 的水準。
-- **還不能直接升為推薦**：TV 仍高於完整 CP。要升為推薦，需要補 Whisper／WavLM 的 96 句 × 3 seed 品質評估（`run_speed_ct.sh quality kopt+K12hc,…`）與 UTMOS／聽測。
+- **語音品質（96 句 × 3 seed，4090，`results/quality_20261216_155234/quality/`）**，對同 seed kopt 配對（`quality_stats_vs_kopt.md`）：
+  - K12hc：WER −0.03 [−0.60, +0.53] pp、CER −0.03 [−0.21, +0.12] pp、SIM −0.001 [−0.003, +0.001]、異常句 0 → **≈**（MDE80：WER 0.81、CER 0.22、SIM 0.003）。
+  - T4tc + K10hc：WER +0.11 [−0.40, +0.66]、**CER +0.14 [+0.04, +0.24]**（未校正 p = 0.022，Holm 後 0.30）、SIM −0.001 → ≈，但中文 CER 有小幅上升的跡象。
+  - 對同 seed BF16 也全部 ≈。
+- **建議**：K12hc 可以當成低風險的速度選項（對 kopt ▼8.8%，品質 ≈）；T4tc + K10hc 最快（3.48×），採用前建議補人耳評估。
 - 權重由 `speed_lab/distill_tail.py` 產生（資料收集約 30 分鐘、訓練約 1 分鐘），約 20 MB，**不進 git**（`.gitignore`）。
 
 ## 2　Vocoder conv kernel：roofline 與 fused residual unit

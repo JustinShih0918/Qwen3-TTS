@@ -1,0 +1,37 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf] warmup 6.0s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf][short ] frames=40 audio=3.20s  talker 68.98 ms/frame  decode 27.8 ms  RTF 0.8685
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf][medium] frames=152 audio=12.16s  talker 68.60 ms/frame  decode 37.6 ms  RTF 0.8606
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[hf][long  ] frames=305 audio=24.43s  talker 68.60 ms/frame  decode 66.4 ms  RTF 0.8601
+[fast] warmup 1.2s
+[fast][short ] frames=39 audio=3.09s  talker 6.03 ms/frame  decode 27.6 ms  RTF 0.0842
+[fast][medium] frames=157 audio=12.59s  talker 5.90 ms/frame  decode 36.9 ms  RTF 0.0767
+[fast][long  ] frames=331 audio=26.45s  talker 5.88 ms/frame  decode 73.2 ms  RTF 0.0760
+[kopt] warmup 0.7s
+[kopt][short ] frames=41 audio=3.25s  talker 2.30 ms/frame  decode 12.7 ms  RTF 0.0335
+[kopt][medium] frames=154 audio=12.29s  talker 2.22 ms/frame  decode 35.8 ms  RTF 0.0306
+[kopt][long  ] frames=312 audio=24.93s  talker 2.26 ms/frame  decode 63.1 ms  RTF 0.0307
+[kopt+c2w] warmup 28.6s
+[kopt+c2w][short ] frames=41 audio=3.25s  talker 2.32 ms/frame  decode 3.5 ms  RTF 0.0304
+[kopt+c2w][medium] frames=154 audio=12.29s  talker 2.22 ms/frame  decode 183.7 ms  RTF 0.0418
+[kopt+c2w][long  ] frames=312 audio=24.93s  talker 2.25 ms/frame  decode 19.6 ms  RTF 0.0289
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[kopt+K12hc+c2w] warmup 21.0s
+[kopt+K12hc+c2w][short ] frames=42 audio=3.33s  talker 2.11 ms/frame  decode 3.5 ms  RTF 0.0275
+[kopt+K12hc+c2w][medium] frames=148 audio=11.87s  talker 2.03 ms/frame  decode 8.6 ms  RTF 0.0261
+[kopt+K12hc+c2w][long  ] frames=305 audio=24.40s  talker 2.07 ms/frame  decode 19.7 ms  RTF 0.0266
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[kopt+T4tc_qg+K10hc+c2w] warmup 21.0s
+[kopt+T4tc_qg+K10hc+c2w][short ] frames=39 audio=3.09s  talker 1.77 ms/frame  decode 3.5 ms  RTF 0.0233
+[kopt+T4tc_qg+K10hc+c2w][medium] frames=150 audio=12.03s  talker 1.68 ms/frame  decode 8.5 ms  RTF 0.0217
+[kopt+T4tc_qg+K10hc+c2w][long  ] frames=306 audio=24.51s  talker 1.72 ms/frame  decode 19.6 ms  RTF 0.0223

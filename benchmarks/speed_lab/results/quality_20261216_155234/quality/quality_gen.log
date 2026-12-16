@@ -1,0 +1,18 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+bf16: 96 wavs, 43s
+bf16-seedB: 96 wavs, 41s
+bf16-seedC: 96 wavs, 41s
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kopt: 96 wavs, 20s
+kopt-seedB: 96 wavs, 19s
+kopt-seedC: 96 wavs, 19s
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+kopt_K12hc: 96 wavs, 18s
+kopt_K12hc-seedB: 96 wavs, 18s
+kopt_K12hc-seedC: 96 wavs, 18s
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+kopt_T4tc_qg_K10hc: 96 wavs, 17s
+kopt_T4tc_qg_K10hc-seedB: 96 wavs, 16s
+kopt_T4tc_qg_K10hc-seedC: 96 wavs, 16s

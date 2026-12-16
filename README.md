@@ -5,6 +5,8 @@
 
 **接手請先讀 [`docs/dev-log/HANDOFF.md`](docs/dev-log/HANDOFF.md)**（怎麼跑、開關、推薦配置、已知限制、下一步）；所有實驗紀錄在 [`docs/dev-log/`](docs/dev-log/README.md)。
 
+**做期末報告請讀 [`docs/REPORT_zh-TW.md`](docs/REPORT_zh-TW.md)**：每項優化的原理與效益、量測與品質評估方法、從原生 HF `generate()` 到最終版本的完整數字（RTX 4090：生成 68.6 → 2.2 ms/frame，RTF 0.861 → 0.0285，約 30×）。
+
 ## 我們的貢獻（2026-12-13／14）
 
 ### 瓶頸分析：latency-bound，不是頻寬

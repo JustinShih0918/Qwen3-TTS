@@ -37,8 +37,8 @@
     "seedsets": ["A", "B", "C"],
     "utmos": false,
     "score_args": ["--offline",
-      "--asr-model", "/home/dev/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
-      "--speaker-model", "/home/dev/.cache/huggingface/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"]
+      "--asr-model", "${HF_HOME}/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "--speaker-model", "${HF_HOME}/hub/models--microsoft--wavlm-base-plus-sv/snapshots/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"]
   },
   "report": {
     "min_effect_pct": 1.0,

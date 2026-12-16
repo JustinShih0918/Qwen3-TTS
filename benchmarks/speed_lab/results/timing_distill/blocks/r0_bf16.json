@@ -1,0 +1,166 @@
+{
+ "config": {
+  "name": "bf16",
+  "lab": "bf16",
+  "note": "team fast path BF16 (quality / TV reference)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "env": {},
+  "post_install": [],
+  "extra_pythonpath": []
+ },
+ "round": 0,
+ "env": {
+  "time": "2026-12-16 15:22:49",
+  "host": "qwen3-tts",
+  "python": "3.12.3",
+  "harness_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "harness_fp": "126ed13bc17b9194",
+  "repo_dir": "/home/justinshih/Warehouse/Qwen3-TTS",
+  "repo_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "sm_count": 128,
+  "gpu_mem_GiB": 23.52,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "580.196.07",
+   "name": "NVIDIA GeForce RTX 4090",
+   "clocks.max.sm": "3120",
+   "clocks.max.mem": "10501",
+   "clocks.applications.graphics": "[N/A]",
+   "power.limit": "450.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P5",
+   "temperature.gpu": "45",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": [
+   "2786887, [Not Found], 2856"
+  ]
+ },
+ "installed": {
+  "gemv_ops": 0,
+  "hooks": []
+ },
+ "load_s": 2.4626507139764726,
+ "warmup_s": 3.1916356780566275,
+ "qstore": null,
+ "qstore_sha256": null,
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.2954857420409098,
+   "t200": 1.1606782829621807
+  },
+  {
+   "seed": 101,
+   "t200": 1.1606879329774529,
+   "t50": 0.2952072089537978
+  },
+  {
+   "seed": 102,
+   "t50": 0.29517808894161135,
+   "t200": 1.1610365679953247
+  },
+  {
+   "seed": 103,
+   "t200": 1.1607681260211393,
+   "t50": 0.2952209690120071
+  },
+  {
+   "seed": 104,
+   "t50": 0.295221600914374,
+   "t200": 1.1607328010722995
+  },
+  {
+   "seed": 105,
+   "t200": 1.1606769209029153,
+   "t50": 0.2952096490189433
+  },
+  {
+   "seed": 106,
+   "t50": 0.29517371603287756,
+   "t200": 1.1606987409759313
+  }
+ ],
+ "amortized_ms_per_frame": [
+  5.803391414810903,
+  5.803439664887264,
+  5.805182839976624,
+  5.803840630105697,
+  5.803664005361497,
+  5.8033846045145765,
+  5.803493704879656
+ ],
+ "marginal_ms_per_frame": [
+  5.767950272808472,
+  5.769871493491034,
+  5.772389860358089,
+  5.770314380060881,
+  5.770074667719503,
+  5.769781812559813,
+  5.7701668329536915
+ ],
+ "fixed_overhead_ms": [
+  7.08822840048623,
+  6.713634279246094,
+  6.558595923706889,
+  6.7052500089630485,
+  6.71786752839887,
+  6.720558390952647,
+  6.66537438519299
+ ],
+ "median": {
+  "amortized": 5.803493704879656,
+  "marginal": 5.770074667719503,
+  "fixed": 6.713634279246094
+ },
+ "peak_GiB": 2.0782155990600586,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 45,
+  "sm": {
+   "mean": 2730.0,
+   "min": 2730.0,
+   "max": 2730.0
+  },
+  "mem": {
+   "mean": 10251.0,
+   "min": 10251.0,
+   "max": 10251.0
+  },
+  "temp": {
+   "mean": 52.888888888888886,
+   "min": 52.0,
+   "max": 54.0
+  },
+  "power": {
+   "mean": 235.7348888888889,
+   "min": 234.28,
+   "max": 237.17
+  },
+  "util": {
+   "mean": 99.53333333333333,
+   "min": 95.0,
+   "max": 100.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

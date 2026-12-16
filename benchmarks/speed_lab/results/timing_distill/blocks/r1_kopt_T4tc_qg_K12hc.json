@@ -1,0 +1,197 @@
+{
+ "config": {
+  "name": "kopt+T4tc_qg+K12hc",
+  "lab": "cp4qad+h8+T4qad",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "KOPT_TTC": "1",
+   "KOPT_TTC_MATS": "qkv,gu",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "heads",
+   "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+   "SPEED_TAIL_CODE": "1"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "kopt+T4tc_qg+K12h with distilled tail heads + code-conditioned term U e(code_K) (SPEED_TAIL_CODE=1) (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 1,
+ "env": {
+  "time": "2026-12-16 15:26:58",
+  "host": "qwen3-tts",
+  "python": "3.12.3",
+  "harness_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "harness_fp": "126ed13bc17b9194",
+  "repo_dir": "/home/justinshih/Warehouse/Qwen3-TTS",
+  "repo_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "KOPT_TTC": "1",
+   "KOPT_TTC_MATS": "qkv,gu",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "heads",
+   "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+   "SPEED_TAIL_CODE": "1"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "sm_count": 128,
+  "gpu_mem_GiB": 23.52,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "580.196.07",
+   "name": "NVIDIA GeForce RTX 4090",
+   "clocks.max.sm": "3120",
+   "clocks.max.mem": "10501",
+   "clocks.applications.graphics": "[N/A]",
+   "power.limit": "450.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P5",
+   "temperature.gpu": "44",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": [
+   "2786887, [Not Found], 2856"
+  ]
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 12.467686901101843,
+ "warmup_s": 1.2821017160313204,
+ "qstore": "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_c824470b7dc54858.pt",
+ "qstore_sha256": "52193b128e0446ece1567b7488a84cd3f56fe4c2aab9b2893f34da28ee62951d",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.09351108397822827,
+   "t200": 0.36042643699329346
+  },
+  {
+   "seed": 101,
+   "t200": 0.3609009289648384,
+   "t50": 0.09342994901817292
+  },
+  {
+   "seed": 102,
+   "t50": 0.09369072294794023,
+   "t200": 0.36087960901204497
+  },
+  {
+   "seed": 103,
+   "t200": 0.36091753002256155,
+   "t50": 0.0934952829265967
+  },
+  {
+   "seed": 104,
+   "t50": 0.09363997005857527,
+   "t200": 0.36093758104834706
+  },
+  {
+   "seed": 105,
+   "t200": 0.36090808897279203,
+   "t50": 0.09341970004606992
+  },
+  {
+   "seed": 106,
+   "t50": 0.09346146101597697,
+   "t200": 0.36085517704486847
+  }
+ ],
+ "amortized_ms_per_frame": [
+  1.8021321849664673,
+  1.804504644824192,
+  1.8043980450602248,
+  1.8045876501128078,
+  1.8046879052417353,
+  1.8045404448639601,
+  1.8042758852243423
+ ],
+ "marginal_ms_per_frame": [
+  1.7794356867671013,
+  1.783139866311103,
+  1.781259240427365,
+  1.7828149806397657,
+  1.781984073265145,
+  1.7832559261781475,
+  1.7826247735259435
+ ],
+ "fixed_overhead_ms": [
+  4.539299639873207,
+  4.2729557026177645,
+  4.62776092657198,
+  4.354533894608409,
+  4.540766395318016,
+  4.2569037371625456,
+  4.330222339679793
+ ],
+ "median": {
+  "amortized": 1.804504644824192,
+  "marginal": 1.7826247735259435,
+  "fixed": 4.354533894608409
+ },
+ "peak_GiB": 2.429908275604248,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 14,
+  "sm": {
+   "mean": 2732.1428571428573,
+   "min": 2730.0,
+   "max": 2745.0
+  },
+  "mem": {
+   "mean": 10251.0,
+   "min": 10251.0,
+   "max": 10251.0
+  },
+  "temp": {
+   "mean": 50.785714285714285,
+   "min": 50.0,
+   "max": 51.0
+  },
+  "power": {
+   "mean": 192.70714285714286,
+   "min": 148.09,
+   "max": 197.58
+  },
+  "util": {
+   "mean": 98.71428571428571,
+   "min": 94.0,
+   "max": 100.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

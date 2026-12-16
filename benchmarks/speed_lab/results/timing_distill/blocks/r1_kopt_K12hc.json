@@ -1,0 +1,193 @@
+{
+ "config": {
+  "name": "kopt+K12hc",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "heads",
+   "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+   "SPEED_TAIL_CODE": "1"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "kopt+K12h with distilled tail heads + code-conditioned term U e(code_K) (SPEED_TAIL_CODE=1) (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 1,
+ "env": {
+  "time": "2026-12-16 15:25:17",
+  "host": "qwen3-tts",
+  "python": "3.12.3",
+  "harness_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "harness_fp": "126ed13bc17b9194",
+  "repo_dir": "/home/justinshih/Warehouse/Qwen3-TTS",
+  "repo_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "heads",
+   "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+   "SPEED_TAIL_CODE": "1"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "sm_count": 128,
+  "gpu_mem_GiB": 23.52,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "580.196.07",
+   "name": "NVIDIA GeForce RTX 4090",
+   "clocks.max.sm": "3120",
+   "clocks.max.mem": "10501",
+   "clocks.applications.graphics": "[N/A]",
+   "power.limit": "450.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "44",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": [
+   "2786887, [Not Found], 2856"
+  ]
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 12.799837771919556,
+ "warmup_s": 1.3526211129501462,
+ "qstore": "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt",
+ "qstore_sha256": "8b9426ac804d176caa178c3236f659b8a64aeec259e2c2dd01c1e47dd3769c37",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.10513342206832021,
+   "t200": 0.4049507830059156
+  },
+  {
+   "seed": 101,
+   "t200": 0.4050506589701399,
+   "t50": 0.10511339001823217
+  },
+  {
+   "seed": 102,
+   "t50": 0.10493370098993182,
+   "t200": 0.40502988593652844
+  },
+  {
+   "seed": 103,
+   "t200": 0.4050398679682985,
+   "t50": 0.10488293995149434
+  },
+  {
+   "seed": 104,
+   "t50": 0.10491815092973411,
+   "t200": 0.40501337696332484
+  },
+  {
+   "seed": 105,
+   "t200": 0.40502310602460057,
+   "t50": 0.10492013103794307
+  },
+  {
+   "seed": 106,
+   "t50": 0.10492271196562797,
+   "t200": 0.40511224092915654
+  }
+ ],
+ "amortized_ms_per_frame": [
+  2.024753915029578,
+  2.0252532948506996,
+  2.025149429682642,
+  2.0251993398414925,
+  2.0250668848166242,
+  2.025115530123003,
+  2.0255612046457827
+ ],
+ "marginal_ms_per_frame": [
+  1.9987824062506356,
+  1.9995817930127182,
+  2.0006412329773107,
+  2.0010461867786944,
+  2.0006348402239382,
+  2.00068649991105,
+  2.0012635264235237
+ ],
+ "fixed_overhead_ms": [
+  5.19430175578843,
+  5.1343003675962535,
+  4.901639341066286,
+  4.830630612559617,
+  4.8864089185371995,
+  4.88580604239057,
+  4.859535644451782
+ ],
+ "median": {
+  "amortized": 2.025149429682642,
+  "marginal": 2.0006412329773107,
+  "fixed": 4.8864089185371995
+ },
+ "peak_GiB": 2.586707592010498,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 16,
+  "sm": {
+   "mean": 2730.0,
+   "min": 2730.0,
+   "max": 2730.0
+  },
+  "mem": {
+   "mean": 10251.0,
+   "min": 10251.0,
+   "max": 10251.0
+  },
+  "temp": {
+   "mean": 51.3125,
+   "min": 51.0,
+   "max": 52.0
+  },
+  "power": {
+   "mean": 202.993125,
+   "min": 166.76,
+   "max": 206.42
+  },
+  "util": {
+   "mean": 98.3125,
+   "min": 94.0,
+   "max": 100.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

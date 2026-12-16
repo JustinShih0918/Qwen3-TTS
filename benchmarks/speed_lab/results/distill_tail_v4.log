@@ -1,0 +1,11 @@
+[data] cached /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_data.pt: 600 sentences
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+K=10 codebook 11: val TV 0.3794 -> 0.3574 (W8 0.3575, step 230), train 0.3895 -> 0.3561  [0:1e-5]  | +code: 0.2795 (W8 0.2796, lr 3e-3, step 800)
+K=10 codebook 12: val TV 0.4780 -> 0.4501 (W8 0.4502, step 410), train 0.4923 -> 0.4502  [0:1e-5]  | +code: 0.4066 (W8 0.4067, lr 3e-3, step 750)
+K=10 codebook 13: val TV 0.5564 -> 0.5164 (W8 0.5165, step 650), train 0.5697 -> 0.5138  [0:1e-5]  | +code: 0.4870 (W8 0.4870, lr 3e-3, step 710)
+K=10 codebook 14: val TV 0.5962 -> 0.5659 (W8 0.5659, step 750), train 0.6153 -> 0.5643  [0:1e-5]  | +code: 0.5434 (W8 0.5434, lr 3e-3, step 720)
+K=10 codebook 15: val TV 0.6351 -> 0.6046 (W8 0.6046, step 350), train 0.6526 -> 0.6013  [0:3e-5]  | +code: 0.5881 (W8 0.5882, lr 3e-3, step 740)
+K=12 codebook 13: val TV 0.3670 -> 0.3539 (W8 0.3541, step 170), train 0.3790 -> 0.3577  [0:1e-5]  | +code: 0.2865 (W8 0.2866, lr 3e-3, step 800)
+K=12 codebook 14: val TV 0.4663 -> 0.4438 (W8 0.4439, step 270), train 0.4818 -> 0.4496  [0:1e-5]  | +code: 0.4037 (W8 0.4037, lr 3e-3, step 710)
+K=12 codebook 15: val TV 0.5232 -> 0.5075 (W8 0.5076, step 500), train 0.5409 -> 0.5100  [0:1e-5]  | +code: 0.4787 (W8 0.4787, lr 3e-3, step 720)
+-> /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt (45s)

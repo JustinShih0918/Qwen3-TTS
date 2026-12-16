@@ -14,13 +14,14 @@
 | 項目 | 前 → 後 | 品質 | 詳見 |
 |---|---|---|---|
 | Code2Wav 整句 decode（medium 151 frames） | 28.3 → **8.5 ms（3.34×）**；short 3.38×、long 3.50× | SNR 對 fp32 高於 eager BF16 | [11](11-code2wav-kernel.md) §3 |
+| + fused residual unit（cunit，C = 96） | medium 8.46 → **8.30 ms**、long 12.55 → **12.25 ms**（▼1.9–2.4%）；roofline：k7 conv 已達 bf16 峰值 80%、1×1 conv 達 DRAM 96% | SNR 不變 | [13](13-tail-head-distill-and-nsight.md) §2 |
 | e2e RTF（koptT，harness） | short 0.0373 → **0.0302（▼19.0%）**、medium ▼6.9%、long ▼5.6%；對 BF16 ▼62.0–63.4% | 生成不變 | [11](11-code2wav-kernel.md) §6 |
 | 串流 Code2Wav step（B = 1，首包 N = 1） | 1.786 → fused 1.383 → **fused_cf 0.962 ms（▼46%）**；B8N4 4.74 → 2.38 ms | SNR 34 → 38.5 dB | [11](11-code2wav-kernel.md) §4 |
 | 首包 TTFA（koptT + prefill graph，medium） | 6.19 → **5.39 ms**（fused_cf）→ **5.13 ms**（+ W8 prefill） | W8 prefill：Talker TV +0.0015（選項） | [11](11-code2wav-kernel.md) §4、[12](12-w8-prefill-idempotent.md) |
 | batch engine **帶音訊**（Bmax 8，40 req/s） | compile 1265 → **fused_cf_ov 1513 frames/s（▲19.6%，121× realtime）** | exact streaming | [11](11-code2wav-kernel.md) §5 |
 | install 冪等化（F13） | 已修；positive control 驗證 | — | [12](12-w8-prefill-idempotent.md) §2 |
-| Nsight Systems | serving 的 host 隱性同步已找到並修掉；生成每個 frame 的 GPU 時間軸分析 | — | [11](11-code2wav-kernel.md) §5、[13](13-tail-head-distill-and-nsight.md) |
-| Tail heads 蒸餾（速度選項的品質） | 見 [13](13-tail-head-distill-and-nsight.md) | — | [13](13-tail-head-distill-and-nsight.md) |
+| Nsight Systems | serving 的 host 隱性同步已找到並修掉；生成每 frame：koptT 583 kernels、GPU 忙碌 2.194 ms（base 1127、3.098 ms），kernel 間 gap 中位數 0.03 µs → 瓶頸是小 kernel 本身的時間 | — | [11](11-code2wav-kernel.md) §5、[13](13-tail-head-distill-and-nsight.md) §3 |
+| Tail heads 蒸餾 + code 條件項（速度選項的品質） | K12hc：2.000 ms/frame（對 kopt ▼8.8%）；最快 T4tc + K10hc **1.655 ms/frame（對 BF16 3.48×）** | test12 tail TV ▼10–15%（K12：0.452 → 0.391） | [13](13-tail-head-distill-and-nsight.md) §1 |
 
 回歸：`benchmarks/regression_ct.sh all`（CPU 5 項 + GPU 11 項，含今天新增的 c2w／W8／冪等性檢查）。
 

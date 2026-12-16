@@ -1,0 +1,189 @@
+{
+ "config": {
+  "name": "kopt+K10h",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "10",
+   "SPEED_TAIL": "heads"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 0,
+ "env": {
+  "time": "2026-12-16 15:22:24",
+  "host": "qwen3-tts",
+  "python": "3.12.3",
+  "harness_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "harness_fp": "126ed13bc17b9194",
+  "repo_dir": "/home/justinshih/Warehouse/Qwen3-TTS",
+  "repo_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "SPEED_CP_PASSES": "10",
+   "SPEED_TAIL": "heads"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "sm_count": 128,
+  "gpu_mem_GiB": 23.52,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "580.196.07",
+   "name": "NVIDIA GeForce RTX 4090",
+   "clocks.max.sm": "3120",
+   "clocks.max.mem": "10501",
+   "clocks.applications.graphics": "[N/A]",
+   "power.limit": "450.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "45",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": [
+   "2786887, [Not Found], 2856"
+  ]
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 12.882231949013658,
+ "warmup_s": 1.2833452799823135,
+ "qstore": "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt",
+ "qstore_sha256": "8b9426ac804d176caa178c3236f659b8a64aeec259e2c2dd01c1e47dd3769c37",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.0973241109168157,
+   "t200": 0.3730530559550971
+  },
+  {
+   "seed": 101,
+   "t200": 0.373060435988009,
+   "t50": 0.09688694891519845
+  },
+  {
+   "seed": 102,
+   "t50": 0.0968721880344674,
+   "t200": 0.37307013804093003
+  },
+  {
+   "seed": 103,
+   "t200": 0.37302190298214555,
+   "t50": 0.09691070101689547
+  },
+  {
+   "seed": 104,
+   "t50": 0.09688228892628103,
+   "t200": 0.37301724404096603
+  },
+  {
+   "seed": 105,
+   "t200": 0.3730936390347779,
+   "t50": 0.09685648803133518
+  },
+  {
+   "seed": 106,
+   "t50": 0.09688285901211202,
+   "t200": 0.37309512903448194
+  }
+ ],
+ "amortized_ms_per_frame": [
+  1.8652652797754854,
+  1.8653021799400449,
+  1.8653506902046502,
+  1.8651095149107277,
+  1.8650862202048302,
+  1.8654681951738894,
+  1.8654756451724097
+ ],
+ "marginal_ms_per_frame": [
+  1.838192966921876,
+  1.8411565804854035,
+  1.841319666709751,
+  1.8407413464350006,
+  1.8408997007645667,
+  1.8415810066896179,
+  1.841415133482466
+ ],
+ "fixed_overhead_ms": [
+  5.414462570721895,
+  4.829119890928268,
+  4.806204698979855,
+  4.873633695145443,
+  4.837303888052702,
+  4.777437696854278,
+  4.812102337988719
+ ],
+ "median": {
+  "amortized": 1.8653021799400449,
+  "marginal": 1.8411565804854035,
+  "fixed": 4.829119890928268
+ },
+ "peak_GiB": 2.5591235160827637,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 15,
+  "sm": {
+   "mean": 2730.0,
+   "min": 2730.0,
+   "max": 2730.0
+  },
+  "mem": {
+   "mean": 10251.0,
+   "min": 10251.0,
+   "max": 10251.0
+  },
+  "temp": {
+   "mean": 52.0,
+   "min": 51.0,
+   "max": 53.0
+  },
+  "power": {
+   "mean": 202.84666666666666,
+   "min": 162.73,
+   "max": 207.1
+  },
+  "util": {
+   "mean": 98.8,
+   "min": 95.0,
+   "max": 100.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

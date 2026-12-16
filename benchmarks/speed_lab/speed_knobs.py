@@ -216,8 +216,11 @@ def build_code_predictor(g, s, prior):
         if K < G - 1:
             if s["tail"] == "heads":
                 last = head_k if nlayers(K - 1) == nl else head_exit
+                us = getattr(g, "_speed_tail_u", {}) if s.get("tail_heads") else {}
                 for j in range(K, G - 1):
                     last[j]()                                   # head j on the hidden of pass K-1
+                    if j in us:                                 # + U_j e(code_K): the code pass K would have read
+                        P["logits"].view(-1).add_(torch.mv(us[j], emb[K]))
                     emit(j, P["logits"], sp, it, k)
             else:
                 if forced:
@@ -234,6 +237,38 @@ def build_code_predictor(g, s, prior):
     return code_predictor
 
 
+def load_tail_heads(g, K, path):
+    """SPEED_TAIL_HEADS=<distill_tail.pt>: replace the packed W8 weights of CP heads K..14 (used only as tail heads when
+    SPEED_CP_PASSES=K) by the distilled ones, W8 RTN per row (same format as the c_head quant config). The packed
+    tensors are overwritten in place, so every Launch bound to them (fused / kopt / step0) sees the new weights."""
+    import kopt_cp
+    ops = kopt_cp.FG.F.ops
+    from pathlib import Path
+    path = Path(os.path.expandvars(path))
+    if not path.is_absolute():
+        path = Path(__file__).resolve().parent / path  # relative = relative to speed_lab/ (suite configs)
+    blob = torch.load(path, map_location="cpu")
+    code = os.environ.get("SPEED_TAIL_CODE", "0") == "1"
+    heads = blob["heads_code"][K] if code else blob["heads"][K]
+    us = {}
+    for j in range(K, 15):
+        w = (heads[j][0] if code else heads[j]).to(g.cp_heads[j].device).float()
+        if code:
+            us[j] = heads[j][1].to(device=g.cp_heads[j].device, dtype=g.cp_embeds[0].dtype).contiguous()
+        op = ops[id(g.cp_heads[j])]
+        assert getattr(op, "group", None) == 0, f"head {j}: expected a W8 per-row op, got {type(op).__name__}"
+        sc = w.abs().amax(1).clamp(min=1e-12) / 127
+        q = (w / sc[:, None]).round().clamp(-127, 127).to(torch.int8).contiguous()
+        N, Kd = q.shape
+        if type(op).__name__ == "KvOp":  # kopt P1 interleaved layout (kopt_cp._interleave, W8: 2 units per chunk)
+            q = q.view(torch.int64).view(N, Kd // 8 // 32 // 2, 2, 32).permute(0, 1, 3, 2).contiguous()
+        assert op.q.shape == q.shape and op.q.dtype == q.dtype, (j, op.q.shape, q.shape, op.q.dtype, q.dtype)
+        op.q.copy_(q)
+        op.scale.copy_(sc)
+    g._speed_tail_u = us  # code-conditioned term U_j @ emb[K] (empty dict = plain distilled heads)
+    return str(path)
+
+
 def install(tts):
     """post_install hook (after kopt_cp:install). No-op when no SPEED_* knob is active."""
     s = settings()
@@ -246,6 +281,8 @@ def install(tts):
     assert g._graph_state is None, "install before the first generation (CUDA graph capture)"
     srvq = find_split_rvq(tts)
     prior = usage_prior(srvq)
+    if s["tail"] == "heads" and s["K"] < 15 and os.environ.get("SPEED_TAIL_HEADS"):
+        s = dict(s, tail_heads=load_tail_heads(g, s["K"], os.environ["SPEED_TAIL_HEADS"]))
     g._code_predictor = build_code_predictor(g, s, prior)
     patch_decoder(tts, s)
     g._speed_settings = s

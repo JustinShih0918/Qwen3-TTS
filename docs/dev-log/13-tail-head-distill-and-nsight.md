@@ -24,7 +24,44 @@
 
 ### 第二版結果【實測】
 
-（待補）
+600 句（500 train／60 val sentence-level 切分，約 5 萬 frame），候選：full-rank delta（lr 3e-5）、low-rank r = 8／32／128；每 10 step 以 val TV 選最佳。最佳幾乎都是 full-rank、lr 3e-5，train 與 val 的改善幅度相近（不再 overfit）。val TV 相對下降 3–7%；W8 RTN 量化後沒有額外損失。結果：`speed_lab/results/distill_tail.{json,log}`。
+
+**獨立測試集**：見下節第三版的總表（第二版的 hd 權重由第三版重新訓練，test12 數字幾乎相同：K12 sampled 0.4366 → 0.4364）。
+
+### 第三版：加入 code 條件項【實測】
+
+**動機**：只改 head 的改善有限（3–6%）。原因是輸入本身缺資訊：pass K−1 的 hidden 還沒看到 codebook K 剛抽出的 code，而後面的 codebook 和它強相關。kopt 迴圈裡這個 code 的 embedding 已經在 `emb[K]` 裡（sampler 寫入，原本給 pass K 用），所以直接拿來用：
+
+  logits_j = W_j · h + U_j · e(code_K)，U_j ∈ R^{2048×1024}，從 0 開始訓練
+
+執行時每個 tail codebook 多一個 bf16 GEMV（`torch.mv`，在 CUDA Graph 內），K12 多 3 個、K10 多 5 個。開關：`SPEED_TAIL_CODE=1`（配置 `…hc`）。
+
+**訓練的關鍵**：W 和 U 一開始共用同一個 lr（1e-4），結果 W 很快 overfit（最佳 step 20–60），U 又學不動，val TV 幾乎沒有改善（v3）。分開設定 learning rate（W 1e-5、U 從 {3e-4, 1e-3, 3e-3} 中選）之後（v4），每個 codebook 都選到 U lr 3e-3，val TV 大幅下降（K12 codebook 13：0.367 → 0.287）。最佳 step 接近 800 的上限，表示再訓練久一點或 lr 再大一點可能還有改善空間。
+
+**test12 總表**（teacher-forced TV；`results/tv_distill/tv_v4*.log`、`tv_speed_v4*.json`）與**速度**（harness 2 rounds，4090，`results/timing_distill/summary.md`）：
+
+| 配置 | tail TV sampled ↓ | tail TV greedy ↓ | CP 全部 TV（sampled）↓ | ms/frame ↓ | 對 kopt |
+|---|---:|---:|---:|---:|---:|
+| kopt（15 pass，參考） | — | — | 0.1582 | 2.193 | — |
+| K12h（原 head） | 0.4520 | 0.4950 | 0.2070 | 1.979 | ▼9.7% |
+| K12hd（蒸餾 head） | 0.4364（▼3.5%） | 0.4783（▼3.4%） | 0.2039 | 1.979 | ▼9.7% |
+| **K12hc（+ code 條件項）** | **0.3908（▼13.5%）** | **0.4226（▼14.6%）** | **0.1948** | 2.000 | ▼8.8% |
+| K10h | 0.5265 | 0.5720 | 0.2667 | 1.841 | ▼16.0% |
+| K10hd | 0.5010（▼4.8%） | 0.5386（▼5.8%） | 0.2582 | — | — |
+| **K10hc** | **0.4651（▼11.7%）** | **0.4919（▼14.0%）** | **0.2462** | 1.876 | ▼14.5% |
+| T4tc + K12h | 0.4725 | 0.5170 | 0.2573 | 1.761 | ▼19.7% |
+| T4tc + K12hd | 0.4579（▼3.1%） | 0.5010（▼3.1%） | 0.2544 | — | — |
+| **T4tc + K12hc** | **0.4181（▼11.5%）** | **0.4522（▼12.5%）** | **0.2464** | 1.782 | ▼18.7% |
+| T4tc + K10h | 0.5421 | 0.5868 | 0.3107 | — | — |
+| T4tc + K10hd | 0.5173（▼4.6%） | 0.5547（▼5.5%） | 0.3025 | — | — |
+| **T4tc + K10hc** | **0.4858（▼10.4%）** | **0.5138（▼12.4%）** | **0.2920** | **1.655** | **▼24.5%（對 BF16 3.48×）** |
+
+（括號內的 ▼ 是相對同一列組的原 head。hd 只換權重，速度與 h 相同：K12 兩者都是 1.979。）
+
+- **code 條件項的代價很小、收益明顯**：K12 多 0.021 ms／frame（約 1%），tail TV 卻降 13.5–14.6%；K10 多 0.035 ms，降 11.7–14.0%。結果在 sampled 與 greedy 兩種軌跡、有無 Talker W4 的情況下都一致。
+- 現在 K12hc 的 CP 全部 TV（0.1948）比原本 K12h（0.2070）更接近完整 CP（0.1582）；K10hc 的 tail 誤差也接近原本 K12h 的水準。
+- **還不能直接升為推薦**：TV 仍高於完整 CP。要升為推薦，需要補 Whisper／WavLM 的 96 句 × 3 seed 品質評估（`run_speed_ct.sh quality kopt+K12hc,…`）與 UTMOS／聽測。
+- 權重由 `speed_lab/distill_tail.py` 產生（資料收集約 30 分鐘、訓練約 1 分鐘），約 20 MB，**不進 git**（`.gitignore`）。
 
 ## 2　Vocoder conv kernel：roofline 與 fused residual unit
 

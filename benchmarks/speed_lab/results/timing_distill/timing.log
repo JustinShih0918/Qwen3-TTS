@@ -1,0 +1,76 @@
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+K12hd                   amortized 2.004  marginal 1.979 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+T4tc_qg+K12h            amortized 1.786  marginal 1.761 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+K10hc                   amortized 1.901  marginal 1.876 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+T4tc_qg+K12hc           amortized 1.804  marginal 1.782 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+K10h                    amortized 1.865  marginal 1.841 ms/frame  fixed 4.8 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] bf16                         amortized 5.803  marginal 5.770 ms/frame  fixed 6.7 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r0] kopt+K12h                    amortized 2.001  marginal 1.979 ms/frame  fixed 4.4 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+T4tc_qg+K10hc           amortized 1.676  marginal 1.655 ms/frame  fixed 4.2 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r0] kopt                         amortized 2.214  marginal 2.193 ms/frame  fixed 4.2 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r0] kopt+K12hc                   amortized 2.022  marginal 2.000 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+T4tc_qg+K10hc           amortized 1.677  marginal 1.655 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+K12hc                   amortized 2.025  marginal 2.001 ms/frame  fixed 4.9 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+K12h                    amortized 2.001  marginal 1.979 ms/frame  fixed 4.3 ms  SM 2731 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+K12hd                   amortized 2.001  marginal 1.979 ms/frame  fixed 4.3 ms  SM 2731 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+K10hc                   amortized 1.898  marginal 1.875 ms/frame  fixed 4.4 ms  SM 2732 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+[r1] kopt+T4tc_qg+K12hc           amortized 1.805  marginal 1.783 ms/frame  fixed 4.4 ms  SM 2732 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+T4tc_qg+K12h            amortized 1.783  marginal 1.761 ms/frame  fixed 4.3 ms  SM 2731 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] kopt                         amortized 2.217  marginal 2.193 ms/frame  fixed 4.8 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[speed_knobs] {'K': 10, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[r1] kopt+K10h                    amortized 1.863  marginal 1.841 ms/frame  fixed 4.3 ms  SM 2730 MHz  throttle 0%
+WARNING other GPU processes: ['2786887, [Not Found], 2856']
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[r1] bf16                         amortized 5.799  marginal 5.765 ms/frame  fixed 6.8 ms  SM 2730 MHz  throttle 0%

@@ -1,0 +1,39 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+kopt                               test12/sampled  talker 0.0145 [0.0133,0.0159]  CP all 0.1582 gen 0.1582
+kopt                               test12/greedy   talker 0.0138 [0.0128,0.0149]  CP all 0.1583 gen 0.1583
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+kopt+K12h                          test12/sampled  talker 0.0145 [0.0133,0.0159]  CP all 0.2070 gen 0.1458 tail 0.4520
+kopt+K12h                          test12/greedy   talker 0.0138 [0.0128,0.0149]  CP all 0.2134 gen 0.1431 tail 0.4950
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15, 'tail_heads': '/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt'}
+kopt+K12hd                         test12/sampled  talker 0.0145 [0.0133,0.0159]  CP all 0.2039 gen 0.1458 tail 0.4364
+kopt+K12hd                         test12/greedy   talker 0.0138 [0.0128,0.0149]  CP all 0.2101 gen 0.1431 tail 0.4783
+Traceback (most recent call last):
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/speed_tv.py", line 136, in <module>
+    main()
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/speed_tv.py", line 84, in main
+    H.install_config(tts, config, torch.load(qpath) if qpath else {}, mode="fast-eager-triton")
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/harness_common.py", line 262, in install_config
+    n_ops = real.install(tts, spec["cfg"], {}, skip=spec.get("skip", ()),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/real.py", line 62, in install
+    ops[id(w)] = make_gemv(w, bits, group, method, grams.get(key), qstore.get((key, bits, group if bits == 4 else -1, method)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/real.py", line 22, in make_gemv
+    codes, s = qc.quantize(w, bits, group if bits == 4 else -1, method, gram)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/gptq_core.py", line 117, in quantize
+    return gptq_codes(W, gram, s, qmax, group, damping), s
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/gptq_core.py", line 75, in gptq_codes
+    U = inverse_gram_factor(gram, damping)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/quant_lab/gptq_core.py", line 55, in inverse_gram_factor
+    rev = gram.flip((0, 1)).clone()
+          ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'flip'

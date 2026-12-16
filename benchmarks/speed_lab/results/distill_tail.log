@@ -1,0 +1,70 @@
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+[A     4s] 0/600 frames=77
+[A    63s] 20/600 frames=104
+[A   119s] 40/600 frames=81
+[A   177s] 60/600 frames=81
+[A   229s] 80/600 frames=98
+[A   281s] 100/600 frames=55
+[A   336s] 120/600 frames=99
+[A   394s] 140/600 frames=86
+[A   453s] 160/600 frames=80
+[A   510s] 180/600 frames=98
+[A   564s] 200/600 frames=72
+[A   618s] 220/600 frames=84
+[A   673s] 240/600 frames=48
+[A   723s] 260/600 frames=104
+[A   777s] 280/600 frames=87
+[A   834s] 300/600 frames=83
+[A   898s] 320/600 frames=81
+[A   958s] 340/600 frames=109
+[A  1016s] 360/600 frames=88
+[A  1073s] 380/600 frames=101
+[A  1135s] 400/600 frames=93
+[A  1193s] 420/600 frames=102
+[A  1251s] 440/600 frames=97
+[A  1314s] 460/600 frames=85
+[A  1375s] 480/600 frames=99
+[A  1437s] 500/600 frames=63
+[A  1495s] 520/600 frames=92
+[A  1554s] 540/600 frames=105
+[A  1609s] 560/600 frames=87
+[A  1664s] 580/600 frames=62
+[B  1722s] 0/600
+[B  1757s] 20/600
+[B  1791s] 40/600
+[B  1828s] 60/600
+[B  1861s] 80/600
+[B  1894s] 100/600
+[B  1929s] 120/600
+[B  1963s] 140/600
+[B  1998s] 160/600
+[B  2033s] 180/600
+[B  2066s] 200/600
+[B  2099s] 220/600
+[B  2132s] 240/600
+[B  2163s] 260/600
+[B  2195s] 280/600
+[B  2228s] 300/600
+[B  2264s] 320/600
+[B  2299s] 340/600
+[B  2333s] 360/600
+[B  2367s] 380/600
+[B  2403s] 400/600
+[B  2437s] 420/600
+[B  2470s] 440/600
+[B  2506s] 460/600
+[B  2540s] 480/600
+[B  2576s] 500/600
+[B  2611s] 520/600
+[B  2647s] 540/600
+[B  2680s] 560/600
+[B  2713s] 580/600
+K=10 codebook 11: val TV 0.3794 -> 0.3578 (W8 0.3578, step 60), train 0.3895 -> 0.3591  [0:3e-5]
+K=10 codebook 12: val TV 0.4780 -> 0.4504 (W8 0.4504, step 140), train 0.4923 -> 0.4499  [0:3e-5]
+K=10 codebook 13: val TV 0.5564 -> 0.5170 (W8 0.5169, step 210), train 0.5697 -> 0.5145  [0:3e-5]
+K=10 codebook 14: val TV 0.5962 -> 0.5664 (W8 0.5664, step 250), train 0.6153 -> 0.5646  [0:3e-5]
+K=10 codebook 15: val TV 0.6351 -> 0.6046 (W8 0.6046, step 350), train 0.6526 -> 0.6013  [0:3e-5]
+K=12 codebook 13: val TV 0.3670 -> 0.3543 (W8 0.3544, step 70), train 0.3790 -> 0.3560  [0:3e-5]
+K=12 codebook 14: val TV 0.4663 -> 0.4441 (W8 0.4441, step 110), train 0.4818 -> 0.4474  [0:3e-5]
+K=12 codebook 15: val TV 0.5232 -> 0.5078 (W8 0.5078, step 150), train 0.5409 -> 0.5116  [0:3e-5]
+-> /home/justinshih/Warehouse/Qwen3-TTS/benchmarks/speed_lab/results/distill_tail.pt (2789s)

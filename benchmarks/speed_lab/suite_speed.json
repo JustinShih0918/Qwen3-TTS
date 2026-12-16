@@ -424,6 +424,178 @@
     "speed_knobs:install"
    ],
    "note": "Talker W4 (TC qkv/gu) + CP tail heads: best measured speed/Talker-TV combination candidates"
+  },
+  {
+   "name": "kopt+K12hd",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "SPEED_CP_PASSES": "12",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+K12h with distilled tail heads (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+K10hd",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "SPEED_CP_PASSES": "10",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+K10h with distilled tail heads (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+T4tc_qg+K12hd",
+   "lab": "cp4qad+h8+T4qad",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "KOPT_TTC": "1",
+    "KOPT_TTC_MATS": "qkv,gu",
+    "SPEED_CP_PASSES": "12",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+T4tc_qg+K12h with distilled tail heads (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+T4tc_qg+K10hd",
+   "lab": "cp4qad+h8+T4qad",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "KOPT_TTC": "1",
+    "KOPT_TTC_MATS": "qkv,gu",
+    "SPEED_CP_PASSES": "10",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+T4tc_qg+K10h with distilled tail heads (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+K12hc",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "SPEED_CP_PASSES": "12",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+    "SPEED_TAIL_CODE": "1"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+K12h with distilled tail heads + code-conditioned term U e(code_K) (SPEED_TAIL_CODE=1) (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+K10hc",
+   "lab": "cp4qad+h8+T8",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "SPEED_CP_PASSES": "10",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+    "SPEED_TAIL_CODE": "1"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+K10h with distilled tail heads + code-conditioned term U e(code_K) (SPEED_TAIL_CODE=1) (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+T4tc_qg+K12hc",
+   "lab": "cp4qad+h8+T4qad",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "KOPT_TTC": "1",
+    "KOPT_TTC_MATS": "qkv,gu",
+    "SPEED_CP_PASSES": "12",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+    "SPEED_TAIL_CODE": "1"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+T4tc_qg+K12h with distilled tail heads + code-conditioned term U e(code_K) (SPEED_TAIL_CODE=1) (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
+  },
+  {
+   "name": "kopt+T4tc_qg+K10hc",
+   "lab": "cp4qad+h8+T4qad",
+   "env": {
+    "KOPT_GEMV": "v128",
+    "KOPT_NW": "8",
+    "KOPT_PDL": "1",
+    "KOPT_SAMPLE": "cuda",
+    "KOPT_STEP0": "1",
+    "KOPT_TC": "1",
+    "KOPT_TTC": "1",
+    "KOPT_TTC_MATS": "qkv,gu",
+    "SPEED_CP_PASSES": "10",
+    "SPEED_TAIL": "heads",
+    "SPEED_TAIL_HEADS": "results/distill_tail.pt",
+    "SPEED_TAIL_CODE": "1"
+   },
+   "post_install": [
+    "kopt_cp:install",
+    "speed_knobs:install"
+   ],
+   "note": "kopt+T4tc_qg+K10h with distilled tail heads + code-conditioned term U e(code_K) (SPEED_TAIL_CODE=1) (speed_lab/distill_tail.py; SPEED_TAIL_HEADS, relative to speed_lab/)"
   }
  ]
 }

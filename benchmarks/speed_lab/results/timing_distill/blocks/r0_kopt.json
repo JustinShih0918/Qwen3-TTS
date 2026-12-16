@@ -1,0 +1,185 @@
+{
+ "config": {
+  "name": "kopt",
+  "lab": "cp4qad+h8+T8",
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1"
+  },
+  "post_install": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ],
+  "note": "current recommendation: CP QAD W4 + heads W8 + Talker W8, kopt P1-P6 (speed reference)",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "extra_pythonpath": []
+ },
+ "round": 0,
+ "env": {
+  "time": "2026-12-16 15:24:02",
+  "host": "qwen3-tts",
+  "python": "3.12.3",
+  "harness_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "harness_fp": "126ed13bc17b9194",
+  "repo_dir": "/home/justinshih/Warehouse/Qwen3-TTS",
+  "repo_rev": "a3ba73a0d50d2264cb03dcfb740260a063c1d428-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY",
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "sm_count": 128,
+  "gpu_mem_GiB": 23.52,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "580.196.07",
+   "name": "NVIDIA GeForce RTX 4090",
+   "clocks.max.sm": "3120",
+   "clocks.max.mem": "10501",
+   "clocks.applications.graphics": "[N/A]",
+   "power.limit": "450.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P8",
+   "temperature.gpu": "45",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": [
+   "2786887, [Not Found], 2856"
+  ]
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": [
+   "kopt_cp:install",
+   "speed_knobs:install"
+  ]
+ },
+ "load_s": 13.583613825030625,
+ "warmup_s": 1.4776720680529252,
+ "qstore": "/home/justinshih/Warehouse/Qwen3-TTS/benchmarks/repro/cache/qstore_43d0697b7f27bec7.pt",
+ "qstore_sha256": "8b9426ac804d176caa178c3236f659b8a64aeec259e2c2dd01c1e47dd3769c37",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.11405293096322566,
+   "t200": 0.44271082303021103
+  },
+  {
+   "seed": 101,
+   "t200": 0.4426263999193907,
+   "t50": 0.11378153006080538
+  },
+  {
+   "seed": 102,
+   "t50": 0.11383914097677916,
+   "t200": 0.44278237700928
+  },
+  {
+   "seed": 103,
+   "t200": 0.44275649602059275,
+   "t50": 0.1138691030209884
+  },
+  {
+   "seed": 104,
+   "t50": 0.11380198993720114,
+   "t200": 0.4427168440306559
+  },
+  {
+   "seed": 105,
+   "t200": 0.4427498149452731,
+   "t50": 0.1138380509801209
+  },
+  {
+   "seed": 106,
+   "t50": 0.11386888299603015,
+   "t200": 0.4426940419944003
+  }
+ ],
+ "amortized_ms_per_frame": [
+  2.213554115151055,
+  2.2131319995969534,
+  2.2139118850464,
+  2.2137824801029637,
+  2.2135842201532796,
+  2.2137490747263655,
+  2.2134702099720016
+ ],
+ "marginal_ms_per_frame": [
+  2.1910526137799025,
+  2.1922991323905685,
+  2.1929549068833394,
+  2.192582619997362,
+  2.1927656939563653,
+  2.1927450931010144,
+  2.1921677266558013
+ ],
+ "fixed_overhead_ms": [
+  4.50030027423054,
+  4.166573441276952,
+  4.191395632612199,
+  4.239972021120295,
+  4.163705239382878,
+  4.200796325070172,
+  4.26049666324009
+ ],
+ "median": {
+  "amortized": 2.2135842201532796,
+  "marginal": 2.192582619997362,
+  "fixed": 4.200796325070172
+ },
+ "peak_GiB": 2.5589990615844727,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 18,
+  "sm": {
+   "mean": 2730.0,
+   "min": 2730.0,
+   "max": 2730.0
+  },
+  "mem": {
+   "mean": 10251.0,
+   "min": 10251.0,
+   "max": 10251.0
+  },
+  "temp": {
+   "mean": 52.111111111111114,
+   "min": 52.0,
+   "max": 53.0
+  },
+  "power": {
+   "mean": 203.70777777777778,
+   "min": 180.67,
+   "max": 205.58
+  },
+  "util": {
+   "mean": 98.33333333333333,
+   "min": 95.0,
+   "max": 100.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ }
+}

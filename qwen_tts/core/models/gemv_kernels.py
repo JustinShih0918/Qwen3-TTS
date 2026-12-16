@@ -166,9 +166,45 @@ if HAS_TRITON:
                                          dtype=tl.float32, is_pure=True, pack=1)
 
     @triton.jit
-    def _w4_dot2_tile(x32, j, g_ok, pair, s, BLOCK_N: tl.constexpr, NGB: tl.constexpr, HG: tl.constexpr):
-        """One [BLOCK_N, NGB, HG] W4 tile on the dot2 path: (scaled partial sums, scaled group x sums)."""
-        xp = tl.load(x32 + j, mask=g_ok[:, None], other=0)  # [NGB, HG] bf16 pairs (x[2j], x[2j+1])
+    def _ld_x(x_ptr, r_ptr, nw_ptr, idx, mask, rstd, NORM: tl.constexpr, HAS_R: tl.constexpr):
+        """fp32 GEMV input at idx: x, or (NORM) h = rmsnorm(x + r) * w_norm with the rounding points of
+        fast_kernels.add_rmsnorm / rmsnorm (s = bf16(x + r); h = bf16(bf16(s * rstd) * w))."""
+        x = tl.load(x_ptr + idx, mask=mask, other=0.0)
+        if NORM:
+            if HAS_R:
+                x = (x.to(tl.float32) + tl.load(r_ptr + idx, mask=mask, other=0.0).to(tl.float32)).to(tl.bfloat16)
+            h = (x.to(tl.float32) * rstd).to(tl.bfloat16).to(tl.float32)
+            h = h * tl.load(nw_ptr + idx, mask=mask, other=0.0).to(tl.float32)
+            return h.to(tl.bfloat16).to(tl.float32)
+        return x.to(tl.float32)
+
+    @triton.jit
+    def _ld_xpair(x_ptr, r_ptr, nw_ptr, j, mask, rstd, NORM: tl.constexpr, HAS_R: tl.constexpr):
+        """int32 holding the bf16 pair (x[2j], x[2j+1]) (or the fused-norm h pair) for v_dot2_f32_bf16."""
+        if NORM:
+            he = _ld_x(x_ptr, r_ptr, nw_ptr, 2 * j, mask, rstd, NORM, HAS_R).to(tl.bfloat16)
+            ho = _ld_x(x_ptr, r_ptr, nw_ptr, 2 * j + 1, mask, rstd, NORM, HAS_R).to(tl.bfloat16)
+            lo = he.to(tl.int16, bitcast=True).to(tl.int32) & 0xFFFF
+            hi = ho.to(tl.int16, bitcast=True).to(tl.int32) << 16
+            return lo | hi
+        return tl.load(x_ptr.to(tl.pointer_type(tl.int32)) + j, mask=mask, other=0)
+
+    @triton.jit
+    def _row_rstd(x_ptr, r_ptr, s_out, K, eps, write, HAS_R: tl.constexpr, KN: tl.constexpr):
+        """1 / sqrt(mean(s^2) + eps) for one row, s = bf16(x + r) (or x); stores s where ``write``."""
+        kk = tl.arange(0, KN)
+        km = kk < K
+        x = tl.load(x_ptr + kk, mask=km, other=0.0)
+        if HAS_R:
+            x = (x.to(tl.float32) + tl.load(r_ptr + kk, mask=km, other=0.0).to(tl.float32)).to(tl.bfloat16)
+            tl.store(s_out + kk, x, mask=km & write)
+        xf = x.to(tl.float32)
+        return 1.0 / tl.sqrt(tl.sum(xf * xf, axis=0) / K + eps)
+
+    @triton.jit
+    def _w4_dot2_tile(xp, g_ok, pair, s, BLOCK_N: tl.constexpr, NGB: tl.constexpr, HG: tl.constexpr):
+        """One [BLOCK_N, NGB, HG] W4 tile on the dot2 path: (scaled partial sums, scaled group x sums).
+        xp: [NGB, HG] int32 bf16 pairs (x[2j], x[2j+1])."""
         ones = tl.full([NGB, HG], 0x3F803F80, tl.int32)    # bf16 (1, 1)
         xs = tl.sum(_dot2_bf16(ones, xp, tl.zeros([NGB, HG], tl.float32)), axis=1)  # group sums of x
         t = _dot2_bf16(pair, tl.broadcast_to(xp[None, :, :], [BLOCK_N, NGB, HG]),
@@ -176,11 +212,15 @@ if HAS_TRITON:
         return t * s[:, :, None], s * xs[None, :]
 
     @triton.jit
-    def _qdot(x_ptr, stride_x, q_ptr, s_ptr, n, n_ok, K, M: tl.constexpr,
+    def _qdot(x_ptr, stride_x, r_ptr, stride_r, nw_ptr, rstd0, rstd1, q_ptr, s_ptr, n, n_ok, K,
+              M: tl.constexpr, NORM: tl.constexpr, HAS_R: tl.constexpr,
               BITS: tl.constexpr, GROUP: tl.constexpr, DOT2: tl.constexpr, BLOCK_N: tl.constexpr,
               BLOCK_K: tl.constexpr):
         """fp32 [BLOCK_N] x2: dequantized rows n of the packed weight dotted with x row 0 and, when M == 2,
-        with x row 1 (one read of the weight for both; the second result is unused when M == 1)."""
+        with x row 1 (one read of the weight for both; the second result is unused when M == 1).
+        NORM: the input is h = rmsnorm(x (+ r)) * w_norm computed on the fly (see _ld_x)."""
+        xa = x_ptr + stride_x
+        ra = r_ptr + stride_r
         if BITS == 8:
             acc0 = tl.zeros([BLOCK_N, BLOCK_K], tl.float32)
             acc1 = tl.zeros([BLOCK_N, BLOCK_K], tl.float32)
@@ -189,10 +229,10 @@ if HAS_TRITON:
                 k_ok = k < K
                 w = tl.load(q_ptr + n[:, None] * K + k[None, :], mask=n_ok[:, None] & k_ok[None, :], other=0)
                 w = w.to(tl.float32)
-                x0 = tl.load(x_ptr + k, mask=k_ok, other=0.0).to(tl.float32)
+                x0 = _ld_x(x_ptr, r_ptr, nw_ptr, k, k_ok, rstd0, NORM, HAS_R)
                 acc0 += w * x0[None, :]
                 if M == 2:
-                    x1 = tl.load(x_ptr + stride_x + k, mask=k_ok, other=0.0).to(tl.float32)
+                    x1 = _ld_x(xa, ra, nw_ptr, k, k_ok, rstd1, NORM, HAS_R)
                     acc1 += w * x1[None, :]
             s = tl.load(s_ptr + n, mask=n_ok, other=0.0)
             return tl.sum(acc0, axis=1) * s, tl.sum(acc1, axis=1) * s
@@ -208,8 +248,6 @@ if HAS_TRITON:
             NG = K // GROUP
             gi = tl.arange(0, NGB)
             jj = tl.arange(0, HG)
-            x0 = x_ptr.to(tl.pointer_type(tl.int32))
-            x1 = (x_ptr + stride_x).to(tl.pointer_type(tl.int32))
             acc0 = tl.zeros([BLOCK_N, NGB, HG], tl.float32)
             acc1 = tl.zeros([BLOCK_N, NGB, HG], tl.float32)
             off0 = tl.zeros([BLOCK_N, NGB], tl.float32)
@@ -222,11 +260,13 @@ if HAS_TRITON:
                 p = tl.load(q_ptr + n[:, None, None] * KP + j[None, :, :], mask=m, other=0x88).to(tl.int32)
                 pair = (p & 0xF) | ((p & 0xF0) << 12) | 0x43004300
                 s = tl.load(s_ptr + n[:, None] * NG + grp[None, :], mask=n_ok[:, None] & g_ok[None, :], other=0.0)
-                a, o = _w4_dot2_tile(x0, j, g_ok, pair, s, BLOCK_N, NGB, HG)
+                xp = _ld_xpair(x_ptr, r_ptr, nw_ptr, j, g_ok[:, None], rstd0, NORM, HAS_R)
+                a, o = _w4_dot2_tile(xp, g_ok, pair, s, BLOCK_N, NGB, HG)
                 acc0 += a
                 off0 += o
                 if M == 2:
-                    a, o = _w4_dot2_tile(x1, j, g_ok, pair, s, BLOCK_N, NGB, HG)
+                    xp = _ld_xpair(xa, ra, nw_ptr, j, g_ok[:, None], rstd1, NORM, HAS_R)
+                    a, o = _w4_dot2_tile(xp, g_ok, pair, s, BLOCK_N, NGB, HG)
                     acc1 += a
                     off1 += o
             y0 = tl.sum(tl.sum(acc0, axis=2), axis=1) - 136.0 * tl.sum(off0, axis=1)
@@ -253,24 +293,41 @@ if HAS_TRITON:
                 hi = ((p >> 4) - 8).to(tl.float32)
                 s = tl.load(s_ptr + n[:, None] * NG + grp[None, :], mask=n_ok[:, None] & g_ok[None, :], other=0.0)
                 s = s[:, :, None]
-                xe = tl.load(x_ptr + 2 * j, mask=g_ok[:, None], other=0.0).to(tl.float32)
-                xo = tl.load(x_ptr + 2 * j + 1, mask=g_ok[:, None], other=0.0).to(tl.float32)
+                xe = _ld_x(x_ptr, r_ptr, nw_ptr, 2 * j, g_ok[:, None], rstd0, NORM, HAS_R)
+                xo = _ld_x(x_ptr, r_ptr, nw_ptr, 2 * j + 1, g_ok[:, None], rstd0, NORM, HAS_R)
                 acc0 += (lo * xe[None, :, :] + hi * xo[None, :, :]) * s
                 if M == 2:
-                    xe1 = tl.load(x_ptr + stride_x + 2 * j, mask=g_ok[:, None], other=0.0).to(tl.float32)
-                    xo1 = tl.load(x_ptr + stride_x + 2 * j + 1, mask=g_ok[:, None], other=0.0).to(tl.float32)
+                    xe1 = _ld_x(xa, ra, nw_ptr, 2 * j, g_ok[:, None], rstd1, NORM, HAS_R)
+                    xo1 = _ld_x(xa, ra, nw_ptr, 2 * j + 1, g_ok[:, None], rstd1, NORM, HAS_R)
                     acc1 += (lo * xe1[None, :, :] + hi * xo1[None, :, :]) * s
             return tl.sum(tl.sum(acc0, axis=2), axis=1), tl.sum(tl.sum(acc1, axis=2), axis=1)
 
-    @_autotune(configs=_qgemv_configs(), key=["N", "K", "M", "BITS", "GROUP", "DOT2"])
     @triton.jit
-    def _qgemv_kernel(x_ptr, q_ptr, s_ptr, y_ptr, N, K, stride_x, stride_y, M: tl.constexpr,
+    def _norm_prologue(x_ptr, stride_x, r_ptr, stride_r, so_ptr, stride_so, K, eps, pid, M: tl.constexpr,
+                       NORM: tl.constexpr, HAS_R: tl.constexpr, KN: tl.constexpr):
+        """Per-row rstd for the fused add + RMSNorm input (program 0 also writes the residual s = x + r)."""
+        rstd0 = 1.0
+        rstd1 = 1.0
+        if NORM:
+            rstd0 = _row_rstd(x_ptr, r_ptr, so_ptr, K, eps, pid == 0, HAS_R, KN)
+            if M == 2:
+                rstd1 = _row_rstd(x_ptr + stride_x, r_ptr + stride_r, so_ptr + stride_so, K, eps, pid == 0,
+                                  HAS_R, KN)
+        return rstd0, rstd1
+
+    @_autotune(configs=_qgemv_configs(), key=["N", "K", "M", "NORM", "HAS_R", "BITS", "GROUP", "DOT2"])
+    @triton.jit
+    def _qgemv_kernel(x_ptr, q_ptr, s_ptr, y_ptr, N, K, stride_x, stride_y, r_ptr, stride_r, nw_ptr, so_ptr,
+                      stride_so, eps, M: tl.constexpr, NORM: tl.constexpr, HAS_R: tl.constexpr, KN: tl.constexpr,
                       BITS: tl.constexpr, GROUP: tl.constexpr, DOT2: tl.constexpr, BLOCK_N: tl.constexpr,
                       BLOCK_K: tl.constexpr):
         pid = tl.program_id(0)
         n = pid * BLOCK_N + tl.arange(0, BLOCK_N)
         n_ok = n < N
-        y0, y1 = _qdot(x_ptr, stride_x, q_ptr, s_ptr, n, n_ok, K, M, BITS, GROUP, DOT2, BLOCK_N, BLOCK_K)
+        rstd0, rstd1 = _norm_prologue(x_ptr, stride_x, r_ptr, stride_r, so_ptr, stride_so, K, eps, pid,
+                                      M, NORM, HAS_R, KN)
+        y0, y1 = _qdot(x_ptr, stride_x, r_ptr, stride_r, nw_ptr, rstd0, rstd1, q_ptr, s_ptr, n, n_ok, K,
+                       M, NORM, HAS_R, BITS, GROUP, DOT2, BLOCK_N, BLOCK_K)
         tl.store(y_ptr + n, y0.to(y_ptr.dtype.element_ty), mask=n_ok)
         if M == 2:
             tl.store(y_ptr + stride_y + n, y1.to(y_ptr.dtype.element_ty), mask=n_ok)
@@ -283,18 +340,23 @@ if HAS_TRITON:
         sg = (g / (1.0 + tl.exp(-g))).to(dt).to(tl.float32)
         return (sg * u).to(dt)
 
-    @_autotune(configs=_qgemv_act_configs(), key=["I", "K", "M", "BITS", "GROUP", "DOT2"])
+    @_autotune(configs=_qgemv_act_configs(), key=["I", "K", "M", "NORM", "HAS_R", "BITS", "GROUP", "DOT2"])
     @triton.jit
-    def _qgemv_silu_mul_kernel(x_ptr, q_ptr, s_ptr, y_ptr, I, K, stride_x, stride_y, M: tl.constexpr,
-                               BITS: tl.constexpr, GROUP: tl.constexpr, DOT2: tl.constexpr,
+    def _qgemv_silu_mul_kernel(x_ptr, q_ptr, s_ptr, y_ptr, I, K, stride_x, stride_y, r_ptr, stride_r, nw_ptr,
+                               so_ptr, stride_so, eps, M: tl.constexpr, NORM: tl.constexpr, HAS_R: tl.constexpr,
+                               KN: tl.constexpr, BITS: tl.constexpr, GROUP: tl.constexpr, DOT2: tl.constexpr,
                                BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
         """Quantized [gate; up] ([2I, K]) version of _gemv_silu_mul_kernel, same rounding points."""
         pid = tl.program_id(0)
         n = pid * BLOCK_N + tl.arange(0, BLOCK_N)
         n_ok = n < I
         dt = y_ptr.dtype.element_ty
-        g0, g1 = _qdot(x_ptr, stride_x, q_ptr, s_ptr, n, n_ok, K, M, BITS, GROUP, DOT2, BLOCK_N, BLOCK_K)
-        u0, u1 = _qdot(x_ptr, stride_x, q_ptr, s_ptr, n + I, n_ok, K, M, BITS, GROUP, DOT2, BLOCK_N, BLOCK_K)
+        rstd0, rstd1 = _norm_prologue(x_ptr, stride_x, r_ptr, stride_r, so_ptr, stride_so, K, eps, pid,
+                                      M, NORM, HAS_R, KN)
+        g0, g1 = _qdot(x_ptr, stride_x, r_ptr, stride_r, nw_ptr, rstd0, rstd1, q_ptr, s_ptr, n, n_ok, K,
+                       M, NORM, HAS_R, BITS, GROUP, DOT2, BLOCK_N, BLOCK_K)
+        u0, u1 = _qdot(x_ptr, stride_x, r_ptr, stride_r, nw_ptr, rstd0, rstd1, q_ptr, s_ptr, n + I, n_ok, K,
+                       M, NORM, HAS_R, BITS, GROUP, DOT2, BLOCK_N, BLOCK_K)
         tl.store(y_ptr + n, _silu_mul_round(g0, u0, dt), mask=n_ok)
         if M == 2:
             tl.store(y_ptr + stride_y + n, _silu_mul_round(g1, u1, dt), mask=n_ok)
@@ -366,12 +428,20 @@ def _x_row(x, K):
 TWO_ROW = os.environ.get("QWEN_TTS_QGEMV_2ROW", "1") != "0"
 
 
-def _qlaunch(kernel, x2, qw, y, n_out):
-    """Launch a packed kernel on the rows of x2 into y: one launch for both rows, or (TWO_ROW off) one per row."""
+def _qlaunch(kernel, x2, qw, y, n_out, r2=None, nw=None, s2=None, eps=0.0, norm=False):
+    """Launch a packed kernel on the rows of x2 into y: one launch for both rows, or (TWO_ROW off) one per row.
+    norm: the kernel computes its input as rmsnorm(x2 (+ r2)) * nw and writes the residual x2 + r2 to s2."""
     grid = lambda META: (triton.cdiv(n_out, META["BLOCK_N"]),)
-    parts = [(x2, y)] if (TWO_ROW or x2.shape[0] == 1) else [(x2[r : r + 1], y[r : r + 1]) for r in range(2)]
-    for xs, ys in parts:
-        kernel[grid](xs, qw.q, qw.scale, ys, n_out, qw.k, xs.stride(0), ys.stride(0), M=xs.shape[0],
+    M = x2.shape[0]
+    rows = [slice(0, M)] if (TWO_ROW or M == 1) else [slice(r, r + 1) for r in range(M)]
+    has_r = r2 is not None
+    for sl in rows:
+        xs, ys = x2[sl], y[sl]
+        rs = r2[sl] if has_r else xs
+        ss = s2[sl] if has_r else ys
+        kernel[grid](xs, qw.q, qw.scale, ys, n_out, qw.k, xs.stride(0), ys.stride(0), rs, rs.stride(0),
+                     nw if norm else xs, ss, ss.stride(0), eps, M=xs.shape[0], NORM=norm, HAS_R=norm and has_r,
+                     KN=triton.next_power_of_2(qw.k) if norm else 1,
                      BITS=qw.bits, GROUP=qw.group or 1, DOT2=_dot2_ok(xs))
     return y
 
@@ -390,6 +460,29 @@ def qgemv_silu_mul(x, qw: QWeight):
     assert 1 <= x2.shape[0] <= 2, x2.shape
     y = torch.empty(x2.shape[0], qw.rows // 2, device=x.device, dtype=x.dtype)
     return _qlaunch(_qgemv_silu_mul_kernel, x2, qw, y, qw.rows // 2)
+
+
+# QWEN_TTS_FUSE_NORM=0 keeps add + RMSNorm as its own kernel (ablation of the fused GEMV prologue)
+FUSE_NORM = os.environ.get("QWEN_TTS_FUSE_NORM", "1") != "0"
+
+
+def qgemv_norm(x, r, nw, eps, qw: QWeight, silu=False):
+    """One launch: y = W @ (rmsnorm(x + r) * nw) (r may be None), or silu(gate) * up of it when ``silu``.
+    Returns (y [rows, N or I], s) with s = x + r (bf16, the new residual; x itself when r is None).
+    Same rounding points as fast_kernels.add_rmsnorm / rmsnorm followed by the packed GEMV."""
+    x2 = _x_row(x, qw.k)
+    assert 1 <= x2.shape[0] <= 2 and nw.numel() == qw.k, (x2.shape, nw.shape)
+    r2 = _x_row(r, qw.k) if r is not None else None
+    s2 = torch.empty_like(x2) if r is not None else x2
+    n_out = qw.rows // 2 if silu else qw.rows
+    y = torch.empty(x2.shape[0], n_out, device=x.device, dtype=x.dtype)
+    _qlaunch(_qgemv_silu_mul_kernel if silu else _qgemv_kernel, x2, qw, y, n_out, r2, nw, s2, eps, norm=True)
+    return y, s2.view(x.shape)
+
+
+def norm_fusable(x, w):
+    """True when qgemv_norm handles x with weight w (packed weight registered, rows within max_rows)."""
+    return FUSE_NORM and x.dtype == torch.bfloat16 and quant_applies(x, w)
 
 
 def quant_applies(x, w):

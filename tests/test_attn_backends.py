@@ -114,3 +114,40 @@ def test_k_v_with_different_strides(backend):
     out = _fn(backend)(q, kc, vc, k, v, sl)
     assert torch.equal(kc, kc_ref) and torch.equal(vc, vc_ref)
     assert (out.float() - ref).abs().max().item() < 2e-2
+
+
+@pytest.mark.skipif(not (K.HAS_TRITON and getattr(A, "attn_with_kvcache_triton", None) is not None),
+                    reason="needs triton")
+@pytest.mark.parametrize("B,S,L,seqlens", [(1, 1, 64, [0]), (1, 1, 2304, [1500]), (1, 2, 32, [0]),
+                                           (1, 1, 32, [7]), (2, 1, 512, [3, 300])])
+def test_fused_qk_norm_rope_matches_two_kernels(B, S, L, seqlens):
+    """qk_norm=... (q/k RMSNorm + RoPE inside the decode kernel) == fast_kernels.qk_norm_rope, then the kernel."""
+    import math
+
+    torch.manual_seed(1)
+    q, k, v, kc, vc, sl = _case(B, S, L, seqlens)
+    qkv = torch.cat([q.flatten(2), k.flatten(2), v.flatten(2)], dim=-1)  # raw [B, S, (NH + 2 NKV) * HD]
+    qn = (1 + 0.1 * torch.randn(HD, device=dev)).to(dt)
+    kn = (1 + 0.1 * torch.randn(HD, device=dev)).to(dt)
+    inv = 1.0 / (1000000 ** (torch.arange(0, HD, 2, device=dev, dtype=torch.float32) / HD))
+    pos_all = torch.arange(L + S, device=dev, dtype=torch.float32)
+    emb = torch.cat([pos_all[:, None] * inv[None], pos_all[:, None] * inv[None]], dim=-1)
+    cos_t, sin_t, eps = emb.cos().to(dt), emb.sin().to(dt), 1e-6
+    positions = sl.long().view(B, 1) + torch.arange(S, device=dev).view(1, S)
+
+    def views(buf):
+        qq, kk, vv = buf.split([NH * HD, NKV * HD, NKV * HD], dim=-1)
+        return qq.view(B, S, NH, HD), kk.view(B, S, NKV, HD), vv.view(B, S, NKV, HD)
+
+    # reference: in-place q/k norm + rope on a copy of qkv, then the unfused kernel
+    ref_buf, kc_ref, vc_ref = qkv.clone(), kc.clone(), vc.clone()
+    rq, rk, rv = views(ref_buf)
+    rq, rk = K.qk_norm_rope(rq, rk, qn, kn, cos_t[positions], sin_t[positions], eps)
+    o_ref = A.attn_with_kvcache_triton(rq, kc_ref, vc_ref, rk, rv, sl)
+    # fused: raw qkv straight into the kernel
+    fq, fk, fv = views(qkv.clone())
+    o = A.attn_with_kvcache_triton(fq, kc, vc, fk, fv, sl, qk_norm=(qn, kn, cos_t, sin_t, eps))
+    torch.testing.assert_close(kc, kc_ref, atol=1.6e-2, rtol=1.6e-2)  # cached (normed, rotated) keys
+    torch.testing.assert_close(vc, vc_ref, atol=0, rtol=0)
+    torch.testing.assert_close(o, o_ref, atol=2e-2, rtol=2e-2)
+    assert math.isfinite(o.float().abs().max().item())

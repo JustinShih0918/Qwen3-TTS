@@ -140,3 +140,33 @@ def test_w4_paths(monkeypatch, dot2, rows):
             gu = (x.float() @ deq.T).to(torch.bfloat16).float()
             ref = F.silu(gu[:, : N // 2]).to(torch.bfloat16).float() * gu[:, N // 2 :]
             _close(GK.qgemv_silu_mul(x, qw), ref)
+
+
+@pytest.mark.parametrize("silu", [False, True])
+@pytest.mark.parametrize("has_r", [True, False])
+@pytest.mark.parametrize("rows", [1, 2])
+@pytest.mark.parametrize("bits,dot2", [(8, False), (4, True), (4, False)])
+def test_qgemv_norm_matches_separate_kernels(monkeypatch, bits, dot2, rows, has_r, silu):
+    """Fused add + RMSNorm prologue == fast_kernels.add_rmsnorm / rmsnorm followed by the packed GEMV."""
+    from qwen_tts.core.models import fast_kernels as FK
+
+    if dot2 and not GK._dot2_arch(torch.cuda.current_device()):
+        pytest.skip("no v_dot2_f32_bf16 on this GPU")
+    monkeypatch.setattr(GK, "_dot2_ok", lambda x: dot2)
+    K, eps = 1024, 1e-6
+    N = 6144 if silu else 4096
+    w, qw = _qw(N, K, bits, max_rows=2)
+    torch.manual_seed(3)
+    x = torch.randn(1, rows, K, device=DEV).to(torch.bfloat16)
+    r = torch.randn(1, rows, K, device=DEV).to(torch.bfloat16) if has_r else None
+    nw = (1 + 0.1 * torch.randn(K, device=DEV)).to(torch.bfloat16)
+    y, s = GK.qgemv_norm(x, r, nw, eps, qw, silu=silu)
+    if has_r:
+        s_ref, h = FK.add_rmsnorm(x, r, nw, eps)
+        assert torch.equal(s, s_ref)  # the residual is bit-exact
+    else:
+        s_ref, h = x, FK.rmsnorm(x, nw, eps)
+        assert s.data_ptr() == x.data_ptr()
+    y_ref = (GK.qgemv_silu_mul if silu else GK.qgemv)(h, qw)
+    assert y.shape == y_ref.shape
+    _close(y, y_ref.float())

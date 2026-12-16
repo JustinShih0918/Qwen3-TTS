@@ -93,12 +93,38 @@ _MAX_DECODE_ROWS = 64
 if HAS_TRITON:
 
     @triton.jit
+    def _ld_norm_rope(ptr, rows_off, ok, d, w_ptr, cos_ptr, sin_ptr, pos, eps, NORM: tl.constexpr,
+                      HD: tl.constexpr):
+        """Rows of head vectors at ptr + rows_off[:, None] + d; with NORM, per-head RMSNorm (weight w) then
+        RoPE at position pos, with the rounding points of fast_kernels._qk_norm_rope_kernel:
+        n = bf16(bf16(x * rstd) * w); out = bf16(bf16(n * cos) + bf16(rotate_half(n) * sin))."""
+        x = tl.load(ptr + rows_off[:, None] + d[None, :], mask=ok[:, None], other=0.0)
+        if NORM:
+            HALF: tl.constexpr = HD // 2
+            dt = x.dtype
+            dp = (d + HALF) % HD                                   # partner index for rotate_half
+            xf = x.to(tl.float32)
+            xp = tl.load(ptr + rows_off[:, None] + dp[None, :], mask=ok[:, None], other=0.0).to(tl.float32)
+            rstd = 1.0 / tl.sqrt(tl.sum(xf * xf, axis=1) / HD + eps)
+            n = ((xf * rstd[:, None]).to(dt).to(tl.float32) * tl.load(w_ptr + d).to(tl.float32)[None, :])
+            n = n.to(dt).to(tl.float32)
+            npart = ((xp * rstd[:, None]).to(dt).to(tl.float32) * tl.load(w_ptr + dp).to(tl.float32)[None, :])
+            npart = npart.to(dt).to(tl.float32)
+            c = tl.load(cos_ptr + pos[:, None] * HD + d[None, :], mask=ok[:, None], other=0.0).to(tl.float32)
+            sn = tl.load(sin_ptr + pos[:, None] * HD + d[None, :], mask=ok[:, None], other=0.0).to(tl.float32)
+            sign = tl.where(d < HALF, -1.0, 1.0)
+            out = (n * c).to(dt).to(tl.float32) + (sign[None, :] * npart * sn).to(dt).to(tl.float32)
+            x = out.to(dt)
+        return x
+
+    @triton.jit
     def _decode_attn_kernel(q_ptr, kc_ptr, vc_ptr, kn_ptr, vn_ptr, seqlens_ptr, o_ptr, mbuf, lbuf, obuf,
                             s_qb, s_qs, s_qh, s_cb, s_ch, s_cn, s_ob, s_os, s_oh,
                             s_kb, s_ks, s_kh, s_vb, s_vs, s_vh,
-                            S, NKV, sm_scale_log2,
+                            S, NKV, sm_scale_log2, qw_ptr, kw_ptr, cos_ptr, sin_ptr, eps,
                             G: tl.constexpr, HD: tl.constexpr, BLOCK_M: tl.constexpr,
-                            BLOCK_N: tl.constexpr, NSPLIT: tl.constexpr, SB: tl.constexpr):
+                            BLOCK_N: tl.constexpr, NSPLIT: tl.constexpr, SB: tl.constexpr,
+                            QKNORM: tl.constexpr):
         """One program = (sequence b, kv head h, key split sp). Online softmax over this split's
         keys for all G*S query rows that read kv head h. NSPLIT == 1 writes the output directly;
         otherwise it writes (max, sum, unnormalized acc) partials for _combine_kernel.
@@ -118,8 +144,10 @@ if HAS_TRITON:
         i = r % S
         row_ok = r < G * S
         d = tl.arange(0, HD)
-        q = tl.load(q_ptr + b * s_qb + i[:, None] * s_qs + (h * G + gi)[:, None] * s_qh + d[None, :],
-                    mask=row_ok[:, None], other=0.0)
+        # QKNORM: q / new k arrive raw from the qkv GEMV; q/k RMSNorm + RoPE run here (position = seqlen + row),
+        # replacing the separate qk_norm_rope kernel and the cos/sin gathers
+        q = _ld_norm_rope(q_ptr, b * s_qb + i * s_qs + (h * G + gi) * s_qh, row_ok, d, qw_ptr, cos_ptr, sin_ptr,
+                          seqlen + i, eps, QKNORM, HD)
         # this split's key range [start, end), BLOCK_N-aligned; trailing splits may be empty
         chunk = tl.cdiv(tl.cdiv(n_valid, NSPLIT), BLOCK_N) * BLOCK_N
         start = sp * chunk
@@ -148,7 +176,8 @@ if HAS_TRITON:
             si = tl.arange(0, SB)
             pos = seqlen + si
             ok = (si < S) & (pos >= start) & (pos < end)
-            kn = tl.load(kn_ptr + b * s_kb + si[:, None] * s_ks + h * s_kh + d[None, :], mask=ok[:, None], other=0.0)
+            kn = _ld_norm_rope(kn_ptr, b * s_kb + si * s_ks + h * s_kh, ok, d, kw_ptr, cos_ptr, sin_ptr, pos, eps,
+                               QKNORM, HD)
             vn = tl.load(vn_ptr + b * s_vb + si[:, None] * s_vs + h * s_vh + d[None, :], mask=ok[:, None], other=0.0)
             s = tl.dot(q, tl.trans(kn)) * sm_scale_log2
             s = tl.where(ok[None, :] & (si[None, :] <= i[:, None]), s, float("-inf"))
@@ -161,7 +190,8 @@ if HAS_TRITON:
         if sp == 0:
             si = tl.arange(0, SB)
             ok = si < S
-            kn = tl.load(kn_ptr + b * s_kb + si[:, None] * s_ks + h * s_kh + d[None, :], mask=ok[:, None], other=0.0)
+            kn = _ld_norm_rope(kn_ptr, b * s_kb + si * s_ks + h * s_kh, ok, d, kw_ptr, cos_ptr, sin_ptr, seqlen + si,
+                               eps, QKNORM, HD)
             vn = tl.load(vn_ptr + b * s_vb + si[:, None] * s_vs + h * s_vh + d[None, :], mask=ok[:, None], other=0.0)
             dst = b * s_cb + h * s_ch + (seqlen + si)[:, None] * s_cn + d[None, :]
             tl.store(kc_ptr + dst, kn, mask=ok[:, None])
@@ -214,12 +244,21 @@ if HAS_TRITON:
         # depends only on the static capacity L, so a captured graph stays valid as the cache fills
         return 1 if L <= 128 else min(16, triton.cdiv(L, 256))
 
-    def attn_with_kvcache_triton(q, k_cache, v_cache, k, v, cache_seqlens):
-        """Same contract as attn_with_kvcache_sdpa, but reads only the valid part of each cache."""
+    def decode_fusable(q, k):
+        """attn_with_kvcache_triton runs its own kernel (not the sdpa fallback) for these shapes."""
+        return (q.shape[2] // k.shape[2]) * q.shape[1] <= _MAX_DECODE_ROWS
+
+    def attn_with_kvcache_triton(q, k_cache, v_cache, k, v, cache_seqlens, qk_norm=None):
+        """Same contract as attn_with_kvcache_sdpa, but reads only the valid part of each cache.
+
+        qk_norm = (q_norm_w, k_norm_w, cos_table, sin_table, eps): q and k are raw (un-normed, un-rotated) and the
+        kernel applies per-head RMSNorm + RoPE at position cache_seqlens[b] + i itself (decode only: the caller
+        guarantees positions == cache_seqlens + arange(S); requires decode_fusable)."""
         B, S, nh, hd = q.shape
         nkv, L = k_cache.shape[1], k_cache.shape[2]
         G = nh // nkv
         if G * S > _MAX_DECODE_ROWS:
+            assert qk_norm is None, "fused q/k norm needs the decode kernel (decode_fusable)"
             return attn_with_kvcache_sdpa(q, k_cache, v_cache, k, v, cache_seqlens)
         assert q.stride(-1) == 1 and k.stride(-1) == 1 and v.stride(-1) == 1
         assert k_cache.is_contiguous() and v_cache.is_contiguous()
@@ -233,14 +272,16 @@ if HAS_TRITON:
         else:
             mbuf = lbuf = obuf = o  # unused
         sm_scale_log2 = (1.0 / hd**0.5) * 1.4426950408889634
+        qw, kw, cos_t, sin_t, eps = qk_norm if qk_norm is not None else (q, q, q, q, 0.0)
         _decode_attn_kernel[(B * nkv, nsplit)](
             q, k_cache, v_cache, k, v, cache_seqlens, o, mbuf, lbuf, obuf,
             q.stride(0), q.stride(1), q.stride(2),
             k_cache.stride(0), k_cache.stride(1), k_cache.stride(2),
             o.stride(0), o.stride(1), o.stride(2),
             k.stride(0), k.stride(1), k.stride(2), v.stride(0), v.stride(1), v.stride(2),
-            S, nkv, sm_scale_log2,
-            G=G, HD=hd, BLOCK_M=BLOCK_M, BLOCK_N=64, NSPLIT=nsplit, SB=max(16, triton.next_power_of_2(S)), num_warps=4,
+            S, nkv, sm_scale_log2, qw, kw, cos_t, sin_t, eps,
+            G=G, HD=hd, BLOCK_M=BLOCK_M, BLOCK_N=64, NSPLIT=nsplit, SB=max(16, triton.next_power_of_2(S)),
+            QKNORM=qk_norm is not None, num_warps=4,
         )
         if nsplit > 1:
             _combine_kernel[(B * nkv,)](
@@ -250,3 +291,4 @@ if HAS_TRITON:
         return o
 else:  # pragma: no cover
     attn_with_kvcache_triton = None
+    decode_fusable = None

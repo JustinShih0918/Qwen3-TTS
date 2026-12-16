@@ -29,6 +29,7 @@ suppress_tokens -> temperature -> top_k -> top_p -> sample.
 from __future__ import annotations
 
 import math
+import os
 import warnings
 from dataclasses import dataclass
 from typing import List, Optional
@@ -44,6 +45,9 @@ except Exception:  # pragma: no cover
 from . import attn_backends as A
 from . import fast_kernels as K
 from . import gemv_kernels as GK
+
+# QWEN_TTS_FUSE_QK=0 keeps q/k norm + RoPE as its own kernel before attention (ablation)
+FUSE_QK = os.environ.get("QWEN_TTS_FUSE_QK", "1") != "0"
 
 # Attention backend: "flash" (flash-attn, NVIDIA), "sdpa" (torch SDPA over the static cache) or
 # "triton" (our split-K decode kernel). Default: flash if installed, else triton, else sdpa.
@@ -185,6 +189,19 @@ class _Stack:
             return GK.gemv_silu_mul(h, w_gu).view(*h.shape[:-1], w_gu.shape[0] // 2)
         return self._silu_mul(self.linear(h, w_gu))
 
+    def _norm_linear(self, x, r, nw, w, silu=False):
+        """(s, y): s = x + r (x when r is None), y = linear(rmsnorm(s) * nw, w) (silu(gate) * up when
+        ``silu``). With packed weights the add + RMSNorm runs in the GEMV's prologue (one kernel instead of
+        two); otherwise it is the separate add_rmsnorm / rmsnorm kernel followed by the GEMV."""
+        if self.linear is GK.linear and self.use_triton and GK.norm_fusable(x, w):
+            y, s = GK.qgemv_norm(x, r, nw, self.eps, GK.quant_of(w), silu=silu)
+            return s, y.view(*x.shape[:-1], y.shape[-1])
+        if r is None:
+            s, h = x, self._rmsnorm(x, nw)
+        else:
+            s, h = self._add_rmsnorm(x, r, nw)
+        return s, (self._gate_up_act(h, w) if silu else self.linear(h, w))
+
     def _silu_mul(self, gu):
         if self.use_triton:
             return K.silu_mul(gu)
@@ -192,29 +209,40 @@ class _Stack:
         return F.silu(g) * u
 
     # forward ---------------------------------------------------------------------------------
-    def forward(self, x, k_caches, v_caches, cache_seqlens, positions):
+    def forward(self, x, k_caches, v_caches, cache_seqlens, positions, decode_pos=False):
         """x: [B, S, H] (bf16). positions: [B, S] long. Appends S new tokens to the caches at
         offset cache_seqlens (int32 [B]) and attends causally over cache[:seqlen+S].
-        Returns final-normed hidden [B, S, H]. Does NOT advance cache_seqlens."""
+        Returns final-normed hidden [B, S, H]. Does NOT advance cache_seqlens.
+
+        decode_pos: the caller guarantees positions == cache_seqlens + arange(S) (decode steps and the code
+        predictor), so the Triton attention kernel may apply q/k norm + RoPE itself (QWEN_TTS_FUSE_QK)."""
         B, S, _ = x.shape
         nh, nkv, hd = self.nh, self.nkv, self.hd
-        cos = self.cos[positions]  # [B, S, hd]
-        sin = self.sin[positions]
-        h = self._rmsnorm(x, self.layers[0].ln1)
+        cos = sin = None  # gathered only if some layer takes the unfused q/k norm path
+        r = None  # output of the previous block, added to the residual stream x in the next norm
         for i, L in enumerate(self.layers):
-            qkv = self.linear(h, L.w_qkv)
+            x, qkv = self._norm_linear(x, r, L.ln1, L.w_qkv)
             q, k, v = qkv.split([nh * hd, nkv * hd, nkv * hd], dim=-1)
             q = q.view(B, S, nh, hd)
             k = k.view(B, S, nkv, hd)
             v = v.view(B, S, nkv, hd)
-            q, k = self._qk_norm_rope(q, k, L.qn, L.kn, cos, sin)
-            o = self._attention(q, k_caches[i], v_caches[i], k, v, cache_seqlens)
+            if decode_pos and self._fuse_qk(q, k):
+                o = A.attn_with_kvcache_triton(q, k_caches[i], v_caches[i], k, v, cache_seqlens,
+                                               qk_norm=(L.qn, L.kn, self.cos, self.sin, self.eps))
+            else:
+                if cos is None:
+                    cos, sin = self.cos[positions], self.sin[positions]  # [B, S, hd]
+                q, k = self._qk_norm_rope(q, k, L.qn, L.kn, cos, sin)
+                o = self._attention(q, k_caches[i], v_caches[i], k, v, cache_seqlens)
             o = self.linear(o.view(B, S, nh * hd), L.w_o)
-            x, h = self._add_rmsnorm(x, o, L.ln2)
-            o = self.linear(self._gate_up_act(h, L.w_gu), L.w_down)
-            nxt = self.layers[i + 1].ln1 if i + 1 < len(self.layers) else self.final_norm
-            x, h = self._add_rmsnorm(x, o, nxt)
+            x, a = self._norm_linear(x, o, L.ln2, L.w_gu, silu=True)
+            r = self.linear(a, L.w_down)
+        x, h = self._add_rmsnorm(x, r, self.final_norm)
         return h  # == final_norm(x)
+
+    def _fuse_qk(self, q, k):
+        return (FUSE_QK and self.attn == "triton" and self.use_triton and A.decode_fusable is not None
+                and A.decode_fusable(q, k))
 
     def _attention(self, q, k_cache, v_cache, k, v, cache_seqlens):
         if self.attn == "flash":
@@ -359,9 +387,9 @@ class FastTalkerGenerator:
         seqlens = self._cp_seqlens
         for j in range(self.G - 1):
             if j == 0:
-                h = st.forward(x, cp_k, cp_v, seqlens[0], self._cp_pos_prefill)
+                h = st.forward(x, cp_k, cp_v, seqlens[0], self._cp_pos_prefill, decode_pos=True)
             else:
-                h = st.forward(x, cp_k, cp_v, seqlens[j + 1], self._cp_pos[j + 1])
+                h = st.forward(x, cp_k, cp_v, seqlens[j + 1], self._cp_pos[j + 1], decode_pos=True)
             logits = self.linear(h[:, -1], self.cp_heads[j])
             c = self._sample(logits, cfg.sub_do_sample, cfg.sub_temperature, cfg.sub_top_k, cfg.sub_top_p, j)
             if self.debug_force is not None:
@@ -417,7 +445,7 @@ class FastTalkerGenerator:
         idx = torch.clamp(st["step"], max=st["trailing"].shape[1] - 1)
         x = emb + st["trailing"].index_select(1, idx)
         pos = st["seqlens"].long().unsqueeze(1)
-        h = self.talker_stack.forward(x, st["t_k"], st["t_v"], st["seqlens"], pos)
+        h = self.talker_stack.forward(x, st["t_k"], st["t_v"], st["seqlens"], pos, decode_pos=True)
         st["seqlens"] += 1
         st["step"] += 1
         logits = self.linear(h[:, -1], self.codec_head).float()

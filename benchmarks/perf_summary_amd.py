@@ -26,6 +26,72 @@ def medium(path):
     return json.load(open(path))["medium"] if os.path.exists(path) else None
 
 
+def kernel_work_section():
+    """Per-frame kernel work, 2026-12-16: per-call GPU times (microbench_fused_kernels, sweep_attn_config) and the
+    e2e runs of each variant (kernelwork_<quant>_<variant>_bs1_repN_rx9070_20261216_1714.json, 3 interleaved runs)."""
+    import statistics
+
+    mb_p = os.path.join(AMD, "microbench_fused_kernels_rx9070_20261216.json")
+    sw_p = os.path.join(AMD, "sweep_attn_config_rx9070_20261216.json")
+    if not (os.path.exists(mb_p) and os.path.exists(sw_p)):
+        return []
+    mb, sw = json.load(open(mb_p)), json.load(open(sw_p))
+
+    def cfg_us(shape, bn, nw, ns):
+        return next(r["us"] for r in sw[shape]["all"] if (r["BLOCK_N"], r["num_warps"], r["nsplit"]) == (bn, nw, ns)
+                    and "us" in r)
+
+    sep = lambda k: mb[f"gemv_{k}_sep_us"]  # noqa: E731
+    fus = lambda k: mb[f"gemv_{k}_fused_us"]  # noqa: E731
+    cp_new, cp_old = cfg_us("cp_S1_L17_sl5", 16, 8, 1), sw["cp_S1_L17_sl5"]["default"]["us"]
+    t3_new, t3_old = cfg_us("talker_S1_L2304_sl300", 32, 2, 16), sw["talker_S1_L2304_sl300"]["default"]["us"]
+    t15_new, t15_old = cfg_us("talker_S1_L2304_sl1500", 32, 2, 16), sw["talker_S1_L2304_sl1500"]["default"]["us"]
+    qk_cost = mb["attn_cp_S1_L17_sl5_fused_us"] - mb["attn_cp_S1_L17_sl5_attn_only_us"]
+    qk_sep = mb["attn_cp_S1_L17_sl5_unfused_nogather_us"] - mb["attn_cp_S1_L17_sl5_attn_only_us"]
+    L = ["", "## Per-frame kernel work on RX 9070 (bs=1, 2026-12-16)", "",
+         "Per-call GPU time under graph replay (`benchmarks/microbench_fused_kernels.py`, "
+         "`benchmarks/sweep_attn_config.py`). An empty graph node costs "
+         f"{mb['empty_triton_node_us']:.1f}-{mb['aten_add1_node_us']:.1f} us, so removing a kernel only pays off when "
+         "the work it moves is not slower.", "",
+         "| change | us per call | kept? | switch |", "|---|---|---|---|",
+         f"| add + RMSNorm in the prologue of plain W4 dot2 GEMVs | {sep('W4_qkv_N4096'):.1f} -> "
+         f"{fus('W4_qkv_N4096'):.1f} | yes (default) | `QWEN_TTS_FUSE_NORM=auto` |",
+         f"| add + RMSNorm in every packed GEMV prologue | W8 qkv {sep('W8_qkv_N4096'):.1f} -> "
+         f"{fus('W8_qkv_N4096'):.1f}, W8 gate_up {sep('W8_gateup_silu_N6144'):.1f} -> "
+         f"{fus('W8_gateup_silu_N6144'):.1f} | no | `QWEN_TTS_FUSE_NORM=all` |",
+         f"| q/k RMSNorm + RoPE inside decode attention (code predictor) | +{qk_cost:.1f} in attention vs "
+         f"{qk_sep:.1f} as its own kernel | no | `QWEN_TTS_FUSE_QK=1` |",
+         "| code-predictor RoPE rows gathered once per generation | -30 gather kernels per frame | yes | "
+         "`QWEN_TTS_CP_ROPE_CACHE=0` turns it off |",
+         f"| attention launch config by cache capacity | code predictor {cp_old:.1f} -> {cp_new:.1f}; talker "
+         f"{t3_old:.1f} -> {t3_new:.1f} (300 keys), {t15_old:.1f} -> {t15_new:.1f} (1500 keys) | yes | "
+         "`QWEN_TTS_ATTN_TUNED=0` turns it off |", "",
+         "The q/k norm inside attention is slower because the kernel runs only B x 8 programs, each doing the q norm, "
+         "the new-key norm and the cache write as serial chains of dependent loads, and that variant needs 256 VGPRs "
+         "with spills. Kernels per frame (default quant): 951 -> 846."]
+    names = {"T8r_nofusion": "default quant, original path",
+             "T8r_normfold-w4+roperows": "default quant, W4 norm fold + CP RoPE rows",
+             "T8r_normfold-w4+roperows+attncfg": "default quant, + attention config",
+             "T4qad_nofusion": "speed quant (Talker W4 QAD), original path",
+             "T4qad_normfold-w4+roperows+attncfg": "speed quant, all three",
+             "bf16_nofusion": "BF16, original path", "bf16_roperows+attncfg": "BF16, CP RoPE rows + attention config"}
+    rows = []
+    for tag, name in names.items():
+        ps = sorted(glob.glob(os.path.join(AMD, f"kernelwork_{tag}_bs1_rep*_rx9070_20261216_1714.json")))
+        if not ps:
+            return L
+        ds = [json.load(open(p)) for p in ps]
+        med = [statistics.median(d[c]["talker_ms_per_step"] for d in ds) for c in ("short", "medium", "long")]
+        rows.append(f"| {name} | {len(ds)} | {med[0]:.2f} | {med[1]:.2f} | {med[2]:.2f} |")
+    L += ["", "End-to-end, talker ms/frame, median of interleaved runs (5 iterations each), idle GPU:", "",
+          "| config | runs | short | medium | long |", "|---|---|---|---|---|"] + rows
+    L += ["", "The default-quant medium clip did not gain from the attention config in this run, while short and long "
+          "did. Files: `kernelwork_<quant>_<variant>_*.json`, variants nofusion, normfold-all, qknorm-in-attn, "
+          "normfold-w4, roperows, attncfg. Teacher-forced TV is unchanged by every variant "
+          "(`teacher_forced_<variant>_rx9070_20261216.json`)."]
+    return L
+
+
 def main():
     from huggingface_hub import snapshot_download
 
@@ -103,9 +169,13 @@ def main():
 
     # weight-only quantization (cp-opt's QAD codes, Triton W8/W4 GEMVs), idle GPU, 2026-12-15: every run of a
     # config (headline_<cfg>_bs1[_repN]_rx9070_20261215.json, 5 iterations each) -> median of the run medians
+    # the newest complete headline set wins (2026-12-16: after the per-frame kernel work)
     keys = ("hf", "fast", "fast_cp4qad+h8+T8r", "fast_cp4qad+h8+T4qad")
-    runs = {k: [json.load(open(p)) for p in sorted(glob.glob(os.path.join(AMD, f"headline_{k}_bs1_*rx9070_20261215.json")))]
-            for k in keys}
+    for hdate in ("20261216", "20261215"):
+        runs = {k: [json.load(open(p)) for p in
+                    sorted(glob.glob(os.path.join(AMD, f"headline_{k}_bs1_*rx9070_{hdate}.json")))] for k in keys}
+        if all(runs.values()):
+            break
     if all(runs.values()):
         import statistics
         names = {"hf": "original model (HF, sdpa)", "fast": "fast path, BF16",
@@ -117,7 +187,7 @@ def main():
             return statistics.median(v), min(v), max(v)
 
         base = ms("hf", "medium")[0]
-        L += ["", "## Weight-only quantization on RX 9070 (bs=1, idle GPU, 2026-12-15)", "",
+        L += ["", f"## Weight-only quantization on RX 9070 (bs=1, idle GPU, {hdate[:4]}-{hdate[4:6]}-{hdate[6:]})", "",
               "ms/frame = median over runs (each run: median of 5 iterations); [min, max] over runs.", "",
               "| config | runs | ms/frame medium | ms/frame long | vs original (medium) | RTF medium |",
               "|---|---|---|---|---|---|"]
@@ -130,6 +200,8 @@ def main():
               "results/rx9070/quality_quant_dot2_bs1_20261215/quality_report.txt; runaway rate (2 x 256 samples): "
               "results/rx9070/runaway_rate_bs1_quant_rx9070_20261215.json. "
               "Quantized GEMVs run at batch 1 only; batch > 1 reads the BF16 weights."]
+
+    L += kernel_work_section()
 
     batch = sorted(glob.glob(os.path.join(AMD, "batch_*_bs*_rx9070_*.json")))
     if batch:

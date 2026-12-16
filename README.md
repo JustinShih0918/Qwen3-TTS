@@ -148,9 +148,14 @@ python benchmarks/eval_quality.py generate --impls hf,hf-seedB,fast && python be
    - 結果（閒置 GPU，medium，4 次量測的中位數）：BF16 fast 9.47 → **預設（CP W4 QAD + heads W8 + Talker W8 RTN）5.82 ms**；速度選項（Talker 改 W4 QAD）5.56 ms。同一次量測原版是 114.9 ms，所以分別是 19.7× 和 20.7×。
    - Talker W8 用 RTN，不是 `cp-opt` 的 GPTQ：RTN 的 teacher-forced TV 已在 noise floor，GPTQ 需要的校準資料在 AMD 路徑上收不到。
    - 只在 batch 1 生效（和 `cp-opt` 一樣：Talker 1 列、CP 2 列）。batch > 1 讀 BF16 權重；`eval_quality.py` 遇到量化設定會要求 `--batch 1`，generator 在 batch > 1 時會警告一次。
+6. **減少每個 frame 的 kernel 工作**：batch 1 時每個 frame 約 950 個 kernel，所以先試了 kernel fusion。在 graph replay 下量每個 kernel 的時間（`benchmarks/microbench_fused_kernels.py`），一個空的 graph node 只要 1.5–2.6 µs，所以少一個 kernel 省不了多少，搬進去的工作如果變慢就會虧。
+   - 留下來的：add + RMSNorm 併進下一個 W4 dot2 GEMV 的 prologue（14.4 → 12.1 µs）。CP 每一輪的 RoPE 位置固定，所以 cos/sin 在建 state 時取一次，不再每輪 gather（每 frame 少 30 個 kernel）。
+   - 拿掉的：q/k RMSNorm + RoPE 併進 attention kernel 每次反而多 14–19 µs，因為整個 kernel 只有 8 個 program，q norm、新 key 的 norm 和寫回 cache 都是一串相依的 load，而且用到 256 個 VGPR 還會 spill。add + RMSNorm 併進 W8 GEMV 也比較慢（qkv 14.4 → 17.9 µs）。兩者都保留成開關（`QWEN_TTS_FUSE_QK=1`、`QWEN_TTS_FUSE_NORM=all`）。
+   - attention 原本只有一組 launch 設定（64-key block、4 warps），是照 Talker 的 2304 格 cache 調的，但 CP 每 frame 呼叫 75 次，cache 只有 17 格。依 cache 容量分開設定後（`benchmarks/sweep_attn_config.py`），CP 每次從 16.0 降到 7.3 µs，Talker 從 23.5 降到 18.5 µs（300 個 key）。設定只看靜態容量，所以 captured graph 不受影響（`QWEN_TTS_ATTN_TUNED=0` 可還原）。
+   - 結果（3 次交錯量測的中位數，medium / long）：預設量化 5.87 / 5.69 → 5.65 / 5.08 ms，Talker W4 QAD 5.57 / 5.34 → 4.94 / 4.72 ms，BF16 9.47 / 9.36 → 8.96 / 8.83 ms。預設量化的 medium 在這次量測沒有從 attention 設定得到好處，short 和 long 都有。teacher-forced TV 不變。
 
 **驗證**
-- 96 個單元測試全過：Triton kernel、attention backend（含 graph replay、ragged batch）、GEMV、量化 GEMV（W8／W4、1–2 列、dot2 與一般路徑）。
+- 133 個單元測試全過：Triton kernel、attention backend（含 graph replay、ragged batch、各組 launch 設定）、GEMV、量化 GEMV（W8／W4、1–2 列、dot2 與一般路徑、併進 norm 的版本）。
 - Teacher-forced logits 比對：所有 AMD 變體都在 noise floor（HF-eager vs HF-SDPA）以內，量級和 4090 相同。
 - 量化（batch 1）：teacher-forced CP TV 0.15（`cp-opt` 報告 0.158），Talker W8 RTN 在 noise floor；96 句品質對 BF16 fast 配對比較，預設設定的 WER／CER／SIM 信賴區間都包含 0；「停不下來」的比例（2 句 × 256 次，超過中位數 2 倍）BF16 7/512、預設 4/512、Talker W4 5/512，沒有變多。
 - 語音品質（96 句）：CER 和 SIM 無差異。WER 多出來的部分來自 1 句「停不下來」的樣本。針對那一句各取樣 256 次：超過中位數 2 倍的比例是原版 2/256、fast 3–4/256，無顯著差異。也就是說原版模型本身就有約 1% 的機率發生這種情況。

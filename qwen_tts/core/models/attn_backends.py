@@ -17,6 +17,8 @@ CUDA/HIP graph.
 """
 from __future__ import annotations
 
+import os
+
 import torch
 import torch.nn.functional as F
 
@@ -236,13 +238,26 @@ if HAS_TRITON:
                  out.to(o_ptr.dtype.element_ty), mask=(r < G * S)[:, None])
 
     def _num_splits(L):
-        import os
-
         env = os.environ.get("QWEN_TTS_ATTN_SPLITS")
         if env:
             return max(1, int(env))
         # depends only on the static capacity L, so a captured graph stays valid as the cache fills
-        return 1 if L <= 128 else min(16, triton.cdiv(L, 256))
+        if not TUNED:
+            return 1 if L <= 128 else min(16, triton.cdiv(L, 256))
+        return 1 if L <= 128 else min(16, triton.cdiv(L, 128))
+
+    # Launch config by static cache capacity (graph-safe). Swept on the RX 9070 under graph replay
+    # (benchmarks/sweep_attn_config.py): the code predictor's 17-slot cache runs best with small key blocks
+    # and 8 warps (CP pass 16.0 -> 7.3 us, first pass 11.1 -> 7.1 us), the talker's 2304-slot cache with 32-key
+    # blocks, 2 warps and 16 splits (23.5 -> 18.5 us at 300 keys, 32.3 -> 20.4 us at 1500). QWEN_TTS_ATTN_TUNED=0
+    # restores the earlier single config (BLOCK_N 64, 4 warps, cdiv(L, 256) splits).
+    TUNED = os.environ.get("QWEN_TTS_ATTN_TUNED", "1") != "0"
+
+    def _launch_cfg(L):
+        """(BLOCK_N, num_warps) for a cache of capacity L."""
+        if not TUNED:
+            return 64, 4
+        return (16, 8) if L <= 128 else (32, 2)
 
     def decode_fusable(q, k):
         """attn_with_kvcache_triton runs its own kernel (not the sdpa fallback) for these shapes."""
@@ -273,6 +288,7 @@ if HAS_TRITON:
             mbuf = lbuf = obuf = o  # unused
         sm_scale_log2 = (1.0 / hd**0.5) * 1.4426950408889634
         qw, kw, cos_t, sin_t, eps = qk_norm if qk_norm is not None else (q, q, q, q, 0.0)
+        block_n, warps = _launch_cfg(L)
         _decode_attn_kernel[(B * nkv, nsplit)](
             q, k_cache, v_cache, k, v, cache_seqlens, o, mbuf, lbuf, obuf,
             q.stride(0), q.stride(1), q.stride(2),
@@ -280,8 +296,8 @@ if HAS_TRITON:
             o.stride(0), o.stride(1), o.stride(2),
             k.stride(0), k.stride(1), k.stride(2), v.stride(0), v.stride(1), v.stride(2),
             S, nkv, sm_scale_log2, qw, kw, cos_t, sin_t, eps,
-            G=G, HD=hd, BLOCK_M=BLOCK_M, BLOCK_N=64, NSPLIT=nsplit, SB=max(16, triton.next_power_of_2(S)),
-            QKNORM=qk_norm is not None, num_warps=4,
+            G=G, HD=hd, BLOCK_M=BLOCK_M, BLOCK_N=block_n, NSPLIT=nsplit, SB=max(16, triton.next_power_of_2(S)),
+            QKNORM=qk_norm is not None, num_warps=warps,
         )
         if nsplit > 1:
             _combine_kernel[(B * nkv,)](

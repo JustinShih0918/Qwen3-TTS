@@ -1,0 +1,73 @@
+{
+ "empty_triton_node_us": 1.5048299729824066,
+ "aten_add1_node_us": 2.5932499766349792,
+ "attn_talker_S1_L2304_sl1500_unfused_us": 58.964247703552246,
+ "attn_talker_S1_L2304_sl1500_unfused_nogather_us": 50.39449214935303,
+ "attn_talker_S1_L2304_sl1500_attn_only_us": 43.85838031768799,
+ "attn_talker_S1_L2304_sl1500_fused_us": 58.05448055267334,
+ "attn_cp_S1_L17_sl5_unfused_us": 30.72387933731079,
+ "attn_cp_S1_L17_sl5_unfused_nogather_us": 18.218549489974976,
+ "attn_cp_S1_L17_sl5_attn_only_us": 14.793729782104492,
+ "attn_cp_S1_L17_sl5_fused_us": 33.488900661468506,
+ "attn_cp_S2_L17_sl0_unfused_us": 20.887720584869385,
+ "attn_cp_S2_L17_sl0_unfused_nogather_us": 15.714399814605713,
+ "attn_cp_S2_L17_sl0_attn_only_us": 12.468390464782715,
+ "attn_cp_S2_L17_sl0_fused_us": 33.181281089782715,
+ "attn_kernel_variants": [
+  {
+   "n_regs": 244,
+   "n_spills": 0,
+   "QKNORM": false,
+   "key": "one), ('constexpr', 2), ('constexpr', 128), ('constexpr', 16), ('constexpr', 64), ('constexpr', 9), ('constexpr', 16), ('constexpr', False)]{'num_warps': 4, 'debug': False, 'instrumentation_mode': ''}",
+   "shared": 36864
+  },
+  {
+   "n_regs": 256,
+   "n_spills": 7,
+   "QKNORM": false,
+   "key": "None), ('constexpr', 2), ('constexpr', 128), ('constexpr', 16), ('constexpr', 64), ('constexpr', 9), ('constexpr', 16), ('constexpr', True)]{'num_warps': 4, 'debug': False, 'instrumentation_mode': ''}",
+   "shared": 36864
+  },
+  {
+   "n_regs": 244,
+   "n_spills": 0,
+   "QKNORM": false,
+   "key": "one), ('constexpr', 2), ('constexpr', 128), ('constexpr', 16), ('constexpr', 64), ('constexpr', 1), ('constexpr', 16), ('constexpr', False)]{'num_warps': 4, 'debug': False, 'instrumentation_mode': ''}",
+   "shared": 36864
+  },
+  {
+   "n_regs": 256,
+   "n_spills": 8,
+   "QKNORM": false,
+   "key": "None), ('constexpr', 2), ('constexpr', 128), ('constexpr', 16), ('constexpr', 64), ('constexpr', 1), ('constexpr', 16), ('constexpr', True)]{'num_warps': 4, 'debug': False, 'instrumentation_mode': ''}",
+   "shared": 36864
+  },
+  {
+   "n_regs": 256,
+   "n_spills": 2,
+   "QKNORM": false,
+   "key": "one), ('constexpr', 2), ('constexpr', 128), ('constexpr', 16), ('constexpr', 64), ('constexpr', 1), ('constexpr', 16), ('constexpr', False)]{'num_warps': 4, 'debug': False, 'instrumentation_mode': ''}",
+   "shared": 36864
+  },
+  {
+   "n_regs": 256,
+   "n_spills": 11,
+   "QKNORM": false,
+   "key": "None), ('constexpr', 2), ('constexpr', 128), ('constexpr', 16), ('constexpr', 64), ('constexpr', 1), ('constexpr', 16), ('constexpr', True)]{'num_warps': 4, 'debug': False, 'instrumentation_mode': ''}",
+   "shared": 36864
+  }
+ ],
+ "gemv_W8_qkv_N4096_sep_us": 14.44422960281372,
+ "gemv_W8_qkv_N4096_gemv_only_us": 10.684260129928589,
+ "gemv_W8_qkv_N4096_fused_us": 17.876529693603516,
+ "addrmsnorm_only_us": 4.539099931716919,
+ "gemv_W8_gateup_silu_N6144_sep_us": 20.37672996520996,
+ "gemv_W8_gateup_silu_N6144_gemv_only_us": 16.592650413513184,
+ "gemv_W8_gateup_silu_N6144_fused_us": 26.623759269714355,
+ "gemv_W4_qkv_N4096_sep_us": 14.42736029624939,
+ "gemv_W4_qkv_N4096_gemv_only_us": 10.47395944595337,
+ "gemv_W4_qkv_N4096_fused_us": 12.062900066375732,
+ "gemv_W4_gateup_silu_N6144_sep_us": 17.12906002998352,
+ "gemv_W4_gateup_silu_N6144_gemv_only_us": 13.294819593429565,
+ "gemv_W4_gateup_silu_N6144_fused_us": 17.4168598651886
+}

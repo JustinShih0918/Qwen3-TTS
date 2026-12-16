@@ -1,0 +1,39 @@
+{
+  "short": {
+    "batch": 1,
+    "frames": 40.6,
+    "audio_sec": 3.248,
+    "talker_s": 0.33881117499549873,
+    "decode_s": 0.03896710700064432,
+    "total_s": 0.37777828199614305,
+    "talker_ms_per_step": 7.058566145739557,
+    "talker_frames_per_s": 141.67183240233356,
+    "rtf": 0.09837976093649559
+  },
+  "medium": {
+    "batch": 1,
+    "frames": 152,
+    "audio_sec": 12.16,
+    "talker_s": 0.9394513939914759,
+    "decode_s": 0.0912394330080133,
+    "total_s": 1.0843290310003795,
+    "talker_ms_per_step": 5.861900921062395,
+    "talker_frames_per_s": 170.59312558608767,
+    "rtf": 0.08976233700334267
+  },
+  "long": {
+    "batch": 1,
+    "frames": 311.2,
+    "audio_sec": 24.896,
+    "talker_s": 1.7995166550099384,
+    "decode_s": 0.16679937099979725,
+    "total_s": 1.9905365059967153,
+    "talker_ms_per_step": 5.676708690883086,
+    "talker_frames_per_s": 176.1584140482708,
+    "rtf": 0.07753612089943752
+  },
+  "_meta": {
+    "mode": "fast%cp4qad+h8+T8r",
+    "peak_mem_gib": 4.053158760070801
+  }
+}

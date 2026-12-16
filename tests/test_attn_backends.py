@@ -151,3 +151,19 @@ def test_fused_qk_norm_rope_matches_two_kernels(B, S, L, seqlens):
     torch.testing.assert_close(vc, vc_ref, atol=0, rtol=0)
     torch.testing.assert_close(o, o_ref, atol=2e-2, rtol=2e-2)
     assert math.isfinite(o.float().abs().max().item())
+
+
+@pytest.mark.skipif(not (K.HAS_TRITON and getattr(A, "attn_with_kvcache_triton", None) is not None),
+                    reason="needs triton")
+@pytest.mark.parametrize("B,S,L,seqlens", [(1, 2, 17, [0]), (1, 1, 17, [9]), (1, 1, 2304, [300]),
+                                           (1, 1, 2304, [2000]), (2, 1, 512, [3, 400])])
+def test_tuned_launch_config_matches_untuned(monkeypatch, B, S, L, seqlens):
+    """The per-capacity launch config (block size, warps, splits) gives the same output and cache as the old one."""
+    q, k, v, kc, vc, sl = _case(B, S, L, seqlens)
+    kc2, vc2 = kc.clone(), vc.clone()
+    monkeypatch.setattr(A, "TUNED", False)
+    ref = A.attn_with_kvcache_triton(q, kc, vc, k, v, sl)
+    monkeypatch.setattr(A, "TUNED", True)
+    out = A.attn_with_kvcache_triton(q, kc2, vc2, k, v, sl)
+    assert torch.equal(kc, kc2) and torch.equal(vc, vc2)
+    torch.testing.assert_close(out, ref, atol=1e-2, rtol=1e-2)

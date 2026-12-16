@@ -462,8 +462,11 @@ def qgemv_silu_mul(x, qw: QWeight):
     return _qlaunch(_qgemv_silu_mul_kernel, x2, qw, y, qw.rows // 2)
 
 
-# QWEN_TTS_FUSE_NORM=0 keeps add + RMSNorm as its own kernel (ablation of the fused GEMV prologue)
-FUSE_NORM = os.environ.get("QWEN_TTS_FUSE_NORM", "1") != "0"
+# Where add + RMSNorm runs in the next packed GEMV's prologue. QWEN_TTS_FUSE_NORM=auto (default): only plain (not
+# gate_up) W4 dot2 GEMVs, the one case that measured faster than the separate norm kernel + GEMV on the RX 9070
+# (12.1 vs 14.4 us; W8 qkv 17.9 vs 14.4, W8 gate_up 26.6 vs 20.4, W4 gate_up 17.4 vs 17.1: every program recomputes
+# the row's rstd and re-normalizes x per tile, which costs more than the saved launch). all: every packed GEMV; 0: off.
+FUSE_NORM = os.environ.get("QWEN_TTS_FUSE_NORM", "auto")
 
 
 def qgemv_norm(x, r, nw, eps, qw: QWeight, silu=False):
@@ -480,9 +483,15 @@ def qgemv_norm(x, r, nw, eps, qw: QWeight, silu=False):
     return y, s2.view(x.shape)
 
 
-def norm_fusable(x, w):
-    """True when qgemv_norm handles x with weight w (packed weight registered, rows within max_rows)."""
-    return FUSE_NORM and x.dtype == torch.bfloat16 and quant_applies(x, w)
+def norm_fusable(x, w, silu=False):
+    """True when the add + RMSNorm before linear(., w) should run in qgemv_norm (packed weight registered, rows
+    within max_rows, and the QWEN_TTS_FUSE_NORM policy picks this GEMV)."""
+    if FUSE_NORM == "0" or x.dtype != torch.bfloat16 or not quant_applies(x, w):
+        return False
+    if FUSE_NORM == "all":
+        return True
+    qw = quant_of(w)
+    return not silu and qw.bits == 4 and _dot2_ok(x)
 
 
 def quant_applies(x, w):

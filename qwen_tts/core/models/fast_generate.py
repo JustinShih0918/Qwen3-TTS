@@ -46,8 +46,10 @@ from . import attn_backends as A
 from . import fast_kernels as K
 from . import gemv_kernels as GK
 
-# QWEN_TTS_FUSE_QK=0 keeps q/k norm + RoPE as its own kernel before attention (ablation)
-FUSE_QK = os.environ.get("QWEN_TTS_FUSE_QK", "1") != "0"
+# QWEN_TTS_FUSE_QK=1 runs q/k norm + RoPE inside the Triton decode attention kernel. Off by default: on the RX 9070
+# the fused kernel was slower (+14..19 us/call: the norm/RoPE load chains run serially in only B*nkv programs, and the
+# kernel spills at 256 VGPRs) than the separate qk_norm_rope kernel it replaces (~3.4 us); e2e +0.7 ms/frame.
+FUSE_QK = os.environ.get("QWEN_TTS_FUSE_QK", "0") == "1"
 
 # Attention backend: "flash" (flash-attn, NVIDIA), "sdpa" (torch SDPA over the static cache) or
 # "triton" (our split-K decode kernel). Default: flash if installed, else triton, else sdpa.
@@ -191,9 +193,10 @@ class _Stack:
 
     def _norm_linear(self, x, r, nw, w, silu=False):
         """(s, y): s = x + r (x when r is None), y = linear(rmsnorm(s) * nw, w) (silu(gate) * up when
-        ``silu``). With packed weights the add + RMSNorm runs in the GEMV's prologue (one kernel instead of
-        two); otherwise it is the separate add_rmsnorm / rmsnorm kernel followed by the GEMV."""
-        if self.linear is GK.linear and self.use_triton and GK.norm_fusable(x, w):
+        ``silu``). Where GK.norm_fusable picks it (packed weight, QWEN_TTS_FUSE_NORM policy) the add + RMSNorm
+        runs in the GEMV's prologue (one kernel instead of two); otherwise it is the separate add_rmsnorm /
+        rmsnorm kernel followed by the GEMV."""
+        if self.linear is GK.linear and self.use_triton and GK.norm_fusable(x, w, silu):
             y, s = GK.qgemv_norm(x, r, nw, self.eps, GK.quant_of(w), silu=silu)
             return s, y.view(*x.shape[:-1], y.shape[-1])
         if r is None:
@@ -209,13 +212,14 @@ class _Stack:
         return F.silu(g) * u
 
     # forward ---------------------------------------------------------------------------------
-    def forward(self, x, k_caches, v_caches, cache_seqlens, positions, decode_pos=False):
+    def forward(self, x, k_caches, v_caches, cache_seqlens, positions, decode_pos=False, rope=None):
         """x: [B, S, H] (bf16). positions: [B, S] long. Appends S new tokens to the caches at
         offset cache_seqlens (int32 [B]) and attends causally over cache[:seqlen+S].
         Returns final-normed hidden [B, S, H]. Does NOT advance cache_seqlens.
 
         decode_pos: the caller guarantees positions == cache_seqlens + arange(S) (decode steps and the code
-        predictor), so the Triton attention kernel may apply q/k norm + RoPE itself (QWEN_TTS_FUSE_QK)."""
+        predictor), so the Triton attention kernel may apply q/k norm + RoPE itself (QWEN_TTS_FUSE_QK).
+        rope: optional precomputed (cos, sin) [B, S, hd] for these positions (skips the two gathers)."""
         B, S, _ = x.shape
         nh, nkv, hd = self.nh, self.nkv, self.hd
         cos = sin = None  # gathered only if some layer takes the unfused q/k norm path
@@ -231,7 +235,7 @@ class _Stack:
                                                qk_norm=(L.qn, L.kn, self.cos, self.sin, self.eps))
             else:
                 if cos is None:
-                    cos, sin = self.cos[positions], self.sin[positions]  # [B, S, hd]
+                    cos, sin = rope if rope is not None else (self.cos[positions], self.sin[positions])  # [B, S, hd]
                 q, k = self._qk_norm_rope(q, k, L.qn, L.kn, cos, sin)
                 o = self._attention(q, k_caches[i], v_caches[i], k, v, cache_seqlens)
             o = self.linear(o.view(B, S, nh * hd), L.w_o)
@@ -387,9 +391,11 @@ class FastTalkerGenerator:
         seqlens = self._cp_seqlens
         for j in range(self.G - 1):
             if j == 0:
-                h = st.forward(x, cp_k, cp_v, seqlens[0], self._cp_pos_prefill, decode_pos=True)
+                h = st.forward(x, cp_k, cp_v, seqlens[0], self._cp_pos_prefill, decode_pos=True,
+                               rope=self._cp_rope_prefill)
             else:
-                h = st.forward(x, cp_k, cp_v, seqlens[j + 1], self._cp_pos[j + 1], decode_pos=True)
+                h = st.forward(x, cp_k, cp_v, seqlens[j + 1], self._cp_pos[j + 1], decode_pos=True,
+                               rope=self._cp_rope[j + 1])
             logits = self.linear(h[:, -1], self.cp_heads[j])
             c = self._sample(logits, cfg.sub_do_sample, cfg.sub_temperature, cfg.sub_top_k, cfg.sub_top_p, j)
             if self.debug_force is not None:
@@ -480,6 +486,15 @@ class FastTalkerGenerator:
         self._cp_seqlens = [torch.full((B,), j, dtype=torch.int32, device=dev) for j in range(self.G + 1)]
         self._cp_pos_prefill = torch.arange(2, device=dev).view(1, 2).expand(B, 2).contiguous()
         self._cp_pos = [torch.full((B, 1), j, dtype=torch.long, device=dev) for j in range(self.G + 1)]
+        # the code predictor's RoPE rows are the same every frame: gather them once here, not twice per pass
+        # (QWEN_TTS_CP_ROPE_CACHE=0: gather per pass, the ablation)
+        cs = self.cp_stack
+        if os.environ.get("QWEN_TTS_CP_ROPE_CACHE", "1") != "0":
+            self._cp_rope_prefill = (cs.cos[self._cp_pos_prefill].contiguous(),
+                                     cs.sin[self._cp_pos_prefill].contiguous())
+            self._cp_rope = [(cs.cos[p].contiguous(), cs.sin[p].contiguous()) for p in self._cp_pos]
+        else:
+            self._cp_rope_prefill, self._cp_rope = None, [None] * len(self._cp_pos)
         return st
 
     @torch.inference_mode()

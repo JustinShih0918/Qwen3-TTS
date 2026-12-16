@@ -170,3 +170,24 @@ def test_qgemv_norm_matches_separate_kernels(monkeypatch, bits, dot2, rows, has_
     y_ref = (GK.qgemv_silu_mul if silu else GK.qgemv)(h, qw)
     assert y.shape == y_ref.shape
     _close(y, y_ref.float())
+
+
+@pytest.mark.parametrize("policy", ["auto", "all", "0"])
+def test_norm_fusable_policy(monkeypatch, policy):
+    """auto fuses the norm only into plain W4 dot2 GEMVs (the one measured win); all: every packed GEMV; 0: none."""
+    monkeypatch.setattr(GK, "FUSE_NORM", policy)
+    monkeypatch.setattr(GK, "_dot2_ok", lambda x: True)
+    K = 1024
+    GK.clear_quant()
+    try:
+        w8, q8 = _qw(2048, K, 8, max_rows=2)
+        w4, q4 = _qw(2048, K, 4, max_rows=2)
+        GK.register_quant(q8)
+        GK.register_quant(q4)
+        x = torch.randn(1, 1, K, device=DEV).to(torch.bfloat16)
+        got = {(b, s): GK.norm_fusable(x, w, silu=s) for b, w in ((8, w8), (4, w4)) for s in (False, True)}
+        want = {"auto": {(4, False)}, "all": set(got), "0": set()}[policy]
+        assert {k for k, v in got.items() if v} == want
+        assert not GK.norm_fusable(torch.randn(1, 3, K, device=DEV).to(torch.bfloat16), w4)  # > max_rows
+    finally:
+        GK.clear_quant()

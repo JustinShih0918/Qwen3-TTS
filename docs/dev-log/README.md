@@ -87,6 +87,8 @@
 | [11-code2wav-kernel.md](11-code2wav-kernel.md) | Code2Wav fused conv kernel、bucket CUDA Graph、streaming、engine 接音訊（4090） | ✅ |
 | [12-w8-prefill-idempotent.md](12-w8-prefill-idempotent.md) | W8 Talker prefill（TTFA）與 install 冪等化（F13）（4090） | ✅ |
 | [13-tail-head-distill-and-nsight.md](13-tail-head-distill-and-nsight.md) | Tail heads 蒸餾、Nsight Compute／Systems 分析（4090） | ✅ |
+| [15-ablation-5070ti.md](15-ablation-5070ti.md) | **5070 Ti 組別比較（HF 原版 → team → 我們）與消融（量化／fused／kopt／速度選項各項貢獻）** | ✅ |
+| [14-bottleneck-roofline.md](14-bottleneck-roofline.md) | **bottleneck 轉移（時間占比堆疊圖）與 roofline 圖** | ✅ |
 | [pitfalls.md](pitfalls.md) | 已知陷阱（CRLF、F1、WDDM／OOM、`--out`、寫死路徑…） | — |
 | [reproduce.md](reproduce.md) | 重現指令（含整合回歸） | — |
 | [branches-and-backups.md](branches-and-backups.md) | 原分支對照、備份 bundle、共享資料夾索引 | — |
@@ -94,6 +96,7 @@
 ## 4　建議閱讀路徑
 
 - **只想知道結果**：本頁 §1 → [HANDOFF](HANDOFF.md) §4。
+- **要寫報告（對照、消融、瓶頸分析）**：[15](15-ablation-5070ti.md)（表格）→ [14](14-bottleneck-roofline.md)（`bottleneck_shift.png`、`roofline.png`）。
 - **要用／要部署**：[HANDOFF](HANDOFF.md) §3（開關）→ [06](06-streaming-code2wav.md)、[07](07-prefill-ttfa.md)、[09](09-batch-serving.md)。
 - **要接手 kernel**：[03](03-fused-kopt-kernels.md) → [04](04-correctness-review.md) → [pitfalls](pitfalls.md) → [reproduce](reproduce.md)。
 - **要跑 benchmark**：[05](05-benchmark-methodology.md) → [reproduce](reproduce.md)。

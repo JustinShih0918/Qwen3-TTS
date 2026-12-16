@@ -1,0 +1,343 @@
+{
+ "config": {
+  "lab": "cp4qad+h8+T8",
+  "note": "quantization stack (QAD CP W4 + heads W8 + Talker W8)",
+  "name": "cp4qad+h8+T8",
+  "enabled": true,
+  "mode": "fast",
+  "repo": "base",
+  "env": {},
+  "post_install": [],
+  "extra_pythonpath": []
+ },
+ "round": 4,
+ "env": {
+  "time": "2026-12-16 19:24:40",
+  "host": "7717be801c22",
+  "python": "3.12.3",
+  "harness_rev": "e4a69d393819e381c0a0cd6cdf9d67744d281a13-dirty",
+  "harness_fp": "c48133492e1020c0",
+  "repo_dir": "/home/dev/Qwen3-TTS",
+  "repo_rev": "e4a69d393819e381c0a0cd6cdf9d67744d281a13-dirty",
+  "repo_fp": "b335f0df59bdda0c",
+  "relevant_env": {
+   "QWEN_TTS_MEM_CAP_GB": "0",
+   "CUDA_VERSION": "12.8.1",
+   "CUDA_MODULE_LOADING": "LAZY"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cc": "12.0",
+  "sm_count": 70,
+  "gpu_mem_GiB": 15.92,
+  "triton": "3.4.0",
+  "flash_attn": "2.8.3",
+  "transformers": "4.57.3",
+  "nvidia_smi": {
+   "driver_version": "610.88",
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "clocks.max.sm": "3090",
+   "clocks.max.mem": "14001",
+   "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+   "power.limit": "300.00",
+   "persistence_mode": "Enabled",
+   "pstate": "P5",
+   "temperature.gpu": "35",
+   "utilization.gpu": "0"
+  },
+  "other_gpu_processes": []
+ },
+ "installed": {
+  "gemv_ops": 148,
+  "hooks": []
+ },
+ "load_s": 5.928833163000036,
+ "warmup_s": 2.320632594000017,
+ "qstore": "/home/dev/Qwen3-TTS/benchmarks/repro/cache/qstore_9dc6fb90da7c97d6.pt",
+ "qstore_sha256": "294b1f7f688120e8d96b5593907e04509e274fb0a3ad62aefc688f04ba56c306",
+ "frames_short": 50,
+ "frames_long": 200,
+ "text": "medium",
+ "trials": [
+  {
+   "seed": 100,
+   "t50": 0.17260987499957992,
+   "t200": 0.6514136579999104
+  },
+  {
+   "seed": 101,
+   "t200": 0.6499966440001117,
+   "t50": 0.16876166600013676
+  },
+  {
+   "seed": 102,
+   "t50": 0.17087938099984967,
+   "t200": 0.6511147500000334
+  },
+  {
+   "seed": 103,
+   "t200": 0.6558153659998425,
+   "t50": 0.17029615499995998
+  },
+  {
+   "seed": 104,
+   "t50": 0.16879948600035277,
+   "t200": 0.6543182509999497
+  },
+  {
+   "seed": 105,
+   "t200": 0.6528849520000222,
+   "t50": 0.16901222600017718
+  },
+  {
+   "seed": 106,
+   "t50": 0.17121243999963554,
+   "t200": 0.6550877550002951
+  }
+ ],
+ "amortized_ms_per_frame": [
+  3.257068289999552,
+  3.2499832200005585,
+  3.255573750000167,
+  3.2790768299992124,
+  3.2715912549997483,
+  3.264424760000111,
+  3.2754387750014757
+ ],
+ "marginal_ms_per_frame": [
+  3.192025220002203,
+  3.2082331866664995,
+  3.2015691266678914,
+  3.2367947399992167,
+  3.2367917666639796,
+  3.2258181733323,
+  3.2258354333377306
+ ],
+ "fixed_overhead_ms": [
+  13.008613999469787,
+  8.350006666811794,
+  10.800924666455103,
+  8.456417999999132,
+  6.959897667153797,
+  7.721317333562183,
+  9.920668332749017
+ ],
+ "median": {
+  "amortized": 3.264424760000111,
+  "marginal": 3.2258181733323,
+  "fixed": 8.456417999999132
+ },
+ "peak_GiB": 2.554659843444824,
+ "telemetry": {
+  "backend": "nvidia-smi",
+  "n": 25,
+  "sm": {
+   "mean": 2904.24,
+   "min": 2902.0,
+   "max": 2910.0
+  },
+  "mem": {
+   "mean": 13801.0,
+   "min": 13801.0,
+   "max": 13801.0
+  },
+  "temp": {
+   "mean": 43.12,
+   "min": 43.0,
+   "max": 44.0
+  },
+  "power": {
+   "mean": 143.5808,
+   "min": 139.98,
+   "max": 144.99
+  },
+  "util": {
+   "mean": 94.64,
+   "min": 92.0,
+   "max": 96.0
+  },
+  "throttle_frac": 0.0,
+  "reasons_seen": []
+ },
+ "e2e": {
+  "short": {
+   "trials": [
+    {
+     "seed": 100,
+     "frames": 36,
+     "audio_s": 2.88,
+     "talker_ms": 125.92106600004627,
+     "decode_ms": 331.1429720001797,
+     "rtf": 0.1587027909723007,
+     "ttfa_proxy_ms": 53.61353300031624,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 101,
+     "frames": 38,
+     "audio_s": 3.04,
+     "talker_ms": 132.5544850001279,
+     "decode_ms": 29.4406230000277,
+     "rtf": 0.053287864473735395,
+     "ttfa_proxy_ms": 36.71971500034488,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 102,
+     "frames": 40,
+     "audio_s": 3.2,
+     "talker_ms": 137.61771999998018,
+     "decode_ms": 33.64819099988381,
+     "rtf": 0.0535205971874575,
+     "ttfa_proxy_ms": 37.879916000292724,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 103,
+     "frames": 35,
+     "audio_s": 2.8,
+     "talker_ms": 123.63313500009099,
+     "decode_ms": 31.07276599985198,
+     "rtf": 0.055252107499979636,
+     "ttfa_proxy_ms": 36.72492500027147,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 104,
+     "frames": 37,
+     "audio_s": 2.96,
+     "talker_ms": 128.48393400008717,
+     "decode_ms": 27.19803399986631,
+     "rtf": 0.052595259459443745,
+     "ttfa_proxy_ms": 34.78861100029462,
+     "ttfa_frames": 4
+    }
+   ],
+   "frames": 37,
+   "talker_ms": 128.48393400008717,
+   "decode_ms": 31.07276599985198,
+   "rtf": 0.0535205971874575,
+   "ttfa_proxy_ms": 36.72492500027147
+  },
+  "medium": {
+   "trials": [
+    {
+     "seed": 100,
+     "frames": 150,
+     "audio_s": 12.0,
+     "talker_ms": 500.5546500001401,
+     "decode_ms": 50.89542999985497,
+     "rtf": 0.045954173333332925,
+     "ttfa_proxy_ms": 54.93653999974413,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 101,
+     "frames": 145,
+     "audio_s": 11.6,
+     "talker_ms": 490.5428209999627,
+     "decode_ms": 45.026572000097076,
+     "rtf": 0.046169775258625846,
+     "ttfa_proxy_ms": 36.63078699992184,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 102,
+     "frames": 149,
+     "audio_s": 11.92,
+     "talker_ms": 497.9120689999945,
+     "decode_ms": 45.879186000092886,
+     "rtf": 0.04562007172819525,
+     "ttfa_proxy_ms": 38.068888999987394,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 103,
+     "frames": 160,
+     "audio_s": 12.8,
+     "talker_ms": 534.1390090002278,
+     "decode_ms": 51.266287000089505,
+     "rtf": 0.04573478875002479,
+     "ttfa_proxy_ms": 35.08156499992765,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 104,
+     "frames": 141,
+     "audio_s": 11.28,
+     "talker_ms": 472.0155009999871,
+     "decode_ms": 43.446454999866546,
+     "rtf": 0.04569698191488065,
+     "ttfa_proxy_ms": 33.38084899996829,
+     "ttfa_frames": 4
+    }
+   ],
+   "frames": 149,
+   "talker_ms": 497.9120689999945,
+   "decode_ms": 45.879186000092886,
+   "rtf": 0.04573478875002479,
+   "ttfa_proxy_ms": 36.63078699992184
+  },
+  "long": {
+   "trials": [
+    {
+     "seed": 100,
+     "frames": 282,
+     "audio_s": 22.56,
+     "talker_ms": 944.0063609999925,
+     "decode_ms": 80.14867900010358,
+     "rtf": 0.045396943262415605,
+     "ttfa_proxy_ms": 37.557052000011026,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 101,
+     "frames": 275,
+     "audio_s": 22.0,
+     "talker_ms": 927.1410080000351,
+     "decode_ms": 72.808700999758,
+     "rtf": 0.04545225949999059,
+     "ttfa_proxy_ms": 36.12360700026329,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 102,
+     "frames": 312,
+     "audio_s": 24.96,
+     "talker_ms": 1046.6769380000187,
+     "decode_ms": 95.27346599998054,
+     "rtf": 0.045751218108974326,
+     "ttfa_proxy_ms": 35.66500499982794,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 103,
+     "frames": 344,
+     "audio_s": 27.52,
+     "talker_ms": 1152.374878000046,
+     "decode_ms": 101.97029899973131,
+     "rtf": 0.045579403234003536,
+     "ttfa_proxy_ms": 38.60156000018833,
+     "ttfa_frames": 4
+    },
+    {
+     "seed": 104,
+     "frames": 293,
+     "audio_s": 23.44,
+     "talker_ms": 983.3668789997319,
+     "decode_ms": 76.21613600031196,
+     "rtf": 0.045204053540957495,
+     "ttfa_proxy_ms": 36.21954900017954,
+     "ttfa_frames": 4
+    }
+   ],
+   "frames": 293,
+   "talker_ms": 983.3668789997319,
+   "decode_ms": 80.14867900010358,
+   "rtf": 0.04545225949999059,
+   "ttfa_proxy_ms": 36.21954900017954
+  }
+ }
+}

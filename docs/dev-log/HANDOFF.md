@@ -13,6 +13,8 @@
 - **願意犧牲一點品質換速度**：`KOPT_TTC`（Talker W4）＋ `SPEED_*`（CP tail heads）疊加後 **1.81 ms/frame（相對 kopt ▼23.5%，3.57× BF16）**，96 句 × 3 seed 的自動評分沒有偵測到退化；細節見 §4。
 - 所有新功能都**預設關閉**；不設任何開關時，行為與整合前的 `cp-opt` 完全相同（12/14 回歸測試確認，見 [README §6](README.md#6整合回歸測試1214)）。
 
+> **對照與消融（寫報告用）**：HF 原版 → team → 我們各項優化的 5070 Ti 數字在 [15-ablation-5070ti.md](15-ablation-5070ti.md)，bottleneck 轉移與 roofline 圖在 [14-bottleneck-roofline.md](14-bottleneck-roofline.md)。
+
 ## 2　環境與第一次跑起來
 
 1. **硬體與環境**：RTX 5070 Ti（sm_120）上開發與量測；RTX 4090（sm_89）可跑，但沒有 PDL（自動 no-op），數字不可直接比。Docker image `qwen3-tts-bench-bench:latest`、HF cache volume `qwen3-tts-bench_hf-cache`（checkpoint `85e237c1…`、Whisper-large-v3-turbo、WavLM-sv）。兩者都由 repo 根目錄的 `docker compose -f docker/compose.benchmark.yaml run --rm --build bench` 建立（`docker/Dockerfile` 的 `benchmark` stage；預設會跑 `verify_env.py --smoke`），各 lab 的 `run.sh` 直接用這個 image 名稱。

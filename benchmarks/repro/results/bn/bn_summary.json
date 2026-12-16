@@ -1,0 +1,114 @@
+{
+ "kin_bf16_hf": {
+  "label": "HF 原版 (eager)",
+  "wall_ms_per_frame": 90.45555557499985,
+  "kernels_per_frame": 7953.208333333333,
+  "kernel_sum_ms_per_frame": 14.56064122499885,
+  "class_ms": [
+   5.7012863999987635,
+   0.7197645749998014,
+   0.20744382499993946,
+   7.932146425000343,
+   75.894914350001
+  ],
+  "phase_ms": null
+ },
+ "kin_fast-eager": {
+  "label": "team fast (eager)",
+  "wall_ms_per_frame": 37.96613571666683,
+  "kernels_per_frame": 5695.158333333334,
+  "kernel_sum_ms_per_frame": 12.007015491663553,
+  "class_ms": [
+   4.970022808333461,
+   0.8738727666668537,
+   0.20920344166671045,
+   5.953916474996529,
+   25.95912022500327
+  ],
+  "phase_ms": null
+ },
+ "kin_bf16": {
+  "label": "team fast (Graph+Triton)",
+  "wall_ms_per_frame": 6.550290799999914,
+  "kernels_per_frame": 1088.225,
+  "kernel_sum_ms_per_frame": 6.270731491666563,
+  "class_ms": [
+   4.921009999999975,
+   0.7218549999999977,
+   0.10857999999999356,
+   0.4999449999999847,
+   0.5137800000000489
+  ],
+  "phase_ms": {
+   "talker": 1.7138299999999862,
+   "cp": 4.5375599999999645,
+   "idle": 0.5137800000000489
+  },
+  "slice_ms_per_frame": 6.76517,
+  "frames_in_slice": 2,
+  "unaccounted_vs_wall_ms": -0.21487920000008653
+ },
+ "kin_cp4qad_h8_T8": {
+  "label": "+ 量化 (W4 QAD/W8)",
+  "wall_ms_per_frame": 3.2710415916663274,
+  "kernels_per_frame": 1128.225,
+  "kernel_sum_ms_per_frame": 2.990433950000095,
+  "class_ms": [
+   1.6006799999999946,
+   0.7258799999999958,
+   0.10860000000000172,
+   0.5345849999999934,
+   0.5398800000000145
+  ],
+  "phase_ms": {
+   "talker": 1.0785249999999913,
+   "cp": 1.8912199999999944,
+   "idle": 0.5398800000000145
+  },
+  "slice_ms_per_frame": 3.509625,
+  "frames_in_slice": 2,
+  "unaccounted_vs_wall_ms": -0.23858340833367286
+ },
+ "kin_koptT": {
+  "label": "+ kopt (koptT)",
+  "wall_ms_per_frame": 2.3696407333337297,
+  "kernels_per_frame": 586.225,
+  "kernel_sum_ms_per_frame": 5.501002774999967,
+  "class_ms": [
+   1.6294033333333344,
+   0.4358833333333323,
+   0.08086833333333285,
+   0.040023333333331794,
+   0.3579133333333351
+  ],
+  "phase_ms": {
+   "talker": 0.9632116666666658,
+   "cp": 1.2229666666666656,
+   "idle": 0.3579133333333351
+  },
+  "slice_ms_per_frame": 2.5440916666666666,
+  "frames_in_slice": 6,
+  "unaccounted_vs_wall_ms": -0.17445093333293693
+ },
+ "kin_kopt_T4tc_qg_K12h": {
+  "label": "+ 速度選項 (T4+K12h)",
+  "wall_ms_per_frame": 1.869740474999541,
+  "kernels_per_frame": 511.225,
+  "kernel_sum_ms_per_frame": 4.294390958333332,
+  "class_ms": [
+   1.1578985714285663,
+   0.383777142857148,
+   0.07925000000000011,
+   0.039828571428568875,
+   0.3146214285714311
+  ],
+  "phase_ms": {
+   "talker": 0.6706299999999982,
+   "cp": 0.990124285714285,
+   "idle": 0.3146214285714311
+  },
+  "slice_ms_per_frame": 1.9753757142857145,
+  "frames_in_slice": 7,
+  "unaccounted_vs_wall_ms": -0.10563523928617347
+ }
+}

@@ -1,0 +1,80 @@
+[hf] warmup (incl. capture/JIT): 7.32s
+[hf][short ] bs=1 frames=50 audio=4.00s | talker=5.817s (103.66 ms/step, 9.6 frames/s) decode=0.027s total=5.839s RTF=1.306
+[hf][medium] bs=1 frames=148 audio=11.87s | talker=15.092s (101.97 ms/step, 9.8 frames/s) decode=0.048s total=15.140s RTF=1.279
+[hf][long  ] bs=1 frames=304 audio=24.35s | talker=31.788s (105.60 ms/step, 9.5 frames/s) decode=0.091s total=31.878s RTF=1.324
+[hf] peak GPU memory allocated: 2.71 GiB
+[fast-eager] warmup (incl. capture/JIT): 2.71s
+[fast-eager][short ] bs=1 frames=46 audio=3.68s | talker=2.001s (46.53 ms/step, 21.5 frames/s) decode=0.031s total=2.032s RTF=0.591
+[fast-eager][medium] bs=1 frames=159 audio=12.69s | talker=7.187s (45.07 ms/step, 22.2 frames/s) decode=0.057s total=7.245s RTF=0.568
+[fast-eager][long  ] bs=1 frames=308 audio=24.61s | talker=13.565s (44.44 ms/step, 22.5 frames/s) decode=0.128s total=13.693s RTF=0.560
+[fast-eager] peak GPU memory allocated: 2.77 GiB
+[fast-eager-triton] warmup (incl. capture/JIT): 4.47s
+[fast-eager-triton][short ] bs=1 frames=42 audio=3.39s | talker=0.661s (15.36 ms/step, 65.1 frames/s) decode=0.028s total=0.690s RTF=0.201
+[fast-eager-triton][medium] bs=1 frames=153 audio=12.21s | talker=2.287s (15.25 ms/step, 65.6 frames/s) decode=0.051s total=2.338s RTF=0.195
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 104.00 MiB. GPU 0 has a total capacity of 15.92 GiB of which 11.62 GiB is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 3.00 GiB allowed; Of the allocated memory 2.66 GiB is allocated by PyTorch, and 334.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[fast-eager-triton] warmup (incl. capture/JIT): 4.52s
+[fast-eager-triton][short ] bs=1 frames=42 audio=3.39s | talker=0.677s (15.63 ms/step, 64.0 frames/s) decode=0.027s total=0.705s RTF=0.201
+[fast-eager-triton][medium] bs=1 frames=153 audio=12.21s | talker=2.265s (15.00 ms/step, 66.7 frames/s) decode=0.049s total=2.311s RTF=0.191
+[fast-eager-triton][long  ] bs=1 frames=288 audio=23.07s | talker=4.422s (15.38 ms/step, 65.0 frames/s) decode=0.078s total=4.499s RTF=0.196
+[fast-eager-triton] peak GPU memory allocated: 2.96 GiB
+[fast-graph] warmup (incl. capture/JIT): 1.69s
+[fast-graph][short ] bs=1 frames=46 audio=3.68s | talker=0.553s (12.92 ms/step, 77.4 frames/s) decode=0.028s total=0.581s RTF=0.169
+[fast-graph][medium] bs=1 frames=159 audio=12.69s | talker=2.047s (12.64 ms/step, 79.1 frames/s) decode=0.055s total=2.101s RTF=0.162
+[fast-graph][long  ] bs=1 frames=308 audio=24.61s | talker=3.927s (12.65 ms/step, 79.0 frames/s) decode=0.095s total=4.022s RTF=0.162
+[fast-graph] peak GPU memory allocated: 2.99 GiB
+[fast] warmup (incl. capture/JIT): 4.20s
+[fast][short ] bs=1 frames=42 audio=3.39s | talker=0.286s (6.66 ms/step, 150.1 frames/s) decode=0.029s total=0.316s RTF=0.092
+[fast][medium] bs=1 frames=153 audio=12.21s | talker=0.994s (6.58 ms/step, 151.9 frames/s) decode=0.050s total=1.041s RTF=0.086
+[fast][long  ] bs=1 frames=288 audio=23.07s | talker=1.903s (6.58 ms/step, 151.9 frames/s) decode=0.077s total=1.981s RTF=0.086
+[fast] peak GPU memory allocated: 2.97 GiB
+[hf] warmup (incl. capture/JIT): 8.27s
+[hf][short ] bs=1 frames=45 audio=3.57s | talker=4.083s (112.69 ms/step, 8.9 frames/s) decode=0.027s total=4.110s RTF=1.413
+[hf][medium] bs=1 frames=152 audio=12.19s | talker=16.662s (116.39 ms/step, 8.6 frames/s) decode=0.051s total=16.712s RTF=1.459
+[hf][long  ] bs=1 frames=312 audio=24.99s | talker=33.797s (112.31 ms/step, 8.9 frames/s) decode=0.098s total=33.895s RTF=1.408
+[hf] peak GPU memory allocated: 2.71 GiB
+[fast-eager] warmup (incl. capture/JIT): 3.47s
+[fast-eager][short ] bs=1 frames=45 audio=3.57s | talker=1.957s (45.52 ms/step, 22.0 frames/s) decode=0.029s total=1.986s RTF=0.577
+[fast-eager][medium] bs=1 frames=162 audio=12.96s | talker=7.759s (45.17 ms/step, 22.1 frames/s) decode=0.052s total=7.820s RTF=0.568
+[fast-eager][long  ] bs=1 frames=311 audio=24.91s | talker=13.620s (44.60 ms/step, 22.4 frames/s) decode=0.097s total=13.716s RTF=0.562
+[fast-eager] peak GPU memory allocated: 2.97 GiB
+[fast-eager-triton] warmup (incl. capture/JIT): 4.41s
+[fast-eager-triton][short ] bs=1 frames=41 audio=3.28s | talker=0.614s (15.31 ms/step, 65.3 frames/s) decode=0.021s total=0.640s RTF=0.198
+[fast-eager-triton][medium] bs=1 frames=154 audio=12.35s | talker=2.337s (15.48 ms/step, 64.6 frames/s) decode=0.052s total=2.387s RTF=0.198
+[fast-eager-triton][long  ] bs=1 frames=302 audio=24.16s | talker=4.538s (15.43 ms/step, 64.8 frames/s) decode=0.077s total=4.615s RTF=0.196
+[fast-eager-triton] peak GPU memory allocated: 2.97 GiB
+[fast-graph] warmup (incl. capture/JIT): 1.74s
+[fast-graph][short ] bs=1 frames=45 audio=3.57s | talker=0.561s (13.03 ms/step, 76.7 frames/s) decode=0.031s total=0.589s RTF=0.171
+[fast-graph][medium] bs=1 frames=162 audio=12.96s | talker=2.175s (12.69 ms/step, 78.8 frames/s) decode=0.053s total=2.236s RTF=0.163
+[fast-graph][long  ] bs=1 frames=311 audio=24.91s | talker=3.928s (12.67 ms/step, 78.9 frames/s) decode=0.098s total=4.026s RTF=0.162
+[fast-graph] peak GPU memory allocated: 2.99 GiB
+[fast] warmup (incl. capture/JIT): 4.14s
+[fast][short ] bs=1 frames=41 audio=3.28s | talker=0.275s (6.65 ms/step, 150.3 frames/s) decode=0.024s total=0.303s RTF=0.091
+[fast][medium] bs=1 frames=154 audio=12.35s | talker=0.994s (6.58 ms/step, 151.9 frames/s) decode=0.053s total=1.042s RTF=0.086
+[fast][long  ] bs=1 frames=302 audio=24.16s | talker=1.929s (6.58 ms/step, 151.9 frames/s) decode=0.079s total=2.007s RTF=0.086
+[fast] peak GPU memory allocated: 2.99 GiB
+[hf] warmup (incl. capture/JIT): 4.41s
+[hf][short ] bs=1 frames=38 audio=3.04s | talker=3.980s (106.78 ms/step, 9.4 frames/s) decode=0.027s total=4.008s RTF=1.342
+[hf][medium] bs=1 frames=155 audio=12.37s | talker=17.260s (110.68 ms/step, 9.0 frames/s) decode=0.056s total=17.309s RTF=1.388
+[hf][long  ] bs=1 frames=310 audio=24.77s | talker=35.723s (114.58 ms/step, 8.7 frames/s) decode=0.093s total=35.816s RTF=1.436
+[hf] peak GPU memory allocated: 2.71 GiB
+[fast-eager] warmup (incl. capture/JIT): 3.13s
+[fast-eager][short ] bs=1 frames=39 audio=3.09s | talker=1.705s (46.07 ms/step, 21.7 frames/s) decode=0.027s total=1.734s RTF=0.586
+[fast-eager][medium] bs=1 frames=155 audio=12.40s | talker=6.852s (45.38 ms/step, 22.0 frames/s) decode=0.050s total=6.898s RTF=0.571
+[fast-eager][long  ] bs=1 frames=320 audio=25.60s | talker=14.852s (46.27 ms/step, 21.6 frames/s) decode=0.098s total=14.950s RTF=0.582
+[fast-eager] peak GPU memory allocated: 2.97 GiB
+[fast-eager-triton] warmup (incl. capture/JIT): 4.36s
+[fast-eager-triton][short ] bs=1 frames=39 audio=3.09s | talker=0.626s (15.65 ms/step, 63.9 frames/s) decode=0.019s total=0.645s RTF=0.202
+[fast-eager-triton][medium] bs=1 frames=154 audio=12.35s | talker=2.302s (15.35 ms/step, 65.2 frames/s) decode=0.052s total=2.351s RTF=0.196
+[fast-eager-triton][long  ] bs=1 frames=314 audio=25.12s | talker=4.960s (15.43 ms/step, 64.8 frames/s) decode=0.097s total=5.057s RTF=0.197
+[fast-eager-triton] peak GPU memory allocated: 2.97 GiB
+[fast-graph] warmup (incl. capture/JIT): 1.65s
+[fast-graph][short ] bs=1 frames=39 audio=3.09s | talker=0.480s (12.98 ms/step, 77.1 frames/s) decode=0.029s total=0.508s RTF=0.172
+[fast-graph][medium] bs=1 frames=155 audio=12.40s | talker=1.918s (12.69 ms/step, 78.8 frames/s) decode=0.053s total=1.965s RTF=0.163
+[fast-graph][long  ] bs=1 frames=320 audio=25.60s | talker=4.071s (12.67 ms/step, 78.9 frames/s) decode=0.099s total=4.170s RTF=0.162
+[fast-graph] peak GPU memory allocated: 2.99 GiB
+[fast] warmup (incl. capture/JIT): 4.20s
+[fast][short ] bs=1 frames=39 audio=3.09s | talker=0.266s (6.66 ms/step, 150.1 frames/s) decode=0.022s total=0.286s RTF=0.090
+[fast][medium] bs=1 frames=154 audio=12.35s | talker=0.993s (6.58 ms/step, 152.1 frames/s) decode=0.052s total=1.045s RTF=0.087
+[fast][long  ] bs=1 frames=314 audio=25.12s | talker=2.097s (6.58 ms/step, 152.0 frames/s) decode=0.095s total=2.192s RTF=0.086
+[fast] peak GPU memory allocated: 2.99 GiB

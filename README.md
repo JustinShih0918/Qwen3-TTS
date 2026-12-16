@@ -46,6 +46,8 @@
 | RTF ↓（medium，含 Code2Wav） | 0.0878 | **0.0340** | ▼61% |
 | 多請求吞吐 ↑（Bmax 8，生成部分） | 425 frames/s（B = 1） | **1581 frames/s** | 126× realtime |
 
+**與 HF 原版的對照**（同一台 5070 Ti，e2e RTF ↓，medium）：HF 原版 1.39 → team fast path 0.086 → **預設推薦 0.033（約 42×）** → 速度選項 0.027（約 52×）。各項優化的消融、bottleneck 轉移與 roofline 見 [`docs/dev-log/15-ablation-5070ti.md`](docs/dev-log/15-ablation-5070ti.md)、[`docs/dev-log/14-bottleneck-roofline.md`](docs/dev-log/14-bottleneck-roofline.md)。
+
 1 frame = 80 ms 音訊；ms/frame 是固定 50／200 frames 的 marginal decode 時間（統一 harness `benchmarks/repro/`）。品質用 Whisper-large-v3-turbo（WER／CER）與 WavLM-sv（SIM）評分、Holm 校正；另以 teacher-forced TV 比對每個 codebook 的分布。所有新功能**預設關閉**，不設開關時行為與團隊版本相同。
 
 ### 建議的下一步

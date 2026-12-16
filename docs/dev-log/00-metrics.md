@@ -3,6 +3,19 @@
 > [← 回到總覽](README.md) · 指標與 benchmark 定義見 [00-metrics.md](00-metrics.md) · 圖例：**↓** 越低越好、**↑** 越高越好；▼／▲ 為相對基準的變化；🟢／🔴 僅在 95% CI 不含 0 且 |變化| ≥ 1% 時標示，否則 **≈**。證據等級：【實測】【重析】【估算】【推論】【待 GPU】。
 > 12/14 起所有研究線（除 NF4）都已併入 `cp-opt`，程式在 `benchmarks/<lab>/`；分支對照見 [branches-and-backups.md](branches-and-backups.md)。
 
+## 最新總表（2026-12-16，RTX 5070 Ti；詳見 [15](15-ablation-5070ti.md)、[14](14-bottleneck-roofline.md)）
+
+| 配置 | marginal ms/frame ↓ | 相對 BF16 ↑ | e2e RTF（medium）↓ | TTFA proxy ms ↓ | 備註 |
+|---|---:|---:|---:|---:|---|
+| HF 原版（eager，bf16） | —（110.7 ms/step，自然 EOS） | — | 1.388 | — | `bench_e2e.py --mode hf`；不在 harness 內 |
+| team fast path（Graph + Triton） | 6.46 | 1.00× | 0.086 | 48 | 基準 |
+| ＋量化（CP W4 QAD + heads W8 + Talker W8） | 3.23 | 2.00× | 0.046 | 35 | |
+| ＋fused CP／Talker | 2.93 | 2.20× | 0.041 | 33 | |
+| **＋kopt P1–P6（預設推薦）** | **2.33** | **2.78×** | **0.033** | 31 | |
+| ＋速度選項（Talker W4 + K12h） | 1.82 | 3.55× | 0.027 | 29 | 品質見 [08](08-speed-tradeoff.md) |
+
+數字為 5 rounds 的 round 中位數（有離群 round，見 [15](15-ablation-5070ti.md) §1）；與下方 12/14 的舊 run 差 ≤ 2%（漂移範圍內）。
+
 ## frame 是什麼
 
 模型名稱的「12Hz」指 codec 的 token 速率：tokenizer 的 `decode_upsample_rate = 1920`、輸出取樣率 24 kHz，所以 **1 frame = 1920 samples = 80 ms 音訊（12.5 frames/s）**。每個 frame 由 16 個 codebook 組成：Talker 跑 1 步產生第 0 個 codebook，Code Predictor（CP）再依序跑 15 個 pass 產生第 1–15 個，然後 Code2Wav 把 codes 解成波形。**生成一句話的成本幾乎與 frame 數成正比**，所以我們用「每 frame 的時間」當主要指標。即時合成的上限是每 frame 80 ms（超過就追不上播放）；目前最佳配置約 2.4 ms/frame，單看生成約快 33 倍。

@@ -1,0 +1,142 @@
+{
+ "config": "kopt+T4tc_qg+K12h+c2w",
+ "info": {
+  "kind": "ours",
+  "base": "kopt+T4tc_qg+K12h",
+  "c2w": true,
+  "installed": {
+   "gemv_ops": 148,
+   "hooks": [
+    "kopt_cp:install",
+    "speed_knobs:install",
+    "fast_c2w:install"
+   ]
+  },
+  "env": {
+   "KOPT_GEMV": "v128",
+   "KOPT_NW": "8",
+   "KOPT_PDL": "1",
+   "KOPT_SAMPLE": "cuda",
+   "KOPT_STEP0": "1",
+   "KOPT_TC": "1",
+   "KOPT_TTC": "1",
+   "KOPT_TTC_MATS": "qkv,gu",
+   "SPEED_CP_PASSES": "12",
+   "SPEED_TAIL": "heads"
+  }
+ },
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "cases": {
+  "short": {
+   "frames": 44.333333333333336,
+   "audio_sec": 3.546666666666667,
+   "talker_ms_per_frame": 1.9041499999992504,
+   "decode_ms": 5.44487700000218,
+   "total_s": 0.07970672699997294,
+   "rtf": 0.02554702788460671,
+   "rows": [
+    {
+     "talker": 0.07426184999997076,
+     "decode": 0.0054448770000021796,
+     "total": 0.07970672699997294,
+     "frames": [
+      39
+     ],
+     "audio_sec": 3.12
+    },
+    {
+     "talker": 0.11549000000002252,
+     "decode": 0.006326301000001422,
+     "total": 0.12181630100002394,
+     "frames": [
+      62
+     ],
+     "audio_sec": 4.96
+    },
+    {
+     "talker": 0.06182528499999762,
+     "decode": 0.003934957000012673,
+     "total": 0.0657602420000103,
+     "frames": [
+      32
+     ],
+     "audio_sec": 2.56
+    }
+   ]
+  },
+  "medium": {
+   "frames": 147.66666666666666,
+   "audio_sec": 11.813333333333333,
+   "talker_ms_per_frame": 1.8295413178804745,
+   "decode_ms": 13.136553999970602,
+   "total_s": 0.28997781799995437,
+   "rtf": 0.024004786258274367,
+   "rows": [
+    {
+     "talker": 0.2762607389999516,
+     "decode": 0.013717079000002741,
+     "total": 0.28997781799995437,
+     "frames": [
+      151
+     ],
+     "audio_sec": 12.08
+    },
+    {
+     "talker": 0.28045303200002536,
+     "decode": 0.013094002999991972,
+     "total": 0.29354703500001733,
+     "frames": [
+      154
+     ],
+     "audio_sec": 12.32
+    },
+    {
+     "talker": 0.2533475029999863,
+     "decode": 0.013136553999970602,
+     "total": 0.2664840569999569,
+     "frames": [
+      138
+     ],
+     "audio_sec": 11.04
+    }
+   ]
+  },
+  "long": {
+   "frames": 284.3333333333333,
+   "audio_sec": 22.746666666666666,
+   "talker_ms_per_frame": 1.8872304407894167,
+   "decode_ms": 26.19880499997862,
+   "total_s": 0.591290483000023,
+   "rtf": 0.02480752882401361,
+   "rows": [
+    {
+     "talker": 0.4740010790000042,
+     "decode": 0.02019880400001739,
+     "total": 0.4941998830000216,
+     "frames": [
+      252
+     ],
+     "audio_sec": 20.16
+    },
+    {
+     "talker": 0.5650916780000443,
+     "decode": 0.02619880499997862,
+     "total": 0.591290483000023,
+     "frames": [
+      297
+     ],
+     "audio_sec": 23.76
+    },
+    {
+     "talker": 0.5737180539999827,
+     "decode": 0.029601047000028302,
+     "total": 0.603319101000011,
+     "frames": [
+      304
+     ],
+     "audio_sec": 24.32
+    }
+   ]
+  }
+ }
+}

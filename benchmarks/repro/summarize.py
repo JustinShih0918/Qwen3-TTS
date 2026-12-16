@@ -83,7 +83,8 @@ def analyze(by, baseline, metric):
         within = [cv(rounds[r][f"{metric}_ms_per_frame" if metric != "fixed" else "fixed_overhead_ms"])
                   for r in sorted(rounds)]
         within = [w for w in within if w is not None]
-        paired = [rounds[r]["median"][metric] / base[r]["median"][metric] for r in sorted(rounds) if r in base]
+        paired = [rounds[r]["median"][metric] / base[r]["median"][metric] for r in sorted(rounds) if r in base
+                  and rounds[r]["median"][metric] > 0 and base[r]["median"][metric] > 0]
         ch = change_pct(paired) if len(paired) >= 1 and name != baseline else (None, None, None)
         res[name] = dict(rounds=len(vals), values=vals, mean=m, ci=[lo, hi], between_cv=cv(vals),
                          within_cv_median=statistics.median(within) if within else None,

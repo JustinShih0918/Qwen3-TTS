@@ -1,0 +1,27 @@
+{
+ "config": "koptT-noGEMV",
+ "round": 0,
+ "status": "failed",
+ "exit_code": 1,
+ "log_tail": [
+  "You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour",
+  "Traceback (most recent call last):",
+  "  File \"/home/dev/Qwen3-TTS/benchmarks/repro/block.py\", line 158, in <module>",
+  "    main()",
+  "  File \"/home/dev/Qwen3-TTS/benchmarks/repro/block.py\", line 51, in main",
+  "    installed = H.install_config(tts, config, qstore)",
+  "                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"/home/dev/Qwen3-TTS/benchmarks/repro/harness_common.py\", line 269, in install_config",
+  "    call_hook(h, tts)",
+  "  File \"/home/dev/Qwen3-TTS/benchmarks/repro/harness_common.py\", line 221, in call_hook",
+  "    return getattr(importlib.import_module(mod), fn)(tts)",
+  "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"/home/dev/Qwen3-TTS/benchmarks/kopt_lab/kopt_cp.py\", line 441, in install",
+  "    g = install_fused(tts)",
+  "        ^^^^^^^^^^^^^^^^^^",
+  "  File \"/home/dev/Qwen3-TTS/benchmarks/kopt_lab/kopt_cp.py\", line 260, in install_fused",
+  "    assert os.environ.get(\"KOPT_GEMV\") == \"v128\", \"KOPT_STEP0 needs the interleaved layout (KOPT_GEMV=v128)\"",
+  "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "AssertionError: KOPT_STEP0 needs the interleaved layout (KOPT_GEMV=v128)"
+ ]
+}

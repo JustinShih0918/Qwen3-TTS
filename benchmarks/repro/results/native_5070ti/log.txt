@@ -1,0 +1,39 @@
+[kopt] warmup 3.6s
+[kopt][short ] frames=46 audio=3.65s  talker 2.38 ms/frame  decode 26.1 ms  RTF 0.0372
+[kopt][medium] frames=148 audio=11.81s  talker 2.32 ms/frame  decode 47.6 ms  RTF 0.0331
+[kopt][long  ] frames=302 audio=24.13s  talker 2.39 ms/frame  decode 94.4 ms  RTF 0.0337
+[kopt+c2w] warmup 188.4s
+[kopt+c2w][short ] frames=46 audio=3.65s  talker 2.39 ms/frame  decode 5.3 ms  RTF 0.0314
+[kopt+c2w][medium] frames=148 audio=11.81s  talker 2.33 ms/frame  decode 13.1 ms  RTF 0.0303
+[kopt+c2w][long  ] frames=302 audio=24.13s  talker 2.40 ms/frame  decode 29.5 ms  RTF 0.0312
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[kopt+T4tc_qg+K12h+c2w] warmup 187.5s
+[kopt+T4tc_qg+K12h+c2w][short ] frames=44 audio=3.55s  talker 1.90 ms/frame  decode 5.4 ms  RTF 0.0255
+[kopt+T4tc_qg+K12h+c2w][medium] frames=148 audio=11.81s  talker 1.83 ms/frame  decode 13.1 ms  RTF 0.0240
+[kopt+T4tc_qg+K12h+c2w][long  ] frames=284 audio=22.75s  talker 1.89 ms/frame  decode 26.2 ms  RTF 0.0248
+[kopt] warmup 3.0s
+[kopt][short ] frames=43 audio=3.44s  talker 2.42 ms/frame  decode 25.9 ms  RTF 0.0382
+[kopt][medium] frames=148 audio=11.81s  talker 2.33 ms/frame  decode 48.1 ms  RTF 0.0332
+[kopt][long  ] frames=312 audio=24.93s  talker 2.39 ms/frame  decode 98.5 ms  RTF 0.0339
+[kopt+c2w] warmup 187.8s
+[kopt+c2w][short ] frames=43 audio=3.44s  talker 2.39 ms/frame  decode 5.3 ms  RTF 0.0315
+[kopt+c2w][medium] frames=148 audio=11.81s  talker 2.33 ms/frame  decode 13.2 ms  RTF 0.0304
+[kopt+c2w][long  ] frames=312 audio=24.93s  talker 2.40 ms/frame  decode 30.4 ms  RTF 0.0313
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[kopt+T4tc_qg+K12h+c2w] warmup 188.1s
+[kopt+T4tc_qg+K12h+c2w][short ] frames=49 audio=3.89s  talker 1.85 ms/frame  decode 6.4 ms  RTF 0.0246
+[kopt+T4tc_qg+K12h+c2w][medium] frames=148 audio=11.81s  talker 1.82 ms/frame  decode 13.1 ms  RTF 0.0239
+[kopt+T4tc_qg+K12h+c2w][long  ] frames=313 audio=25.07s  talker 1.90 ms/frame  decode 29.9 ms  RTF 0.0249
+[kopt] warmup 2.8s
+[kopt][short ] frames=36 audio=2.91s  talker 2.45 ms/frame  decode 25.9 ms  RTF 0.0399
+[kopt][medium] frames=150 audio=12.03s  talker 2.33 ms/frame  decode 45.9 ms  RTF 0.0330
+[kopt][long  ] frames=323 audio=25.84s  talker 2.40 ms/frame  decode 99.7 ms  RTF 0.0337
+[kopt+c2w] warmup 187.5s
+[kopt+c2w][short ] frames=36 audio=2.91s  talker 2.43 ms/frame  decode 5.2 ms  RTF 0.0319
+[kopt+c2w][medium] frames=150 audio=12.03s  talker 2.33 ms/frame  decode 13.2 ms  RTF 0.0302
+[kopt+c2w][long  ] frames=323 audio=25.84s  talker 2.41 ms/frame  decode 31.9 ms  RTF 0.0313
+[speed_knobs] {'K': 12, 'tail': 'heads', 'dec': 'none', 'L': 5, 'j0': 15}
+[kopt+T4tc_qg+K12h+c2w] warmup 187.7s
+[kopt+T4tc_qg+K12h+c2w][short ] frames=40 audio=3.17s  talker 1.90 ms/frame  decode 5.2 ms  RTF 0.0257
+[kopt+T4tc_qg+K12h+c2w][medium] frames=150 audio=11.97s  talker 1.83 ms/frame  decode 13.2 ms  RTF 0.0239
+[kopt+T4tc_qg+K12h+c2w][long  ] frames=320 audio=25.60s  talker 1.90 ms/frame  decode 30.9 ms  RTF 0.0249

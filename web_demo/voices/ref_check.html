@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference Voice Clips Check (web_demo/voices)</title>
+  <style>
+    body { margin:0; background:#090c12; color:#eef2f9; font-family:"Noto Sans TC",system-ui,sans-serif; padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    h1 { font-size:20px; margin:0 0 6px; }
+    .sub { color:#93a1bc; font-size:13px; margin-bottom:20px; }
+    .card { background:#111622; border:1px solid #253047; border-radius:12px; padding:16px; margin-bottom:14px; }
+    .card.err { border-color:#f43f5e; }
+    .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    h2 { margin:0; font-size:16px; color:#22d3ee; }
+    .meta { font-family:ui-monospace,monospace; font-size:12px; color:#93a1bc; }
+    .src { font-size:12.5px; color:#93a1bc; margin:6px 0 10px; }
+    .src a { color:#38bdf8; }
+    audio { width:100%; height:36px; filter:invert(0.92) hue-rotate(180deg); }
+    .cap { margin-top:10px; font-size:13px; color:#cbd5e1; background:#090c12; padding:8px 10px; border-radius:8px; border:1px solid #253047; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Reference Voice Clips Check (5 Personas)</h1>
+    <div class="sub">Listen to each trimmed ref.wav clip below. Check for clean solo speech (no music/overlap) and verify the ref_text draft before rendering auditions.</div>
+    <section class="card">
+  <div class="head">
+    <h2>jerry_chou</h2>
+    <span class="meta">9.6s · 24000 Hz · RMS -19.4 dB · peak 0.84</span>
+  </div>
+  <div class="src">Source: <a href="https://www.youtube.com/watch?v=t_q0Tajpyso" target="_blank">10710周志遠教授平行程式_第1A講 平行程式 (NTHUOCW)</a> (157s–166s)</div>
+  <audio controls src="jerry_chou/ref.wav"></audio>
+  <div class="cap"><strong>ref_text draft:</strong> 因为我们这堂课其实这个很多作业它是需要很大量的计算资源，那计算资源是有限的，所以我们当然不可能无限的加上去喔。</div>
+</section><section class="card">
+  <div class="head">
+    <h2>jensen</h2>
+    <span class="meta">8.6s · 24000 Hz · RMS -20.2 dB · peak 0.83</span>
+  </div>
+  <div class="src">Source: <a href="https://www.youtube.com/watch?v=h-66Jds6lgU" target="_blank">Fireside Chat with Jensen Huang and Harry Shum (HKUST)</a> (477s–486s)</div>
+  <audio controls src="jensen/ref.wav"></audio>
+  <div class="cap"><strong>ref_text draft:</strong> So this is really the groundbreaking thing is that we now have the concept of a universal translator. You can understand anything you like.</div>
+</section><section class="card">
+  <div class="head">
+    <h2>morgan_freeman</h2>
+    <span class="meta">11.7s · 24000 Hz · RMS -17.9 dB · peak 0.839</span>
+  </div>
+  <div class="src">Source: <a href="https://www.youtube.com/watch?v=9tKZaxykxeI" target="_blank">Morgan Freeman: His Life, His Voice, Shawshank and Symphonic Blues</a> (654s–666s)</div>
+  <audio controls src="morgan_freeman/ref.wav"></audio>
+  <div class="cap"><strong>ref_text draft:</strong> But to varsity, I just, I didn&#x27;t have the weight, I didn&#x27;t have the coordination, I didn&#x27;t have the mindset. Um, but uh singing, I was in the band.</div>
+</section><section class="card">
+  <div class="head">
+    <h2>trump</h2>
+    <span class="meta">8.2s · 24000 Hz · RMS -18.5 dB · peak 0.843</span>
+  </div>
+  <div class="src">Source: <a href="https://www.youtube.com/watch?v=m2aC8lAOQbg" target="_blank">Extended Interview: President Trump on 60 Minutes</a> (1277s–1285s)</div>
+  <audio controls src="trump/ref.wav"></audio>
+  <div class="cap"><strong>ref_text draft:</strong> One of the reasons is because President Xi left here two weeks ago. We had a great meeting. He&#x27;s all in.</div>
+</section><section class="card">
+  <div class="head">
+    <h2>gordon_ramsay</h2>
+    <span class="meta">5.6s · 24000 Hz · RMS -17.8 dB · peak 0.841</span>
+  </div>
+  <div class="src">Source: <a href="https://www.youtube.com/watch?v=lRMReor3hpg" target="_blank">Gordon Ramsay Exclusive: It&#x27;s Time To Tell My Full Story (High Performance)</a> (328s–334s)</div>
+  <audio controls src="gordon_ramsay/ref.wav"></audio>
+  <div class="cap"><strong>ref_text draft:</strong> Yeah, I&#x27;m grateful. I&#x27;m grateful for those moments. There was no distractions in those days.</div>
+</section>
+  </div>
+</body>
+</html>

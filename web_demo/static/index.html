@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwen3-TTS Live Acceleration Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700;800&family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Q3</div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">Qwen3-TTS 推論加速即時展示</div>
+        <div class="brand-sub" data-i18n="appSubtitle">1.7B Base · All-W8 RTN · 逐影格串流 (1 frame = 80 ms)</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="hw-pill" id="hwPill">
+        <span class="status-dot" id="gpuDot"></span>
+        <span class="backend-badge" id="backendBadge">GPU</span>
+        <span class="mono" id="hwName">Connecting...</span>
+      </div>
+      <button class="btn btn-sm" id="langToggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <div class="banner banner-mock hidden" id="mockBanner">
+    <span>⚠</span>
+    <span data-i18n="mockBanner">模擬模式 (--mock)</span>
+  </div>
+  <div class="banner banner-error hidden" id="errorBanner"></div>
+
+  <main class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="persona" data-i18n="tabPersona" type="button">🎭 名人語音互動 &amp; 串流</button>
+      <button class="tab-btn" data-tab="live" data-i18n="tabLive" type="button">⚡ 詳細遙測儀表板</button>
+      <button class="tab-btn" data-tab="race" data-i18n="tabRace" type="button">🏁 雙模式即時對決 (A/B)</button>
+    </div>
+
+    <!-- ================= TAB 1: PERSONA VOICE & LIVE STREAM STUDIO ================= -->
+    <section class="tab-panel" id="panel-persona">
+      <div class="persona-layout">
+        <!-- Persona Sidebar -->
+        <div class="card">
+          <div class="section-header">
+            <span class="field-label" data-i18n="personasTitle">選擇克隆聲音角色</span>
+            <button class="btn btn-sm" id="openUploadBtn" type="button" data-i18n="addVoiceBtn">+ 上傳 / 新增聲音</button>
+          </div>
+          <div class="persona-list" id="personaList"></div>
+
+          <div class="field" style="margin-top: 14px;">
+            <div class="section-header">
+              <span class="field-label" data-i18n="modeLabel">推論加速引擎模式</span>
+              <button class="btn btn-sm" id="personaWarmupBtn" type="button" data-i18n="warmupBtn">暖機</button>
+            </div>
+            <select id="personaModeSelect"></select>
+          </div>
+        </div>
+
+        <!-- Live Stage: Big HUD + Chat + Streaming Waveform -->
+        <div class="card">
+          <!-- Big Camera-Readable HUD Strip (for Demo video capture) -->
+          <div class="hud-strip">
+            <div class="hud-box highlight-emerald">
+              <div class="hud-label" data-i18n="kpiTtfa">首包延遲 TTFA</div>
+              <div class="hud-val accent-emerald" id="hudTtfa">—</div>
+              <div class="hud-sub mono" id="hudPacketInfo">1st packet = 1f (80 ms)</div>
+            </div>
+            <div class="hud-box highlight-cyan">
+              <div class="hud-label" data-i18n="kpiRtf">即時倍率 / RTF</div>
+              <div class="hud-val accent-cyan" id="hudRealtime">—</div>
+              <div class="hud-sub mono" id="hudRtf">RTF —</div>
+            </div>
+            <div class="hud-box">
+              <div class="hud-label" data-i18n="kpiSpeed">單影格耗時</div>
+              <div class="hud-val" id="hudMpf">—</div>
+              <div class="hud-sub mono" id="hudFps">— frames/s</div>
+            </div>
+            <div class="hud-box">
+              <div class="hud-label" data-i18n="kpiOutput">輸出音訊</div>
+              <div class="hud-val" id="hudAudio">—</div>
+              <div class="hud-sub mono" id="hudFrames">0 frames</div>
+            </div>
+          </div>
+
+          <div class="chat-toolbar">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong id="activePersonaBadge" style="font-size: 14px;">—</strong>
+              <select id="chatModeSelect">
+                <option value="direct" data-i18n="chatModeDirect">直接朗讀（免 API）</option>
+                <option value="scripted" data-i18n="chatModeScripted">預設角色問答（免 API）</option>
+                <option value="llm" data-i18n="chatModeLlm">外接本地 Ollama / LLM</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="stream-pill" id="chatStatusPill">
+                <span class="status-dot" id="chatStatusDot" style="background: var(--text-dim); box-shadow: none;"></span>
+                <span id="chatStatusText" data-i18n="statusIdle">待命中</span>
+              </span>
+              <button class="btn btn-sm" id="clearChatBtn" type="button" data-i18n="chatClearBtn">清除對話</button>
+            </div>
+          </div>
+
+          <!-- Optional LLM config (collapsed & off by default) -->
+          <details class="drawer hidden" id="llmConfigDrawer">
+            <summary data-i18n="chatLlmSettings">選用：外接 Ollama / OpenAI 相容端點</summary>
+            <div class="drawer-body">
+              <div class="row-3">
+                <div>
+                  <label class="field-label" for="llmBaseUrl" data-i18n="chatLlmUrl">Base URL</label>
+                  <input type="text" id="llmBaseUrl" placeholder="http://localhost:11434/v1" />
+                </div>
+                <div>
+                  <label class="field-label" for="llmModel" data-i18n="chatLlmModel">Model</label>
+                  <input type="text" id="llmModel" value="qwen2.5:7b" />
+                </div>
+                <div>
+                  <label class="field-label" for="llmApiKey" data-i18n="chatLlmKey">API Key</label>
+                  <input type="text" id="llmApiKey" placeholder="(optional)" />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="chat-feed" id="chatFeed">
+            <div class="empty-state" data-i18n="chatEmpty"></div>
+          </div>
+
+          <div class="section-header" style="margin-bottom: 6px;">
+            <span class="field-label" data-i18n="chatQuickPrompts">快速示範問題</span>
+          </div>
+          <div class="preset-row" id="personaQuickRow"></div>
+
+          <div class="chat-composer">
+            <input type="text" id="chatInput" data-i18n-placeholder="chatPlaceholder" />
+            <button class="btn btn-primary" id="chatSendBtn" type="button">
+              <span>▶</span>
+              <span data-i18n="chatSendBtn">送出並即時串流</span>
+            </button>
+            <button class="btn btn-danger" id="chatStopBtn" type="button" disabled data-i18n="stopBtn">停止</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: LIVE TELEMETRY CONSOLE ================= -->
+    <section class="tab-panel hidden" id="panel-live">
+      <div class="workspace-grid">
+        <!-- Left Control Panel -->
+        <div class="card">
+          <div class="section-header">
+            <span class="field-label" data-i18n="presetsLabel">範例句子</span>
+          </div>
+          <div class="preset-row" id="presetRow"></div>
+
+          <div class="field">
+            <div class="section-header">
+              <label class="field-label" for="textInput" data-i18n="textLabel">輸入文字</label>
+              <span class="hint-text mono" id="charCount">0</span>
+            </div>
+            <textarea id="textInput" data-i18n-placeholder="textPlaceholder"></textarea>
+          </div>
+
+          <div class="field">
+            <div class="section-header">
+              <span class="field-label" data-i18n="modeLabel">推論加速引擎模式</span>
+              <button class="btn btn-sm" id="warmupBtn" type="button" data-i18n="warmupBtn">暖機 (Warmup)</button>
+            </div>
+            <div class="mode-list" id="modeList"></div>
+          </div>
+
+          <div class="row-2 field">
+            <div>
+              <div class="section-header">
+                <label class="field-label" for="speakerSelect" data-i18n="speakerLabel">聲音 / 說話者</label>
+              </div>
+              <select id="speakerSelect"></select>
+            </div>
+            <div>
+              <div class="section-header">
+                <label class="field-label" for="languageSelect" data-i18n="languageLabel">語言</label>
+              </div>
+              <select id="languageSelect"></select>
+            </div>
+          </div>
+
+          <div class="field hidden" id="instructField">
+            <div class="section-header">
+              <label class="field-label" for="instructInput" data-i18n="instructLabel">語氣指令</label>
+            </div>
+            <input type="text" id="instructInput" data-i18n-placeholder="instructPlaceholder" />
+          </div>
+
+          <details class="drawer">
+            <summary data-i18n="advancedSummary">串流與取樣參數</summary>
+            <div class="drawer-body">
+              <label class="toggle-row">
+                <span data-i18n="streamToggle">即時串流解碼播放</span>
+                <input type="checkbox" id="streamToggle" checked />
+              </label>
+              <div class="hint-text hidden" id="streamHint" data-i18n="streamUnsupported"></div>
+              <div class="row-2">
+                <div>
+                  <label class="field-label" for="firstChunkInput" data-i18n="firstChunkLabel">首包影格數</label>
+                  <input type="number" id="firstChunkInput" min="1" max="32" value="1" />
+                </div>
+                <div>
+                  <label class="field-label" for="chunkFramesInput" data-i18n="chunkFramesLabel">串流區塊影格數</label>
+                  <input type="number" id="chunkFramesInput" min="1" max="64" value="4" />
+                </div>
+              </div>
+              <div class="row-3">
+                <div>
+                  <label class="field-label" for="seedInput" data-i18n="seedLabel">Seed</label>
+                  <input type="number" id="seedInput" value="42" />
+                </div>
+                <div>
+                  <label class="field-label" for="tempInput" data-i18n="tempLabel">Temperature</label>
+                  <input type="number" id="tempInput" step="0.05" min="0.05" max="2.0" value="0.9" />
+                </div>
+                <div>
+                  <label class="field-label" for="topKInput" data-i18n="topKLabel">Top-K</label>
+                  <input type="number" id="topKInput" min="1" max="500" value="50" />
+                </div>
+              </div>
+              <div class="row-2">
+                <div>
+                  <label class="field-label" for="maxTokensInput" data-i18n="maxTokensLabel">Max Frames</label>
+                  <input type="number" id="maxTokensInput" min="16" max="2048" step="32" value="512" />
+                </div>
+                <label class="toggle-row" style="align-self: end; padding-bottom: 8px;">
+                  <span data-i18n="greedyToggle">Greedy</span>
+                  <input type="checkbox" id="greedyToggle" />
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <div class="action-bar">
+            <button class="btn btn-primary" id="synthBtn" type="button">
+              <span>▶</span>
+              <span data-i18n="synthesizeBtn">合成並播放</span>
+            </button>
+            <button class="btn btn-danger" id="stopBtn" type="button" disabled data-i18n="stopBtn">停止</button>
+          </div>
+          <div class="hint-text" style="margin-top: 8px; text-align: right;" data-i18n="shortcutHint"></div>
+        </div>
+
+        <!-- Right Telemetry & Live Player Console -->
+        <div class="card-stack">
+          <div class="card">
+            <div class="player-header">
+              <div class="stream-pill" id="streamPill">
+                <span class="status-dot" id="streamDot" style="background: var(--text-dim); box-shadow: none;"></span>
+                <span id="streamStatusText" data-i18n="statusIdle">待命中</span>
+              </div>
+              <div class="mono hint-text" id="liveTimer">0.0 ms</div>
+            </div>
+
+            <div class="banner banner-info hidden" id="coldBanner" style="margin: 0 0 12px 0;">
+              <span>ℹ</span>
+              <span data-i18n="coldCaptureNotice"></span>
+            </div>
+
+            <div class="waveform-box">
+              <canvas id="waveformCanvas"></canvas>
+            </div>
+
+            <div class="player-controls">
+              <audio id="audioPlayer" controls></audio>
+              <a class="btn btn-sm" id="downloadBtn" download="qwen3_tts.wav" style="text-decoration: none; pointer-events: none; opacity: 0.45;" data-i18n="downloadBtn">下載 WAV</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpiTtfa">首包延遲 TTFA</div>
+              <div class="kpi-value accent-emerald" id="kpiTtfa">—</div>
+              <div class="kpi-sub" data-i18n="kpiTtfaSub">送出到首批音訊</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpiSpeed">單影格耗時</div>
+              <div class="kpi-value accent-cyan" id="kpiMpf">—</div>
+              <div class="kpi-sub mono" id="kpiFps" data-i18n="kpiSpeedSub">1 frame = 80 ms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpiRtf">即時倍率 / RTF</div>
+              <div class="kpi-value" id="kpiRtf">—</div>
+              <div class="kpi-sub mono" id="kpiRealtime" data-i18n="kpiRtfSub">越低越快</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpiOutput">輸出音訊</div>
+              <div class="kpi-value" id="kpiAudio">—</div>
+              <div class="kpi-sub mono" id="kpiVram" data-i18n="kpiOutputSub">影格數 / VRAM</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <span class="field-label" data-i18n="breakdownTitle">延遲組成拆解</span>
+              <span class="mono hint-text" id="breakdownTotal">—</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="seg-prefill" id="segPrefill" style="width: 0%"></div>
+              <div class="seg-talker" id="segTalker" style="width: 0%"></div>
+              <div class="seg-decode" id="segDecode" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--violet);"></span><span data-i18n="prefillLbl">Prefill</span>: <strong class="mono" id="lblPrefill">—</strong></span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--cyan);"></span><span data-i18n="talkerLbl">Talker + CP</span>: <strong class="mono" id="lblTalker">—</strong></span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--emerald);"></span><span data-i18n="decodeLbl">Code2Wav</span>: <strong class="mono" id="lblDecode">—</strong></span>
+            </div>
+
+            <div class="section-header" style="margin-top: 16px;">
+              <span class="field-label" data-i18n="sparklineTitle">各區塊推論速度曲線 (ms/frame)</span>
+              <span class="mono hint-text" id="chunkCounter">0 chunks</span>
+            </div>
+            <div class="sparkline-box">
+              <canvas id="sparklineCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: LIVE A/B RACE ================= -->
+    <section class="tab-panel hidden" id="panel-race">
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="section-header">
+          <span class="field-label" data-i18n="raceTitle">雙模式即時對決</span>
+        </div>
+        <p class="hint-text" style="margin: 0 0 12px 0;" data-i18n="raceDesc"></p>
+
+        <div class="field" style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px;">
+          <div class="section-header" style="margin-bottom: 4px;">
+            <span class="field-label" data-i18n="racePromptPreview">目前對決句子與參數</span>
+            <span class="mono hint-text" id="racePromptMeta">—</span>
+          </div>
+          <div id="racePromptText" style="font-size: 13px; color: var(--text);"></div>
+        </div>
+
+        <div class="race-setup">
+          <div>
+            <label class="field-label" for="raceModeA" data-i18n="raceModeA">模式 A</label>
+            <select id="raceModeA"></select>
+          </div>
+          <div>
+            <label class="field-label" for="raceModeB" data-i18n="raceModeB">模式 B</label>
+            <select id="raceModeB"></select>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary" id="raceStartBtn" type="button" data-i18n="raceStartBtn">開始雙模式對決</button>
+            <button class="btn btn-danger" id="raceStopBtn" type="button" disabled data-i18n="stopBtn">停止</button>
+          </div>
+        </div>
+
+        <div class="hint-text" id="raceStatusLine"></div>
+      </div>
+
+      <div class="race-banner hidden" id="raceBanner">
+        <div class="race-hero-card">
+          <div class="kpi-label" data-i18n="raceSpeedupLabel">端到端加速倍率</div>
+          <div class="race-hero-val" id="raceSpeedup">—</div>
+        </div>
+        <div class="race-hero-card">
+          <div class="kpi-label" data-i18n="raceFrameSpeedup">單影格生成加速</div>
+          <div class="race-hero-val" id="raceFrameSpeedup">—</div>
+        </div>
+        <div class="race-hero-card">
+          <div class="kpi-label" data-i18n="raceTtfaDelta">首包延遲變化</div>
+          <div class="race-hero-val" id="raceTtfaDelta">—</div>
+        </div>
+      </div>
+
+      <div class="race-columns">
+        <div class="race-col" id="raceColA">
+          <div class="section-header">
+            <strong id="raceTitleA">Mode A</strong>
+            <span class="badge badge-baseline" id="raceStateA">—</span>
+          </div>
+          <div class="race-metrics" id="raceMetricsA"></div>
+          <audio id="raceAudioA" controls style="width: 100%; height: 34px; filter: invert(0.92) hue-rotate(180deg);"></audio>
+        </div>
+        <div class="race-col" id="raceColB">
+          <div class="section-header">
+            <strong id="raceTitleB">Mode B</strong>
+            <span class="badge badge-quant" id="raceStateB">—</span>
+          </div>
+          <div class="race-metrics" id="raceMetricsB"></div>
+          <audio id="raceAudioB" controls style="width: 100%; height: 34px; filter: invert(0.92) hue-rotate(180deg);"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SESSION HISTORY ================= -->
+    <section class="card history-card">
+      <div class="section-header">
+        <span class="field-label" data-i18n="historyTitle">本次工作階段紀錄</span>
+        <button class="btn btn-sm" id="clearHistoryBtn" type="button" data-i18n="historyClear">清除紀錄</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colIdx">#</th>
+              <th data-i18n="colMode">引擎模式</th>
+              <th data-i18n="colVoice">聲音角色</th>
+              <th data-i18n="colFrames">影格</th>
+              <th data-i18n="colTtfa">TTFA</th>
+              <th data-i18n="colMpf">ms/frame</th>
+              <th data-i18n="colRtf">RTF</th>
+              <th data-i18n="colSpeedX">即時倍率</th>
+              <th data-i18n="colAudio">音訊</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="9" class="empty-state" data-i18n="historyEmpty"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VOICE UPLOAD MODAL ================= -->
+  <div class="modal-backdrop hidden" id="uploadModal">
+    <div class="modal-card">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <strong data-i18n="uploadModalTitle">上傳參考音檔</strong>
+        <button class="btn btn-sm" id="closeUploadBtn" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="uploadTargetSelect" data-i18n="uploadTargetPersona">套用至角色</label>
+        <select id="uploadTargetSelect"></select>
+      </div>
+      <div class="row-2 field">
+        <div>
+          <label class="field-label" for="uploadNameInput" data-i18n="uploadNameLabel">角色顯示名稱</label>
+          <input type="text" id="uploadNameInput" placeholder="e.g. Morgan Freeman" />
+        </div>
+        <div>
+          <label class="field-label" for="uploadLangSelect" data-i18n="uploadLangLabel">預設語言</label>
+          <select id="uploadLangSelect"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="uploadFileInput" data-i18n="uploadFileLabel">參考音檔</label>
+        <input type="file" id="uploadFileInput" accept=".wav,.mp3,.flac,.ogg,.m4a,audio/*" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="uploadRefTextInput" data-i18n="uploadRefTextLabel">參考逐字稿 (ref_text)</label>
+        <textarea id="uploadRefTextInput" style="min-height: 64px;" placeholder="Exact words spoken in the reference clip (optional)..."></textarea>
+      </div>
+      <div class="action-bar" style="justify-content: flex-end;">
+        <button class="btn" id="cancelUploadBtn" type="button" data-i18n="uploadCancelBtn">取消</button>
+        <button class="btn btn-primary" id="submitUploadBtn" type="button" data-i18n="uploadSubmitBtn">儲存並建立聲音 Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

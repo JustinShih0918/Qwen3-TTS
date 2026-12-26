@@ -1,0 +1,92 @@
+[
+  {
+    "id": "jerry_chou",
+    "url": "https://www.youtube.com/watch?v=t_q0Tajpyso",
+    "title": "10710周志遠教授平行程式_第1A講 平行程式 (NTHUOCW)",
+    "window_s": [
+      156.8,
+      166.4
+    ],
+    "wav": "/home/eason/CS/PP/final_proj/web_demo/voices/jerry_chou/ref.wav",
+    "stats": {
+      "sample_rate": 24000,
+      "channels": 1,
+      "duration_s": 9.6,
+      "peak": 0.84,
+      "rms_db": -19.4
+    },
+    "ref_text": "因为我们这堂课其实这个很多作业它是需要很大量的计算资源，那计算资源是有限的，所以我们当然不可能无限的加上去喔。"
+  },
+  {
+    "id": "jensen",
+    "url": "https://www.youtube.com/watch?v=h-66Jds6lgU",
+    "title": "Fireside Chat with Jensen Huang and Harry Shum (HKUST)",
+    "window_s": [
+      477.0,
+      485.6
+    ],
+    "wav": "/home/eason/CS/PP/final_proj/web_demo/voices/jensen/ref.wav",
+    "stats": {
+      "sample_rate": 24000,
+      "channels": 1,
+      "duration_s": 8.6,
+      "peak": 0.83,
+      "rms_db": -20.2
+    },
+    "ref_text": "So this is really the groundbreaking thing is that we now have the concept of a universal translator. You can understand anything you like."
+  },
+  {
+    "id": "morgan_freeman",
+    "url": "https://www.youtube.com/watch?v=9tKZaxykxeI",
+    "title": "Morgan Freeman: His Life, His Voice, Shawshank and Symphonic Blues",
+    "window_s": [
+      653.8,
+      665.5
+    ],
+    "wav": "/home/eason/CS/PP/final_proj/web_demo/voices/morgan_freeman/ref.wav",
+    "stats": {
+      "sample_rate": 24000,
+      "channels": 1,
+      "duration_s": 11.7,
+      "peak": 0.839,
+      "rms_db": -17.9
+    },
+    "ref_text": "But to varsity, I just, I didn't have the weight, I didn't have the coordination, I didn't have the mindset. Um, but uh singing, I was in the band."
+  },
+  {
+    "id": "trump",
+    "url": "https://www.youtube.com/watch?v=m2aC8lAOQbg",
+    "title": "Extended Interview: President Trump on 60 Minutes",
+    "window_s": [
+      1276.6,
+      1284.8
+    ],
+    "wav": "/home/eason/CS/PP/final_proj/web_demo/voices/trump/ref.wav",
+    "stats": {
+      "sample_rate": 24000,
+      "channels": 1,
+      "duration_s": 8.2,
+      "peak": 0.843,
+      "rms_db": -18.5
+    },
+    "ref_text": "One of the reasons is because President Xi left here two weeks ago. We had a great meeting. He's all in."
+  },
+  {
+    "id": "gordon_ramsay",
+    "url": "https://www.youtube.com/watch?v=lRMReor3hpg",
+    "title": "Gordon Ramsay Exclusive: It's Time To Tell My Full Story (High Performance)",
+    "window_s": [
+      328.4,
+      334.0
+    ],
+    "wav": "/home/eason/CS/PP/final_proj/web_demo/voices/gordon_ramsay/ref.wav",
+    "stats": {
+      "sample_rate": 24000,
+      "channels": 1,
+      "duration_s": 5.6,
+      "peak": 0.841,
+      "rms_db": -17.8
+    },
+    "ref_text": "Yeah, I'm grateful. I'm grateful for those moments. There was no distractions in those days."
+  }
+]
